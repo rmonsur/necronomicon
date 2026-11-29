@@ -14,13 +14,13 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build -w @necro/core && npm run build -w @necro/cli -w @necro/mcp-server",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "npm test --workspaces --if-present",
-    "demo": "npm run build --workspace=@necro/core --workspace=@necro/cli && node scripts/demo.mjs",
+    "test": "npm run build && npm test --workspaces --if-present",
+    "demo": "npm run build && node scripts/demo.mjs",
     "bench": "node scripts/bench.mjs"
   },
   "devDependencies": {

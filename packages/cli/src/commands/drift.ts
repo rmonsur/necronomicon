@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { summarize } from "@necro/core";
-import { loadCollisions, loadMap, quarantinePath } from "@necro/core/node";
+import { loadCollisions, loadMap, quarantinePath, summarize } from "@necro/core/lite";
 import type { ParsedArgs } from "../args.js";
 import { emit, type Context } from "../context.js";
 

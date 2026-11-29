@@ -1,24 +1,18 @@
 import { resolve } from "node:path";
 import { flagString, parseArgs, type ParsedArgs } from "./args.js";
-import { drift } from "./commands/drift.js";
-import { gate } from "./commands/gate.js";
-import { init } from "./commands/init.js";
-import { receipt } from "./commands/receipt.js";
-import { record } from "./commands/record.js";
-import { supersede } from "./commands/supersede.js";
-import { transmute } from "./commands/transmute.js";
 import type { Context } from "./context.js";
 
 type Command = (args: ParsedArgs, ctx: Context) => Promise<number>;
 
-const COMMANDS: ReadonlyMap<string, Command> = new Map([
-  ["init", init],
-  ["record", record],
-  ["gate", gate],
-  ["drift", drift],
-  ["supersede", supersede],
-  ["transmute", transmute],
-  ["receipt", receipt],
+/** Commands load lazily so hooks (`record`, `gate`) never pay for the differential engine. */
+const COMMANDS: ReadonlyMap<string, () => Promise<Command>> = new Map([
+  ["init", async () => (await import("./commands/init.js")).init],
+  ["record", async () => (await import("./commands/record.js")).record],
+  ["gate", async () => (await import("./commands/gate.js")).gate],
+  ["drift", async () => (await import("./commands/drift.js")).drift],
+  ["supersede", async () => (await import("./commands/supersede.js")).supersede],
+  ["transmute", async () => (await import("./commands/transmute.js")).transmute],
+  ["receipt", async () => (await import("./commands/receipt.js")).receipt],
 ]);
 
 const HELP = `necro <command>
@@ -51,10 +45,10 @@ export async function run(argv: readonly string[], deps: RunDeps): Promise<numbe
     today: deps.today,
     readStdin: deps.readStdin,
   };
-  const handler = COMMANDS.get(args.command);
-  if (!handler) {
+  const load = COMMANDS.get(args.command);
+  if (!load) {
     (args.command === "help" || args.flags.has("help") ? deps.out : deps.err)(HELP);
     return args.command === "help" ? 0 : 1;
   }
-  return handler(args, ctx);
+  return (await load())(args, ctx);
 }

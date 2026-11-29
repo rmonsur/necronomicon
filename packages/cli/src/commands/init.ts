@@ -5,12 +5,14 @@ import {
   emptyMap,
   extractSymbols,
   hasForbiddenKey,
+  initProject,
   normalizeMap,
+  resolveInside,
+  saveMap,
   scarsToRequirements,
   type NecroMap,
   type SymbolRecord,
-} from "@necro/core";
-import { initProject, resolveInside, saveMap } from "@necro/core/node";
+} from "@necro/core/lite";
 import { z } from "zod";
 import { flagString, type ParsedArgs } from "../args.js";
 import { emit, type Context } from "../context.js";

@@ -1,6 +1,12 @@
 import { readFile } from "node:fs/promises";
-import { extractSymbols, supersede as supersedeRequirement, type SymbolRecord } from "@necro/core";
-import { loadMap, resolveInside, saveMap } from "@necro/core/node";
+import {
+  extractSymbols,
+  loadMap,
+  resolveInside,
+  saveMap,
+  supersede as supersedeRequirement,
+  type SymbolRecord,
+} from "@necro/core/lite";
 import { flagString, type ParsedArgs } from "../args.js";
 import { emit, type Context } from "../context.js";
 

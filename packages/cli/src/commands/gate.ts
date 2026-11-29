@@ -1,5 +1,4 @@
-import type { GateReason } from "@necro/core";
-import { gateProject } from "@necro/core/node";
+import { gateProject, type GateReason } from "@necro/core/lite";
 import type { ParsedArgs } from "../args.js";
 import { emit, type Context } from "../context.js";
 

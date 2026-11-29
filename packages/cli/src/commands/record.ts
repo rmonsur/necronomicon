@@ -1,4 +1,4 @@
-import { recordFile } from "@necro/core/node";
+import { recordFile } from "@necro/core/lite";
 import type { ParsedArgs } from "../args.js";
 import { emit, type Context } from "../context.js";
 
