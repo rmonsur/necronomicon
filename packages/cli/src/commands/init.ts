@@ -5,6 +5,7 @@ import {
   emptyMap,
   extractSymbols,
   hasForbiddenKey,
+  normalizeMap,
   scarsToRequirements,
   type NecroMap,
   type SymbolRecord,
@@ -55,27 +56,46 @@ async function symbolsFor(
   return out;
 }
 
-async function bindSeed(root: string, seedPath: string): Promise<NecroMap | string> {
+type Seed = z.infer<typeof seedSchema>;
+
+async function readSeed(root: string, seedPath: string): Promise<Seed | string> {
   let raw: unknown;
   try {
     raw = JSON.parse(await readFile(resolve(root, seedPath), "utf8"));
   } catch {
     return `cannot read seed file ${seedPath}`;
   }
-  if (hasForbiddenKey(raw)) return "seed file contains a forbidden key";
+  if (hasForbiddenKey(raw)) return `seed file ${seedPath} contains a forbidden key`;
   const parsed = seedSchema.safeParse(raw);
-  if (!parsed.success) return `seed file invalid: ${parsed.error.message}`;
-  const symbols = await symbolsFor(root, parsed.data.requirements.flatMap((r) => r.anchors.map((a) => a.file)));
+  return parsed.success ? parsed.data : `seed file ${seedPath} invalid: ${parsed.error.message}`;
+}
+
+/** Seed files are comma separated; requirements and scars are concatenated in order. */
+async function bindSeeds(root: string, seedPaths: readonly string[]): Promise<NecroMap | string> {
+  const seeds: Seed[] = [];
+  for (const path of seedPaths) {
+    const seed = await readSeed(root, path);
+    if (typeof seed === "string") return seed;
+    seeds.push(seed);
+  }
+  const requirements = seeds.flatMap((s) => s.requirements);
+  const symbols = await symbolsFor(root, requirements.flatMap((r) => r.anchors.map((a) => a.file)));
   if (typeof symbols === "string") return symbols;
-  let map: NecroMap = { ...emptyMap(), scars: parsed.data.scars };
-  for (const req of parsed.data.requirements) {
-    const input = { id: req.id, text: req.text, locked: req.locked, anchors: req.anchors, ...(req.scarId !== undefined ? { scarId: req.scarId } : {}) };
+  let map: NecroMap = { ...emptyMap(), scars: seeds.flatMap((s) => s.scars) };
+  for (const req of requirements) {
+    const input = {
+      id: req.id,
+      text: req.text,
+      locked: req.locked,
+      anchors: req.anchors,
+      ...(req.scarId !== undefined ? { scarId: req.scarId } : {}),
+    };
     const bound = bindRequirement(map, input, symbols);
     if (!bound.ok) return `cannot bind ${req.id}: ${JSON.stringify(bound.error)}`;
     map = bound.value;
   }
   const { scars } = scarsToRequirements(map.scars);
-  return { ...map, scars };
+  return normalizeMap({ ...map, scars });
 }
 
 export async function init(args: ParsedArgs, ctx: Context): Promise<number> {
@@ -87,7 +107,7 @@ export async function init(args: ParsedArgs, ctx: Context): Promise<number> {
     return 1;
   }
   if (seedPath !== undefined) {
-    const seeded = await bindSeed(ctx.root, seedPath);
+    const seeded = await bindSeeds(ctx.root, seedPath.split(","));
     if (typeof seeded === "string") {
       ctx.err(`necro init: ${seeded}`);
       return 1;
