@@ -2,7 +2,8 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { isAbsolute, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { hasForbiddenKey, type Capability } from "@necro/core";
+import type { Capability } from "./differential.js";
+import { hasForbiddenKey } from "./model.js";
 import { tsImport } from "tsx/esm/api";
 import { z } from "zod";
 

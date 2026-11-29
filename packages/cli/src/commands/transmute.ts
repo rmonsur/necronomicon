@@ -1,17 +1,10 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
-import { performance } from "node:perf_hooks";
-import { stableStringify, verifyTransmutation, type TransmuteVerdict } from "@necro/core";
-import { NECRO_DIR } from "@necro/core/node";
+import { resolve } from "node:path";
+import type { TransmuteVerdict } from "@necro/core";
+import { transmuteCapability } from "@necro/core/node";
 import { flagNumber, flagString, type ParsedArgs } from "../args.js";
-import { capabilityDir, loadCapability } from "../capability-config.js";
 import { emit, type Context } from "../context.js";
 
-export function resultPath(root: string, id: string): string {
-  return join(root, NECRO_DIR, "results", `${id}.json`);
-}
-
-function summarize(verdict: TransmuteVerdict, ctx: Context): string[] {
+function describe(verdict: TransmuteVerdict, ctx: Context): string[] {
   switch (verdict.verdict) {
     case "REFUSED":
       return [
@@ -52,32 +45,18 @@ export async function transmute(args: ParsedArgs, ctx: Context): Promise<number>
     return 1;
   }
   const modern = flagString(args, "modern");
-  let loaded;
-  try {
-    loaded = await loadCapability(
-      capabilityDir(ctx.root, cap),
-      modern !== undefined ? resolve(ctx.root, modern) : undefined,
-    );
-  } catch (error) {
-    ctx.err(`necro transmute: ${error instanceof Error ? error.message : String(error)}`);
+  const trials = flagString(args, "trials");
+  const seed = flagString(args, "seed");
+  const outcome = await transmuteCapability(ctx.root, cap, {
+    ...(modern !== undefined ? { modern: resolve(ctx.root, modern) } : {}),
+    ...(trials !== undefined ? { trials: flagNumber(args, "trials", 2000) } : {}),
+    ...(seed !== undefined ? { seed: flagNumber(args, "seed", 0) } : {}),
+  });
+  if (!outcome.ok) {
+    ctx.err(`necro transmute: ${outcome.error}`);
     return 1;
   }
-  const started = performance.now();
-  const verdict = verifyTransmutation({
-    capability: loaded.capability,
-    legacySource: loaded.legacySource,
-    modernSource: loaded.modernSource,
-    trials: flagNumber(args, "trials", loaded.config.trials),
-    seed: flagNumber(args, "seed", loaded.config.seed),
-    isolatedImpurity: loaded.config.isolatedImpurity,
-  });
-  const elapsedMs = Math.round(performance.now() - started);
-
-  await mkdir(join(ctx.root, NECRO_DIR, "results"), { recursive: true });
-  await writeFile(resultPath(ctx.root, loaded.config.id), stableStringify(verdict), "utf8");
-  if (verdict.verdict === "FAILED" && verdict.differential.verdict === "FAILED") {
-    await writeFile(join(loaded.dir, "counterexample.json"), stableStringify(verdict.differential), "utf8");
-  }
-  emit(ctx, [...summarize(verdict, ctx), `  elapsed ${elapsedMs}ms`].join("\n"), { ...verdict, elapsedMs });
+  const { verdict, elapsedMs } = outcome.value;
+  emit(ctx, [...describe(verdict, ctx), `  elapsed ${elapsedMs}ms`].join("\n"), { ...verdict, elapsedMs });
   return verdict.verdict === "VERIFIED_EQUIVALENT" ? 0 : 1;
 }
