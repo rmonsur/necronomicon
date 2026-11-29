@@ -21,6 +21,18 @@ function rotr(x: number, n: number): number {
 
 /** UTF-8 encode. Lone surrogates become U+FFFD, matching Node's Buffer behaviour. */
 export function utf8Bytes(text: string): Uint8Array {
+  // ASCII fast path: canonical forms are almost always ASCII.
+  const ascii = new Uint8Array(text.length);
+  let isAscii = true;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c > 0x7f) {
+      isAscii = false;
+      break;
+    }
+    ascii[i] = c;
+  }
+  if (isAscii) return ascii;
   const out: number[] = [];
   for (let i = 0; i < text.length; i++) {
     let cp = text.charCodeAt(i);
@@ -59,8 +71,10 @@ function pad(bytes: Uint8Array): Uint8Array {
   return padded;
 }
 
+const SCHEDULE = new Uint32Array(64);
+
 function compress(state: number[], block: DataView): void {
-  const w = new Uint32Array(64);
+  const w = SCHEDULE;
   for (let i = 0; i < 16; i++) w[i] = block.getUint32(i * 4);
   for (let i = 16; i < 64; i++) {
     const w15 = w[i - 15] ?? 0;
