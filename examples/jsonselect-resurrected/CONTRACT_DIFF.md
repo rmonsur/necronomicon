@@ -1,0 +1,15 @@
+# CONTRACT_DIFF
+capability: jsonselect-resurrected
+verdict: VERIFIED_EQUIVALENT
+trials: 2000
+seed: 20261129
+legacy_sha256: c3ea54fc96cf7ede55cfd9632408dbaf65578d4681318f12b616ff2907fce42d
+modern_sha256: 344769b82232061fd9532333cae476feb84b9c0aab6af69cf80faaf0c7f06491
+legacy_imports_in_modern: 0
+scars_guarded: ESCAPED-QUOTE,HASOWN-KEY,TYPEOF-NULL
+superseded: HASOWN-KEY
+legacy_loc: 485
+modern_loc: 467
+issued_by: necronomicon-core
+issued_for: 2026-11-29
+sha256: f0bb8ba9fa1619fba1a9c76c852a82e32263b537475af8f7a93490dc6c1762cd

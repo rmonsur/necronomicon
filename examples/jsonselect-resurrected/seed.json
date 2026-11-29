@@ -1,0 +1,66 @@
+{
+  "scars": [
+    {
+      "id": "TYPEOF-NULL",
+      "title": "typeof null === \"object\": a rewrite that classifies values with plain typeof reports null as an object",
+      "kind": "incident",
+      "source": "language semantics; caught by Draft 1 at trial 0",
+      "regressionVector": { "selector": "object", "document": { "a": null, "b": { "c": null } } },
+      "requirementIds": []
+    },
+    {
+      "id": "ESCAPED-QUOTE",
+      "title": "Quoted identifiers may contain escaped quotes (\"a\\\"b\")",
+      "kind": "incident",
+      "source": "JSONSelect grammar, section on quoted identifiers",
+      "regressionVector": { "selector": ".\"a\\\"b\"", "document": { "a\"b": 1, "a": 2 } },
+      "requirementIds": []
+    },
+    {
+      "id": "HASOWN-KEY",
+      "title": "Legacy calls obj.hasOwnProperty(k), so any document with an own key named hasOwnProperty crashes the traversal with a TypeError",
+      "kind": "incident",
+      "source": "found by differential fuzzing during the build",
+      "regressionVector": { "selector": "*", "document": { "hasOwnProperty": 1, "a": 2 } },
+      "requirementIds": []
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-JSEL-TYPEOF",
+      "text": "WHEN a type selector is matched THE SYSTEM SHALL classify null as \"null\" and arrays as \"array\", never as \"object\".",
+      "locked": true,
+      "scarId": "TYPEOF-NULL",
+      "anchors": [{ "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts", "symbol": "typeOf" }]
+    },
+    {
+      "id": "R-JSEL-QUOTE",
+      "text": "WHEN an identifier is written as a quoted JSON string THE SYSTEM SHALL decode escaped quotes before comparing keys.",
+      "locked": true,
+      "scarId": "ESCAPED-QUOTE",
+      "anchors": [
+        { "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts", "symbol": "LEX" },
+        { "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts", "symbol": "lex" }
+      ]
+    },
+    {
+      "id": "R-JSEL-HASOWN",
+      "text": "WHEN a document owns a key named hasOwnProperty THE SYSTEM SHALL traverse it normally instead of throwing (supersedes legacy crash).",
+      "locked": true,
+      "scarId": "HASOWN-KEY",
+      "anchors": [{ "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts", "symbol": "hasOwn" }]
+    },
+    {
+      "id": "R-JSEL-NTH",
+      "text": "WHEN :nth-child, :nth-last-child, odd, even or an+b is used THE SYSTEM SHALL match 1-based positions as the legacy matcher does.",
+      "locked": false,
+      "anchors": [{ "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts", "symbol": "parseNth" }]
+    },
+    {
+      "id": "R-JSEL-EXPR",
+      "text": "WHEN :expr is evaluated THE SYSTEM SHALL apply the legacy operator table and precedence.",
+      "locked": false,
+      "anchors": [{ "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts", "symbol": "exprEval" }]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "jsonselect-resurrected",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Clean-room TypeScript rewrite of the JSONSelect 0.4.0 matcher, proven against the legacy oracle.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

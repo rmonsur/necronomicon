@@ -1,0 +1,6 @@
+{
+  "name": "jsonselect-legacy-oracle",
+  "private": true,
+  "type": "commonjs",
+  "description": "Unmodified JSONSelect 0.4.0 (ISC) kept only as the differential oracle."
+}

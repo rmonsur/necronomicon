@@ -1,0 +1,50 @@
+{
+  "counterexample": {
+    "input": {
+      "document": {
+        "a": null,
+        "b": {
+          "c": null
+        }
+      },
+      "selector": "object"
+    },
+    "legacy": {
+      "value": {
+        "ok": [
+          {
+            "c": null
+          },
+          {
+            "a": null,
+            "b": {
+              "c": null
+            }
+          }
+        ]
+      }
+    },
+    "modern": {
+      "value": {
+        "ok": [
+          null,
+          null,
+          {
+            "c": null
+          },
+          {
+            "a": null,
+            "b": {
+              "c": null
+            }
+          }
+        ]
+      }
+    },
+    "reason": "mismatch",
+    "scarId": "TYPEOF-NULL"
+  },
+  "failedAtTrial": 0,
+  "seed": 20261129,
+  "verdict": "FAILED"
+}

@@ -3,6 +3,90 @@
     {
       "anchors": [
         {
+          "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts",
+          "hash": "cc38591c95de0132ce026bb802a5b5378283e95f5d8e5cb691eb699d80c41fda",
+          "state": "match",
+          "symbol": "exprEval"
+        }
+      ],
+      "history": [],
+      "id": "R-JSEL-EXPR",
+      "locked": false,
+      "status": "bound",
+      "text": "WHEN :expr is evaluated THE SYSTEM SHALL apply the legacy operator table and precedence."
+    },
+    {
+      "anchors": [
+        {
+          "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts",
+          "hash": "da79816050cc50101185710797edd6e9cf6d4fc19f75a3ef7d66df3fafa0a202",
+          "state": "match",
+          "symbol": "hasOwn"
+        }
+      ],
+      "history": [],
+      "id": "R-JSEL-HASOWN",
+      "locked": true,
+      "scarId": "HASOWN-KEY",
+      "status": "bound",
+      "text": "WHEN a document owns a key named hasOwnProperty THE SYSTEM SHALL traverse it normally instead of throwing (supersedes legacy crash)."
+    },
+    {
+      "anchors": [
+        {
+          "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts",
+          "hash": "34fd34ccdd52eecfbeefe1d097db309ec7c3bd556349e8d255d0d5c83d246e5b",
+          "state": "match",
+          "symbol": "parseNth"
+        }
+      ],
+      "history": [],
+      "id": "R-JSEL-NTH",
+      "locked": false,
+      "status": "bound",
+      "text": "WHEN :nth-child, :nth-last-child, odd, even or an+b is used THE SYSTEM SHALL match 1-based positions as the legacy matcher does."
+    },
+    {
+      "anchors": [
+        {
+          "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts",
+          "hash": "40dfd4879a3915dcf77076b4f618043b37d42d814f5d69434113cd250ff31339",
+          "state": "match",
+          "symbol": "LEX"
+        },
+        {
+          "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts",
+          "hash": "231e54205757f58609cb258a13066b8c255743ac08cf18498b958b76d4006a80",
+          "state": "match",
+          "symbol": "lex"
+        }
+      ],
+      "history": [],
+      "id": "R-JSEL-QUOTE",
+      "locked": true,
+      "scarId": "ESCAPED-QUOTE",
+      "status": "bound",
+      "text": "WHEN an identifier is written as a quoted JSON string THE SYSTEM SHALL decode escaped quotes before comparing keys."
+    },
+    {
+      "anchors": [
+        {
+          "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts",
+          "hash": "cd122133bb484d5987324f9e535be4d4f14838e5ce30c4fb31f9988894de1c70",
+          "state": "match",
+          "symbol": "typeOf"
+        }
+      ],
+      "history": [],
+      "id": "R-JSEL-TYPEOF",
+      "locked": true,
+      "scarId": "TYPEOF-NULL",
+      "status": "bound",
+      "text": "WHEN a type selector is matched THE SYSTEM SHALL classify null as \"null\" and arrays as \"array\", never as \"object\"."
+    },
+    {
+      "anchors": [
+        {
           "file": "examples/optimist-resurrected/modern/src/optimist.ts",
           "hash": "4ada438b47bfbb286599c3e685fb4e595c04dc30bcffc025326ac2d5186b80fb",
           "state": "match",
@@ -80,6 +164,56 @@
       ],
       "source": "https://nvd.nist.gov/vuln/detail/CVE-2020-7598",
       "title": "Prototype pollution through dotted keys (--__proto__.polluted=1); same pattern as minimist CVE-2020-7598, verified in optimist 0.3.7"
+    },
+    {
+      "id": "ESCAPED-QUOTE",
+      "kind": "incident",
+      "regressionVector": {
+        "document": {
+          "a": 2,
+          "a\"b": 1
+        },
+        "selector": ".\"a\\\"b\""
+      },
+      "requirementIds": [
+        "R-ESCAPED-QUOTE"
+      ],
+      "source": "JSONSelect grammar, section on quoted identifiers",
+      "title": "Quoted identifiers may contain escaped quotes (\"a\\\"b\")"
+    },
+    {
+      "id": "HASOWN-KEY",
+      "kind": "incident",
+      "regressionVector": {
+        "document": {
+          "a": 2,
+          "hasOwnProperty": 1
+        },
+        "selector": "*"
+      },
+      "requirementIds": [
+        "R-HASOWN-KEY"
+      ],
+      "source": "found by differential fuzzing during the build",
+      "title": "Legacy calls obj.hasOwnProperty(k), so any document with an own key named hasOwnProperty crashes the traversal with a TypeError"
+    },
+    {
+      "id": "TYPEOF-NULL",
+      "kind": "incident",
+      "regressionVector": {
+        "document": {
+          "a": null,
+          "b": {
+            "c": null
+          }
+        },
+        "selector": "object"
+      },
+      "requirementIds": [
+        "R-TYPEOF-NULL"
+      ],
+      "source": "language semantics; caught by Draft 1 at trial 0",
+      "title": "typeof null === \"object\": a rewrite that classifies values with plain typeof reports null as an object"
     }
   ],
   "version": 1

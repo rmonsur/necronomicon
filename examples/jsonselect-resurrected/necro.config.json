@@ -1,0 +1,16 @@
+{
+  "id": "jsonselect-resurrected",
+  "legacy": {
+    "source": "legacy/src/jsonselect.js",
+    "adapter": "legacy/adapter.cjs",
+    "export": "match"
+  },
+  "modern": {
+    "source": "modern/src/jsonselect.ts",
+    "export": "match"
+  },
+  "harness": "../../.kiro/necronomicon/conformance/jsonselect.differential.ts",
+  "trials": 2000,
+  "seed": 20261129,
+  "isolatedImpurity": []
+}
