@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "necro-quarantine-context",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "agent",
+        "prompt": "Read .kiro/necronomicon/quarantine.md before relying on .kiro/specs/. Any clause marked SUSPECT has drifted from current AST symbol hashes. Verify the source symbol directly or run /haunt."
+      }
+    }
+  ]
+}

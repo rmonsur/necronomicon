@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "necro-turn-drift-summary",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "npx --no-install necro drift --summary",
+        "timeout": 20
+      }
+    }
+  ]
+}

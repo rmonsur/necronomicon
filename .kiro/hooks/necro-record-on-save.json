@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "necro-record-on-save",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(ts|tsx|js|jsx|mjs)$",
+      "action": {
+        "type": "command",
+        "command": "npx --no-install necro record",
+        "timeout": 10
+      }
+    }
+  ]
+}

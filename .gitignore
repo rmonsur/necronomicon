@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+.DS_Store
+*.log
+.tmp/
+# NOTE: /.kiro/ is intentionally NOT ignored (hackathon requirement).

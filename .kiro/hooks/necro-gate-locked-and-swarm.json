@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "necro-gate-locked-and-swarm",
+      "trigger": "PreTaskExec",
+      "action": {
+        "type": "command",
+        "command": "npx --no-install necro gate",
+        "timeout": 20
+      }
+    }
+  ]
+}
