@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "necronomicon",
+  "version": "0.1.0",
+  "description": "Clean-room compiler and behavioral lock for legacy code: exhume specs and CVE scars, prove a rewrite equivalent with a seeded differential oracle, and guard it with sub-second drift gates. Deterministic, no network, no LLM calls.",
+  "author": {
+    "name": "Reshad Monsur",
+    "url": "https://github.com/rmonsur"
+  },
+  "homepage": "https://github.com/rmonsur/necronomicon",
+  "repository": "https://github.com/rmonsur/necronomicon",
+  "license": "MIT",
+  "keywords": [
+    "legacy",
+    "rewrite",
+    "resurrect",
+    "exhume",
+    "transmute",
+    "haunt",
+    "cve",
+    "drift",
+    "scar",
+    "differential testing",
+    "property-based testing",
+    "clean-room"
+  ]
+}
