@@ -1,0 +1,100 @@
+import { expect, test, type Page } from "@playwright/test";
+
+type Target = "optimist" | "jsonselect";
+
+async function open(page: Page, target: Target, path = "/"): Promise<void> {
+  const requests: string[] = [];
+  page.on("request", (r) => {
+    if (!r.url().startsWith("http://localhost:3100") && !r.url().startsWith("blob:") && !r.url().startsWith("data:")) {
+      requests.push(r.url());
+    }
+  });
+  await page.goto(path);
+  await page.getByTestId(`target-${target}`).click();
+  expect(requests).toEqual([]);
+}
+
+async function run(page: Page): Promise<void> {
+  await page.getByTestId("run-trials").click();
+  await expect(page.getByTestId("banner")).not.toHaveText(/Running|No trials/, { timeout: 45_000 });
+}
+
+for (const target of ["optimist", "jsonselect"] as const) {
+  test.describe(`${target}: Clean-Room Prover`, () => {
+    test("R7.4 Draft 1 fails with a shrunk counterexample and a fractured sigil", async ({ page }) => {
+      await open(page, target);
+      await page.getByTestId("load-draft-1").click();
+      await run(page);
+      await expect(page.getByTestId("banner")).toContainText("FAILED AT TRIAL #");
+      await expect(page.getByTestId("counterexample")).toBeVisible();
+      await expect(page.getByTestId("sigil-failed")).toBeVisible();
+      await expect(page.getByTestId("legacy-state")).toHaveText(/ORACLE ONLY/);
+    });
+
+    test("R7.5 Draft 2 proves 1,000 trials, disposes legacy, shows the receipt", async ({ page }) => {
+      await open(page, target);
+      await page.getByTestId("load-draft-2").click();
+      await run(page);
+      await expect(page.getByTestId("banner")).toContainText("1,000 / 1,000 PROVEN");
+      await expect(page.getByTestId("legacy-state")).toHaveText(/DISPOSED/);
+      await expect(page.getByTestId("sigil-proven")).toBeVisible();
+      const receipt = (await page.getByTestId("receipt").textContent()) ?? "";
+      expect(receipt.trimEnd().split("\n")).toHaveLength(15);
+      await expect(page.getByTestId("firewall")).toContainText("0 legacy import");
+    });
+
+    test("R7.6/R7.7 injecting a historical bug causes a real failure and invalidates the result", async ({
+      page,
+    }) => {
+      await open(page, target);
+      await run(page);
+      await expect(page.getByTestId("banner")).toContainText("PROVEN");
+      const injectButtons = page.locator('[data-testid^="inject-"]');
+      await injectButtons.first().click();
+      await expect(page.getByTestId("banner")).toHaveText("No trials run yet");
+      await run(page);
+      await expect(page.getByTestId("banner")).toContainText("FAILED AT TRIAL #");
+    });
+  });
+}
+
+test("firewall rejects a rewrite that imports legacy code", async ({ page }) => {
+  await open(page, "optimist");
+  const editor = page.getByTestId("editor");
+  const current = await editor.inputValue();
+  await editor.fill(`import { x } from "../../legacy/src/optimist.js";\n${current}`);
+  await run(page);
+  await expect(page.getByTestId("banner")).toContainText("FIREWALL REJECTED");
+});
+
+test("R7.8 Specs: clicking a LOCKED clause draws the soul thread and shows scar provenance", async ({
+  page,
+}) => {
+  await open(page, "optimist", "/specs/");
+  await expect(page.getByTestId("spec-R-OPT-PROTO")).toContainText("LOCKED");
+  await page.getByTestId("spec-R-OPT-PROTO").click();
+  await expect(page.getByTestId("soul-thread")).toBeVisible();
+  await expect(page.getByTestId("scar-card")).toContainText("CVE-2020-7598");
+  await expect(page.getByTestId("symbol-inspector")).toContainText("BOUND");
+  await expect(page.getByTestId("hash-setKey")).toContainText(/sha256 [0-9a-f]{16}/);
+});
+
+test("R7.9/R7.10 Drift gate: whitespace is invisible, soft drift quarantines, locked drift blocks", async ({
+  page,
+}) => {
+  await open(page, "optimist", "/drift/");
+  await page.getByTestId("edit-whitespace").click();
+  await expect(page.getByTestId("quarantined")).toHaveCount(0);
+  await expect(page.getByTestId("hard-gate")).toHaveCount(0);
+
+  await page.getByTestId("reset").click();
+  await page.getByTestId("edit-flexible").click();
+  await expect(page.getByTestId("quarantined")).toHaveCount(1);
+  await expect(page.getByTestId("trace-record")).toContainText("exit 0");
+  await page.getByTestId("supersede-R-OPT-COERCE").click();
+  await expect(page.getByTestId("quarantined")).toHaveCount(0);
+
+  await page.getByTestId("reset").click();
+  await page.getByTestId("edit-locked").click();
+  await expect(page.getByTestId("hard-gate")).toContainText("HARD GATE — EXIT 2 BLOCKED");
+});

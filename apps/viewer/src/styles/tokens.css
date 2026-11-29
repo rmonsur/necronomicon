@@ -1,0 +1,16 @@
+:root {
+  --bg-obsidian: #07080c;
+  --bg-slate: #0f1219;
+  --bg-slate-hover: #151a24;
+  --border-brass: #3b3224;
+  --border-brass-bright: #6b5b40;
+  --ink-bone: #f1efea;
+  --ink-muted: #94a3b8;
+  --accent-emerald: #10b981;
+  --accent-crimson: #e11d48;
+  --accent-amber: #f59e0b;
+
+  --font-display: "Cinzel", "Cormorant Garamond", serif;
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

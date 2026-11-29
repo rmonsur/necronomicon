@@ -10,3 +10,8 @@ coverage/
 *.log
 .tmp/
 # NOTE: /.kiro/ is intentionally NOT ignored (hackathon requirement).
+
+apps/viewer/src/generated/
+apps/viewer/next-env.d.ts
+apps/viewer/test-results/
+apps/viewer/playwright-report/
