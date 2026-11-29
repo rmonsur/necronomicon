@@ -1,0 +1,86 @@
+{
+  "requirements": [
+    {
+      "anchors": [
+        {
+          "file": "examples/optimist-resurrected/modern/src/optimist.ts",
+          "hash": "4ada438b47bfbb286599c3e685fb4e595c04dc30bcffc025326ac2d5186b80fb",
+          "state": "match",
+          "symbol": "buildAliases"
+        }
+      ],
+      "history": [],
+      "id": "R-OPT-ALIAS",
+      "locked": false,
+      "status": "bound",
+      "text": "WHEN aliases are declared THE SYSTEM SHALL mirror every set value to all aliases of the key."
+    },
+    {
+      "anchors": [
+        {
+          "file": "examples/optimist-resurrected/modern/src/optimist.ts",
+          "hash": "8f7dcf2be768242b951a000b5015e28285f5695bdcca3f8479fe6518e8ccfeb6",
+          "state": "match",
+          "symbol": "toNumberIfNumeric"
+        }
+      ],
+      "history": [],
+      "id": "R-OPT-COERCE",
+      "locked": false,
+      "status": "bound",
+      "text": "WHEN a flag value is a string that Number() parses (including the empty string) and the key is not declared string THE SYSTEM SHALL store the number."
+    },
+    {
+      "anchors": [
+        {
+          "file": "examples/optimist-resurrected/modern/src/optimist.ts",
+          "hash": "5a23549b543dd7a5f5a7b5b6db70b5ed7721bf6f23772ec22b52ac7e634fd26e",
+          "state": "match",
+          "symbol": "setKey"
+        },
+        {
+          "file": "examples/optimist-resurrected/modern/src/optimist.ts",
+          "hash": "2fc01fa8595d612d9ea414f04db96041ecaac2cf8ed6a8591537de8c3dfe111b",
+          "state": "match",
+          "symbol": "hasForbiddenSegment"
+        }
+      ],
+      "history": [],
+      "id": "R-OPT-PROTO",
+      "locked": true,
+      "scarId": "CVE-2020-7598",
+      "status": "bound",
+      "text": "WHEN a key path contains __proto__, constructor or prototype, or walks through an inherited member, THE SYSTEM SHALL drop the assignment and SHALL NOT modify any shared built-in."
+    },
+    {
+      "anchors": [
+        {
+          "file": "examples/optimist-resurrected/modern/src/optimist.ts",
+          "hash": "e4e92e416ed45c04cb82f618346344c4a4d709968c18b1931a1c1d29a9603f62",
+          "state": "match",
+          "symbol": "parseShortFlags"
+        }
+      ],
+      "history": [],
+      "id": "R-OPT-SHORT",
+      "locked": false,
+      "status": "bound",
+      "text": "WHEN a short-flag cluster such as -abc is parsed THE SYSTEM SHALL set each letter, consuming a following value only for the last letter."
+    }
+  ],
+  "scars": [
+    {
+      "id": "CVE-2020-7598",
+      "kind": "cve",
+      "regressionVector": [
+        "--__proto__.polluted=1"
+      ],
+      "requirementIds": [
+        "R-CVE-2020-7598"
+      ],
+      "source": "https://nvd.nist.gov/vuln/detail/CVE-2020-7598",
+      "title": "Prototype pollution through dotted keys (--__proto__.polluted=1); same pattern as minimist CVE-2020-7598, verified in optimist 0.3.7"
+    }
+  ],
+  "version": 1
+}

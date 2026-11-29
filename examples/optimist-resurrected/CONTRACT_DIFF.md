@@ -1,0 +1,15 @@
+# CONTRACT_DIFF
+capability: optimist-resurrected
+verdict: VERIFIED_EQUIVALENT
+trials: 2000
+seed: 20261129
+legacy_sha256: 6ce22f6b725636b1a700b5ab1b73db8230131ea0df83919e65b27f1a5c428def
+modern_sha256: 844f5c8ddcdb2ddc3fb54a278d3efdb1d67d389897b679aec46e916bad68c090
+legacy_imports_in_modern: 0
+scars_guarded: CVE-2020-7598
+superseded: CVE-2020-7598
+legacy_loc: 399
+modern_loc: 157
+issued_by: necronomicon-core
+issued_for: 2026-11-29
+sha256: 80f57ca9fcd7e40490a212b17a5cf966751d25000f4811af218f567c3aa0b7df

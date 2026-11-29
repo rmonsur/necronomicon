@@ -1,0 +1,35 @@
+{
+  "counterexample": {
+    "input": {
+      "alias": {},
+      "args": [
+        "--a="
+      ],
+      "boolean": [],
+      "default": {},
+      "string": []
+    },
+    "legacy": {
+      "value": {
+        "argv": {
+          "_": [],
+          "a": 0
+        },
+        "leaked": []
+      }
+    },
+    "modern": {
+      "value": {
+        "argv": {
+          "_": [],
+          "a": ""
+        },
+        "leaked": []
+      }
+    },
+    "reason": "mismatch"
+  },
+  "failedAtTrial": 9,
+  "seed": 20261129,
+  "verdict": "FAILED"
+}

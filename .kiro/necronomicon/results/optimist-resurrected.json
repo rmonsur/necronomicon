@@ -1,0 +1,20 @@
+{
+  "facts": {
+    "capability": "optimist-resurrected",
+    "legacyImportsInModern": 0,
+    "legacyLoc": 399,
+    "legacySha256": "6ce22f6b725636b1a700b5ab1b73db8230131ea0df83919e65b27f1a5c428def",
+    "modernLoc": 157,
+    "modernSha256": "844f5c8ddcdb2ddc3fb54a278d3efdb1d67d389897b679aec46e916bad68c090",
+    "scarsGuarded": [
+      "CVE-2020-7598"
+    ],
+    "seed": 20261129,
+    "superseded": [
+      "CVE-2020-7598"
+    ],
+    "trials": 2000,
+    "verdict": "VERIFIED_EQUIVALENT"
+  },
+  "verdict": "VERIFIED_EQUIVALENT"
+}

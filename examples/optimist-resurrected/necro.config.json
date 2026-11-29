@@ -1,0 +1,37 @@
+{
+  "id": "optimist-resurrected",
+  "legacy": {
+    "source": "legacy/src/optimist.js",
+    "adapter": "legacy/adapter.cjs",
+    "export": "parse"
+  },
+  "modern": {
+    "source": "modern/src/optimist.ts",
+    "export": "parse"
+  },
+  "harness": "../../.kiro/necronomicon/conformance/optimist.differential.ts",
+  "trials": 2000,
+  "seed": 20261129,
+  "isolatedImpurity": [
+    {
+      "rule": "nondeterministic-or-process",
+      "detail": "process.argv",
+      "reason": "Only seeds the default instance and the $0 field. The adapter always passes explicit args and deletes $0."
+    },
+    {
+      "rule": "nondeterministic-or-process",
+      "detail": "process.cwd",
+      "reason": "Only used to compute $0, which the adapter deletes."
+    },
+    {
+      "rule": "nondeterministic-or-process",
+      "detail": "process.env",
+      "reason": "Only used to compute $0, which the adapter deletes."
+    },
+    {
+      "rule": "nondeterministic-or-process",
+      "detail": "process.exit",
+      "reason": "Only reachable from fail(), which needs demand()/check(); the capability does not expose them."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "scars": [
+    {
+      "id": "CVE-2020-7598",
+      "title": "Prototype pollution through dotted keys (--__proto__.polluted=1); same pattern as minimist CVE-2020-7598, verified in optimist 0.3.7",
+      "kind": "cve",
+      "source": "https://nvd.nist.gov/vuln/detail/CVE-2020-7598",
+      "regressionVector": ["--__proto__.polluted=1"],
+      "requirementIds": []
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-OPT-PROTO",
+      "text": "WHEN a key path contains __proto__, constructor or prototype, or walks through an inherited member, THE SYSTEM SHALL drop the assignment and SHALL NOT modify any shared built-in.",
+      "locked": true,
+      "scarId": "CVE-2020-7598",
+      "anchors": [
+        { "file": "examples/optimist-resurrected/modern/src/optimist.ts", "symbol": "setKey" },
+        { "file": "examples/optimist-resurrected/modern/src/optimist.ts", "symbol": "hasForbiddenSegment" }
+      ]
+    },
+    {
+      "id": "R-OPT-COERCE",
+      "text": "WHEN a flag value is a string that Number() parses (including the empty string) and the key is not declared string THE SYSTEM SHALL store the number.",
+      "locked": false,
+      "anchors": [{ "file": "examples/optimist-resurrected/modern/src/optimist.ts", "symbol": "toNumberIfNumeric" }]
+    },
+    {
+      "id": "R-OPT-SHORT",
+      "text": "WHEN a short-flag cluster such as -abc is parsed THE SYSTEM SHALL set each letter, consuming a following value only for the last letter.",
+      "locked": false,
+      "anchors": [{ "file": "examples/optimist-resurrected/modern/src/optimist.ts", "symbol": "parseShortFlags" }]
+    },
+    {
+      "id": "R-OPT-ALIAS",
+      "text": "WHEN aliases are declared THE SYSTEM SHALL mirror every set value to all aliases of the key.",
+      "locked": false,
+      "anchors": [{ "file": "examples/optimist-resurrected/modern/src/optimist.ts", "symbol": "buildAliases" }]
+    }
+  ]
+}

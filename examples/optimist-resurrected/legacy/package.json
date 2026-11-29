@@ -1,0 +1,6 @@
+{
+  "name": "optimist-legacy-oracle",
+  "private": true,
+  "type": "commonjs",
+  "description": "Unmodified optimist 0.3.7 (MIT) kept only as the differential oracle."
+}
