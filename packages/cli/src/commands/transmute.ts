@@ -41,7 +41,9 @@ function describe(verdict: TransmuteVerdict, ctx: Context): string[] {
 export async function transmute(args: ParsedArgs, ctx: Context): Promise<number> {
   const cap = args.positionals[0];
   if (cap === undefined) {
-    ctx.err("necro transmute: capability name required, e.g. `necro transmute optimist-resurrected`");
+    ctx.err(
+      "necro transmute: capability name required, e.g. `necro transmute optimist-resurrected`",
+    );
     return 1;
   }
   const modern = flagString(args, "modern");
@@ -57,6 +59,9 @@ export async function transmute(args: ParsedArgs, ctx: Context): Promise<number>
     return 1;
   }
   const { verdict, elapsedMs } = outcome.value;
-  emit(ctx, [...describe(verdict, ctx), `  elapsed ${elapsedMs}ms`].join("\n"), { ...verdict, elapsedMs });
+  emit(ctx, [...describe(verdict, ctx), `  elapsed ${elapsedMs}ms`].join("\n"), {
+    ...verdict,
+    elapsedMs,
+  });
   return verdict.verdict === "VERIFIED_EQUIVALENT" ? 0 : 1;
 }

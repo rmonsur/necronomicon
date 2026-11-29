@@ -31,13 +31,23 @@ describe("extractSymbols", () => {
     const names = extractSymbols("a.js", src).map((s) => s.name);
     expect(names).toEqual([...names].sort());
     expect(names).toEqual(
-      expect.arrayContaining(["B", "B.run", "B.constructor", "exports.zeta", "module.exports", "a", "c"]),
+      expect.arrayContaining([
+        "B",
+        "B.run",
+        "B.constructor",
+        "exports.zeta",
+        "module.exports",
+        "a",
+        "c",
+      ]),
     );
   });
 
   it("R1.12 hashes a 2,000-line file in under 100 ms", () => {
-    const src = Array.from({ length: 400 }, (_, i) =>
-      `function f${i}(a, b) {\n  var x = a + ${i};\n  if (x > b) { return x; }\n  return b * 2;\n}\n`,
+    const src = Array.from(
+      { length: 400 },
+      (_, i) =>
+        `function f${i}(a, b) {\n  var x = a + ${i};\n  if (x > b) { return x; }\n  return b * 2;\n}\n`,
     ).join("");
     expect(src.split("\n").length).toBeGreaterThanOrEqual(2000);
     // Best of three: parallel test workers add scheduling noise to a single sample.

@@ -2,6 +2,7 @@
 inclusion: fileMatch
 fileMatchPattern: "apps/viewer/**"
 ---
+
 # Obsidian Grimoire UI rules
 
 Tokens (CSS variables, defined once in `apps/viewer/src/styles/tokens.css`):
@@ -13,6 +14,7 @@ Tokens (CSS variables, defined once in `apps/viewer/src/styles/tokens.css`):
 Fonts: Cinzel (wordmark and panel engravings only), Inter (UI), JetBrains Mono (code, hashes, counterexamples, exit codes).
 
 Rules:
+
 - Every primary pane uses `.grimoire-panel`: 1px brass border, 7px corner registration ticks (top-left, bottom-right).
 - No Halloween clipart. Every eerie element encodes system state.
 - `<SigilBadge state="failed" | "proven" />`: fractured crimson vs intact emerald polyhedron, with truncated SHA-256.

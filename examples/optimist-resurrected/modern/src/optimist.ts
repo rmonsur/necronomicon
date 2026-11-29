@@ -45,7 +45,13 @@ function setKey(obj: Bag, keys: string[], value: unknown): void {
   let o: unknown = obj;
   for (const key of keys.slice(0, -1)) {
     // Walking into an inherited member (e.g. toString) would mutate shared built-ins.
-    if (o !== null && o !== undefined && !Object.hasOwn(Object(o), key) && readProp(o, key) !== undefined) return;
+    if (
+      o !== null &&
+      o !== undefined &&
+      !Object.hasOwn(Object(o), key) &&
+      readProp(o, key) !== undefined
+    )
+      return;
     if (readProp(o, key) === undefined) writeProp(o, key, {});
     o = readProp(o, key);
   }

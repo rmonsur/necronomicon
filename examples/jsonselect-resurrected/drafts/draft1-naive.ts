@@ -116,7 +116,10 @@ const OPERATORS: Record<string, [number, (l: unknown, r: unknown) => unknown]> =
   "-": [7, (l, r) => num(l) - num(r)],
   "<=": [5, (l, r) => bothNumbers(l, r) && num(l) <= num(r)],
   ">=": [5, (l, r) => bothNumbers(l, r) && num(l) >= num(r)],
-  "$=": [5, (l, r) => bothStrings(l, r) && str(l).lastIndexOf(str(r)) === str(l).length - str(r).length],
+  "$=": [
+    5,
+    (l, r) => bothStrings(l, r) && str(l).lastIndexOf(str(r)) === str(l).length - str(r).length,
+  ],
   "^=": [5, (l, r) => bothStrings(l, r) && str(l).indexOf(str(r)) === 0],
   "*=": [5, (l, r) => bothStrings(l, r) && str(l).indexOf(str(r)) !== -1],
   ">": [5, (l, r) => bothNumbers(l, r) && num(l) > num(r)],
@@ -203,7 +206,10 @@ function exprEval(expr: Expr, x: unknown): unknown {
   if (expr === null || typeof expr !== "object") return expr;
   const lhs = exprEval(expr[0], x);
   const rhs = exprEval(expr[2], x);
-  return (OPERATORS[expr[1] as string] as [number, (l: unknown, r: unknown) => unknown])[1](lhs, rhs);
+  return (OPERATORS[expr[1] as string] as [number, (l: unknown, r: unknown) => unknown])[1](
+    lhs,
+    rhs,
+  );
 }
 
 // ---- parser -------------------------------------------------------------------------------
@@ -278,7 +284,9 @@ function normalizeOne(sel: Selector): Selector {
     break;
   }
   if (i === sel.length) return sel;
-  return sels.length > 1 ? ([","] as Selector).concat(sels as unknown as Part[]) : (sels[0] as Selector);
+  return sels.length > 1
+    ? ([","] as Selector).concat(sels as unknown as Part[])
+    : (sels[0] as Selector);
 }
 
 function normalize(sels: Selector): Selector {
@@ -495,7 +503,8 @@ function forEachMatch(
   if (next.length && typeof obj === "object") {
     const union = [",", ...next] as unknown as Selector;
     if (Array.isArray(obj)) {
-      for (let i = 0; i < obj.length; i++) forEachMatch(union, obj[i], fun, undefined, i, obj.length);
+      for (let i = 0; i < obj.length; i++)
+        forEachMatch(union, obj[i], fun, undefined, i, obj.length);
     } else if (obj !== null) {
       for (const k in obj) {
         if (hasOwn(obj, k)) forEachMatch(union, (obj as Record<string, unknown>)[k], fun, k);

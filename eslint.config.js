@@ -39,8 +39,18 @@ export default tseslint.config(
     rules: { "no-console": "off" },
   },
   {
+    // describe() callbacks legitimately wrap many cases.
+    files: ["**/*.test.ts", "**/test/**"],
+    rules: { "max-lines-per-function": "off" },
+  },
+  {
     files: ["apps/viewer/src/app/**/{page,layout}.tsx", "**/*.config.{ts,js,mjs}"],
     rules: { "no-restricted-syntax": "off" },
+  },
+  {
+    // Each capability is a single file by design: the viewer evaluates it as one module.
+    files: ["examples/**/modern/src/**", "examples/**/drafts/**"],
+    rules: { "max-lines": "off", "max-lines-per-function": "off" },
   },
   {
     // The sandbox deliberately executes user-edited code in the browser.

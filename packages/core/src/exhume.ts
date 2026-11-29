@@ -33,7 +33,10 @@ export const MIN_COCHANGE_COMMITS = 3;
 const MAX_FILES_PER_COMMIT = 40;
 
 /** File pairs changed together in at least 3 commits (R3.3). Huge commits are skipped as noise. */
-export function coChangeClusters(commits: readonly Commit[], known: ReadonlySet<string>): Cluster[] {
+export function coChangeClusters(
+  commits: readonly Commit[],
+  known: ReadonlySet<string>,
+): Cluster[] {
   const counts = new Map<string, number>();
   for (const commit of commits) {
     const files = [...new Set(commit.files)].filter((f) => known.has(f)).sort();
@@ -76,7 +79,10 @@ export function renderDesignDoc(cap: string, report: ExhumeReport): string {
   const lines = [GENERATED_MARKER, `# Exhumed design: ${cap}`, "", "## Files", ""];
   for (const f of report.files) {
     lines.push(`### ${f.path} (${f.lines} lines)`);
-    for (const s of f.symbols) lines.push(`- \`${s.name}\` ${s.kind} L${s.startLine}-${s.endLine} \`${s.hash.slice(0, 12)}\``);
+    for (const s of f.symbols)
+      lines.push(
+        `- \`${s.name}\` ${s.kind} L${s.startLine}-${s.endLine} \`${s.hash.slice(0, 12)}\``,
+      );
     lines.push("");
   }
   lines.push("## Co-change clusters", "");

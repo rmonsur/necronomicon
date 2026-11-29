@@ -14,7 +14,9 @@ export interface ToolDefinition<Shape extends ZodRawShape = ZodRawShape> {
   run: (args: z.objectOutputType<Shape, z.ZodTypeAny>, env: ToolEnv) => Promise<unknown>;
 }
 
-export function defineTool<Shape extends ZodRawShape>(def: ToolDefinition<Shape>): ToolDefinition<Shape> {
+export function defineTool<Shape extends ZodRawShape>(
+  def: ToolDefinition<Shape>,
+): ToolDefinition<Shape> {
   return def;
 }
 

@@ -18,9 +18,15 @@ export async function callTool(
   if (hasForbiddenKey(rawArgs)) {
     return { isError: true, text: JSON.stringify({ error: "arguments contain a forbidden key" }) };
   }
-  const parsed = z.object(def.shape).strict().safeParse(rawArgs ?? {});
+  const parsed = z
+    .object(def.shape)
+    .strict()
+    .safeParse(rawArgs ?? {});
   if (!parsed.success) {
-    return { isError: true, text: JSON.stringify({ error: "invalid arguments", issues: parsed.error.issues }) };
+    return {
+      isError: true,
+      text: JSON.stringify({ error: "invalid arguments", issues: parsed.error.issues }),
+    };
   }
   try {
     return { isError: false, text: JSON.stringify(await def.run(parsed.data, env), null, 2) };

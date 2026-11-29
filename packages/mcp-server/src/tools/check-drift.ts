@@ -13,7 +13,8 @@ export const checkDriftTool = defineTool({
   },
   async run(args, env) {
     let elapsedMs: number | undefined;
-    if (args.file !== undefined) elapsedMs = unwrap(await recordFile(env.root, args.file)).elapsedMs;
+    if (args.file !== undefined)
+      elapsedMs = unwrap(await recordFile(env.root, args.file)).elapsedMs;
     const map = unwrap(await loadMap(env.root));
     const report = await readFile(quarantinePath(env.root), "utf8").catch(() => "");
     return {

@@ -4,8 +4,8 @@
     "legacyImportsInModern": 0,
     "legacyLoc": 485,
     "legacySha256": "c3ea54fc96cf7ede55cfd9632408dbaf65578d4681318f12b616ff2907fce42d",
-    "modernLoc": 467,
-    "modernSha256": "344769b82232061fd9532333cae476feb84b9c0aab6af69cf80faaf0c7f06491",
+    "modernLoc": 476,
+    "modernSha256": "2228c028bd6b75d166f381e827ae8cfec4e5a52d082b95a459619b1b44f42156",
     "scarsGuarded": [
       "TYPEOF-NULL",
       "ESCAPED-QUOTE",

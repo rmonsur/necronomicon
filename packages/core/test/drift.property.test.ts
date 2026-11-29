@@ -32,24 +32,21 @@ const mapArb: fc.Arbitrary<NecroMap> = fc
     version: 1 as const,
     scars: [],
     requirements: rs
-      .map(
-        (r): Requirement => ({
-          id: r.id,
-          text: "clause",
-          status: "bound",
-          locked: r.locked,
-          anchors: r.names.map((n) => anchor(n, HASHES[r.hashIndex] ?? "")),
-          history: [],
-        }),
-      )
+      .map((r): Requirement => ({
+        id: r.id,
+        text: "clause",
+        status: "bound",
+        locked: r.locked,
+        anchors: r.names.map((n) => anchor(n, HASHES[r.hashIndex] ?? "")),
+        history: [],
+      }))
       .sort((a, b) => (a.id < b.id ? -1 : 1)),
   }));
 
 const symbolSet = fc
-  .array(
-    fc.record({ name: fc.constantFrom(...NAMES), hash: fc.constantFrom(...HASHES) }),
-    { maxLength: 5 },
-  )
+  .array(fc.record({ name: fc.constantFrom(...NAMES), hash: fc.constantFrom(...HASHES) }), {
+    maxLength: 5,
+  })
   .map((xs): SymbolRecord[] =>
     xs.map((x) => ({
       file: "src/x.ts",

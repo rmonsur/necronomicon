@@ -25,8 +25,27 @@ type Impl = (input: ParseInput) => unknown;
 const FORBIDDEN = new Set(["__proto__", "constructor", "prototype"]);
 
 const SAFE_ATOMS = [
-  "a", "b", "c", "x", "y", "n", "v", "verbose", "name", "port", "_", "k1",
-  "toString", "valueOf", "hasOwnProperty", "length", "ünï", "😀", "A", "no", "no-x",
+  "a",
+  "b",
+  "c",
+  "x",
+  "y",
+  "n",
+  "v",
+  "verbose",
+  "name",
+  "port",
+  "_",
+  "k1",
+  "toString",
+  "valueOf",
+  "hasOwnProperty",
+  "length",
+  "ünï",
+  "😀",
+  "A",
+  "no",
+  "no-x",
 ];
 const ATTACK_ATOMS = ["__proto__", "constructor", "prototype"];
 
@@ -35,13 +54,39 @@ const attackAtom = fc.constantFrom(...ATTACK_ATOMS);
 
 const safeKey = fc.array(atom, { minLength: 1, maxLength: 3 }).map((xs) => xs.join("."));
 const attackKey = fc
-  .tuple(fc.array(atom, { maxLength: 1 }), attackAtom, fc.array(fc.oneof(atom, attackAtom), { maxLength: 2 }))
+  .tuple(
+    fc.array(atom, { maxLength: 1 }),
+    attackAtom,
+    fc.array(fc.oneof(atom, attackAtom), { maxLength: 2 }),
+  )
   .map(([pre, bad, post]) => [...pre, bad, ...post].join("."));
 const anyKey = fc.oneof({ weight: 12, arbitrary: safeKey }, { weight: 1, arbitrary: attackKey });
 
 const rawValue = fc.constantFrom(
-  "", " ", "0", "1", "-0", "-5", "5", "1e3", "0x10", "Infinity", "NaN", "true", "false", "null",
-  "a b", "\ud83d\ude00", "x=y", "--", "-", "foo", "bar", "007", ".5", "5.",
+  "",
+  " ",
+  "0",
+  "1",
+  "-0",
+  "-5",
+  "5",
+  "1e3",
+  "0x10",
+  "Infinity",
+  "NaN",
+  "true",
+  "false",
+  "null",
+  "a b",
+  "\ud83d\ude00",
+  "x=y",
+  "--",
+  "-",
+  "foo",
+  "bar",
+  "007",
+  ".5",
+  "5.",
 );
 
 const token = fc.oneof(
@@ -54,12 +99,22 @@ const token = fc.oneof(
   { weight: 1, arbitrary: fc.constantFrom("--", "--=x", "--==a", "---x", "-", "--a=b=c") },
 );
 
-const names = fc.uniqueArray(fc.oneof({ weight: 8, arbitrary: atom }, { weight: 1, arbitrary: safeKey }), { maxLength: 3 });
+const names = fc.uniqueArray(
+  fc.oneof({ weight: 8, arbitrary: atom }, { weight: 1, arbitrary: safeKey }),
+  { maxLength: 3 },
+);
 
-const aliasMap = fc.dictionary(atom, fc.oneof(atom, fc.array(atom, { maxLength: 2 })), { maxKeys: 3 });
+const aliasMap = fc.dictionary(atom, fc.oneof(atom, fc.array(atom, { maxLength: 2 })), {
+  maxKeys: 3,
+});
 const defaultsMap = fc.dictionary(
   atom,
-  fc.oneof(fc.string({ maxLength: 4 }), fc.integer({ min: -3, max: 3 }), fc.boolean(), fc.constant(null)),
+  fc.oneof(
+    fc.string({ maxLength: 4 }),
+    fc.integer({ min: -3, max: 3 }),
+    fc.boolean(),
+    fc.constant(null),
+  ),
   { maxKeys: 3 },
 );
 
@@ -77,14 +132,23 @@ function segmentsOf(key: string): string[] {
 
 /** Names that exist on built-in prototypes. Walking *through* one mutates shared built-ins. */
 const INHERITED = new Set(
-  [Object.prototype, Array.prototype, Function.prototype, String.prototype, Number.prototype, Boolean.prototype]
+  [
+    Object.prototype,
+    Array.prototype,
+    Function.prototype,
+    String.prototype,
+    Number.prototype,
+    Boolean.prototype,
+  ]
     .flatMap((p) => Object.getOwnPropertyNames(p))
     .concat(["name", "length"]),
 );
 
 function isAttackKey(key: string): boolean {
   const segments = segmentsOf(key);
-  return segments.some((s) => FORBIDDEN.has(s)) || segments.slice(0, -1).some((s) => INHERITED.has(s));
+  return (
+    segments.some((s) => FORBIDDEN.has(s)) || segments.slice(0, -1).some((s) => INHERITED.has(s))
+  );
 }
 
 function flagKey(arg: string): string | undefined {
@@ -144,7 +208,10 @@ function observe(fn: Impl, input: ParseInput): Observed {
       Reflect.deleteProperty(target, name);
     }
   });
-  if (failed) throw Object.assign(failure instanceof Error ? failure : new Error(String(failure)), { leaked });
+  if (failed)
+    throw Object.assign(failure instanceof Error ? failure : new Error(String(failure)), {
+      leaked,
+    });
   return { argv, leaked };
 }
 
@@ -155,10 +222,15 @@ function deepEqual(a: unknown, b: unknown): boolean {
   const ka = Object.keys(a).sort();
   const kb = Object.keys(b).sort();
   if (ka.length !== kb.length || ka.some((k, i) => k !== kb[i])) return false;
-  return ka.every((k) => deepEqual((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]));
+  return ka.every((k) =>
+    deepEqual((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]),
+  );
 }
 
-export function buildCapability(impl: { legacy: Impl; modern: Impl }): Capability<ParseInput, Observed> {
+export function buildCapability(impl: {
+  legacy: Impl;
+  modern: Impl;
+}): Capability<ParseInput, Observed> {
   return {
     id: "optimist-resurrected",
     legacy: (input) => observe(impl.legacy, input),
@@ -171,7 +243,13 @@ export function buildCapability(impl: { legacy: Impl; modern: Impl }): Capabilit
     regressionVectors: [
       {
         scarId: "CVE-2020-7598",
-        input: { args: ["--__proto__.polluted=1"], boolean: [], string: [], alias: {}, default: {} },
+        input: {
+          args: ["--__proto__.polluted=1"],
+          boolean: [],
+          string: [],
+          alias: {},
+          default: {},
+        },
       },
     ],
     supersededBy,

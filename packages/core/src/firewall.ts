@@ -47,7 +47,10 @@ function visit(sf: ts.SourceFile, node: ts.Node, out: FirewallFinding[]): void {
     } else if (ts.isIdentifier(node.expression) && node.expression.text === "require") {
       checkSpecifier(sf, node, "require", node.arguments[0], out);
     }
-  } else if (ts.isImportEqualsDeclaration(node) && ts.isExternalModuleReference(node.moduleReference)) {
+  } else if (
+    ts.isImportEqualsDeclaration(node) &&
+    ts.isExternalModuleReference(node.moduleReference)
+  ) {
     checkSpecifier(sf, node, "require", node.moduleReference.expression, out);
   }
   ts.forEachChild(node, (child) => visit(sf, child, out));

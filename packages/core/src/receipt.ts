@@ -57,5 +57,7 @@ export function verifyReceipt(text: string): ReceiptCheck {
   const last = lines[RECEIPT_LINES - 1] ?? "";
   const match = /^sha256: ([0-9a-f]{64})$/.exec(last);
   if (!match || lines[0] !== "# CONTRACT_DIFF") return "MALFORMED";
-  return sha256Hex(lines.slice(0, RECEIPT_LINES - 1).join("\n")) === match[1] ? "VALID" : "TAMPERED";
+  return sha256Hex(lines.slice(0, RECEIPT_LINES - 1).join("\n")) === match[1]
+    ? "VALID"
+    : "TAMPERED";
 }

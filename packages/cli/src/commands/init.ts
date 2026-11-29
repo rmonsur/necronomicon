@@ -81,7 +81,10 @@ async function bindSeeds(root: string, seedPaths: readonly string[]): Promise<Ne
     seeds.push(seed);
   }
   const requirements = seeds.flatMap((s) => s.requirements);
-  const symbols = await symbolsFor(root, requirements.flatMap((r) => r.anchors.map((a) => a.file)));
+  const symbols = await symbolsFor(
+    root,
+    requirements.flatMap((r) => r.anchors.map((a) => a.file)),
+  );
   if (typeof symbols === "string") return symbols;
   let map: NecroMap = { ...emptyMap(), scars: seeds.flatMap((s) => s.scars) };
   for (const req of requirements) {

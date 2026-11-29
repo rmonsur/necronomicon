@@ -25,8 +25,19 @@ async function project(): Promise<string> {
     JSON.stringify({
       scars: [],
       requirements: [
-        { id: "R-LOCK", text: "locked", locked: true, scarId: "S1", anchors: [{ file: "src/x.ts", symbol: "parse" }] },
-        { id: "R-FLEX", text: "flex", locked: false, anchors: [{ file: "src/x.ts", symbol: "helper" }] },
+        {
+          id: "R-LOCK",
+          text: "locked",
+          locked: true,
+          scarId: "S1",
+          anchors: [{ file: "src/x.ts", symbol: "parse" }],
+        },
+        {
+          id: "R-FLEX",
+          text: "flex",
+          locked: false,
+          anchors: [{ file: "src/x.ts", symbol: "helper" }],
+        },
       ],
     }),
   );
@@ -69,7 +80,9 @@ describe("necro CLI (spec 05)", () => {
   it("R2.11 supersede refuses locked clauses and accepts --allow-locked", async () => {
     const root = await project();
     expect(necro(root, ["supersede", "R-LOCK"]).code).toBe(1);
-    expect(necro(root, ["supersede", "R-LOCK", "--allow-locked", "--reason", "intentional"]).code).toBe(0);
+    expect(
+      necro(root, ["supersede", "R-LOCK", "--allow-locked", "--reason", "intentional"]).code,
+    ).toBe(0);
     expect(necro(root, ["supersede", "R-FLEX", "--replacement", "new text"]).code).toBe(0);
     const map = JSON.parse(await readFile(join(root, ".kiro/necronomicon/map.json"), "utf8")) as {
       requirements: { id: string; status: string }[];

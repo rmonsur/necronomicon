@@ -63,11 +63,15 @@ const comment = fc.constantFrom("/* c */", "// line\n", "/** doc */", "/* a\nb *
 describe("spec 01 properties", () => {
   it("P1 whitespace invariance (R1.2)", () => {
     fc.assert(
-      fc.property(programSpec, fc.array(whitespace, { minLength: 1, maxLength: 8 }), (specs, ws) => {
-        const base = hashesByName(render(specs, () => " "));
-        const varied = hashesByName(render(specs, (i) => ws[i % ws.length] ?? " "));
-        expect(varied).toEqual(base);
-      }),
+      fc.property(
+        programSpec,
+        fc.array(whitespace, { minLength: 1, maxLength: 8 }),
+        (specs, ws) => {
+          const base = hashesByName(render(specs, () => " "));
+          const varied = hashesByName(render(specs, (i) => ws[i % ws.length] ?? " "));
+          expect(varied).toEqual(base);
+        },
+      ),
       RUNS,
     );
   });
@@ -125,11 +129,19 @@ describe("spec 01 properties", () => {
 
   it("P6 declaration-order independence (R1.7)", () => {
     fc.assert(
-      fc.property(programSpec.chain((s) => fc.tuple(fc.constant(s), fc.shuffledSubarray(s, { minLength: s.length, maxLength: s.length }))), ([specs, shuffled]) => {
-        const a = hashesByName(render(specs, () => " "));
-        const b = hashesByName(render(shuffled, () => " "));
-        expect(b).toEqual(a);
-      }),
+      fc.property(
+        programSpec.chain((s) =>
+          fc.tuple(
+            fc.constant(s),
+            fc.shuffledSubarray(s, { minLength: s.length, maxLength: s.length }),
+          ),
+        ),
+        ([specs, shuffled]) => {
+          const a = hashesByName(render(specs, () => " "));
+          const b = hashesByName(render(shuffled, () => " "));
+          expect(b).toEqual(a);
+        },
+      ),
       RUNS,
     );
   });

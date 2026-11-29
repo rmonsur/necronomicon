@@ -7,3 +7,10 @@ examples/**/legacy
 docs/scope-v4.md
 docs/kiro-playbook.md
 .kiro/specs
+.kiro/hooks
+.kiro/necronomicon/map.json
+.kiro/necronomicon/results
+.kiro/necronomicon/quarantine.md
+.kiro/necronomicon/swarm.json
+**/CONTRACT_DIFF.md
+**/counterexample.json

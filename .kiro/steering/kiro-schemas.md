@@ -2,6 +2,7 @@
 inclusion: fileMatch
 fileMatchPattern: "{power/**,.kiro/hooks/**,necronomicon-crew/**}"
 ---
+
 # Verified Kiro v1 & Power Schema Constraints
 
 1. Hooks in `.kiro/hooks/*.json` MUST use `"version": "v1"`. Command hooks receive session JSON on stdin; `necro record` accepts an explicit path argument or reads the saved file path from that stdin JSON. Never use legacy `userTriggered` hooks.

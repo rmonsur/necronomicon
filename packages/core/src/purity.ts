@@ -88,7 +88,11 @@ export function detectImpurity(source: string, fileName = "legacy.js"): Impurity
       const text = node.getText(sf);
       if (IMPURE_MEMBERS.has(text)) report("nondeterministic-or-process", node, text);
     }
-    if (ts.isNewExpression(node) && node.expression.getText(sf) === "Date" && !node.arguments?.length) {
+    if (
+      ts.isNewExpression(node) &&
+      node.expression.getText(sf) === "Date" &&
+      !node.arguments?.length
+    ) {
       report("clock", node, "new Date()");
     }
     if (ts.isBinaryExpression(node) && isAssignment(node) && enclosingFunction(node)) {
@@ -97,7 +101,8 @@ export function detectImpurity(source: string, fileName = "legacy.js"): Impurity
         report("module-state-write", node, left.text);
       }
       const root = ts.isPropertyAccessExpression(left) ? left.expression.getText(sf) : "";
-      if (root === "global" || root === "globalThis") report("global-write", node, left.getText(sf));
+      if (root === "global" || root === "globalThis")
+        report("global-write", node, left.getText(sf));
     }
     ts.forEachChild(node, visit);
   };

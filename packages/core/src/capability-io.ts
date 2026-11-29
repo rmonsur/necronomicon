@@ -38,7 +38,8 @@ export function capabilityDir(root: string, cap: string): string {
 
 function pickFunction(mod: unknown, name: string, what: string): Fn {
   const value = (mod as Record<string, unknown> | null)?.[name];
-  if (typeof value !== "function") throw new Error(`${what} does not export a function named "${name}"`);
+  if (typeof value !== "function")
+    throw new Error(`${what} does not export a function named "${name}"`);
   return value as Fn;
 }
 
@@ -62,7 +63,8 @@ export async function loadCapability(
     import.meta.url,
   );
   const build = (harnessMod as { buildCapability?: unknown }).buildCapability;
-  if (typeof build !== "function") throw new Error("harness must export buildCapability({ legacy, modern })");
+  if (typeof build !== "function")
+    throw new Error("harness must export buildCapability({ legacy, modern })");
   const capability = build({ legacy, modern }) as Capability<unknown, unknown>;
 
   return {

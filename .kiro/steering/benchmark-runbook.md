@@ -1,6 +1,7 @@
 ---
 inclusion: manual
 ---
+
 # Benchmark runbook (5-package CLI benchmark)
 
 Invoke with `#benchmark-runbook` only when running the benchmark.

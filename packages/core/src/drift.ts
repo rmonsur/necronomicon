@@ -4,10 +4,10 @@ import type { SymbolRecord } from "./symbols.js";
 
 function evaluateAnchor(anchor: Anchor, symbols: readonly SymbolRecord[]): Anchor {
   const found = symbols.find((s) => s.name === anchor.symbol);
-  const { currentHash: _previous, ...rest } = anchor;
-  if (!found) return { ...rest, state: "missing" };
-  if (found.hash !== anchor.hash) return { ...rest, state: "drift", currentHash: found.hash };
-  return { ...rest, state: "match" };
+  const base = { file: anchor.file, symbol: anchor.symbol, hash: anchor.hash };
+  if (!found) return { ...base, state: "missing" };
+  if (found.hash !== anchor.hash) return { ...base, state: "drift", currentHash: found.hash };
+  return { ...base, state: "match" };
 }
 
 export function statusFromAnchors(anchors: readonly Anchor[]): Exclude<Status, "superseded"> {

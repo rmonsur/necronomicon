@@ -31,7 +31,11 @@ async function smallProject(): Promise<ToolEnv> {
     ["R-LOCK", "parse", true],
     ["R-FLEX", "helper", false],
   ] as const) {
-    const bound = bindRequirement(map, { id, text: id, locked, anchors: [{ file: "src/x.ts", symbol }] }, symbols);
+    const bound = bindRequirement(
+      map,
+      { id, text: id, locked, anchors: [{ file: "src/x.ts", symbol }] },
+      symbols,
+    );
     if (!bound.ok) throw new Error("bind failed");
     map = bound.value;
   }
@@ -86,8 +90,12 @@ describe("drift and supersede tools", () => {
   it("supersede refuses locked clauses unless allowLocked", async () => {
     const env = await smallProject();
     expect((await call("supersede_req", { id: "R-LOCK", reason: "t" }, env)).isError).toBe(true);
-    expect((await call("supersede_req", { id: "R-LOCK", reason: "t", allowLocked: true }, env)).isError).toBe(false);
-    expect((await call("supersede_req", { id: "R-FLEX", reason: "t", replacement: "new" }, env)).isError).toBe(false);
+    expect(
+      (await call("supersede_req", { id: "R-LOCK", reason: "t", allowLocked: true }, env)).isError,
+    ).toBe(false);
+    expect(
+      (await call("supersede_req", { id: "R-FLEX", reason: "t", replacement: "new" }, env)).isError,
+    ).toBe(false);
   });
 });
 
@@ -95,31 +103,52 @@ describe("transmutation tools on a copy of the optimist example", () => {
   async function exampleProject(): Promise<ToolEnv> {
     const root = await mkdtemp(join(tmpdir(), "necro-mcp-ex-"));
     await mkdir(join(root, ".kiro/necronomicon"), { recursive: true });
-    await cp(join(REPO, "examples/optimist-resurrected"), join(root, "examples/optimist-resurrected"), {
-      recursive: true,
-    });
-    await cp(join(REPO, ".kiro/necronomicon/conformance"), join(root, ".kiro/necronomicon/conformance"), {
-      recursive: true,
-    });
+    await cp(
+      join(REPO, "examples/optimist-resurrected"),
+      join(root, "examples/optimist-resurrected"),
+      {
+        recursive: true,
+      },
+    );
+    await cp(
+      join(REPO, ".kiro/necronomicon/conformance"),
+      join(root, ".kiro/necronomicon/conformance"),
+      {
+        recursive: true,
+      },
+    );
     await symlink(join(REPO, "node_modules"), join(root, "node_modules"), "dir");
     return { root, today: () => "2026-11-29" };
   }
 
   it("verifies Draft 2, issues a receipt, and refuses Draft 1", async () => {
     const env = await exampleProject();
-    const good = await call("verify_transmutation", { cap: "optimist-resurrected", trials: 300 }, env);
+    const good = await call(
+      "verify_transmutation",
+      { cap: "optimist-resurrected", trials: 300 },
+      env,
+    );
     expect(good.data["verdict"]).toBe("VERIFIED_EQUIVALENT");
     const receipt = await call("generate_receipt", { cap: "optimist-resurrected" }, env);
     expect(receipt.isError).toBe(false);
-    const text = await readFile(join(env.root, "examples/optimist-resurrected/CONTRACT_DIFF.md"), "utf8");
+    const text = await readFile(
+      join(env.root, "examples/optimist-resurrected/CONTRACT_DIFF.md"),
+      "utf8",
+    );
     expect(text.trimEnd().split("\n")).toHaveLength(15);
 
     const bad = await call(
       "verify_transmutation",
-      { cap: "optimist-resurrected", modern: "examples/optimist-resurrected/drafts/draft1-naive.ts", trials: 300 },
+      {
+        cap: "optimist-resurrected",
+        modern: "examples/optimist-resurrected/drafts/draft1-naive.ts",
+        trials: 300,
+      },
       env,
     );
     expect(bad.data["verdict"]).toBe("FAILED");
-    expect((await call("generate_receipt", { cap: "optimist-resurrected" }, env)).isError).toBe(true);
+    expect((await call("generate_receipt", { cap: "optimist-resurrected" }, env)).isError).toBe(
+      true,
+    );
   });
 });

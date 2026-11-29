@@ -13,7 +13,8 @@ export const verifyTransmutationTool = defineTool({
     seed: z.number().int().optional(),
   },
   async run(args, env) {
-    const modern = args.modern !== undefined ? unwrap(resolveInside(env.root, args.modern)) : undefined;
+    const modern =
+      args.modern !== undefined ? unwrap(resolveInside(env.root, args.modern)) : undefined;
     const out = unwrap(
       await transmuteCapability(env.root, args.cap, {
         ...(modern !== undefined ? { modern } : {}),

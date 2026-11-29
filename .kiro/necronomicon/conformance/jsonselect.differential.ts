@@ -22,10 +22,20 @@ const KEYS = [...IDENTS, 'a"b', "with space"];
 const ident = fc.constantFrom(...IDENTS);
 const typeName = fc.constantFrom(...TYPES);
 
-const quotedId = fc.constantFrom('."a"', '."name"', '."with space"', '."a\\"b"', '."x1"', '."\\u0061"');
+const quotedId = fc.constantFrom(
+  '."a"',
+  '."name"',
+  '."with space"',
+  '."a\\"b"',
+  '."x1"',
+  '."\\u0061"',
+);
 
 const comparison = fc
-  .tuple(fc.constantFrom(">=", "<=", ">", "<", "=", "!=", "*", "+", "-", "/", "%"), fc.integer({ min: -1, max: 12 }))
+  .tuple(
+    fc.constantFrom(">=", "<=", ">", "<", "=", "!=", "*", "+", "-", "/", "%"),
+    fc.integer({ min: -1, max: 12 }),
+  )
   .map(([op, n]) => `:expr(x ${op} ${n})`);
 
 const scalarSelector = fc.oneof(
@@ -48,7 +58,14 @@ const scalarSelector = fc.oneof(
     ":nth-last-child(2n)",
     ":nth-last-child(3)",
   ),
-  fc.constantFrom(':val("a")', ':val("x1")', ':val("")', ":val(1)", ':contains("a")', ':contains("")'),
+  fc.constantFrom(
+    ':val("a")',
+    ':val("x1")',
+    ':val("")',
+    ":val(1)",
+    ':contains("a")',
+    ':contains("")',
+  ),
   fc.constantFrom(
     ":expr(x > 3)",
     ":expr(x >= 3)",
@@ -72,7 +89,18 @@ const scalarSelector = fc.oneof(
     ":expr(2 > 1)",
     ":expr(x >)",
   ),
-  fc.constantFrom(":bogus", ":nth-child(", ":val(x)", ".", '."abc', "", "   ", ")", "(", "string string"),
+  fc.constantFrom(
+    ":bogus",
+    ":nth-child(",
+    ":val(x)",
+    ".",
+    '."abc',
+    "",
+    "   ",
+    ")",
+    "(",
+    "string string",
+  ),
 );
 
 const compound = fc
@@ -93,10 +121,19 @@ const { selectorArb } = fc.letrec<{ selectorArb: string; has: string }>((tie) =>
     {
       weight: 2,
       arbitrary: fc
-        .tuple(compound, fc.constantFrom(" ", " > "), compound, fc.constantFrom(" ", " > ", ", "), compound)
+        .tuple(
+          compound,
+          fc.constantFrom(" ", " > "),
+          compound,
+          fc.constantFrom(" ", " > ", ", "),
+          compound,
+        )
         .map(([a, o1, b, o2, c]) => `${a}${o1}${b}${o2}${c}`),
     },
-    { weight: 1, arbitrary: fc.stringOf(fc.constantFrom(..." .:()>~,*\"-\\ax1".split("")), { maxLength: 10 }) },
+    {
+      weight: 1,
+      arbitrary: fc.stringOf(fc.constantFrom(...' .:()>~,*"-\\ax1'.split("")), { maxLength: 10 }),
+    },
   ),
 }));
 
@@ -114,10 +151,17 @@ const documentArb: fc.Arbitrary<unknown> = fc.letrec<{ doc: unknown }>((tie) => 
     { weight: 3, arbitrary: fc.array(tie("doc"), { maxLength: 5 }) },
     {
       weight: 4,
-      arbitrary: fc.dictionary(fc.oneof({ weight: 600, arbitrary: fc.constantFrom(...IDENTS) }, { weight: 40, arbitrary: fc.constantFrom(...KEYS) },
-          { weight: 1, arbitrary: fc.constant("hasOwnProperty") }), tie("doc"), {
-        maxKeys: 5,
-      }),
+      arbitrary: fc.dictionary(
+        fc.oneof(
+          { weight: 600, arbitrary: fc.constantFrom(...IDENTS) },
+          { weight: 40, arbitrary: fc.constantFrom(...KEYS) },
+          { weight: 1, arbitrary: fc.constant("hasOwnProperty") },
+        ),
+        tie("doc"),
+        {
+          maxKeys: 5,
+        },
+      ),
     },
   ),
 })).doc;
@@ -125,7 +169,9 @@ const documentArb: fc.Arbitrary<unknown> = fc.letrec<{ doc: unknown }>((tie) => 
 function ownsKey(value: unknown, key: string): boolean {
   if (Array.isArray(value)) return value.some((v) => ownsKey(v, key));
   if (value !== null && typeof value === "object") {
-    return Object.keys(value).some((k) => k === key || ownsKey((value as Record<string, unknown>)[k], key));
+    return Object.keys(value).some(
+      (k) => k === key || ownsKey((value as Record<string, unknown>)[k], key),
+    );
   }
   return false;
 }
@@ -139,7 +185,10 @@ function observe(fn: Impl, input: MatchInput): Observed {
   try {
     return { ok: fn(input) };
   } catch (error) {
-    return { error: error instanceof Error ? `${error.name}: ${error.message}` : `thrown: ${String(error)}` };
+    return {
+      error:
+        error instanceof Error ? `${error.name}: ${error.message}` : `thrown: ${String(error)}`,
+    };
   }
 }
 
@@ -150,10 +199,15 @@ function deepEqual(a: unknown, b: unknown): boolean {
   const ka = Object.keys(a).sort();
   const kb = Object.keys(b).sort();
   if (ka.length !== kb.length || ka.some((k, i) => k !== kb[i])) return false;
-  return ka.every((k) => deepEqual((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]));
+  return ka.every((k) =>
+    deepEqual((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]),
+  );
 }
 
-export function buildCapability(impl: { legacy: Impl; modern: Impl }): Capability<MatchInput, Observed> {
+export function buildCapability(impl: {
+  legacy: Impl;
+  modern: Impl;
+}): Capability<MatchInput, Observed> {
   return {
     id: "jsonselect-resurrected",
     legacy: (input) => observe(impl.legacy, input),
@@ -162,7 +216,10 @@ export function buildCapability(impl: { legacy: Impl; modern: Impl }): Capabilit
     equal: (a: Outcome<Observed>, b: Outcome<Observed>): boolean =>
       "value" in a && "value" in b && deepEqual(a.value, b.value),
     regressionVectors: [
-      { scarId: "TYPEOF-NULL", input: { selector: "object", document: { a: null, b: { c: null } } } },
+      {
+        scarId: "TYPEOF-NULL",
+        input: { selector: "object", document: { a: null, b: { c: null } } },
+      },
       { scarId: "TYPEOF-NULL", input: { selector: "null", document: [null, { a: null }] } },
       { scarId: "ESCAPED-QUOTE", input: { selector: '."a\\"b"', document: { 'a"b': 1, a: 2 } } },
       { scarId: "HASOWN-KEY", input: { selector: "*", document: { hasOwnProperty: 1, a: 2 } } },

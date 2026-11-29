@@ -29,10 +29,15 @@ export interface SwarmReport {
 }
 
 /** Hash every anchored symbol in each worker root and record collisions in swarm.json (R2.14). */
-export async function checkSwarm(root: string, workerRoots: readonly string[]): Promise<Result<SwarmReport>> {
+export async function checkSwarm(
+  root: string,
+  workerRoots: readonly string[],
+): Promise<Result<SwarmReport>> {
   const loaded = await loadMap(root);
   if (!loaded.ok) return loaded;
-  const files = [...new Set(loaded.value.requirements.flatMap((r) => r.anchors.map((a) => a.file)))].sort();
+  const files = [
+    ...new Set(loaded.value.requirements.flatMap((r) => r.anchors.map((a) => a.file))),
+  ].sort();
   const workers = new Map<string, Map<string, SymbolRecord[]>>();
   for (const workerRoot of workerRoots) {
     const symbols = new Map<string, SymbolRecord[]>();

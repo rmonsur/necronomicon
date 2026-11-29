@@ -10,7 +10,11 @@ const BIN = join(ROOT, "packages/cli/dist/bin.js");
 const results = [];
 
 function run(args, opts = {}) {
-  const r = spawnSync(process.execPath, [BIN, ...args], { encoding: "utf8", cwd: opts.cwd ?? ROOT, input: opts.input });
+  const r = spawnSync(process.execPath, [BIN, ...args], {
+    encoding: "utf8",
+    cwd: opts.cwd ?? ROOT,
+    input: opts.input,
+  });
   return { code: r.status, out: r.stdout, err: r.stderr };
 }
 
@@ -22,7 +26,10 @@ function check(name, ok, detail) {
 // 1. Property suites (Phase 1 gate)
 {
   const start = Date.now();
-  const r = spawnSync("npx", ["vitest", "run", "--reporter=json"], { cwd: join(ROOT, "packages/core"), encoding: "utf8" });
+  const r = spawnSync("npx", ["vitest", "run", "--reporter=json"], {
+    cwd: join(ROOT, "packages/core"),
+    encoding: "utf8",
+  });
   let summary = "";
   let ok = r.status === 0;
   try {
@@ -45,7 +52,10 @@ function check(name, ok, detail) {
   run(["init", "--seed-file", "seed.json", "--root", proj]);
 
   const src = readFileSync(join(proj, rel), "utf8");
-  writeFileSync(join(proj, rel), src.replace('Number.isNaN(num) ? value : num', 'Number.isNaN(num) ? value : num + 0'));
+  writeFileSync(
+    join(proj, rel),
+    src.replace("Number.isNaN(num) ? value : num", "Number.isNaN(num) ? value : num + 0"),
+  );
   const soft = run(["record", rel, "--root", proj, "--json"]);
   const softJson = JSON.parse(soft.out || "{}");
   check(
@@ -58,7 +68,11 @@ function check(name, ok, detail) {
   writeFileSync(join(proj, rel), src.replace("FORBIDDEN_SEGMENTS.has(segment)", "false"));
   run(["record", rel, "--root", proj]);
   const hard = run(["gate", "--root", proj]);
-  check("necro gate: exit 2 on mutated locked scar", hard.code === 2, hard.err.split("\n")[2]?.trim() ?? "");
+  check(
+    "necro gate: exit 2 on mutated locked scar",
+    hard.code === 2,
+    hard.err.split("\n")[2]?.trim() ?? "",
+  );
 }
 
 // 3. Transmute both targets: Draft 1 is rejected, Draft 2 is proven, receipt is written and valid
@@ -69,7 +83,11 @@ for (const [cap, draft] of [
   const d1 = run(["transmute", cap, "--modern", draft, "--json"]);
   const j1 = JSON.parse(d1.out || "{}");
   const failed = j1.differential?.failedAtTrial;
-  check(`${cap}: Draft 1 rejected`, d1.code === 1 && j1.verdict === "FAILED", `failed at trial #${failed}`);
+  check(
+    `${cap}: Draft 1 rejected`,
+    d1.code === 1 && j1.verdict === "FAILED",
+    `failed at trial #${failed}`,
+  );
 
   const d2 = run(["transmute", cap, "--json"]);
   const j2 = JSON.parse(d2.out || "{}");
@@ -80,12 +98,20 @@ for (const [cap, draft] of [
   );
   const rc = run(["receipt", cap, "--json"]);
   const receipt = readFileSync(join(ROOT, "examples", cap, "CONTRACT_DIFF.md"), "utf8");
-  check(`${cap}: CONTRACT_DIFF.md is 15 lines and valid`, rc.code === 0 && receipt.trimEnd().split("\n").length === 15 && JSON.parse(rc.out).check === "VALID");
+  check(
+    `${cap}: CONTRACT_DIFF.md is 15 lines and valid`,
+    rc.code === 0 &&
+      receipt.trimEnd().split("\n").length === 15 &&
+      JSON.parse(rc.out).check === "VALID",
+  );
 }
 
 // 4. MCP server lists its seven tools over stdio
 {
-  const r = spawnSync(process.execPath, [join(ROOT, "scripts/mcp-smoke.mjs")], { encoding: "utf8", cwd: ROOT });
+  const r = spawnSync(process.execPath, [join(ROOT, "scripts/mcp-smoke.mjs")], {
+    encoding: "utf8",
+    cwd: ROOT,
+  });
   check("necronomicon-mcp: 7 tools over stdio", r.status === 0, r.stdout.trim().slice(0, 60));
 }
 

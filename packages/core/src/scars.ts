@@ -42,7 +42,10 @@ export function mineScars(subjects: readonly CommitSubject[], seeds: readonly Sc
 }
 
 /** One locked requirement per scar that carries a regression vector (R3.8). */
-export function scarsToRequirements(scars: readonly Scar[]): { scars: Scar[]; requirements: Requirement[] } {
+export function scarsToRequirements(scars: readonly Scar[]): {
+  scars: Scar[];
+  requirements: Requirement[];
+} {
   const requirements: Requirement[] = [];
   const updated = scars.map((scar) => {
     if (scar.regressionVector === undefined || scar.regressionVector === null) return scar;

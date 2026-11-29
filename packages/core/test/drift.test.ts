@@ -10,7 +10,14 @@ import {
   supersede,
   type NecroMap,
 } from "../src/index.js";
-import { gateProject, initProject, loadMap, recordFile, resolveInside, saveMap } from "../src/node.js";
+import {
+  gateProject,
+  initProject,
+  loadMap,
+  recordFile,
+  resolveInside,
+  saveMap,
+} from "../src/node.js";
 
 const SRC = "function parse(a){return a+1}\nfunction helper(){return 1}\n";
 
@@ -19,14 +26,25 @@ function bound(text = SRC): NecroMap {
   let map = emptyMap();
   const locked = bindRequirement(
     map,
-    { id: "R-LOCK", text: "locked", locked: true, scarId: "CVE-1", anchors: [{ file: "src/x.ts", symbol: "parse" }] },
+    {
+      id: "R-LOCK",
+      text: "locked",
+      locked: true,
+      scarId: "CVE-1",
+      anchors: [{ file: "src/x.ts", symbol: "parse" }],
+    },
     symbols,
   );
   if (!locked.ok) throw new Error("bind failed");
   map = locked.value;
   const flex = bindRequirement(
     map,
-    { id: "R-FLEX", text: "flex", locked: false, anchors: [{ file: "src/x.ts", symbol: "helper" }] },
+    {
+      id: "R-FLEX",
+      text: "flex",
+      locked: false,
+      anchors: [{ file: "src/x.ts", symbol: "helper" }],
+    },
     symbols,
   );
   if (!flex.ok) throw new Error("bind failed");
@@ -56,7 +74,9 @@ describe("drift io", () => {
     await recordFile(root, "src/x.ts");
     const soft = await gateProject(root);
     expect(soft.ok && soft.value.exitCode).toBe(0);
-    expect(await readFile(join(root, ".kiro/necronomicon/quarantine.md"), "utf8")).toContain("R-FLEX");
+    expect(await readFile(join(root, ".kiro/necronomicon/quarantine.md"), "utf8")).toContain(
+      "R-FLEX",
+    );
 
     await writeFile(join(root, "src/x.ts"), SRC.replace("a+1", "a+2"));
     await recordFile(root, "src/x.ts");
@@ -69,7 +89,9 @@ describe("drift io", () => {
     await writeFile(join(root, "src/x.ts"), "function helper(){return 1}\n");
     await recordFile(root, "src/x.ts");
     let map = await loadMap(root);
-    expect(map.ok && map.value.requirements.find((r) => r.id === "R-LOCK")?.status).toBe("orphaned");
+    expect(map.ok && map.value.requirements.find((r) => r.id === "R-LOCK")?.status).toBe(
+      "orphaned",
+    );
     await writeFile(join(root, "src/x.ts"), SRC);
     await recordFile(root, "src/x.ts");
     map = await loadMap(root);
@@ -123,7 +145,10 @@ describe("supersede and swarm", () => {
     const collisions = detectCollisions(map, workers);
     expect(collisions).toHaveLength(1);
     expect(collisions[0]?.workers.map((w) => w.worker)).toEqual(["A", "B"]);
-    const same = new Map([["A", worker(SRC.replace("a+1", "a+2"))], ["B", worker(SRC.replace("a+1", "a+2"))]]);
+    const same = new Map([
+      ["A", worker(SRC.replace("a+1", "a+2"))],
+      ["B", worker(SRC.replace("a+1", "a+2"))],
+    ]);
     expect(detectCollisions(map, same)).toHaveLength(0);
   });
 });

@@ -73,7 +73,8 @@ describe("differential runner", () => {
       modern: (n) => (n === 5 ? 0 : legacyAbs(n)),
       regressionVectors: [{ scarId: "CVE", input: 5 }],
       supersededBy: (n) => (n === 5 ? "CVE" : undefined),
-      safety: (_n, out) => "value" in out && out.value === 0 || "value" in out && out.value >= 0,
+      safety: (_n, out) =>
+        ("value" in out && out.value === 0) || ("value" in out && out.value >= 0),
     };
     expect(runDifferential(cap, { trials: 300, seed: 3 }).verdict).toBe("PASSED");
     expect(legacyCalls).toBe(0);
@@ -121,7 +122,12 @@ describe("verifyTransmutation and receipt (R4.9-R4.12)", () => {
   });
 
   it("R4.12 refuses receipts for non-verified results", () => {
-    expect(receiptFor(facts((n) => n), "2026-11-29").ok).toBe(false);
+    expect(
+      receiptFor(
+        facts((n) => n),
+        "2026-11-29",
+      ).ok,
+    ).toBe(false);
     expect(
       generateReceipt({
         capability: "x",
@@ -166,7 +172,11 @@ describe("verifyTransmutation and receipt (R4.9-R4.12)", () => {
       verifyTransmutation({
         ...base,
         isolatedImpurity: [
-          { rule: "nondeterministic-or-process", detail: "process.cwd", reason: "unused in output" },
+          {
+            rule: "nondeterministic-or-process",
+            detail: "process.cwd",
+            reason: "unused in output",
+          },
         ],
       }).verdict,
     ).toBe("VERIFIED_EQUIVALENT");

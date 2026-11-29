@@ -54,7 +54,11 @@ export async function transmuteCapability(
   await mkdir(join(root, NECRO_DIR, "results"), { recursive: true });
   await writeFile(resultPath(root, loaded.config.id), stableStringify(verdict), "utf8");
   if (verdict.verdict === "FAILED" && verdict.differential.verdict === "FAILED") {
-    await writeFile(join(dir, "counterexample.json"), stableStringify(verdict.differential), "utf8");
+    await writeFile(
+      join(dir, "counterexample.json"),
+      stableStringify(verdict.differential),
+      "utf8",
+    );
   }
   return ok({ id: loaded.config.id, dir, verdict, elapsedMs });
 }

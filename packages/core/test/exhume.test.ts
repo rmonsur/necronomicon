@@ -8,7 +8,7 @@ import { exhumeRepo, readTree } from "../src/node.js";
 describe("mineScars (R3.6-R3.8, R3.11)", () => {
   const subjects = [
     { hash: "1", subject: "fix: CVE-2020-7598 prototype pollution" },
-    { hash: "2", subject: "Revert \"add feature\"" },
+    { hash: "2", subject: 'Revert "add feature"' },
     { hash: "3", subject: "docs: update readme" },
     { hash: "4", subject: "fix regression in parser" },
   ];
@@ -36,7 +36,9 @@ describe("mineScars (R3.6-R3.8, R3.11)", () => {
     const { requirements, scars: updated } = scarsToRequirements(scars);
     expect(requirements).toHaveLength(1);
     expect(requirements[0]).toMatchObject({ locked: true, scarId: "CVE-2020-7598" });
-    expect(updated.find((s) => s.id === "CVE-2020-7598")?.requirementIds).toEqual(["R-CVE-2020-7598"]);
+    expect(updated.find((s) => s.id === "CVE-2020-7598")?.requirementIds).toEqual([
+      "R-CVE-2020-7598",
+    ]);
   });
 });
 

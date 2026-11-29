@@ -7,7 +7,10 @@ export const checkSwarmTool = defineTool({
   description:
     "Compare anchored symbol hashes across git worktrees (parallel Kiro Crew workers). Two workers that changed the same symbol to different results are a SwarmCollision, recorded in swarm.json so `necro gate` exits 2.",
   shape: {
-    worktrees: z.array(z.string()).optional().describe("Worker roots; default: `git worktree list`"),
+    worktrees: z
+      .array(z.string())
+      .optional()
+      .describe("Worker roots; default: `git worktree list`"),
   },
   async run(args, env) {
     const roots =

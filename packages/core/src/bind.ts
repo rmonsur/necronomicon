@@ -13,8 +13,7 @@ export interface BindInput {
 }
 
 export type BindError =
-  | { kind: "duplicate"; id: string }
-  | { kind: "symbol-not-found"; file: string; symbol: string };
+  { kind: "duplicate"; id: string } | { kind: "symbol-not-found"; file: string; symbol: string };
 
 /** Bind a requirement to the current hashes of its anchor symbols. */
 export function bindRequirement(

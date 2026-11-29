@@ -40,13 +40,19 @@ export async function record(args: ParsedArgs, ctx: Context): Promise<number> {
       return 0;
     }
     const { elapsedMs, summary } = result.value;
-    emit(ctx, `recorded ${file} in ${elapsedMs.toFixed(1)}ms (quarantined=${summary.quarantined})`, {
-      file,
-      elapsedMs,
-      ...summary,
-    });
+    emit(
+      ctx,
+      `recorded ${file} in ${elapsedMs.toFixed(1)}ms (quarantined=${summary.quarantined})`,
+      {
+        file,
+        elapsedMs,
+        ...summary,
+      },
+    );
   } catch (error) {
-    ctx.err(`necro record: unexpected error: ${error instanceof Error ? error.message : String(error)}`);
+    ctx.err(
+      `necro record: unexpected error: ${error instanceof Error ? error.message : String(error)}`,
+    );
   }
   return 0;
 }

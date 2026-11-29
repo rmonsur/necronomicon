@@ -4,12 +4,12 @@ verdict: VERIFIED_EQUIVALENT
 trials: 2000
 seed: 20261129
 legacy_sha256: 6ce22f6b725636b1a700b5ab1b73db8230131ea0df83919e65b27f1a5c428def
-modern_sha256: 844f5c8ddcdb2ddc3fb54a278d3efdb1d67d389897b679aec46e916bad68c090
+modern_sha256: 767b9a986ab37ee398910bb9fc44ee9ffdedf0aebd646b551ebe8a9ec72472ef
 legacy_imports_in_modern: 0
 scars_guarded: CVE-2020-7598
 superseded: CVE-2020-7598
 legacy_loc: 399
-modern_loc: 157
+modern_loc: 163
 issued_by: necronomicon-core
 issued_for: 2026-11-29
-sha256: 80f57ca9fcd7e40490a212b17a5cf966751d25000f4811af218f567c3aa0b7df
+sha256: 0d093c507f52372a31b11267a2f1f80738b7493ab0298dc20c9552657b86f2a2
