@@ -34,7 +34,7 @@ export function swarmPath(root: string): string {
 export function resolveInside(root: string, candidate: string): Result<string> {
   const absolute = resolve(root, candidate);
   const rel = relative(resolve(root), absolute);
-  if (rel === "" || rel.startsWith(`..${sep}`) || rel === ".." || isAbsolute(rel)) {
+  if (rel.startsWith(`..${sep}`) || rel === ".." || isAbsolute(rel)) {
     return err(`path escapes project root: ${candidate}`);
   }
   return ok(absolute);
