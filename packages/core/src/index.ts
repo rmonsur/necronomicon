@@ -1,6 +1,7 @@
 export * from "./bind.js";
 export * from "./differential.js";
 export * from "./drift.js";
+export * from "./exhume.js";
 export * from "./firewall.js";
 export * from "./gate.js";
 export * from "./model.js";
@@ -10,6 +11,7 @@ export * from "./purity.js";
 export * from "./quarantine.js";
 export * from "./receipt.js";
 export * from "./result.js";
+export * from "./scars.js";
 export * from "./sha256.js";
 export * from "./supersede.js";
 export * from "./swarm.js";

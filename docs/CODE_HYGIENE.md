@@ -62,7 +62,7 @@ Automated gates enforce what can be enforced: `npm run typecheck`, `npm run lint
 
 1. Prefer the standard library and TypeScript compiler API. Each new dependency needs a one-line justification in the PR or commit body.
 2. Pin through the lockfile. No `postinstall` scripts, no native addons, no WASM.
-3. Runtime dependencies of `@necro/core`: `typescript`, `fast-check`. Keep it that way unless a spec says otherwise.
+3. Runtime dependencies of `@necro/core`: `typescript`, `fast-check`, `zod`. Keep it that way unless a spec says otherwise.
 
 ## 9. Agent working rules
 
