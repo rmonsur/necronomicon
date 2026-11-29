@@ -63,6 +63,8 @@ mutate ini-resurrected $I "array items overwrite" 's/if \(Array\.isArray\(curren
 
 echo
 echo "mutation score: $killed/$total killed ($equivalent equivalent mutant(s) reported separately)"
+# mutants write counterexample.json files; keep only the committed Draft 1 evidence
+git checkout -- examples/*/counterexample.json 2>/dev/null || true
 # restore stored verdicts for the real rewrites
 for cap in jsonselect-resurrected optimist-resurrected ms-resurrected ini-resurrected; do $BIN transmute "$cap" > /dev/null 2>&1; done
 [ "$killed" -eq "$total" ]
