@@ -1,0 +1,81 @@
+{
+  "node": "v22.11.0",
+  "platform": "darwin/arm64",
+  "runs": 30,
+  "rows": [
+    {
+      "package": "optimist 0.3.7 (MIT, 2014)",
+      "verdict": "VERIFIED EQUIVALENT",
+      "legacyLocDeleted": 399,
+      "legacyLocRetained": 0,
+      "modernLoc": 163,
+      "trials": 2000,
+      "scars": ["CVE-2020-7598"],
+      "superseded": ["CVE-2020-7598"],
+      "refusalReasons": [],
+      "recordLogicP95Ms": 30.7,
+      "recordProcessP95Ms": 405,
+      "receiptWritten": true
+    },
+    {
+      "package": "JSONSelect 0.4.0 (ISC, 2012)",
+      "verdict": "VERIFIED EQUIVALENT",
+      "legacyLocDeleted": 485,
+      "legacyLocRetained": 0,
+      "modernLoc": 476,
+      "trials": 2000,
+      "scars": ["TYPEOF-NULL", "ESCAPED-QUOTE", "HASOWN-KEY"],
+      "superseded": ["HASOWN-KEY"],
+      "refusalReasons": [],
+      "recordLogicP95Ms": 44.2,
+      "recordProcessP95Ms": 421,
+      "receiptWritten": true
+    },
+    {
+      "package": "ms 0.7.1 (MIT)",
+      "verdict": "VERIFIED EQUIVALENT",
+      "legacyLocDeleted": 114,
+      "legacyLocRetained": 0,
+      "modernLoc": 79,
+      "trials": 2000,
+      "scars": ["REDOS-MS", "LENGTH-CAP"],
+      "superseded": ["REDOS-MS"],
+      "refusalReasons": [],
+      "recordLogicP95Ms": 21.4,
+      "recordProcessP95Ms": 413,
+      "receiptWritten": true
+    },
+    {
+      "package": "ini 1.3.5 (ISC)",
+      "verdict": "VERIFIED EQUIVALENT",
+      "legacyLocDeleted": 164,
+      "legacyLocRetained": 0,
+      "modernLoc": 180,
+      "trials": 2000,
+      "scars": ["CVE-2020-7788"],
+      "superseded": ["CVE-2020-7788"],
+      "refusalReasons": [],
+      "recordLogicP95Ms": 32.4,
+      "recordProcessP95Ms": 421,
+      "receiptWritten": true
+    },
+    {
+      "package": "node-uuid 1.4.7 (MIT), impure holdout",
+      "verdict": "REFUSED (honest holdout)",
+      "legacyLocDeleted": 0,
+      "legacyLocRetained": 161,
+      "modernLoc": null,
+      "trials": null,
+      "scars": [],
+      "superseded": [],
+      "refusalReasons": [
+        "nondeterministic-or-process: Math.random",
+        "io-module: crypto",
+        "clock: new Date()"
+      ],
+      "recordLogicP95Ms": 31.2,
+      "recordProcessP95Ms": 402,
+      "receiptWritten": false
+    }
+  ]
+}

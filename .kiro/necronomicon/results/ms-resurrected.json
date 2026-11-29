@@ -1,0 +1,21 @@
+{
+  "facts": {
+    "capability": "ms-resurrected",
+    "legacyImportsInModern": 0,
+    "legacyLoc": 114,
+    "legacySha256": "1da9d52a6e40915e8c39d1d100c093cf5be25450ebe58eac91bcc912d8699949",
+    "modernLoc": 79,
+    "modernSha256": "4441821dbbaa4c336d1dfc450f814cc35f2213b36a07c52503d23c711590062b",
+    "scarsGuarded": [
+      "REDOS-MS",
+      "LENGTH-CAP"
+    ],
+    "seed": 20261129,
+    "superseded": [
+      "REDOS-MS"
+    ],
+    "trials": 2000,
+    "verdict": "VERIFIED_EQUIVALENT"
+  },
+  "verdict": "VERIFIED_EQUIVALENT"
+}

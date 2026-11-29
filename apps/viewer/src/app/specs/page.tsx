@@ -12,7 +12,9 @@ type Req = NecroMap["requirements"][number];
 
 function badge(req: Req): { text: string; cls: string } {
   if (req.status === "superseded") return { text: "SUPERSEDED", cls: "label-muted" };
-  return req.locked ? { text: "LOCKED", cls: "label-crimson" } : { text: "FLEXIBLE", cls: "label-amber" };
+  return req.locked
+    ? { text: "LOCKED", cls: "label-crimson" }
+    : { text: "FLEXIBLE", cls: "label-amber" };
 }
 
 export default function SpecsPage() {
@@ -39,7 +41,8 @@ export default function SpecsPage() {
   const firstLine = anchoredSymbols.find((x) => x.live)?.live?.startLine;
 
   useEffect(() => {
-    if (firstLine) document.getElementById(`code-line-${firstLine}`)?.scrollIntoView({ block: "center" });
+    if (firstLine)
+      document.getElementById(`code-line-${firstLine}`)?.scrollIntoView({ block: "center" });
   }, [selectedId, firstLine]);
 
   return (
@@ -68,8 +71,7 @@ export default function SpecsPage() {
 
         {selected && scar ? (
           <div className="json crimson" data-testid="scar-card">
-            <strong>Scar provenance: {scar.id}</strong> ({scar.kind})
-            <div>{scar.title}</div>
+            <strong>Scar provenance: {scar.id}</strong> ({scar.kind})<div>{scar.title}</div>
             <div className="muted">source: {scar.source}</div>
             <div className="muted">regression vector:</div>
             <pre className="mono" style={{ margin: 0 }}>
@@ -97,7 +99,9 @@ export default function SpecsPage() {
           })}
         </div>
         <CodeView source={data.modernSource} anchored={ranges} testId="code-pane" />
-        {selected?.locked && firstLine ? <SoulThread fromId={`spec-${selected.id}`} toLine={firstLine} /> : null}
+        {selected?.locked && firstLine ? (
+          <SoulThread fromId={`spec-${selected.id}`} toLine={firstLine} />
+        ) : null}
       </GrimoirePanel>
     </div>
   );

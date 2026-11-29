@@ -11,6 +11,8 @@ export default tseslint.config(
       "examples/**/legacy/**",
       "docs/**",
       "scripts/**",
+      "**/scripts/**",
+      "**/next-env.d.ts",
     ],
   },
   js.configs.recommended,
@@ -50,7 +52,18 @@ export default tseslint.config(
   {
     // Each capability is a single file by design: the viewer evaluates it as one module.
     files: ["examples/**/modern/src/**", "examples/**/drafts/**"],
-    rules: { "max-lines": "off", "max-lines-per-function": "off" },
+    // The ini rewrite keeps the legacy control-character markers and dynamic section removal.
+    rules: {
+      "max-lines": "off",
+      "max-lines-per-function": "off",
+      "no-control-regex": "off",
+      "@typescript-eslint/no-dynamic-delete": "off",
+    },
+  },
+  {
+    // Page components in the viewer are single-screen compositions.
+    files: ["apps/viewer/src/app/**/*.tsx"],
+    rules: { "max-lines-per-function": "off" },
   },
   {
     // The sandbox deliberately executes user-edited code in the browser.

@@ -1,7 +1,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
-import { capabilityDir, loadCapability } from "./capability-io.js";
+import { capabilityDir, loadCapability, readCapabilityConfig } from "./capability-io.js";
+import { detectImpurity } from "./purity.js";
 import { NECRO_DIR } from "./drift-io.js";
 import { hasForbiddenKey, stableStringify } from "./model.js";
 import { generateReceipt, verifyReceipt, type ReceiptCheck, type ReceiptFacts } from "./receipt.js";
@@ -34,6 +35,8 @@ export async function transmuteCapability(
   opts: TransmuteOptions = {},
 ): Promise<Result<TransmuteOutcome>> {
   const dir = capabilityDir(root, cap);
+  const refused = await refuseIfImpure(root, dir);
+  if (refused) return refused;
   let loaded;
   try {
     loaded = await loadCapability(dir, opts.modern);
@@ -63,6 +66,32 @@ export async function transmuteCapability(
   return ok({ id: loaded.config.id, dir, verdict, elapsedMs });
 }
 
+/**
+ * Purity is judged on the legacy source alone, before any rewrite is loaded: an impure capability
+ * is refused even when no rewrite exists (R4.14).
+ */
+async function refuseIfImpure(
+  root: string,
+  dir: string,
+): Promise<Result<TransmuteOutcome> | undefined> {
+  let config;
+  let legacySource;
+  try {
+    config = await readCapabilityConfig(dir);
+    legacySource = await readFile(resolve(dir, config.legacy.source), "utf8");
+  } catch (error) {
+    return err(error instanceof Error ? error.message : String(error));
+  }
+  const impurity = detectImpurity(legacySource).filter(
+    (f) => !config.isolatedImpurity.some((i) => i.rule === f.rule && i.detail === f.detail),
+  );
+  if (impurity.length === 0) return undefined;
+  const verdict: TransmuteVerdict = { verdict: "REFUSED", impurity };
+  await mkdir(join(root, NECRO_DIR, "results"), { recursive: true });
+  await writeFile(resultPath(root, config.id), stableStringify(verdict), "utf8");
+  return ok({ id: config.id, dir, verdict, elapsedMs: 0 });
+}
+
 interface StoredVerdict {
   verdict?: string;
   facts?: Omit<ReceiptFacts, "issuedFor">;
@@ -82,7 +111,7 @@ export async function issueReceipt(
   const dir = capabilityDir(root, cap);
   let id: string;
   try {
-    id = (await loadCapability(dir)).config.id;
+    id = (await readCapabilityConfig(dir)).id;
   } catch (error) {
     return err(error instanceof Error ? error.message : String(error));
   }

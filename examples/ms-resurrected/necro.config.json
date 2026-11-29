@@ -1,0 +1,9 @@
+{
+  "id": "ms-resurrected",
+  "legacy": { "source": "legacy/src/ms.js", "adapter": "legacy/adapter.cjs", "export": "run" },
+  "modern": { "source": "modern/src/ms.ts", "export": "run" },
+  "harness": "../../.kiro/necronomicon/conformance/ms.differential.ts",
+  "trials": 2000,
+  "seed": 20261129,
+  "isolatedImpurity": []
+}

@@ -8,11 +8,7 @@ export interface RunRequest {
   today: string;
 }
 
-export type RunVerdict =
-  | "VERIFIED_EQUIVALENT"
-  | "FAILED"
-  | "REJECTED_FIREWALL"
-  | "COMPILE_ERROR";
+export type RunVerdict = "VERIFIED_EQUIVALENT" | "FAILED" | "REJECTED_FIREWALL" | "COMPILE_ERROR";
 
 export interface RunResponse {
   verdict: RunVerdict;

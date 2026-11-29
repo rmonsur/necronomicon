@@ -1,0 +1,8 @@
+{
+  "name": "uuid-holdout",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Honest holdout: node-uuid 1.4.7 is impure (randomness, clock, global state). Necronomicon refuses to certify it."
+}

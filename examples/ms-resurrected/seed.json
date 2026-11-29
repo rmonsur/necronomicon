@@ -1,0 +1,33 @@
+{
+  "scars": [
+    {
+      "id": "REDOS-MS",
+      "title": "Quadratic regex backtracking on long digit strings (ms ReDoS family, CVE-2015-8315 and CVE-2017-20162)",
+      "kind": "cve",
+      "source": "https://nvd.nist.gov/vuln/detail/CVE-2017-20162",
+      "regressionVector": { "value": "<9999 digits>!", "long": false },
+      "requirementIds": []
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-MS-PARSE",
+      "text": "WHEN a duration string of at most 10000 characters is parsed THE SYSTEM SHALL return milliseconds in linear time, using an unambiguous number pattern.",
+      "locked": true,
+      "scarId": "REDOS-MS",
+      "anchors": [
+        { "file": "examples/ms-resurrected/modern/src/ms.ts", "symbol": "PATTERN" },
+        { "file": "examples/ms-resurrected/modern/src/ms.ts", "symbol": "parse" }
+      ]
+    },
+    {
+      "id": "R-MS-FORMAT",
+      "text": "WHEN a number is formatted THE SYSTEM SHALL use the largest unit not exceeding it, short or long form as the legacy formatter does.",
+      "locked": false,
+      "anchors": [
+        { "file": "examples/ms-resurrected/modern/src/ms.ts", "symbol": "short" },
+        { "file": "examples/ms-resurrected/modern/src/ms.ts", "symbol": "long" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# CONTRACT_DIFF
+capability: ini-resurrected
+verdict: VERIFIED_EQUIVALENT
+trials: 2000
+seed: 20261129
+legacy_sha256: 0df527763500ffc79d5e3d045c6a82111ea74bf347c20136dbc61e0b93adab80
+modern_sha256: 4962c1a0160b439cb6f662871d259d2e288a9fbce6d12d232c03329ec8d6e5a1
+legacy_imports_in_modern: 0
+scars_guarded: CVE-2020-7788
+superseded: CVE-2020-7788
+legacy_loc: 164
+modern_loc: 180
+issued_by: necronomicon-core
+issued_for: 2026-11-29
+sha256: 6b8093d2c572197bac12ed8624e4c3e47aabfc5e9012e61e26ad6742f4d1740b

@@ -1,0 +1,11 @@
+{
+  "id": "uuid-holdout",
+  "legacy": {
+    "source": "legacy/src/uuid.js",
+    "adapter": "legacy/adapter.cjs",
+    "export": "generate"
+  },
+  "trials": 2000,
+  "seed": 20261129,
+  "isolatedImpurity": []
+}

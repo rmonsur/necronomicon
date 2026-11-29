@@ -18,7 +18,12 @@ function Banner({ result, running }: { result: RunResponse | undefined; running:
   if (running) {
     return <p className="result-banner idle">Running {TRIALS.toLocaleString("en-US")} trials…</p>;
   }
-  if (!result) return <p className="result-banner idle" data-testid="banner">No trials run yet</p>;
+  if (!result)
+    return (
+      <p className="result-banner idle" data-testid="banner">
+        No trials run yet
+      </p>
+    );
   if (result.verdict === "VERIFIED_EQUIVALENT") {
     const n = result.trials.toLocaleString("en-US");
     return (
@@ -34,7 +39,8 @@ function Banner({ result, running }: { result: RunResponse | undefined; running:
       </p>
     );
   }
-  const label = result.verdict === "REJECTED_FIREWALL" ? "CLEAN-ROOM FIREWALL REJECTED" : "COMPILE ERROR";
+  const label =
+    result.verdict === "REJECTED_FIREWALL" ? "CLEAN-ROOM FIREWALL REJECTED" : "COMPILE ERROR";
   return (
     <p className="result-banner failed" data-testid="banner">
       {label}
@@ -79,7 +85,11 @@ export default function ProverPage() {
     <>
       <GrimoirePanel title="Break the rewrite: you vs. necro-adversary" className="controls-panel">
         <div className="controls">
-          <button className="btn" data-testid="load-draft-1" onClick={() => edit(data.draft1Source, "Draft 1")}>
+          <button
+            className="btn"
+            data-testid="load-draft-1"
+            onClick={() => edit(data.draft1Source, "Draft 1")}
+          >
             Load Draft 1 (Naive AI Rewrite)
           </button>
           <button
@@ -89,7 +99,12 @@ export default function ProverPage() {
           >
             Load Draft 2 (Scar-Verified)
           </button>
-          <button className="btn btn-primary" data-testid="run-trials" disabled={running} onClick={run}>
+          <button
+            className="btn btn-primary"
+            data-testid="run-trials"
+            disabled={running}
+            onClick={run}
+          >
             Run {TRIALS.toLocaleString("en-US")} Differential Trials
           </button>
         </div>
@@ -121,7 +136,9 @@ export default function ProverPage() {
 
         <GrimoirePanel title="Differential oracle output" testId="oracle-panel">
           <Banner result={result} running={running} />
-          {stale ? <p className="muted">Source edited since the last run. Run trials again.</p> : null}
+          {stale ? (
+            <p className="muted">Source edited since the last run. Run trials again.</p>
+          ) : null}
           <div className="row">
             <span className="label label-muted" data-testid="firewall">
               Clean-room firewall:{" "}
@@ -155,7 +172,9 @@ export default function ProverPage() {
               <SigilBadge
                 state="proven"
                 trials={result.trials}
-                hash={result.receipt?.split("\n").at(-2)?.replace("sha256: ", "") ?? result.modernSha256}
+                hash={
+                  result.receipt?.split("\n").at(-2)?.replace("sha256: ", "") ?? result.modernSha256
+                }
               />
               {result.receipt ? (
                 <pre className="receipt mono" data-testid="receipt">
@@ -170,7 +189,9 @@ export default function ProverPage() {
       <GrimoirePanel title={`legacy/src/${data.legacyFile} (${data.legacyYear}, unmodified)`}>
         <details>
           <summary className={proven ? "disposed" : ""}>
-            {proven ? "DISPOSED: kept only as the differential oracle" : "ORACLE ONLY: show legacy source"}
+            {proven
+              ? "DISPOSED: kept only as the differential oracle"
+              : "ORACLE ONLY: show legacy source"}
           </summary>
           <CodeView source={data.legacySource} />
         </details>

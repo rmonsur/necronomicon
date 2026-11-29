@@ -10,8 +10,8 @@ import { z } from "zod";
 const configSchema = z.object({
   id: z.string().min(1),
   legacy: z.object({ source: z.string(), adapter: z.string(), export: z.string() }),
-  modern: z.object({ source: z.string(), export: z.string() }),
-  harness: z.string(),
+  modern: z.object({ source: z.string(), export: z.string() }).optional(),
+  harness: z.string().optional(),
   trials: z.number().int().positive().default(2000),
   seed: z.number().int().default(20261129),
   isolatedImpurity: z
@@ -43,14 +43,20 @@ function pickFunction(mod: unknown, name: string, what: string): Fn {
   return value as Fn;
 }
 
+export async function readCapabilityConfig(dir: string): Promise<CapabilityConfig> {
+  const raw: unknown = JSON.parse(await readFile(join(dir, "necro.config.json"), "utf8"));
+  if (hasForbiddenKey(raw)) throw new Error("necro.config.json contains a forbidden key");
+  return configSchema.parse(raw);
+}
+
 export async function loadCapability(
   dir: string,
   modernOverride?: string,
 ): Promise<LoadedCapability> {
-  const raw: unknown = JSON.parse(await readFile(join(dir, "necro.config.json"), "utf8"));
-  if (hasForbiddenKey(raw)) throw new Error("necro.config.json contains a forbidden key");
-  const config = configSchema.parse(raw);
-
+  const config = await readCapabilityConfig(dir);
+  if (!config.modern || !config.harness) {
+    throw new Error(`capability ${config.id} declares no modern rewrite or harness`);
+  }
   const legacyPath = resolve(dir, config.legacy.source);
   const modernPath = modernOverride ?? resolve(dir, config.modern.source);
   const legacyMod: unknown = createRequire(import.meta.url)(resolve(dir, config.legacy.adapter));

@@ -1,0 +1,15 @@
+# CONTRACT_DIFF
+capability: ms-resurrected
+verdict: VERIFIED_EQUIVALENT
+trials: 2000
+seed: 20261129
+legacy_sha256: 1da9d52a6e40915e8c39d1d100c093cf5be25450ebe58eac91bcc912d8699949
+modern_sha256: 4441821dbbaa4c336d1dfc450f814cc35f2213b36a07c52503d23c711590062b
+legacy_imports_in_modern: 0
+scars_guarded: LENGTH-CAP,REDOS-MS
+superseded: REDOS-MS
+legacy_loc: 114
+modern_loc: 79
+issued_by: necronomicon-core
+issued_for: 2026-11-29
+sha256: 33a591e11ebae1166ca092a807c114c28ec50cf1f4aeafa84fe0db8cedd4a15a

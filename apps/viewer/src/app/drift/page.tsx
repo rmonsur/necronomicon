@@ -76,10 +76,18 @@ export default function DriftPage() {
     <>
       <GrimoirePanel title="Quick simulate">
         <div className="controls">
-          <button className="btn btn-amber" data-testid="edit-flexible" onClick={() => apply(EDITS[target].flexible)}>
+          <button
+            className="btn btn-amber"
+            data-testid="edit-flexible"
+            onClick={() => apply(EDITS[target].flexible)}
+          >
             Edit Flexible Helper (soft drift)
           </button>
-          <button className="btn btn-danger" data-testid="edit-locked" onClick={() => apply(EDITS[target].locked)}>
+          <button
+            className="btn btn-danger"
+            data-testid="edit-locked"
+            onClick={() => apply(EDITS[target].locked)}
+          >
             Edit Locked Scar (hard gate)
           </button>
           <button
@@ -116,8 +124,8 @@ export default function DriftPage() {
 
         <GrimoirePanel title="Hook execution trace" testId="trace-panel">
           <div className="trace mono" data-testid="trace-record">
-            PostFileSave  necro record {data.modernPath}
-            {"\n"}  elapsed {evaluation.elapsedMs.toFixed(1)}ms  exit 0  quarantine.md updated
+            PostFileSave necro record {data.modernPath}
+            {"\n"} elapsed {evaluation.elapsedMs.toFixed(1)}ms exit 0 quarantine.md updated
           </div>
           {gate.exitCode === 2 ? (
             <div className="hard-gate" data-testid="hard-gate" role="alert">
@@ -132,7 +140,8 @@ export default function DriftPage() {
             </div>
           ) : (
             <div className="trace mono" data-testid="trace-gate">
-              PreTaskExec  necro gate{"\n"}  exit 0 {drifted.length > 0 ? "(soft drift quarantined)" : "(all bound)"}
+              PreTaskExec necro gate{"\n"} exit 0{" "}
+              {drifted.length > 0 ? "(soft drift quarantined)" : "(all bound)"}
             </div>
           )}
           {drifted
@@ -144,7 +153,11 @@ export default function DriftPage() {
                   <strong className="mono">{r.id}</strong>
                 </div>
                 <div>{r.text}</div>
-                <button className="btn btn-amber" data-testid={`supersede-${r.id}`} onClick={() => retire(r.id)}>
+                <button
+                  className="btn btn-amber"
+                  data-testid={`supersede-${r.id}`}
+                  onClick={() => retire(r.id)}
+                >
                   1-Click Supersede
                 </button>
               </div>

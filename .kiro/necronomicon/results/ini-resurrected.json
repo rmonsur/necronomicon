@@ -1,0 +1,20 @@
+{
+  "facts": {
+    "capability": "ini-resurrected",
+    "legacyImportsInModern": 0,
+    "legacyLoc": 164,
+    "legacySha256": "0df527763500ffc79d5e3d045c6a82111ea74bf347c20136dbc61e0b93adab80",
+    "modernLoc": 180,
+    "modernSha256": "4962c1a0160b439cb6f662871d259d2e288a9fbce6d12d232c03329ec8d6e5a1",
+    "scarsGuarded": [
+      "CVE-2020-7788"
+    ],
+    "seed": 20261129,
+    "superseded": [
+      "CVE-2020-7788"
+    ],
+    "trials": 2000,
+    "verdict": "VERIFIED_EQUIVALENT"
+  },
+  "verdict": "VERIFIED_EQUIVALENT"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ini-resurrected",
+  "legacy": { "source": "legacy/src/ini.js", "adapter": "legacy/adapter.cjs", "export": "run" },
+  "modern": { "source": "modern/src/ini.ts", "export": "run" },
+  "harness": "../../.kiro/necronomicon/conformance/ini.differential.ts",
+  "trials": 2000,
+  "seed": 20261129,
+  "isolatedImpurity": [
+    {
+      "rule": "nondeterministic-or-process",
+      "detail": "process.platform",
+      "reason": "Only selects \\r\\n versus \\n line endings. The capability is defined as LF-only; the modern code always emits \\n and the proof runs on a non-Windows host."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "impurity": [
+    {
+      "detail": "Math.random",
+      "line": 41,
+      "rule": "nondeterministic-or-process"
+    },
+    {
+      "detail": "crypto",
+      "line": 59,
+      "rule": "io-module"
+    },
+    {
+      "detail": "new Date()",
+      "line": 148,
+      "rule": "clock"
+    }
+  ],
+  "verdict": "REFUSED"
+}

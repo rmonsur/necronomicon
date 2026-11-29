@@ -27,7 +27,9 @@ export function compileModern(
     reportDiagnostics: true,
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   });
-  const syntax = (output.diagnostics ?? []).filter((d) => d.category === ts.DiagnosticCategory.Error);
+  const syntax = (output.diagnostics ?? []).filter(
+    (d) => d.category === ts.DiagnosticCategory.Error,
+  );
   if (syntax.length > 0) {
     const first = syntax[0];
     const text = first ? ts.flattenDiagnosticMessageText(first.messageText, "\n") : "syntax error";
@@ -78,7 +80,11 @@ export function runTrials(request: RunRequest): RunResponse {
   const compiled = compileModern(request.target, request.source);
   if (!compiled.ok) return done({ ...base, verdict: "COMPILE_ERROR", message: compiled.message });
 
-  const capability = buildFor(request.target, loadLegacy(request.target, data.legacySource), compiled.fn);
+  const capability = buildFor(
+    request.target,
+    loadLegacy(request.target, data.legacySource),
+    compiled.fn,
+  );
   const verdict = verifyTransmutation({
     capability,
     legacySource: data.legacySource,
@@ -110,5 +116,9 @@ export function runTrials(request: RunRequest): RunResponse {
       ...(d.counterexample.scarId !== undefined ? { scarId: d.counterexample.scarId } : {}),
     });
   }
-  return done({ ...base, verdict: "COMPILE_ERROR", message: `unexpected verdict ${verdict.verdict}` });
+  return done({
+    ...base,
+    verdict: "COMPILE_ERROR",
+    message: `unexpected verdict ${verdict.verdict}`,
+  });
 }

@@ -1,0 +1,30 @@
+{
+  "counterexample": {
+    "input": {
+      "op": "parse",
+      "text": "a[]="
+    },
+    "legacy": {
+      "value": {
+        "leaked": [],
+        "result": {
+          "a": [
+            ""
+          ]
+        }
+      }
+    },
+    "modern": {
+      "value": {
+        "leaked": [],
+        "result": {
+          "a": ""
+        }
+      }
+    },
+    "reason": "mismatch"
+  },
+  "failedAtTrial": 12,
+  "seed": 20261129,
+  "verdict": "FAILED"
+}

@@ -1,6 +1,14 @@
 // Generates src/generated/* from the repo so the viewer never hand-writes numbers or sources.
 // Runs before dev, build and typecheck. Pure file reads and writes: no network.
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -63,4 +71,6 @@ writeFileSync(
   join(OUT, "data.ts"),
   `${banner}import type { NecroMap } from "@necro/core";\n\nexport const TARGET_DATA = ${JSON.stringify(targets, null, 2)} as const;\n\nexport const MAP_DATA = ${JSON.stringify(map, null, 2)} as unknown as NecroMap;\n`,
 );
-console.log(`viewer data: ${Object.keys(targets).length} targets, ${map.requirements.length} requirements`);
+console.log(
+  `viewer data: ${Object.keys(targets).length} targets, ${map.requirements.length} requirements`,
+);

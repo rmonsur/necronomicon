@@ -1,6 +1,6 @@
 // `npm run demo`: end-to-end proof of the Phase 1 and Phase 2 exit gates. No network, no API keys.
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,24 +75,27 @@ function check(name, ok, detail) {
   );
 }
 
-// 3. Transmute both targets: Draft 1 is rejected, Draft 2 is proven, receipt is written and valid
+// 3. Transmute every provable target: Draft 1 (where one exists) is rejected, Draft 2 is proven,
+//    the receipt is written and valid. The impure holdout must be refused with no receipt.
 for (const [cap, draft] of [
   ["optimist-resurrected", "examples/optimist-resurrected/drafts/draft1-naive.ts"],
   ["jsonselect-resurrected", "examples/jsonselect-resurrected/drafts/draft1-naive.ts"],
+  ["ms-resurrected", undefined],
+  ["ini-resurrected", undefined],
 ]) {
-  const d1 = run(["transmute", cap, "--modern", draft, "--json"]);
-  const j1 = JSON.parse(d1.out || "{}");
-  const failed = j1.differential?.failedAtTrial;
-  check(
-    `${cap}: Draft 1 rejected`,
-    d1.code === 1 && j1.verdict === "FAILED",
-    `failed at trial #${failed}`,
-  );
-
+  if (draft) {
+    const d1 = run(["transmute", cap, "--modern", draft, "--json"]);
+    const j1 = JSON.parse(d1.out || "{}");
+    check(
+      `${cap}: Draft 1 rejected`,
+      d1.code === 1 && j1.verdict === "FAILED",
+      `failed at trial #${j1.differential?.failedAtTrial}`,
+    );
+  }
   const d2 = run(["transmute", cap, "--json"]);
   const j2 = JSON.parse(d2.out || "{}");
   check(
-    `${cap}: Draft 2 proven`,
+    `${cap}: proven equivalent`,
     d2.code === 0 && j2.verdict === "VERIFIED_EQUIVALENT" && j2.facts.legacyImportsInModern === 0,
     `${j2.facts?.trials}/${j2.facts?.trials}, 0 legacy imports, ${j2.elapsedMs}ms`,
   );
@@ -103,6 +106,17 @@ for (const [cap, draft] of [
     rc.code === 0 &&
       receipt.trimEnd().split("\n").length === 15 &&
       JSON.parse(rc.out).check === "VALID",
+  );
+}
+{
+  const refused = run(["transmute", "uuid-holdout", "--json"]);
+  const rc = run(["receipt", "uuid-holdout"]);
+  check(
+    "uuid-holdout: impure legacy REFUSED, no receipt",
+    refused.code === 1 &&
+      JSON.parse(refused.out || "{}").verdict === "REFUSED" &&
+      rc.code === 1 &&
+      !existsSync(join(ROOT, "examples/uuid-holdout/CONTRACT_DIFF.md")),
   );
 }
 

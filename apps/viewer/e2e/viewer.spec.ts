@@ -5,7 +5,11 @@ type Target = "optimist" | "jsonselect";
 async function open(page: Page, target: Target, path = "/"): Promise<void> {
   const requests: string[] = [];
   page.on("request", (r) => {
-    if (!r.url().startsWith("http://localhost:3100") && !r.url().startsWith("blob:") && !r.url().startsWith("data:")) {
+    if (
+      !r.url().startsWith("http://localhost:3100") &&
+      !r.url().startsWith("blob:") &&
+      !r.url().startsWith("data:")
+    ) {
       requests.push(r.url());
     }
   });
@@ -21,7 +25,9 @@ async function run(page: Page): Promise<void> {
 
 for (const target of ["optimist", "jsonselect"] as const) {
   test.describe(`${target}: Clean-Room Prover`, () => {
-    test("R7.4 Draft 1 fails with a shrunk counterexample and a fractured sigil", async ({ page }) => {
+    test("R7.4 Draft 1 fails with a shrunk counterexample and a fractured sigil", async ({
+      page,
+    }) => {
       await open(page, target);
       await page.getByTestId("load-draft-1").click();
       await run(page);
@@ -31,7 +37,9 @@ for (const target of ["optimist", "jsonselect"] as const) {
       await expect(page.getByTestId("legacy-state")).toHaveText(/ORACLE ONLY/);
     });
 
-    test("R7.5 Draft 2 proves 1,000 trials, disposes legacy, shows the receipt", async ({ page }) => {
+    test("R7.5 Draft 2 proves 1,000 trials, disposes legacy, shows the receipt", async ({
+      page,
+    }) => {
       await open(page, target);
       await page.getByTestId("load-draft-2").click();
       await run(page);

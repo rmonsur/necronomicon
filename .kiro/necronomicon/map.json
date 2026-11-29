@@ -3,6 +3,55 @@
     {
       "anchors": [
         {
+          "file": "examples/ini-resurrected/modern/src/ini.ts",
+          "hash": "bb1f57ddbeff0796e947053867430be842fe26419a2555f9547e3d51d6139aa4",
+          "state": "match",
+          "symbol": "isUnsafeStep"
+        },
+        {
+          "file": "examples/ini-resurrected/modern/src/ini.ts",
+          "hash": "ad90e6b377dfe6ea99747db3bc764358ed7d47e35a581d6fbdaf367cb114f9b3",
+          "state": "match",
+          "symbol": "openSection"
+        },
+        {
+          "file": "examples/ini-resurrected/modern/src/ini.ts",
+          "hash": "7f53dc1da9eb5dbebc1abfe6f1b7a5c6e92aec39da8436dbeec45aa411963321",
+          "state": "match",
+          "symbol": "nestDottedSections"
+        }
+      ],
+      "history": [],
+      "id": "R-INI-PROTO",
+      "locked": true,
+      "scarId": "CVE-2020-7788",
+      "status": "bound",
+      "text": "WHEN a section or key path names __proto__, constructor, prototype or an inherited member THE SYSTEM SHALL drop the assignment and SHALL NOT modify any shared built-in."
+    },
+    {
+      "anchors": [
+        {
+          "file": "examples/ini-resurrected/modern/src/ini.ts",
+          "hash": "475d42b225fa48c2460289408741d376235f0157d25e9f0fe0f402874d8f6b04",
+          "state": "match",
+          "symbol": "safe"
+        },
+        {
+          "file": "examples/ini-resurrected/modern/src/ini.ts",
+          "hash": "180bb364bba12416f1661aa55fbe1ee3bf5a855d444144f5d58e0d854e9de2be",
+          "state": "match",
+          "symbol": "unsafe"
+        }
+      ],
+      "history": [],
+      "id": "R-INI-QUOTING",
+      "locked": false,
+      "status": "bound",
+      "text": "WHEN a value contains = , a line break, a leading [ , surrounding spaces or matching quotes THE SYSTEM SHALL encode it as a JSON string, and decode it back."
+    },
+    {
+      "anchors": [
+        {
           "file": "examples/jsonselect-resurrected/modern/src/jsonselect.ts",
           "hash": "cc38591c95de0132ce026bb802a5b5378283e95f5d8e5cb691eb699d80c41fda",
           "state": "match",
@@ -87,6 +136,49 @@
     {
       "anchors": [
         {
+          "file": "examples/ms-resurrected/modern/src/ms.ts",
+          "hash": "ab22fc56f22e319c9b9551846a4ab21a9f5b6a41a3b863aa64211e265c192183",
+          "state": "match",
+          "symbol": "short"
+        },
+        {
+          "file": "examples/ms-resurrected/modern/src/ms.ts",
+          "hash": "0f63e5b1e028aad4b686375880b11cb6b0e34273798db7d149e43fb88d65b537",
+          "state": "match",
+          "symbol": "long"
+        }
+      ],
+      "history": [],
+      "id": "R-MS-FORMAT",
+      "locked": false,
+      "status": "bound",
+      "text": "WHEN a number is formatted THE SYSTEM SHALL use the largest unit not exceeding it, short or long form as the legacy formatter does."
+    },
+    {
+      "anchors": [
+        {
+          "file": "examples/ms-resurrected/modern/src/ms.ts",
+          "hash": "f566d56856d954323f68b8439375da532661cd636278cff929d51c5c31f9284c",
+          "state": "match",
+          "symbol": "PATTERN"
+        },
+        {
+          "file": "examples/ms-resurrected/modern/src/ms.ts",
+          "hash": "f827517214cda956e197a715af83b38282d03c3628c6d1767c75a3a314a8aa6e",
+          "state": "match",
+          "symbol": "parse"
+        }
+      ],
+      "history": [],
+      "id": "R-MS-PARSE",
+      "locked": true,
+      "scarId": "REDOS-MS",
+      "status": "bound",
+      "text": "WHEN a duration string of at most 10000 characters is parsed THE SYSTEM SHALL return milliseconds in linear time, using an unambiguous number pattern."
+    },
+    {
+      "anchors": [
+        {
           "file": "examples/optimist-resurrected/modern/src/optimist.ts",
           "hash": "4ada438b47bfbb286599c3e685fb4e595c04dc30bcffc025326ac2d5186b80fb",
           "state": "match",
@@ -166,6 +258,19 @@
       "title": "Prototype pollution through dotted keys (--__proto__.polluted=1); same pattern as minimist CVE-2020-7598, verified in optimist 0.3.7"
     },
     {
+      "id": "CVE-2020-7788",
+      "kind": "cve",
+      "regressionVector": {
+        "op": "parse",
+        "text": "[__proto__]\npolluted=1"
+      },
+      "requirementIds": [
+        "R-CVE-2020-7788"
+      ],
+      "source": "https://nvd.nist.gov/vuln/detail/CVE-2020-7788",
+      "title": "Prototype pollution in ini.parse through [__proto__] sections (fixed upstream in ini 1.3.6)"
+    },
+    {
       "id": "ESCAPED-QUOTE",
       "kind": "incident",
       "regressionVector": {
@@ -196,6 +301,19 @@
       ],
       "source": "found by differential fuzzing during the build",
       "title": "Legacy calls obj.hasOwnProperty(k), so any document with an own key named hasOwnProperty crashes the traversal with a TypeError"
+    },
+    {
+      "id": "REDOS-MS",
+      "kind": "cve",
+      "regressionVector": {
+        "long": false,
+        "value": "<9999 digits>!"
+      },
+      "requirementIds": [
+        "R-REDOS-MS"
+      ],
+      "source": "https://nvd.nist.gov/vuln/detail/CVE-2017-20162",
+      "title": "Quadratic regex backtracking on long digit strings (ms ReDoS family, CVE-2015-8315 and CVE-2017-20162)"
     },
     {
       "id": "TYPEOF-NULL",
