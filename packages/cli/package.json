@@ -1,0 +1,28 @@
+{
+  "name": "@necro/cli",
+  "version": "0.1.0",
+  "description": "necro: record, gate, supersede, transmute and receipt commands.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "necro": "./dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@necro/core": "*",
+    "tsx": "^4.19.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}
