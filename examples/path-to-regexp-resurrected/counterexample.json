@@ -1,0 +1,51 @@
+{
+  "counterexample": {
+    "input": {
+      "options": {},
+      "path": "/:id_:id?",
+      "tests": []
+    },
+    "legacy": {
+      "value": {
+        "flags": "i",
+        "keys": [
+          {
+            "name": "id_",
+            "offset": 1,
+            "optional": false
+          },
+          {
+            "name": "id",
+            "offset": 16,
+            "optional": true
+          }
+        ],
+        "matches": [],
+        "source": "^\\/(?:([^\\/]+?))(?:([^\\/]+?))?\\/?$"
+      }
+    },
+    "modern": {
+      "value": {
+        "flags": "i",
+        "keys": [
+          {
+            "name": "id_",
+            "offset": 1,
+            "optional": false
+          },
+          {
+            "name": "id",
+            "offset": 16,
+            "optional": true
+          }
+        ],
+        "matches": [],
+        "source": "^\\/(?:([^\\/]+?))(?:([^\\/]+?))?\\/?$"
+      }
+    },
+    "reason": "safety"
+  },
+  "failedAtTrial": 635,
+  "seed": 20261129,
+  "verdict": "FAILED"
+}

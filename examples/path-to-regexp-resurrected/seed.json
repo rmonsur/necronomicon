@@ -1,0 +1,57 @@
+{
+  "scars": [
+    {
+      "id": "CVE-2024-45296",
+      "title": "Backtracking regex for two parameters in one segment (/:a-:b); GHSA-9wv6-86v2-598j, fixed in 0.1.10",
+      "kind": "cve",
+      "source": "https://github.com/advisories/GHSA-9wv6-86v2-598j",
+      "regressionVector": { "path": "/:a-:b", "tests": ["/<a- x 4000>/z"] },
+      "requirementIds": []
+    },
+    {
+      "id": "CVE-2024-52798",
+      "title": "Incomplete fix for CVE-2024-45296; GHSA-rhx6-c78j-4q9w, fixed in 0.1.12",
+      "kind": "cve",
+      "source": "https://github.com/advisories/GHSA-rhx6-c78j-4q9w",
+      "regressionVector": { "path": "/:a-:b-:c", "tests": ["/<a- x 4000>/z"] },
+      "requirementIds": []
+    },
+    {
+      "id": "CVE-2026-4867",
+      "title": "Backtracking regex for three or more parameters in one segment; GHSA-37ch-88jc-xwx2, fixed in 0.1.13",
+      "kind": "cve",
+      "source": "https://github.com/advisories/GHSA-37ch-88jc-xwx2",
+      "regressionVector": { "path": "/:a-:b-:c-:d", "tests": ["/<a- x 4000>/z"] },
+      "requirementIds": []
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-PTR-BACKTRACK",
+      "text": "WHEN a parameter follows another parameter in the same segment, separated by plain literal text other than \".\", and has no custom pattern THE SYSTEM SHALL give it a capture that refuses the separator, so the regex cannot backtrack catastrophically.",
+      "locked": true,
+      "scarId": "CVE-2026-4867",
+      "anchors": [
+        {
+          "file": "examples/path-to-regexp-resurrected/modern/src/path-to-regexp.ts",
+          "symbol": "separatorBefore"
+        },
+        {
+          "file": "examples/path-to-regexp-resurrected/modern/src/path-to-regexp.ts",
+          "symbol": "compileString"
+        }
+      ]
+    },
+    {
+      "id": "R-PTR-KEYS",
+      "text": "WHEN a RegExp or array path is compiled THE SYSTEM SHALL report unnamed groups as numeric keys in order, as 0.1.7 does.",
+      "locked": false,
+      "anchors": [
+        {
+          "file": "examples/path-to-regexp-resurrected/modern/src/path-to-regexp.ts",
+          "symbol": "pathToRegexp"
+        }
+      ]
+    }
+  ]
+}

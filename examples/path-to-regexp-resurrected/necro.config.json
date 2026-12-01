@@ -1,0 +1,9 @@
+{
+  "id": "path-to-regexp-resurrected",
+  "legacy": { "source": "legacy/src/index.js", "adapter": "legacy/adapter.cjs", "export": "run" },
+  "modern": { "source": "modern/src/path-to-regexp.ts", "export": "run" },
+  "harness": "../../.kiro/necronomicon/conformance/path-to-regexp.differential.ts",
+  "trials": 2000,
+  "seed": 20261129,
+  "isolatedImpurity": []
+}
