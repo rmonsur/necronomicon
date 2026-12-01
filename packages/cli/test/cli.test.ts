@@ -101,6 +101,25 @@ describe("necro CLI (spec 05)", () => {
     expect(necro(root, ["init", "--force"]).code).toBe(0);
   });
 
+  it("R10.2 tribunal-gate blocks an active round until its pre-registration is committed", async () => {
+    const root = await project();
+    const git = (...a: string[]) => spawnSync("git", a, { cwd: root, encoding: "utf8" });
+    git("init", "-q");
+    git("config", "user.email", "t@example.com");
+    git("config", "user.name", "t");
+    expect(necro(root, ["tribunal-gate"]).code).toBe(0);
+    await mkdir(join(root, "tribunal/rounds/round-1"), { recursive: true });
+    await writeFile(join(root, "tribunal/ACTIVE_ROUND"), "1\n");
+    expect(necro(root, ["tribunal-gate"]).code).toBe(2);
+    await writeFile(join(root, "tribunal/rounds/round-1/preregister.json"), "{}\n");
+    expect(necro(root, ["tribunal-gate"]).code).toBe(2);
+    git("add", "-A");
+    git("commit", "-q", "-m", "pre-register");
+    expect(necro(root, ["tribunal-gate"]).code).toBe(0);
+    await writeFile(join(root, "tribunal/rounds/round-1/preregister.json"), '{"edited":true}\n');
+    expect(necro(root, ["tribunal-gate"]).code).toBe(2);
+  });
+
   it("prints help and fails on unknown commands", async () => {
     const root = await project();
     expect(necro(root, ["help"]).code).toBe(0);

@@ -11,7 +11,7 @@ Commits that touch `tribunal/**` must not touch `examples/*/modern/**` (firewall
 - [ ] T7 W4 corpora collector + committed snapshots + runner.
 - [ ] T8 W5 Attacker with `recheck` and verbatim PoCs.
 - [ ] T9 W6 Typesmith with pinned DefinitelyTyped SHAs.
-- [ ] T10 `necro tribunal-gate` + `PreTaskExec` hook (R10.2).
+- [x] T10 `necro tribunal-gate` + `PreTaskExec` hook (R10.2).
 - [ ] T11 `build-matrix.mjs`, `tribunal.yml` with cosign (W7), `action.yml`.
 - [ ] T12 Commit Round 1 pre-registration, push, run, commit results.
 

@@ -14,6 +14,7 @@ const COMMANDS: ReadonlyMap<string, () => Promise<Command>> = new Map([
   ["transmute", async () => (await import("./commands/transmute.js")).transmute],
   ["receipt", async () => (await import("./commands/receipt.js")).receipt],
   ["summon", async () => (await import("./commands/summon.js")).summon],
+  ["tribunal-gate", async () => (await import("./commands/tribunal-gate.js")).tribunalGate],
 ]);
 
 const HELP = `necro <command>
@@ -27,6 +28,7 @@ const HELP = `necro <command>
   receipt <cap>                    write CONTRACT_DIFF.md for a verified result
   summon [--limit n] [--out f] [--include name@ver]... [--snapshot-at date]
                                    rank resurrection targets from public advisories (network)
+  tribunal-gate                    exit 2 if the active Tribunal round is not pre-registered
 
 Global flags: --root <dir>  --json`;
 

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "tribunal-preregister-gate",
+      "trigger": "PreTaskExec",
+      "description": "Refuses to start a task (exit 2) while a Tribunal round is active but its preregister.json is not committed.",
+      "action": {
+        "type": "command",
+        "command": "node packages/cli/dist/bin.js tribunal-gate",
+        "timeout": 20
+      }
+    }
+  ]
+}
