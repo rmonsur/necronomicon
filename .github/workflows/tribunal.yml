@@ -52,7 +52,7 @@ jobs:
         run: |
           f="tribunal/rounds/round-${{ steps.round.outputs.round }}/preregister.json"
           cosign sign-blob --yes --bundle preregister.sigstore.json "$f"
-          node -e 'const b=require("./preregister.sigstore.json");const e=(b.verificationMaterial?.tlogEntries??[])[0]??{};console.log("rekor logIndex",e.logIndex,"integratedTime",e.integratedTime)'
+          node tribunal/notarize.mjs notary preregister.sigstore.json /dev/null
       - id: plan
         run: echo "plan=$(node tribunal/plan.mjs ${{ steps.round.outputs.round }})" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -117,21 +117,10 @@ jobs:
       - name: Build and sign matrix.json
         run: |
           r="${{ needs.preregister.outputs.round }}"
-          node -e '
-            const b = require("./preregister.sigstore.json");
-            const e = (b.verificationMaterial?.tlogEntries ?? [])[0] ?? {};
-            const run = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
-            require("fs").writeFileSync("notary.json", JSON.stringify({ runUrl: run, preregister: { logIndex: e.logIndex ?? null, integratedTime: e.integratedTime ?? null } }));'
+          node tribunal/notarize.mjs notary preregister.sigstore.json notary.json
           node tribunal/build-matrix.mjs "$r" cells matrix.unsigned.json --notary notary.json
           cosign sign-blob --yes --bundle matrix.sigstore.json matrix.unsigned.json
-          node -e '
-            const fs = require("fs");
-            const m = JSON.parse(fs.readFileSync("matrix.unsigned.json", "utf8"));
-            const b = require("./matrix.sigstore.json");
-            const e = (b.verificationMaterial?.tlogEntries ?? [])[0] ?? {};
-            m.notary.matrix = { logIndex: e.logIndex ?? null, integratedTime: e.integratedTime ?? null, signs: "matrix.unsigned.json" };
-            for (const row of m.rows) if (row.cells.W7) { row.cells.W7.observed = e.logIndex ? "PASS" : "PENDING"; row.cells.W7.predictionHeld = row.cells.W7.expected.startsWith(row.cells.W7.observed); }
-            fs.writeFileSync("matrix.json", JSON.stringify(m, null, 2) + "\n");'
+          node tribunal/notarize.mjs stamp matrix.unsigned.json matrix.sigstore.json matrix.json
       - name: Append the round to the tribunal-log branch
         run: |
           r="${{ needs.preregister.outputs.round }}"
