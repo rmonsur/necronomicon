@@ -15,3 +15,7 @@ apps/viewer/src/generated/
 apps/viewer/next-env.d.ts
 apps/viewer/test-results/
 apps/viewer/playwright-report/
+
+tribunal/worktrees/
+tribunal/summon-cache/
+tribunal/.work/

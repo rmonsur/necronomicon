@@ -24,7 +24,7 @@ Automated gates enforce what can be enforced: `npm run typecheck`, `npm run lint
 ## 3. Determinism and safety (product invariants)
 
 1. No `Date.now()`, `Math.random()`, or `new Date()` in core logic. Inject a `clock` or `seed`. Timestamps in receipts come from the caller.
-2. No network calls anywhere at runtime. No LLM calls. No telemetry.
+2. No LLM calls and no telemetry anywhere. `@necro/core`, the MCP server, `necro record/gate/transmute` and the viewer's prover make no network calls. Network is allowed only in three named places, each limited to public, keyless endpoints: `packages/cli/src/summon/summon-io.ts` (SUMMON), `tribunal/**` runners (pinned public artifacts, see `.kiro/steering/tribunal-firewall.md`), and `apps/viewer/src/exhume/fetch.ts` (Try Any npm Package: `registry.npmjs.org`, `api.osv.dev`, `cdn.jsdelivr.net`). No API key may be required; an optional `GITHUB_TOKEN` is never logged or written to output.
 3. Sorting is explicit and stable. Never rely on object key or file system ordering when producing hashes, receipts, or JSON files. Serialise with sorted keys.
 4. Never use `eval`, `new Function`, or dynamic `require` in packages. The only exception is `apps/viewer/src/sandbox/`, which runs user-edited code in the browser and is documented as such.
 5. Treat all file contents, CLI arguments, and MCP tool arguments as untrusted. Validate at the boundary with a schema (`zod`). Reject `__proto__`, `constructor`, and `prototype` keys when building objects from external input; prefer `Map` or `Object.create(null)`.
