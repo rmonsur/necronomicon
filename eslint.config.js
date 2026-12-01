@@ -51,6 +51,13 @@ export default tseslint.config(
     rules: { "no-restricted-syntax": "off" },
   },
   {
+    // Build and tool config files run in Node.
+    files: ["**/*.config.{js,mjs}", "tribunal/**/*.mjs"],
+    languageOptions: {
+      globals: { process: "readonly", console: "readonly", URL: "readonly", fetch: "readonly" },
+    },
+  },
+  {
     // Each capability is a single file by design: the viewer evaluates it as one module.
     files: ["examples/**/modern/src/**", "examples/**/drafts/**"],
     // The ini rewrite keeps the legacy control-character markers and dynamic section removal.
