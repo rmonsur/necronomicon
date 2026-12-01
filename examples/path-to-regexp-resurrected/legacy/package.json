@@ -1,0 +1,6 @@
+{
+  "name": "path-to-regexp-legacy-oracle",
+  "private": true,
+  "type": "commonjs",
+  "description": "Unmodified path-to-regexp 0.1.7 (MIT), git tag v0.1.7, kept only as the differential oracle."
+}
