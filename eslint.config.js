@@ -14,6 +14,9 @@ export default tseslint.config(
       "**/scripts/**",
       "**/next-env.d.ts",
       "**/src/generated/**",
+      "tribunal/.work/**",
+      "tribunal/worktrees/**",
+      "examples/*/dropin/**",
     ],
   },
   js.configs.recommended,
@@ -51,10 +54,26 @@ export default tseslint.config(
     rules: { "no-restricted-syntax": "off" },
   },
   {
+    // Drop-in entries are CommonJS so they can replace a legacy package unchanged.
+    files: ["**/*.cjs"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: { require: "readonly", module: "writable", exports: "writable" },
+    },
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+  {
     // Build and tool config files run in Node.
     files: ["**/*.config.{js,mjs}", "tribunal/**/*.mjs"],
     languageOptions: {
-      globals: { process: "readonly", console: "readonly", URL: "readonly", fetch: "readonly" },
+      globals: {
+        process: "readonly",
+        console: "readonly",
+        URL: "readonly",
+        fetch: "readonly",
+        setTimeout: "readonly",
+        AbortSignal: "readonly",
+      },
     },
   },
   {
