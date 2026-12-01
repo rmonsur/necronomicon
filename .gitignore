@@ -19,3 +19,4 @@ apps/viewer/playwright-report/
 tribunal/worktrees/
 tribunal/summon-cache/
 tribunal/.work/
+examples/*/dropin/
