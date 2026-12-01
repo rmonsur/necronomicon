@@ -1,0 +1,62 @@
+{
+  "target": "path-to-regexp",
+  "witness": "W3",
+  "subject": "rewrite",
+  "round": 2,
+  "observed": "PASS",
+  "detail": {
+    "dependents": [
+      {
+        "dependent": "express@4.19.2",
+        "installed": {
+          "legacy": "0.1.7",
+          "rewrite": "0.1.7"
+        },
+        "legacy": {
+          "pass": 1286,
+          "fail": 0,
+          "pending": 0,
+          "total": 1286
+        },
+        "rewrite": {
+          "pass": 1286,
+          "fail": 0,
+          "pending": 0,
+          "total": 1286
+        },
+        "greenOnLegacyNotGreenOnSubject": [],
+        "audit": {
+          "legacy": {
+            "total": 6,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-9wv6-86v2-598j",
+              "https://github.com/advisories/GHSA-rhx6-c78j-4q9w",
+              "https://github.com/advisories/GHSA-37ch-88jc-xwx2"
+            ],
+            "severity": "high"
+          },
+          "rewrite": {
+            "total": 6,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-9wv6-86v2-598j",
+              "https://github.com/advisories/GHSA-rhx6-c78j-4q9w",
+              "https://github.com/advisories/GHSA-37ch-88jc-xwx2"
+            ],
+            "severity": "high"
+          },
+          "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+        }
+      }
+    ],
+    "discarded": 0,
+    "judged": 1,
+    "regressions": 0
+  },
+  "startedAt": "2026-12-01T19:31:57.595Z",
+  "finishedAt": "2026-12-01T19:32:16.151Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/46727270133"
+}
