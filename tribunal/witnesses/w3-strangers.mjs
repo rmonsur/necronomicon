@@ -141,7 +141,9 @@ export function w3(target, subject) {
         legacy: base.audit,
         [subject]: other.audit,
         ...(subject === "rewrite"
-          ? { note: "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence." }
+          ? {
+              note: "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence.",
+            }
           : {}),
       },
     });

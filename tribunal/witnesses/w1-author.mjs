@@ -9,7 +9,7 @@ export function w1(target, subject) {
     return { observed: "N/A", detail: { reason: target.na?.W1 ?? "no upstream suite configured" } };
   const legacy = runSuite(cfg, subjectPackageDir(target, "legacy"), `${target.id}-w1-legacy`);
   const other = runSuite(cfg, subjectPackageDir(target, subject), `${target.id}-w1-${subject}`);
-  const diff = diffResults(legacy.results, other.results);
+  const diff = diffResults(legacy.results, other.results, subject);
   return {
     observed: diff.length === 0 ? "PASS" : "RED",
     detail: {

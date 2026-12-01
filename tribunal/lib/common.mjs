@@ -6,7 +6,10 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+// TRIBUNAL_ROOT lets the reusable action (tribunal/action.yml) judge another repository.
+export const ROOT = resolve(
+  process.env.TRIBUNAL_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "../.."),
+);
 export const WORK = resolve(process.env.TRIBUNAL_WORK ?? join(ROOT, "tribunal/.work"));
 
 export function readJson(path) {
@@ -138,7 +141,8 @@ export function parseTap(text, file = "") {
   for (const raw of text.split("\n")) {
     const line = raw.trim();
     const header = /^# (.*)$/.exec(line);
-    if (header && !/^(tests|pass|fail|ok)\b/.test(header[1])) {
+    // Skip TAP summary and timing comments (tape: "# tests 3", node-tap: "# time=6ms").
+    if (header && !/^(tests|pass|fail|ok|time=|todo|skip)\b/.test(header[1].trim())) {
       const name = `${file ? `${file} > ` : ""}${header[1].trim()}`;
       const n = (seen.get(name) ?? 0) + 1;
       seen.set(name, n);
@@ -160,11 +164,11 @@ export function count(results) {
 }
 
 /** Tests whose outcome differs between two result maps (missing counts as "missing"). */
-export function diffResults(a, b) {
+export function diffResults(a, b, label = "rewrite") {
   const names = [...new Set([...a.keys(), ...b.keys()])].sort();
   return names
     .filter((n) => (a.get(n) ?? "missing") !== (b.get(n) ?? "missing"))
-    .map((n) => ({ test: n, legacy: a.get(n) ?? "missing", rewrite: b.get(n) ?? "missing" }));
+    .map((n) => ({ test: n, legacy: a.get(n) ?? "missing", [label]: b.get(n) ?? "missing" }));
 }
 
 /** Absolute path of the rewrite's drop-in package (built by scripts/build-dropins.mjs). */

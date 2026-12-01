@@ -1,0 +1,158 @@
+name: tribunal
+
+# The Tribunal (spec 10). Runs every pre-registered (target, witness) cell on public
+# GitHub-hosted runners, with no LLM and no Kiro credits, and notarizes the result with Sigstore.
+on:
+  push:
+    branches: [main]
+    paths: ["tribunal/rounds/*/preregister.json"]
+  workflow_dispatch:
+    inputs:
+      round:
+        description: "Round number"
+        required: true
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tribunal
+  cancel-in-progress: false
+
+jobs:
+  preregister:
+    name: "W7 notary: sign the pre-registration"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      round: ${{ steps.round.outputs.round }}
+      plan: ${{ steps.plan.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: round
+        run: |
+          if [ -n "${{ github.event.inputs.round }}" ]; then r="${{ github.event.inputs.round }}"; else r="$(cat tribunal/ACTIVE_ROUND)"; fi
+          echo "round=$r" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pre-registration is committed and the frozen files are unchanged
+        run: |
+          f="tribunal/rounds/round-${{ steps.round.outputs.round }}/preregister.json"
+          git ls-files --error-unmatch "$f"
+          git log -1 --format='pre-registered in %H at %cI' -- "$f"
+          node tribunal/preregister.mjs --round "${{ steps.round.outputs.round }}" --check
+      - uses: sigstore/cosign-installer@v3
+      - name: Sign preregister.json (keyless, logged in Rekor before any witness runs)
+        run: |
+          f="tribunal/rounds/round-${{ steps.round.outputs.round }}/preregister.json"
+          cosign sign-blob --yes --bundle preregister.sigstore.json "$f"
+          node -e 'const b=require("./preregister.sigstore.json");const e=(b.verificationMaterial?.tlogEntries??[])[0]??{};console.log("rekor logIndex",e.logIndex,"integratedTime",e.integratedTime)'
+      - id: plan
+        run: echo "plan=$(node tribunal/plan.mjs ${{ steps.round.outputs.round }})" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preregister-bundle
+          path: preregister.sigstore.json
+
+  cell:
+    name: "${{ matrix.target }} ${{ matrix.witness }}"
+    needs: preregister
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.preregister.outputs.plan) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @necro/core && npm run build -w @necro/cli
+      - run: node scripts/build-dropins.mjs
+      - name: Run witness
+        run: |
+          mkdir -p cells
+          node tribunal/run.mjs --witness "${{ matrix.witness }}" --target "${{ matrix.target }}" \
+            --round "${{ needs.preregister.outputs.round }}" --out "cells/${{ matrix.target }}.${{ matrix.witness }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-${{ matrix.target }}-${{ matrix.witness }}
+          path: cells/
+
+  verdict:
+    name: "Verdict + W7 notary: sign the matrix"
+    needs: [preregister, cell]
+    if: always() && needs.preregister.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Collect cells
+        run: |
+          mkdir -p cells
+          find artifacts -name '*.json' -path '*cell-*' -exec cp {} cells/ \;
+          cp artifacts/preregister-bundle/preregister.sigstore.json .
+          ls cells
+      - uses: sigstore/cosign-installer@v3
+      - name: Build and sign matrix.json
+        run: |
+          r="${{ needs.preregister.outputs.round }}"
+          node -e '
+            const b = require("./preregister.sigstore.json");
+            const e = (b.verificationMaterial?.tlogEntries ?? [])[0] ?? {};
+            const run = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+            require("fs").writeFileSync("notary.json", JSON.stringify({ runUrl: run, preregister: { logIndex: e.logIndex ?? null, integratedTime: e.integratedTime ?? null } }));'
+          node tribunal/build-matrix.mjs "$r" cells matrix.unsigned.json --notary notary.json
+          cosign sign-blob --yes --bundle matrix.sigstore.json matrix.unsigned.json
+          node -e '
+            const fs = require("fs");
+            const m = JSON.parse(fs.readFileSync("matrix.unsigned.json", "utf8"));
+            const b = require("./matrix.sigstore.json");
+            const e = (b.verificationMaterial?.tlogEntries ?? [])[0] ?? {};
+            m.notary.matrix = { logIndex: e.logIndex ?? null, integratedTime: e.integratedTime ?? null, signs: "matrix.unsigned.json" };
+            for (const row of m.rows) if (row.cells.W7) { row.cells.W7.observed = e.logIndex ? "PASS" : "PENDING"; row.cells.W7.predictionHeld = row.cells.W7.expected.startsWith(row.cells.W7.observed); }
+            fs.writeFileSync("matrix.json", JSON.stringify(m, null, 2) + "\n");'
+      - name: Append the round to the tribunal-log branch
+        run: |
+          r="${{ needs.preregister.outputs.round }}"
+          git config user.name "necronomicon-tribunal"
+          git config user.email "tribunal@users.noreply.github.com"
+          git fetch origin tribunal-log || true
+          git worktree add -B tribunal-log ../log "origin/tribunal-log" 2>/dev/null || git worktree add --orphan -b tribunal-log ../log
+          dest="../log/rounds/round-$r/runs/${GITHUB_RUN_ID}"
+          mkdir -p "$dest/cells"
+          cp cells/*.json "$dest/cells/"
+          cp "tribunal/rounds/round-$r/preregister.json" preregister.sigstore.json matrix.unsigned.json matrix.sigstore.json matrix.json "$dest/"
+          cp matrix.json "../log/rounds/round-$r/matrix.json"
+          cp "tribunal/rounds/round-$r/preregister.json" "../log/rounds/round-$r/preregister.json"
+          cd ../log
+          git add -A
+          git commit -m "tribunal: round $r, run ${GITHUB_RUN_ID}"
+          git push origin tribunal-log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matrix
+          path: |
+            matrix.json
+            matrix.unsigned.json
+            matrix.sigstore.json

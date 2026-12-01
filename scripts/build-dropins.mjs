@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = process.env.TRIBUNAL_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), "..");
 
 function build(cap) {
   const dir = join(ROOT, "examples", cap);

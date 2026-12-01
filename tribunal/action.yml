@@ -1,0 +1,49 @@
+name: "Necronomicon Tribunal witness"
+description: >
+  Run one external witness (W1 author tests, W2 CVE fix tests, W3 dependents, W4 real-world
+  corpus, W5 published PoCs, W6 DefinitelyTyped) against a dependency rewrite. No LLM, no keys.
+  The calling repository provides tribunal/targets.json, examples/<cap>/modern and a committed
+  tribunal/rounds/round-N/preregister.json.
+branding:
+  icon: "shield"
+  color: "red"
+inputs:
+  witness:
+    description: "W0 to W6"
+    required: true
+  target:
+    description: "Target id from tribunal/targets.json"
+    required: true
+  round:
+    description: "Round number (its preregister.json must be committed)"
+    required: false
+    default: "1"
+  subject:
+    description: "rewrite, legacy or control"
+    required: false
+    default: "rewrite"
+  out:
+    description: "Output path for the cell JSON"
+    required: false
+    default: "tribunal-cell.json"
+outputs:
+  observed:
+    description: "PASS, RED, N/A, REFUSED or ERROR"
+    value: ${{ steps.run.outputs.observed }}
+runs:
+  using: composite
+  steps:
+    - name: Build drop-in packages
+      shell: bash
+      env:
+        TRIBUNAL_ROOT: ${{ github.workspace }}
+      run: node "${{ github.action_path }}/../scripts/build-dropins.mjs"
+    - id: run
+      name: Run witness
+      shell: bash
+      env:
+        TRIBUNAL_ROOT: ${{ github.workspace }}
+      run: |
+        node "${{ github.action_path }}/run.mjs" --witness "${{ inputs.witness }}" --target "${{ inputs.target }}" \
+          --round "${{ inputs.round }}" --subject "${{ inputs.subject }}" --out "${{ inputs.out }}"
+        echo "observed=$(node -e 'console.log(require(process.argv[1]).observed)' "$(realpath "${{ inputs.out }}")")" >> "$GITHUB_OUTPUT"

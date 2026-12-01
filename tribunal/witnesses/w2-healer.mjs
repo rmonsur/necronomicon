@@ -32,6 +32,12 @@ export function addedTitles(repo, fixSha, files, kind) {
 }
 
 function outcome(results, title) {
+  if (title.startsWith("file:")) {
+    const file = title.slice(5);
+    const entries = [...results.entries()].filter(([name]) => name.startsWith(`${file} >`));
+    if (entries.length === 0) return "missing";
+    return entries.every(([, v]) => v === "pass") ? "pass" : "fail";
+  }
   const matches = [...results.entries()].filter(([name]) => {
     const bare = name.replace(/#\d+$/, "");
     return bare === title || bare.endsWith(` ${title}`) || bare.endsWith(`> ${title}`);
@@ -46,7 +52,10 @@ export function w2(target, subject) {
     return { observed: "N/A", detail: { reason: target.na?.W2 ?? "no fix commit with tests" } };
   const tests = [];
   for (const fix of fixes) {
-    const titles = addedTitles(fix.repo, fix.sha, fix.testFiles, fix.run.kind);
+    let titles = addedTitles(fix.repo, fix.sha, fix.testFiles, fix.run.kind);
+    // A fix that adds a test file of bare assertions (no named tests) is judged per file.
+    if (titles.length === 0 && fix.run.kind === "tape")
+      titles = fix.testFiles.map((f) => `file:${f}`);
     if (titles.length === 0) {
       tests.push({
         advisory: fix.advisory,

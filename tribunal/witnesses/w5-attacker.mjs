@@ -12,13 +12,14 @@ const HARD_TIMEOUT_MS = 10_000;
 
 function runPoc(poc, pkgDir, label) {
   const dir = freshDir("w5", label);
+  // Harness variables use a __tribunal prefix so the verbatim PoC can declare any name.
   const script = [
     `const ${poc.binding} = require(${JSON.stringify(pkgDir)});`,
-    "const started = process.hrtime.bigint();",
-    poc.code,
-    "const ms = Number(process.hrtime.bigint() - started) / 1e6;",
-    `const polluted = ${poc.pollutionCheck ?? "false"};`,
-    "process.stdout.write(JSON.stringify({ ms, polluted }));",
+    "const __tribunalStart = process.hrtime.bigint();",
+    `${poc.code};`,
+    "const __tribunalMs = Number(process.hrtime.bigint() - __tribunalStart) / 1e6;",
+    `const __tribunalPolluted = ${poc.pollutionCheck ?? "false"};`,
+    "process.stdout.write(JSON.stringify({ ms: __tribunalMs, polluted: __tribunalPolluted }));",
   ].join("\n");
   writeFileSync(join(dir, "poc.cjs"), script);
   const r = sh(process.execPath, ["poc.cjs"], { cwd: dir, timeoutMs: HARD_TIMEOUT_MS });
