@@ -1,0 +1,87 @@
+{
+  "description": "Pinned external graders. Every artifact is fixed by commit SHA or exact version. Judge-side file: never edited in a commit that touches examples/*/modern/**.",
+  "targets": [
+    {
+      "id": "path-to-regexp",
+      "example": "path-to-regexp-resurrected",
+      "legacy": { "name": "path-to-regexp", "version": "0.1.7" },
+      "control": { "version": "0.1.13", "why": "upstream release that fixes all three advisories" },
+      "w1": {
+        "repo": "https://github.com/pillarjs/path-to-regexp.git",
+        "tag": "v0.1.7",
+        "sha": "039118d6c3c186d3f176c73935ca887a32a33d93",
+        "entry": ["index.js"],
+        "tools": ["mocha@10.8.2"],
+        "run": { "kind": "mocha", "files": ["test.js"] },
+        "deviation": "upstream used mocha ^1.17.1 under istanbul; mocha 1.x does not install on Node 22, so mocha 10.8.2 runs the same test.js"
+      },
+      "w2": [
+        {
+          "advisory": "GHSA-9wv6-86v2-598j (CVE-2024-45296)",
+          "repo": "https://github.com/pillarjs/path-to-regexp.git",
+          "sha": "29b96b4a1de52824e1ca0f49a701183cc4ed476f",
+          "testFiles": ["test.js"],
+          "entry": ["index.js"],
+          "tools": ["mocha@10.8.2"],
+          "run": { "kind": "mocha", "files": ["test.js"] }
+        },
+        {
+          "advisory": "GHSA-rhx6-c78j-4q9w (CVE-2024-52798)",
+          "repo": "https://github.com/pillarjs/path-to-regexp.git",
+          "sha": "f01c26a013b1889f0c217c643964513acf17f6a4",
+          "testFiles": ["test.js"],
+          "entry": ["index.js"],
+          "tools": ["mocha@10.8.2"],
+          "run": { "kind": "mocha", "files": ["test.js"] }
+        },
+        {
+          "advisory": "GHSA-37ch-88jc-xwx2 (CVE-2026-4867)",
+          "repo": "https://github.com/pillarjs/path-to-regexp.git",
+          "sha": "7ccf02cee33402f06ed2125085992ee9cd3a7c45",
+          "testFiles": ["test.js"],
+          "entry": ["index.js"],
+          "tools": ["mocha@10.8.2"],
+          "run": { "kind": "mocha", "files": ["test.js"] }
+        }
+      ],
+      "w3": [
+        {
+          "name": "express",
+          "version": "4.19.2",
+          "repo": "https://github.com/expressjs/express.git",
+          "tag": "4.19.2",
+          "sha": "04bc62787be974874bc1467b23606c36bc9779ba",
+          "why": "last Express 4 release that pins path-to-regexp 0.1.7 exactly",
+          "run": {
+            "kind": "mocha",
+            "args": ["--require", "test/support/env", "--check-leaks", "test/", "test/acceptance/"]
+          },
+          "deviation": "Express's test-tap script with the JSON reporter instead of TAP; --bail from `npm test` is dropped so every test runs"
+        }
+      ],
+      "w4": {
+        "corpus": "tribunal/corpora/path-to-regexp.json",
+        "driver": "path-to-regexp-compile",
+        "region": "path-to-regexp-multi-param-segment"
+      },
+      "w5": {
+        "pocs": [
+          {
+            "advisory": "GHSA-37ch-88jc-xwx2 (CVE-2026-4867)",
+            "source": "https://github.com/pillarjs/path-to-regexp/commit/7ccf02cee33402f06ed2125085992ee9cd3a7c45 (test.js, verbatim)",
+            "kind": "redos",
+            "binding": "pathToRegExp",
+            "code": "var re = pathToRegExp('/:a-:b-:c-:d');\nvar input = '/' + Array(4001).join('a-') + '/z';\nre.exec(input);",
+            "exploitMs": 1000,
+            "safeMs": 50
+          }
+        ],
+        "recheck": [
+          { "binding": "pathToRegExp", "build": "pathToRegExp('/:a-:b')" },
+          { "binding": "pathToRegExp", "build": "pathToRegExp('/:a-:b-:c-:d')" }
+        ]
+      },
+      "na": { "W6": "DefinitelyTyped has no @types/path-to-regexp for the 0.1.x line" }
+    }
+  ]
+}
