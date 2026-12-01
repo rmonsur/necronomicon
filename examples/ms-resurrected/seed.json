@@ -2,10 +2,13 @@
   "scars": [
     {
       "id": "REDOS-MS",
-      "title": "Quadratic regex backtracking on long digit strings (ms ReDoS family, CVE-2015-8315 and CVE-2017-20162)",
+      "title": "Regex backtracking on long digit strings (CVE-2017-20162, GHSA-w9mr-4mfr-499f; ms 0.7.1 already contains the CVE-2015-8315 length cap and is still affected)",
       "kind": "cve",
-      "source": "https://nvd.nist.gov/vuln/detail/CVE-2017-20162",
-      "regressionVector": { "value": "<9999 digits>!", "long": false },
+      "source": "https://github.com/advisories/GHSA-w9mr-4mfr-499f",
+      "regressionVector": {
+        "value": "<9999 digits>!",
+        "long": false
+      },
       "requirementIds": []
     }
   ],
@@ -16,8 +19,14 @@
       "locked": true,
       "scarId": "REDOS-MS",
       "anchors": [
-        { "file": "examples/ms-resurrected/modern/src/ms.ts", "symbol": "PATTERN" },
-        { "file": "examples/ms-resurrected/modern/src/ms.ts", "symbol": "parse" }
+        {
+          "file": "examples/ms-resurrected/modern/src/ms.ts",
+          "symbol": "PATTERN"
+        },
+        {
+          "file": "examples/ms-resurrected/modern/src/ms.ts",
+          "symbol": "parse"
+        }
       ]
     },
     {
@@ -25,8 +34,14 @@
       "text": "WHEN a number is formatted THE SYSTEM SHALL use the largest unit not exceeding it, short or long form as the legacy formatter does.",
       "locked": false,
       "anchors": [
-        { "file": "examples/ms-resurrected/modern/src/ms.ts", "symbol": "short" },
-        { "file": "examples/ms-resurrected/modern/src/ms.ts", "symbol": "long" }
+        {
+          "file": "examples/ms-resurrected/modern/src/ms.ts",
+          "symbol": "short"
+        },
+        {
+          "file": "examples/ms-resurrected/modern/src/ms.ts",
+          "symbol": "long"
+        }
       ]
     }
   ]
