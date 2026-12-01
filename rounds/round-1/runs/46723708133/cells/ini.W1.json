@@ -1,0 +1,46 @@
+{
+  "target": "ini",
+  "witness": "W1",
+  "subject": "rewrite",
+  "round": 1,
+  "observed": "RED",
+  "detail": {
+    "suite": "https://github.com/npm/ini.git@v1.3.5 (738eca59d77d)",
+    "legacy": {
+      "pass": 16,
+      "fail": 0,
+      "pending": 0,
+      "total": 16
+    },
+    "rewrite": {
+      "pass": 16,
+      "fail": 1,
+      "pending": 0,
+      "total": 17
+    },
+    "diff": [
+      {
+        "test": "test/win32.js > (file exit 0)#1",
+        "legacy": "pass",
+        "rewrite": "missing"
+      },
+      {
+        "test": "test/win32.js > (file exit 1)#1",
+        "legacy": "missing",
+        "rewrite": "fail"
+      },
+      {
+        "test": "test/win32.js > failed 2 of 8 tests#1",
+        "legacy": "missing",
+        "rewrite": "pass"
+      }
+    ]
+  },
+  "startedAt": "2026-12-01T19:14:23.028Z",
+  "finishedAt": "2026-12-01T19:14:36.274Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/46723708133"
+}

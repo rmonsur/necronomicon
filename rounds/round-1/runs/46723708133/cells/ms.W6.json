@@ -1,0 +1,36 @@
+{
+  "target": "ms",
+  "witness": "W6",
+  "subject": "rewrite",
+  "round": 1,
+  "observed": "RED",
+  "detail": {
+    "definitelyTyped": "types/ms@451dc8fc1938",
+    "testFile": "ms-tests.ts",
+    "dtDeclarations": {
+      "errors": 0,
+      "output": []
+    },
+    "rewrite": {
+      "errors": 2,
+      "output": [
+        "test.ts(8,4): error TS2769: No overload matches this call.",
+        "  Overload 1 of 2, '(value: string): number | undefined', gave the following error.",
+        "    Argument of type 'number | undefined' is not assignable to parameter of type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'.",
+        "  Overload 2 of 2, '(value: number, options?: { long?: boolean | undefined; } | undefined): string', gave the following error.",
+        "    Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+        "      Type 'undefined' is not assignable to type 'number'.",
+        "test.ts(12,4): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+        "  Type 'undefined' is not assignable to type 'number'."
+      ]
+    }
+  },
+  "startedAt": "2026-12-01T19:14:48.437Z",
+  "finishedAt": "2026-12-01T19:14:50.691Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/46723708133"
+}

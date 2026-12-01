@@ -1,0 +1,30 @@
+{
+  "target": "minimist",
+  "witness": "W1",
+  "subject": "rewrite",
+  "round": 1,
+  "observed": "PASS",
+  "detail": {
+    "suite": "https://github.com/minimistjs/minimist.git@v1.2.5 (aeb3e27dae04)",
+    "legacy": {
+      "pass": 56,
+      "fail": 0,
+      "pending": 0,
+      "total": 56
+    },
+    "rewrite": {
+      "pass": 56,
+      "fail": 0,
+      "pending": 0,
+      "total": 56
+    },
+    "diff": []
+  },
+  "startedAt": "2026-12-01T19:14:25.583Z",
+  "finishedAt": "2026-12-01T19:14:35.608Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/46723708133"
+}

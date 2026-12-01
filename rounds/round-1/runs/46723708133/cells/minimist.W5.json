@@ -1,0 +1,36 @@
+{
+  "target": "minimist",
+  "witness": "W5",
+  "subject": "rewrite",
+  "round": 1,
+  "observed": "PASS",
+  "detail": {
+    "pocs": [
+      {
+        "advisory": "GHSA-xvch-5gv4-984h (CVE-2021-44906)",
+        "source": "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb (test/proto.js, snyk PoC, verbatim)",
+        "kind": "pollution",
+        "legacy": {
+          "ms": 0.392757,
+          "polluted": true,
+          "timedOut": false
+        },
+        "rewrite": {
+          "ms": 0.448551,
+          "polluted": false,
+          "timedOut": false
+        },
+        "legacyExploited": true,
+        "subjectSafe": true
+      }
+    ],
+    "recheck": []
+  },
+  "startedAt": "2026-12-01T19:13:29.047Z",
+  "finishedAt": "2026-12-01T19:13:29.352Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/46723708133"
+}

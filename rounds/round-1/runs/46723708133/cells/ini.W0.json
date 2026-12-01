@@ -1,0 +1,21 @@
+{
+  "target": "ini",
+  "witness": "W0",
+  "subject": "rewrite",
+  "round": 1,
+  "observed": "PASS",
+  "detail": {
+    "trials": 2000,
+    "seed": 20261129,
+    "superseded": [
+      "CVE-2020-7788"
+    ]
+  },
+  "startedAt": "2026-12-01T19:14:36.062Z",
+  "finishedAt": "2026-12-01T19:14:36.722Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/46723708133"
+}

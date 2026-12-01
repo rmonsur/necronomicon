@@ -1,0 +1,139 @@
+{
+  "round": 1,
+  "createdAt": "2026-12-01",
+  "rule": "Necronomicon writes the rewrite. It may not write, choose or tune anything that decides whether the rewrite passes. Every cell below was predicted before any witness W1-W6 ran against a rewrite. RED predictions are honest predictions of failure, not exemptions: a target is VERIFIED only if every applicable external witness observes PASS.",
+  "subjectsRunBeforeThisFile": "Witness runners were developed against legacy packages and upstream fixed releases only (path-to-regexp 0.1.13, minimist 1.2.6, ini 1.3.6, ms 2.0.0). W0 is self-authored and was run on the rewrites during development.",
+  "expectations": {
+    "path-to-regexp": {
+      "W0": "PASS",
+      "W1": "PASS",
+      "W2": "RED: the CVE-2024-52798 fix commit (f01c26a) asserts the exact regex source of the upstream implementation; the rewrite keeps 0.1.7's regex shape and only changes the capture of the later parameter",
+      "W3": "PASS",
+      "W4": "PASS",
+      "W5": "PASS",
+      "W6": "N/A: DefinitelyTyped has no @types/path-to-regexp for the 0.1.x line",
+      "W7": "PASS"
+    },
+    "minimist": {
+      "W0": "PASS",
+      "W1": "PASS",
+      "W2": "PASS",
+      "W3": "PASS",
+      "W4": "N/A: no committed real-world argv corpus in round 1",
+      "W5": "PASS",
+      "W6": "RED: the drop-in declarations were written from the rewrite's own types, not against DefinitelyTyped, and are expected to miss names its tests use",
+      "W7": "PASS"
+    },
+    "ini": {
+      "W0": "PASS",
+      "W1": "PASS",
+      "W2": "RED: the CVE-2020-7788 fix test expects [kid.__proto__.foo] to become kid.foo; the rewrite drops the whole hazardous section instead",
+      "W3": "PASS",
+      "W4": "N/A: no committed real-world INI corpus in round 1",
+      "W5": "PASS",
+      "W6": "RED: the drop-in declarations were written from the rewrite's own types, not against DefinitelyTyped",
+      "W7": "PASS"
+    },
+    "ms": {
+      "W0": "PASS",
+      "W1": "PASS",
+      "W2": "N/A: fix commit caae298 changed only index.js and added no test",
+      "W3": "PASS",
+      "W4": "N/A: no committed real-world duration-literal corpus in round 1",
+      "W5": "PASS",
+      "W6": "RED: the rewrite declares ms(string) as number | undefined; DefinitelyTyped is expected to declare number",
+      "W7": "PASS"
+    },
+    "JSONSelect": {
+      "W0": "PASS",
+      "W1": "N/A: the JSONSelectTests conformance runner is not built in round 1",
+      "W2": "N/A: no advisory",
+      "W3": "N/A: no dependent pinned in round 1",
+      "W4": "N/A: no corpus",
+      "W5": "N/A: no advisory",
+      "W6": "N/A: no DefinitelyTyped types",
+      "W7": "PASS"
+    },
+    "node-uuid": {
+      "W0": "REFUSED: impure (Math.random, crypto, new Date) - Necronomicon refuses to certify it and raised no rewrite",
+      "W1": "REFUSED: no rewrite",
+      "W2": "REFUSED: no rewrite",
+      "W3": "REFUSED: no rewrite",
+      "W4": "REFUSED: no rewrite",
+      "W5": "REFUSED: no rewrite",
+      "W6": "REFUSED: no rewrite",
+      "W7": "PASS"
+    },
+    "semver": {
+      "W0": "REFUSED: not raised in round 1 (budget cut; SUMMON flagged main-file impurity: process.env)",
+      "W1": "REFUSED: not raised",
+      "W2": "REFUSED: not raised",
+      "W3": "REFUSED: not raised",
+      "W4": "REFUSED: not raised",
+      "W5": "REFUSED: not raised",
+      "W6": "REFUSED: not raised",
+      "W7": "PASS"
+    }
+  },
+  "frozen": {
+    "judges": {
+      "scripts/build-dropins.mjs": "cc930122494c70af14d9947d03b0ad1fbcf50a79d679d74e75416a97a8307275",
+      "tribunal/build-matrix.mjs": "58b58ed4c3ac84429570579f664451892f8fbd6d99558c896d0061580373211d",
+      "tribunal/corpora/collect-routes.mjs": "f1c1c883404bd90a12200447507716aebab220f8663ccfd9517ca4fbf4c80ef5",
+      "tribunal/corpora/path-to-regexp.json": "a66875dac45c06619e6d4d4a9472d1781eae2c4c0c983140b0e14e6c314c9069",
+      "tribunal/lib/common.mjs": "85dda6eba8d40cb71f20016d4891e3e50aa55683d3f27f77427353dfbb262b38",
+      "tribunal/lib/drivers.mjs": "6fce435f0e48df8e8b53c79fad40dc02a0af742ebf0641ad9e0a926e3720498a",
+      "tribunal/lib/suite.mjs": "60c038206eb2e14379984a5da64287a00345ebb5d78357a388f60136c08ab03a",
+      "tribunal/plan.mjs": "64e9bbb2cabab59968d105340f847b635b214494905702d8c34b4abfad22595f",
+      "tribunal/run.mjs": "cfb7b63c1718c0cb0c23564455fff17ad13d8b753790df8e70037d4f41e11a4f",
+      "tribunal/targets.json": "f3ed6ee063731fd780c1e254c789323ae0fca6fef855348770755523a7c1c4d1",
+      "tribunal/witnesses/w0-self.mjs": "c6a09263d7c630d5186bc1cac66987f9dca581548674dd093318bbbac4d7753a",
+      "tribunal/witnesses/w1-author.mjs": "5fffa41677bd36119e96b586b67d9795747a0051dcc36d05d3297038705df82a",
+      "tribunal/witnesses/w2-healer.mjs": "3a3cf2da121a381a72a660063c2223c3f1a3e39c6d767a2f962616b6cf48fd48",
+      "tribunal/witnesses/w3-strangers.mjs": "3e3f5155c16caa48e4c226c6d96f9aab4d32afe636066badceab7bab6a02d325",
+      "tribunal/witnesses/w4-world.mjs": "7074138bf5b876d62bf0e61dc7eebe7b1ec703208df156cd363e121a963d395e",
+      "tribunal/witnesses/w5-attacker.mjs": "92b5970b03a889ad98dd42a2bb020c90d201a1683172e610ebce8c8b6e456af4",
+      "tribunal/witnesses/w6-typesmith.mjs": "2fa55da3e515a9099b5418d86f6f54a592a6af42be18785197ab57e62cbcf53c"
+    },
+    "rewrites": {
+      "path-to-regexp": {
+        "commit": "ace0a15bed3c8a716cdd5e5ec221c3ea5674134f",
+        "files": {
+          "examples/path-to-regexp-resurrected/modern/dropin.cjs": "d12b1177eccf278661a07db3700080fbf2c35bbc2bb8026931b6a30140a2cd79",
+          "examples/path-to-regexp-resurrected/modern/dropin.d.ts": "fad333befadd29adb061287c08aee0b4d03ab7315f3914ccc57e3e9861292003",
+          "examples/path-to-regexp-resurrected/modern/src/path-to-regexp.ts": "d1757664cdfbac5c9692474045078ff9b9760c9c218d2772e6e2963529b522ee"
+        }
+      },
+      "minimist": {
+        "commit": "ace0a15bed3c8a716cdd5e5ec221c3ea5674134f",
+        "files": {
+          "examples/minimist-resurrected/modern/dropin.cjs": "7e0cdfcfd1a51e3d140f2e8c32ebab5c2a443dbe54c16f63154bec472bcb313f",
+          "examples/minimist-resurrected/modern/dropin.d.ts": "ea010fbca1e5190127aba472829a05c65a2e4d4fc4180aad3cd280047aa6ecec",
+          "examples/minimist-resurrected/modern/src/minimist.ts": "d2c4b8d50a97d627d065cd06e3478a83d9980635f64b31e6146c50ce1f5c7866"
+        }
+      },
+      "ini": {
+        "commit": "ace0a15bed3c8a716cdd5e5ec221c3ea5674134f",
+        "files": {
+          "examples/ini-resurrected/modern/dropin.cjs": "61ac3b2fa6556de135c7942c9945b674b93a89b3a7211de3d270ba53948eaf85",
+          "examples/ini-resurrected/modern/dropin.d.ts": "d5f8bd3914f4f42ff3bf884fc71aab8fcd52a5d446adc49f1c001aa6fcdd3618",
+          "examples/ini-resurrected/modern/src/ini.ts": "4962c1a0160b439cb6f662871d259d2e288a9fbce6d12d232c03329ec8d6e5a1"
+        }
+      },
+      "ms": {
+        "commit": "ace0a15bed3c8a716cdd5e5ec221c3ea5674134f",
+        "files": {
+          "examples/ms-resurrected/modern/dropin.cjs": "5755d1b50e10c20db2063e9a7e897b1f060dd2dcb3383a0a8b43330d44e474a6",
+          "examples/ms-resurrected/modern/dropin.d.ts": "cc516890ecbffb7af64ff77f02ea83d31ac2df08bc004506e8be56dcb230ba89",
+          "examples/ms-resurrected/modern/src/ms.ts": "4441821dbbaa4c336d1dfc450f814cc35f2213b36a07c52503d23c711590062b"
+        }
+      },
+      "JSONSelect": {
+        "commit": "816a13e46c3697d8fff1e004d6f3a43ef7793423",
+        "files": {
+          "examples/jsonselect-resurrected/modern/src/jsonselect.ts": "2228c028bd6b75d166f381e827ae8cfec4e5a52d082b95a459619b1b44f42156"
+        }
+      }
+    }
+  }
+}
