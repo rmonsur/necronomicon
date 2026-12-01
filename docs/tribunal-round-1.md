@@ -32,8 +32,24 @@ bundle shape (`rekorBundle.Payload.logIndex`) and the verdict job only read the 
 | path-to-regexp    | W4 World     | PASS           | PASS     | 267 real Express routes from 150 npm packages: 0 divergences, 2 differences inside the pre-registered superseded region.                                             |
 | all four          | W5 Attacker  | PASS           | PASS     | Published PoCs exploit legacy (path-to-regexp hung past 10 s, ms 587 ms in the control run, pollution for minimist and ini) and not the rewrite.                     |
 
-Predictions held in 33 of 35 non-W7 cells. The two misses are the W1 findings above: W1 found bugs
-that our own 2,000-trial W0 harness did not.
+Predictions held in 47 of 49 non-W7 cells (counting N/A and REFUSED cells). The two misses are the
+W1 findings above: W1 found bugs that our own 2,000-trial W0 harness did not.
+
+## Round 2
+
+Round 2 (<https://github.com/rmonsur/necronomicon/actions/runs/46727270133>) judged the fixed
+rewrites with the same witnesses. Pre-registration logged in Rekor at index 4203945940
+(19:31:32 UTC, before the first cell started at 19:31:54 UTC); matrix at index 4203948736.
+All 49 non-W7 predictions held. External cells: 17 PASS, 2 RED.
+
+| Target         | Round 1          | Round 2      |
+| :------------- | :--------------- | :----------- |
+| path-to-regexp | RED (W1, W2)     | RED (W2)     |
+| minimist       | RED (W6)         | **VERIFIED** |
+| ini            | RED (W1, W2, W6) | **VERIFIED** |
+| ms             | RED (W6)         | RED (W6)     |
+
+The two red cells left are kept on purpose and explained in `tribunal/rounds/round-2/preregister.json`.
 
 ## Stranger-to-Scar
 

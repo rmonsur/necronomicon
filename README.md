@@ -1,72 +1,89 @@
-# Necronomicon
+# Necronomicon: The Tribunal
 
-**A clean-room compiler and behavioral lock for legacy code, built with Kiro.**
+**Live viewer:** <https://rmonsur.github.io/necronomicon/> (static, no login, no API keys; see "Hosting" below if it is not up yet)
+· Built during Kiroween 2026 · Category: Resurrection · MIT
 
-AI can rewrite an old library in minutes and silently drop every security fix inside it. Necronomicon turns the rewrite into a checked artifact: it extracts the legacy contract and its CVE scars, then proves a new TypeScript implementation equivalent with a seeded differential oracle, issues a signed receipt, and keeps the contract guarded with sub-second drift gates.
+Necronomicon resurrects abandoned npm packages as clean-room TypeScript, then calls seven witnesses it did not write to grade each rewrite: the original author's tests, the CVE healer's tests, strangers' test suites (including Express 4's), real-world inputs, the attacker's published PoC, DefinitelyTyped, and a public Sigstore notary.
 
-Kiroween 2026 · Category: Resurrection · MIT licensed
+**The One Rule:** Necronomicon writes the rewrite. It may not write, choose or tune anything that decides whether the rewrite passes.
 
-## Try it (about 30 seconds, no API keys, no network)
+## Measured result (Tribunal round 2, public CI)
+
+**4 packages judged · 14,309,759 weekly downloads of those exact versions · 7 external witnesses · 267 real-world routes · 3 strangers' suites (Express 4.19.2's 1,286 tests, send 0.13.2's 126, rc 1.2.8) · 17 external cells green · 2 honest red cells · every verdict pre-registered and logged in Rekor before the witnesses ran.**
+
+| Package                | W0 self | W1 Author | W2 Healer |     W3 Strangers      |     W4 World      | W5 Attacker | W6 Typesmith | W7 Notary | Verdict                              |
+| :--------------------- | :-----: | :-------: | :-------: | :-------------------: | :---------------: | :---------: | :----------: | :-------: | :----------------------------------- |
+| `path-to-regexp@0.1.7` |  PASS   |   PASS    |  **RED**  | PASS (Express 4.19.2) | PASS (267 routes) |    PASS     |     N/A      |   PASS    | RED (W2)                             |
+| `minimist@1.2.5`       |  PASS   |   PASS    |   PASS    |       PASS (rc)       |        N/A        |    PASS     |     PASS     |   PASS    | **VERIFIED**                         |
+| `ini@1.3.5`            |  PASS   |   PASS    |   PASS    |       PASS (rc)       |        N/A        |    PASS     |     PASS     |   PASS    | **VERIFIED**                         |
+| `ms@0.7.1`             |  PASS   |   PASS    |    N/A    |      PASS (send)      |        N/A        |    PASS     |   **RED**    |   PASS    | RED (W6)                             |
+| `JSONSelect@0.4.0`     |  PASS   |    N/A    |    N/A    |          N/A          |        N/A        |     N/A     |     N/A      |   PASS    | no external witness yet              |
+| `node-uuid@1.4.7`      | REFUSED |           |           |                       |                   |             |              |   PASS    | **REFUSED (impure)**                 |
+| `semver@5.7.1`         | REFUSED |           |           |                       |                   |             |              |   PASS    | **REFUSED (not raised: budget cut)** |
+
+Sources: `matrix.json` on the [`tribunal-log`](https://github.com/rmonsur/necronomicon/tree/tribunal-log) branch, [round 2 run](https://github.com/rmonsur/necronomicon/actions/runs/46727270133), Rekor entries [4203945940](https://search.sigstore.dev/?logIndex=4203945940) (pre-registration, 19:31:32 UTC, 22 s before the first witness started) and [4203948736](https://search.sigstore.dev/?logIndex=4203948736) (matrix). Download counts: `api.npmjs.org`, 2026-12-01.
+
+**The two red cells, each listed:**
+
+1. `path-to-regexp` W2: the CVE-2024-52798 fix commit's test asserts upstream's exact regex string for `/:a-:b`. The rewrite keeps 0.1.7's regex shape (W4 compares regex output byte for byte with 0.1.7) and blocks the backtracking differently. The CVE-2026-4867 healer test passes, the PoC runs in under 1 ms, and `recheck` rates the generated regexes safe.
+2. `ms` W6: the rewrite types `ms(string)` as `number | undefined` because `ms('x')` returns `undefined` at runtime. DefinitelyTyped says `number`, so its tests do not type-check. Kept on purpose.
+
+## What the witnesses caught that our own 2,000 trials missed
+
+Round 1 ([run](https://github.com/rmonsur/necronomicon/actions/runs/46723708133), [write-up](docs/tribunal-round-1.md)) predicted 49 cells and missed 2. Both misses were W1, the original author's tests:
+
+- `path-to-regexp`: `pathToRegExp('/test', null, { sensitive: true })` crashed on the rewrite. Legacy accepts `null` keys.
+- `ini`: on Windows, ini 1.3.5 writes `\r\n`; the rewrite wrote `\n`. W0 runs on macOS and cannot see it.
+
+Each became a locked scar, the rewrites were fixed in commits that touched no judge file, and round 2 was pre-registered and run with the same witnesses. That is the Stranger-to-Scar loop.
+
+## How it works
+
+```
+SUMMON        necro summon: GitHub advisories (ReDoS, prototype pollution) x OSV x npm downloads x main-file purity
+EXHUME        AST symbol hashes (TypeScript Compiler API, no WASM), purity detector, OSV scars
+RAISE         clean-room rewrite + W0 fast-check self-check (2,000 trials, no veto)
+PRE-REGISTER  tribunal/rounds/round-N/preregister.json: expected verdict per cell + SHA-256 of every judge file and rewrite
+TRIBUNAL      .github/workflows/tribunal.yml: one public job per (package, witness), no LLM, no Kiro credits
+NOTARIZE      keyless cosign sign-blob of the pre-registration (before any witness) and of matrix.json -> Rekor
+DISPLAY       Obsidian Grimoire viewer: Tribunal matrix, Exploit Replay, Try Any npm Package, prover, drift gate
+```
+
+Every grader is pinned in [`tribunal/targets.json`](tribunal/targets.json) by commit SHA or exact version, and was developed against the legacy package and an upstream fixed release (path-to-regexp 0.1.13, minimist 1.2.6, ini 1.3.6, ms 2.0.0), never against the rewrite. The rule is written down in [`.kiro/steering/tribunal-firewall.md`](.kiro/steering/tribunal-firewall.md) and enforced by `necro tribunal-gate` (a `PreTaskExec` hook that exits 2 if the active round is not pre-registered).
+
+## Try it
 
 ```bash
 git clone https://github.com/rmonsur/necronomicon && cd necronomicon
-npm install && npm run demo
+npm install && npm run demo          # 16 local checks, no network, about 30 s
 ```
 
-`npm run demo` builds the packages, then runs 16 checks and exits non-zero if any fails:
-
-- all `@necro/core` property and unit suites (59 tests, including the `fast-check` invariants);
-- `necro record` on a flexible clause: soft drift, exit 0, quarantined, logic time well under 500 ms;
-- `necro gate`: exit 2 after a locked CVE scar is mutated;
-- for `optimist`, `JSONSelect`, `ms` and `ini`: a naive Draft 1 is rejected (where one exists), the scar-verified rewrite is proven 2,000/2,000 with 0 legacy imports, and a 15-line `CONTRACT_DIFF.md` is written and verified;
-- `node-uuid` (impure) is **refused** and no receipt exists;
-- the MCP server lists its seven tools over stdio.
-
-The static viewer (`apps/viewer`) runs the same prover in the browser:
+Run one witness yourself (needs network to fetch the pinned upstream repos):
 
 ```bash
-npm run build -w viewer && node apps/viewer/scripts/serve-out.mjs   # http://localhost:3100
+npm run build -w @necro/core -w @necro/cli && node scripts/build-dropins.mjs
+node tribunal/run.mjs --witness W3 --target path-to-regexp --subject control   # Express 4.19.2 suite on upstream 0.1.13
 ```
 
-## Measured results
+`--subject rewrite` refuses to run unless the active round's pre-registration is committed.
 
-From `npm run bench` (`docs/benchmark.md`, Node 22, darwin/arm64, 30 `necro record` runs each):
+Rank resurrection candidates from public advisories: `node packages/cli/dist/bin.js summon --limit 30`. In the [committed slate](tribunal/summon-slate.json) (384 packages from 517 advisories), `path-to-regexp@0.1.7` scores 96,842,070, which would place it 4th; the pool itself lists `path-to-regexp@0.1.12` 12th, because 0.1.12 is the most-downloaded affected version. `ms@0.7.1` ranks 18th. `semver@5.7.1` and `ini@1.3.5` score 0 because their main files read `process.env` and `process.platform`.
 
-| Package                      | Verdict                      | Legacy LOC deleted | Modern TS LOC | Trials | Scars guarded                          | p95 `necro record` (logic / whole process) |
-| :--------------------------- | :--------------------------- | -----------------: | ------------: | -----: | :------------------------------------- | -----------------------------------------: |
-| optimist 0.3.7 (MIT, 2014)   | **VERIFIED EQUIVALENT**      |                399 |           163 |  2,000 | CVE-2020-7598 class                    |                           30.7 ms / 405 ms |
-| JSONSelect 0.4.0 (ISC, 2012) | **VERIFIED EQUIVALENT**      |                485 |           476 |  2,000 | TYPEOF-NULL, ESCAPED-QUOTE, HASOWN-KEY |                           44.2 ms / 421 ms |
-| ms 0.7.1 (MIT)               | **VERIFIED EQUIVALENT**      |                114 |            79 |  2,000 | REDOS-MS, LENGTH-CAP                   |                           21.4 ms / 413 ms |
-| ini 1.3.5 (ISC)              | **VERIFIED EQUIVALENT**      |                164 |           180 |  2,000 | CVE-2020-7788                          |                           32.4 ms / 421 ms |
-| node-uuid 1.4.7 (MIT)        | **REFUSED (honest holdout)** |   0 (161 retained) |           N/A | halted | `Math.random`, `crypto`, `new Date()`  |                           31.2 ms / 402 ms |
+## Repository
 
-"Legacy LOC deleted" means lines the rewrite no longer needs. The legacy sources stay in `examples/*/legacy/` unmodified as the differential oracle (see `ABOUT.md`).
+| Path                  | What                                                                                                                |
+| :-------------------- | :------------------------------------------------------------------------------------------------------------------ |
+| `packages/core`       | `@necro/core`: AST hashing, drift gate, differential runner (W0), firewall, purity, receipts                        |
+| `packages/cli`        | `necro init / record / gate / drift / supersede / transmute / receipt / summon / tribunal-gate`                     |
+| `packages/mcp-server` | `necronomicon-mcp`: seven deterministic tools                                                                       |
+| `tribunal/`           | witness runners W0 to W6, pinned targets, corpora, pre-registrations, matrix builder, notary, reusable `action.yml` |
+| `apps/viewer`         | static Next.js viewer (GitHub Pages)                                                                                |
+| `examples/*`          | legacy oracles (unmodified, licences kept), rewrites, drop-in packages                                              |
+| `power/`              | Agent Plugins v1 power: `/exhume`, `/haunt`, `/transmute`, `/tribunal`                                              |
+| `.kiro/`              | specs 01 to 12 + bugfix-01, steering, agents (`necro-adversary`, `necro-raiser`), hooks                             |
 
-Draft 1 (a plausible naive rewrite) is caught: optimist at trial #9 (shrunk to `--a=`), JSONSelect at trial #0 by the `typeof null` scar vector. Both numbers are reproducible with the fixed seed `20261129`.
+## Hosting
 
-## What is in the repo
+`.github/workflows/pages.yml` builds and deploys the viewer on every push. GitHub Pages must be switched on once by the repository owner (Settings → Pages → Source: GitHub Actions). Until then the deploy job fails with "Ensure GitHub Pages has been enabled" and the viewer runs locally with `npm run build -w viewer && node apps/viewer/scripts/serve-out.mjs`.
 
-| Path                  | What                                                                                                                                                                                        |
-| :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `packages/core`       | `@necro/core`: pure-JS AST hashing (TypeScript Compiler API, no WASM), drift engine, gate, supersede, swarm collisions, clean-room firewall, differential runner, purity detector, receipts |
-| `packages/cli`        | `necro init / record / gate / drift / supersede / transmute / receipt`                                                                                                                      |
-| `packages/mcp-server` | `necronomicon-mcp`: `exhume_repo`, `mine_scars`, `check_drift`, `supersede_req`, `verify_transmutation`, `generate_receipt`, `check_swarm`                                                  |
-| `apps/viewer`         | Obsidian Grimoire static viewer: in-browser prover, specs and anchors, drift gate. Playwright e2e                                                                                           |
-| `examples/*`          | Four resurrected packages plus the impure holdout, each with legacy oracle, adapter, rewrite, drafts, seed, receipt                                                                         |
-| `power/`              | Agent Plugins v1 power: `/exhume`, `/haunt`, `/transmute` skills and the MCP server config                                                                                                  |
-| `.kiro/`              | Specs 01 to 08 and bugfix-01, steering, `necro-adversary` custom agent, hooks, conformance harnesses                                                                                        |
-| `docs/`               | `CODE_HYGIENE.md`, scope v4, playbook, `benchmark.md`                                                                                                                                       |
-
-Companion Kiro Crew app: `necronomicon-crew` (separate repo, same account).
-
-## Commands
-
-```bash
-npm test                    # build, then all workspace tests
-npm run typecheck && npm run lint && npm run format:check
-npm run bench               # regenerates docs/benchmark.md and docs/benchmark.json
-scripts/mutation-check.sh   # every mutant of a verified rewrite must be killed
-npm run test:e2e -w viewer  # Playwright (needs `npx playwright install chromium`)
-```
-
-Code standards for humans and agents are in [`docs/CODE_HYGIENE.md`](docs/CODE_HYGIENE.md).
+Honest limits, OSS disclosure and Kiro usage are in [`ABOUT.md`](ABOUT.md).

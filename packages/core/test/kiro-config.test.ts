@@ -46,8 +46,8 @@ describe("power (agent-plugins v1.0.0, R6.1-R6.2, R6.7)", () => {
     expect(mcp.mcpServers["necronomicon-mcp"]?.type).toBe("stdio");
   });
 
-  it("ships /exhume, /haunt and /transmute skills whose frontmatter name matches the folder", () => {
-    for (const skill of ["exhume", "haunt", "transmute"]) {
+  it("ships /exhume, /haunt, /transmute and /tribunal skills whose frontmatter name matches the folder", () => {
+    for (const skill of ["exhume", "haunt", "transmute", "tribunal"]) {
       const text = read(`power/skills/${skill}/SKILL.md`);
       expect(text).toMatch(new RegExp(`^---\\nname: ${skill}\\ndescription: .+\\n---`));
     }
