@@ -14,7 +14,17 @@ const VALUE_FLAGS = new Set([
   "seed-file",
   "cap",
   "out",
+  "include",
+  "limit",
+  "cache",
+  "snapshot-at",
+  "pages",
+  "concurrency",
+  "round",
 ]);
+
+/** Flags that may repeat; values are joined with commas under `<name>-list`. */
+const REPEATABLE = new Set(["include"]);
 
 /** Minimal flag parser. Flags in VALUE_FLAGS consume the next token; others are booleans. */
 export function parseArgs(argv: readonly string[]): ParsedArgs {
@@ -29,9 +39,15 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
     }
     const eq = token.indexOf("=");
     const name = token.slice(2, eq === -1 ? undefined : eq);
-    if (eq !== -1) flags.set(name, token.slice(eq + 1));
-    else if (VALUE_FLAGS.has(name)) flags.set(name, rest[++i] ?? "");
-    else flags.set(name, true);
+    let value: string | true;
+    if (eq !== -1) value = token.slice(eq + 1);
+    else if (VALUE_FLAGS.has(name)) value = rest[++i] ?? "";
+    else value = true;
+    flags.set(name, value);
+    if (REPEATABLE.has(name) && typeof value === "string") {
+      const previous = flags.get(`${name}-list`);
+      flags.set(`${name}-list`, typeof previous === "string" ? `${previous},${value}` : value);
+    }
   }
   return { command, positionals, flags };
 }

@@ -13,6 +13,7 @@ const COMMANDS: ReadonlyMap<string, () => Promise<Command>> = new Map([
   ["supersede", async () => (await import("./commands/supersede.js")).supersede],
   ["transmute", async () => (await import("./commands/transmute.js")).transmute],
   ["receipt", async () => (await import("./commands/receipt.js")).receipt],
+  ["summon", async () => (await import("./commands/summon.js")).summon],
 ]);
 
 const HELP = `necro <command>
@@ -24,6 +25,8 @@ const HELP = `necro <command>
   supersede <id> [--reason r] [--replacement text] [--allow-locked]
   transmute <cap> [--modern file] [--trials n] [--seed n]
   receipt <cap>                    write CONTRACT_DIFF.md for a verified result
+  summon [--limit n] [--out f] [--include name@ver]... [--snapshot-at date]
+                                   rank resurrection targets from public advisories (network)
 
 Global flags: --root <dir>  --json`;
 

@@ -1,0 +1,584 @@
+{
+  "explicit": [
+    {
+      "advisories": [],
+      "impurity": [],
+      "name": "JSONSelect",
+      "publishedAt": "2012-01-27T21:40:31.750Z",
+      "pure": true,
+      "score": 0,
+      "source": "explicit",
+      "version": "0.4.0",
+      "weeklyDownloads": 123072,
+      "yearsStale": 14.84
+    },
+    {
+      "advisories": [
+        "GHSA-qqgx-2p2h-9c37"
+      ],
+      "impurity": [
+        "nondeterministic-or-process: process.platform"
+      ],
+      "name": "ini",
+      "publishedAt": "2017-11-21T22:17:14.391Z",
+      "pure": false,
+      "score": 0,
+      "source": "explicit",
+      "version": "1.3.5",
+      "weeklyDownloads": 1777416,
+      "yearsStale": 9.02
+    },
+    {
+      "advisories": [
+        "GHSA-xvch-5gv4-984h"
+      ],
+      "impurity": [],
+      "name": "minimist",
+      "publishedAt": "2020-03-12T22:16:19.463Z",
+      "pure": true,
+      "score": 19821796,
+      "source": "explicit",
+      "version": "1.2.5",
+      "weeklyDownloads": 2949672,
+      "yearsStale": 6.72
+    },
+    {
+      "advisories": [
+        "GHSA-w9mr-4mfr-499f"
+      ],
+      "impurity": [],
+      "name": "ms",
+      "publishedAt": "2015-04-20T23:38:57.957Z",
+      "pure": true,
+      "score": 12194331,
+      "source": "explicit",
+      "version": "0.7.1",
+      "weeklyDownloads": 1050330,
+      "yearsStale": 11.61
+    },
+    {
+      "advisories": [],
+      "impurity": [
+        "clock: new Date()",
+        "io-module: crypto",
+        "nondeterministic-or-process: Math.random"
+      ],
+      "name": "node-uuid",
+      "publishedAt": "2015-11-13T20:31:28.475Z",
+      "pure": false,
+      "score": 0,
+      "source": "explicit",
+      "version": "1.4.7",
+      "weeklyDownloads": 71511,
+      "yearsStale": 11.05
+    },
+    {
+      "advisories": [
+        "GHSA-37ch-88jc-xwx2",
+        "GHSA-9wv6-86v2-598j",
+        "GHSA-rhx6-c78j-4q9w"
+      ],
+      "impurity": [],
+      "name": "path-to-regexp",
+      "publishedAt": "2015-07-28T03:07:52.808Z",
+      "pure": true,
+      "score": 96842070,
+      "source": "explicit",
+      "version": "0.1.7",
+      "weeklyDownloads": 8532341,
+      "yearsStale": 11.35
+    },
+    {
+      "advisories": [
+        "GHSA-c2qf-rxjj-qqgw"
+      ],
+      "impurity": [
+        "nondeterministic-or-process: process.env"
+      ],
+      "name": "semver",
+      "publishedAt": "2019-08-12T16:28:15.053Z",
+      "pure": false,
+      "score": 0,
+      "source": "explicit",
+      "version": "5.7.1",
+      "weeklyDownloads": 10327242,
+      "yearsStale": 7.3
+    }
+  ],
+  "formula": "score = weeklyDownloads × yearsStale × hasOsv × pure",
+  "pool": {
+    "advisories": 517,
+    "packages": 384,
+    "query": [
+      "GitHub reviewed npm advisories, CWE-1333, 3 page(s) of 100",
+      "GitHub reviewed npm advisories, CWE-1321, 3 page(s) of 100"
+    ],
+    "unscored": 50
+  },
+  "purity": "main-file purity via @necro/core detectImpurity (proxy: other files are not checked)",
+  "ranked": [
+    {
+      "advisories": [
+        "GHSA-3v7f-55p6-f55p",
+        "GHSA-c2c7-rcm5-vvqj"
+      ],
+      "impurity": [],
+      "name": "picomatch",
+      "publishedAt": "2022-01-02T17:18:24.430Z",
+      "pure": true,
+      "score": 258056967,
+      "source": "pool",
+      "version": "2.3.1",
+      "weeklyDownloads": 52557427,
+      "yearsStale": 4.91
+    },
+    {
+      "advisories": [
+        "GHSA-952p-6rrq-rcjv"
+      ],
+      "impurity": [],
+      "name": "micromatch",
+      "publishedAt": "2018-03-22T19:44:49.213Z",
+      "pure": true,
+      "score": 111692761,
+      "source": "pool",
+      "version": "3.1.10",
+      "weeklyDownloads": 12853022,
+      "yearsStale": 8.69
+    },
+    {
+      "advisories": [
+        "GHSA-73rr-hh4g-fpgx"
+      ],
+      "impurity": [],
+      "name": "diff",
+      "publishedAt": "2020-01-13T04:49:04.133Z",
+      "pure": true,
+      "score": 104231374,
+      "source": "pool",
+      "version": "4.0.2",
+      "weeklyDownloads": 15149909,
+      "yearsStale": 6.88
+    },
+    {
+      "advisories": [
+        "GHSA-r5fr-rjxr-66jc",
+        "GHSA-xxjr-mmjv-4gpg"
+      ],
+      "impurity": [],
+      "name": "lodash-es",
+      "publishedAt": "2021-02-20T15:43:35.756Z",
+      "pure": true,
+      "score": 58175469,
+      "source": "pool",
+      "version": "4.17.21",
+      "weeklyDownloads": 10064960,
+      "yearsStale": 5.78
+    },
+    {
+      "advisories": [
+        "GHSA-j8xg-fqg3-53r7"
+      ],
+      "impurity": [],
+      "name": "word-wrap",
+      "publishedAt": "2017-06-03T02:56:07.519Z",
+      "pure": true,
+      "score": 48393866,
+      "source": "pool",
+      "version": "1.2.3",
+      "weeklyDownloads": 5099459,
+      "yearsStale": 9.49
+    },
+    {
+      "advisories": [
+        "GHSA-rp65-9cf3-cjxr"
+      ],
+      "impurity": [],
+      "name": "nth-check",
+      "publishedAt": "2018-10-21T22:12:06.854Z",
+      "pure": true,
+      "score": 45971673,
+      "source": "pool",
+      "version": "1.0.2",
+      "weeklyDownloads": 5668517,
+      "yearsStale": 8.11
+    },
+    {
+      "advisories": [
+        "GHSA-2883-xcg3-v3hh",
+        "GHSA-52cp-r559-cp3m",
+        "GHSA-5p4m-2wfm-xmqj",
+        "GHSA-h67p-54hq-rp68"
+      ],
+      "impurity": [],
+      "name": "js-yaml",
+      "publishedAt": "2025-11-12T15:18:03.524Z",
+      "pure": true,
+      "score": 43886730,
+      "source": "pool",
+      "version": "4.1.1",
+      "weeklyDownloads": 41796886,
+      "yearsStale": 1.05
+    },
+    {
+      "advisories": [
+        "GHSA-gxpj-cx7g-858c"
+      ],
+      "impurity": [],
+      "name": "debug",
+      "publishedAt": "2018-12-22T16:40:22.538Z",
+      "pure": true,
+      "score": 38345968,
+      "source": "pool",
+      "version": "4.1.1",
+      "weeklyDownloads": 4829467,
+      "yearsStale": 7.94
+    },
+    {
+      "advisories": [
+        "GHSA-25h7-pfq9-p65f",
+        "GHSA-rf6f-7fwh-wjgh"
+      ],
+      "impurity": [],
+      "name": "flatted",
+      "publishedAt": "2025-02-18T08:55:07.168Z",
+      "pure": true,
+      "score": 35220778,
+      "source": "pool",
+      "version": "3.3.3",
+      "weeklyDownloads": 19786954,
+      "yearsStale": 1.78
+    },
+    {
+      "advisories": [
+        "GHSA-rx8g-88g5-qh64"
+      ],
+      "impurity": [],
+      "name": "min-document",
+      "publishedAt": "2016-09-21T22:55:58.325Z",
+      "pure": true,
+      "score": 29460859,
+      "source": "pool",
+      "version": "2.19.0",
+      "weeklyDownloads": 2891154,
+      "yearsStale": 10.19
+    },
+    {
+      "advisories": [
+        "GHSA-qjx8-664m-686j"
+      ],
+      "impurity": [],
+      "name": "js-cookie",
+      "publishedAt": "2023-04-24T09:23:51.443Z",
+      "pure": true,
+      "score": 25141100,
+      "source": "pool",
+      "version": "3.0.5",
+      "weeklyDownloads": 6983639,
+      "yearsStale": 3.6
+    },
+    {
+      "advisories": [
+        "GHSA-37ch-88jc-xwx2"
+      ],
+      "impurity": [],
+      "name": "path-to-regexp",
+      "publishedAt": "2024-12-05T22:08:06.588Z",
+      "pure": true,
+      "score": 24464071,
+      "source": "pool",
+      "version": "0.1.12",
+      "weeklyDownloads": 12293503,
+      "yearsStale": 1.99
+    },
+    {
+      "advisories": [
+        "GHSA-776f-qx25-q3cc"
+      ],
+      "impurity": [],
+      "name": "xml2js",
+      "publishedAt": "2019-12-19T17:15:22.365Z",
+      "pure": true,
+      "score": 23688651,
+      "source": "pool",
+      "version": "0.4.23",
+      "weeklyDownloads": 3408439,
+      "yearsStale": 6.95
+    },
+    {
+      "advisories": [
+        "GHSA-7mx3-vvmw-hjmv"
+      ],
+      "impurity": [],
+      "name": "@graphql-tools/utils",
+      "publishedAt": "2023-02-06T14:31:21.157Z",
+      "pure": true,
+      "score": 21763909,
+      "source": "pool",
+      "version": "9.2.1",
+      "weeklyDownloads": 5712312,
+      "yearsStale": 3.81
+    },
+    {
+      "advisories": [
+        "GHSA-f23m-r3pf-42rh",
+        "GHSA-xxjr-mmjv-4gpg"
+      ],
+      "impurity": [],
+      "name": "lodash.omit",
+      "publishedAt": "2016-08-13T17:42:41.941Z",
+      "pure": true,
+      "score": 19614723,
+      "source": "pool",
+      "version": "4.5.0",
+      "weeklyDownloads": 1904342,
+      "yearsStale": 10.3
+    },
+    {
+      "advisories": [
+        "GHSA-xx4v-prfh-6cgc"
+      ],
+      "impurity": [],
+      "name": "@octokit/request-error",
+      "publishedAt": "2021-06-11T23:18:10.818Z",
+      "pure": true,
+      "score": 15870067,
+      "source": "pool",
+      "version": "2.1.0",
+      "weeklyDownloads": 2901292,
+      "yearsStale": 5.47
+    },
+    {
+      "advisories": [
+        "GHSA-rmvr-2pp2-xj38"
+      ],
+      "impurity": [],
+      "name": "@octokit/request",
+      "publishedAt": "2022-01-22T22:01:10.702Z",
+      "pure": true,
+      "score": 12393263,
+      "source": "pool",
+      "version": "5.6.3",
+      "weeklyDownloads": 2555312,
+      "yearsStale": 4.85
+    },
+    {
+      "advisories": [
+        "GHSA-w9mr-4mfr-499f"
+      ],
+      "impurity": [],
+      "name": "ms",
+      "publishedAt": "2015-04-20T23:38:57.957Z",
+      "pure": true,
+      "score": 12194331,
+      "source": "pool",
+      "version": "0.7.1",
+      "weeklyDownloads": 1050330,
+      "yearsStale": 11.61
+    },
+    {
+      "advisories": [
+        "GHSA-4qx8-w7c3-pj3p",
+        "GHSA-9j65-hcg3-gc64",
+        "GHSA-9qmh-m7c6-f92p",
+        "GHSA-h895-cgqg-jf52"
+      ],
+      "impurity": [],
+      "name": "toml",
+      "publishedAt": "2026-07-13T22:49:11.270Z",
+      "pure": true,
+      "score": 11839131,
+      "source": "pool",
+      "version": "4.3.0",
+      "weeklyDownloads": 31155609,
+      "yearsStale": 0.38
+    },
+    {
+      "advisories": [
+        "GHSA-j452-xhg8-qg39"
+      ],
+      "impurity": [],
+      "name": "protocol-buffers-schema",
+      "publishedAt": "2021-09-09T19:18:17.149Z",
+      "pure": true,
+      "score": 11586724,
+      "source": "pool",
+      "version": "3.6.0",
+      "weeklyDownloads": 2219679,
+      "yearsStale": 5.22
+    },
+    {
+      "advisories": [
+        "GHSA-2vgq-wchc-25w7",
+        "GHSA-4487-j8r4-4g2f",
+        "GHSA-4642-5mcj-2rqw",
+        "GHSA-525v-9gp9-w22h",
+        "GHSA-5cwg-6vw7-rj6p",
+        "GHSA-5x38-2vff-x55p",
+        "GHSA-6889-vf6x-f3g5",
+        "GHSA-6cv4-p8m7-4r25",
+        "GHSA-6qrw-m8cv-hcxf",
+        "GHSA-6wvx-3r32-xmcg",
+        "GHSA-7wch-p9px-956x",
+        "GHSA-86w9-cpqp-85rv",
+        "GHSA-8hrf-8g6f-7xwp",
+        "GHSA-9wg5-mj3p-v49q",
+        "GHSA-h46v-rmh6-fq4f",
+        "GHSA-h6cr-wjv9-3cpp",
+        "GHSA-hqq3-7jhf-c5jx",
+        "GHSA-j8rw-jp99-435v",
+        "GHSA-jc66-7q78-782g",
+        "GHSA-rhr8-3pm8-cq29",
+        "GHSA-w4xr-hqv8-ch44"
+      ],
+      "impurity": [],
+      "name": "node-forge",
+      "publishedAt": "2026-03-24T21:44:34.668Z",
+      "pure": true,
+      "score": 11581736,
+      "source": "pool",
+      "version": "1.4.0",
+      "weeklyDownloads": 16785124,
+      "yearsStale": 0.69
+    },
+    {
+      "advisories": [
+        "GHSA-44c6-4v22-4mhx",
+        "GHSA-4x5v-gmq8-25ch"
+      ],
+      "impurity": [],
+      "name": "semver-regex",
+      "publishedAt": "2018-03-23T07:58:58.539Z",
+      "pure": true,
+      "score": 10048012,
+      "source": "pool",
+      "version": "2.0.0",
+      "weeklyDownloads": 1156273,
+      "yearsStale": 8.69
+    },
+    {
+      "advisories": [
+        "GHSA-2pr8-phx7-x9h3",
+        "GHSA-66ff-xgx4-vchm",
+        "GHSA-685m-2w69-288q",
+        "GHSA-75px-5xx7-5xc7",
+        "GHSA-f38q-mgvj-vph7",
+        "GHSA-fx83-v9x8-x52w",
+        "GHSA-j3f2-48v5-ccww",
+        "GHSA-jggg-4jg4-v7c6",
+        "GHSA-jvwf-75h9-cwgg",
+        "GHSA-q6x5-8v7m-xcrf",
+        "GHSA-wcpc-wj8m-hjx6",
+        "GHSA-xq3m-2v4x-88gg"
+      ],
+      "impurity": [],
+      "name": "protobufjs",
+      "publishedAt": "2025-08-15T23:29:00.027Z",
+      "pure": true,
+      "score": 9609089,
+      "source": "pool",
+      "version": "7.5.4",
+      "weeklyDownloads": 7448906,
+      "yearsStale": 1.29
+    },
+    {
+      "advisories": [
+        "GHSA-h5c3-5r3r-rr8q"
+      ],
+      "impurity": [],
+      "name": "@octokit/plugin-paginate-rest",
+      "publishedAt": "2022-07-21T22:29:27.339Z",
+      "pure": true,
+      "score": 8241917,
+      "source": "pool",
+      "version": "2.21.3",
+      "weeklyDownloads": 1890348,
+      "yearsStale": 4.36
+    },
+    {
+      "advisories": [
+        "GHSA-44pw-h2cw-w3vq"
+      ],
+      "impurity": [],
+      "name": "hawk",
+      "publishedAt": "2016-01-21T18:22:01.541Z",
+      "pure": true,
+      "score": 7360235,
+      "source": "pool",
+      "version": "3.1.3",
+      "weeklyDownloads": 677738,
+      "yearsStale": 10.86
+    },
+    {
+      "advisories": [
+        "GHSA-7mwh-4pqv-wmr8"
+      ],
+      "impurity": [],
+      "name": "scss-tokenizer",
+      "publishedAt": "2017-05-12T14:48:41.175Z",
+      "pure": true,
+      "score": 5592385,
+      "source": "pool",
+      "version": "0.2.3",
+      "weeklyDownloads": 585590,
+      "yearsStale": 9.55
+    },
+    {
+      "advisories": [
+        "GHSA-474x-hrwr-fgx4"
+      ],
+      "impurity": [],
+      "name": "fast-xml-parser",
+      "publishedAt": "2026-05-05T01:34:55.399Z",
+      "pure": true,
+      "score": 5422660,
+      "source": "pool",
+      "version": "5.7.3",
+      "weeklyDownloads": 9513438,
+      "yearsStale": 0.57
+    },
+    {
+      "advisories": [
+        "GHSA-w4pp-8pjf-rmxw"
+      ],
+      "impurity": [],
+      "name": "pacote",
+      "publishedAt": "2024-05-08T02:11:42.388Z",
+      "pure": true,
+      "score": 3818316,
+      "source": "pool",
+      "version": "18.0.6",
+      "weeklyDownloads": 1485726,
+      "yearsStale": 2.57
+    },
+    {
+      "advisories": [
+        "GHSA-xffm-g5w8-qvg7"
+      ],
+      "impurity": [],
+      "name": "@eslint/plugin-kit",
+      "publishedAt": "2025-04-01T18:30:49.339Z",
+      "pure": true,
+      "score": 3366934,
+      "source": "pool",
+      "version": "0.2.8",
+      "weeklyDownloads": 2016128,
+      "yearsStale": 1.67
+    },
+    {
+      "advisories": [
+        "GHSA-968p-4wvh-cqc8"
+      ],
+      "impurity": [],
+      "name": "@babel/helpers",
+      "publishedAt": "2024-10-25T13:30:16.251Z",
+      "pure": true,
+      "score": 2934609,
+      "source": "pool",
+      "version": "7.26.0",
+      "weeklyDownloads": 1397433,
+      "yearsStale": 2.1
+    }
+  ],
+  "snapshotAt": "2026-12-01T00:00:00Z"
+}
