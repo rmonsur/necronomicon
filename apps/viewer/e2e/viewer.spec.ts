@@ -5,7 +5,7 @@ type Target = "optimist" | "jsonselect";
 // Set when testing the GitHub Pages build (served under /necronomicon).
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-async function open(page: Page, target: Target, path = "/"): Promise<void> {
+async function open(page: Page, target: Target, path = "/prover/"): Promise<void> {
   const requests: string[] = [];
   page.on("request", (r) => {
     if (
@@ -108,4 +108,53 @@ test("R7.9/R7.10 Drift gate: whitespace is invisible, soft drift quarantines, lo
   await page.getByTestId("reset").click();
   await page.getByTestId("edit-locked").click();
   await expect(page.getByTestId("hard-gate")).toContainText("HARD GATE — EXIT 2 BLOCKED");
+});
+
+test("R12.2-R12.5 Tribunal matrix renders every witness with text labels and cell detail", async ({ page }) => {
+  const external: string[] = [];
+  page.on("request", (r) => {
+    if (!r.url().startsWith("http://localhost:3100") && !r.url().startsWith("blob:") && !r.url().startsWith("data:")) {
+      external.push(r.url());
+    }
+  });
+  await page.goto(`${BASE}/`);
+  await expect(page.getByTestId("tribunal-matrix")).toBeVisible();
+  for (const w of ["W0", "W1", "W2", "W3", "W4", "W5", "W6", "W7"]) {
+    await expect(page.getByTestId(`cell-path-to-regexp-${w}`)).toHaveText(/PASS|RED|N\/A|REFUSED|PENDING/);
+  }
+  await page.getByTestId("cell-path-to-regexp-W3").click();
+  await expect(page.getByTestId("cell-detail")).toContainText("Pre-registered");
+  await expect(page.getByTestId("verdict-node-uuid")).toContainText("REFUSED");
+  expect(external).toEqual([]);
+});
+
+test("R12.8 Exploit Replay: the PoC lands on legacy and bounces off the rewrite", async ({ page }) => {
+  await page.goto(`${BASE}/replay/`);
+  await page.getByTestId("replay-minimist").click();
+  await page.getByTestId("fire").click();
+  await expect(page.getByTestId("replay-rewrite")).toContainText("no pollution", { timeout: 20_000 });
+  await expect(page.getByTestId("replay-legacy")).toContainText("POLLUTED");
+
+  await page.getByTestId("replay-path-to-regexp").click();
+  await page.getByTestId("fire").click();
+  await expect(page.getByTestId("replay-rewrite")).toContainText(" ms", { timeout: 20_000 });
+  await expect(page.getByTestId("replay-legacy")).toContainText(/over 3,000 ms|CPU stalled/);
+});
+
+test("R12.6 Try Any npm Package exhumes a real package (needs network)", async ({ page }) => {
+  test.skip(process.env.OFFLINE === "1", "offline run");
+  await page.goto(`${BASE}/exhume/`);
+  await page.getByTestId("exhume-input").fill("minimist@1.2.5");
+  await page.getByTestId("exhume-run").click();
+  await expect(page.getByTestId("exhume-result")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("exhume-result")).toContainText("GHSA-xvch-5gv4-984h");
+  await expect(page.getByTestId("purity")).toHaveText("PURE");
+});
+
+test("R12.10 Tribunal page is usable at 375 px", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(`${BASE}/`);
+  await expect(page.getByTestId("headline")).toBeVisible();
+  await page.getByTestId("cell-minimist-W5").click();
+  await expect(page.getByTestId("cell-detail")).toBeVisible();
 });

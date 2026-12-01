@@ -415,3 +415,139 @@ button {
   background: rgba(16, 185, 129, 0.05);
   overflow-x: auto;
 }
+
+/* ---- Tribunal (spec 12) ---- */
+
+.lede {
+  font-size: 15px;
+  max-width: 900px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.stat {
+  border: 1px solid var(--border-brass);
+  padding: 10px 12px;
+  background: var(--bg-obsidian);
+}
+
+.stat-value {
+  font-size: 22px;
+  color: var(--ink-bone);
+}
+
+.stat-label {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.matrix-panel {
+  margin-top: 16px;
+}
+
+.matrix-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.matrix {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 860px;
+  font-size: 12px;
+}
+
+.matrix th,
+.matrix td {
+  border: 1px solid var(--border-brass);
+  padding: 4px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.matrix thead th {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.matrix tbody th {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cell {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.cell-pass {
+  color: var(--accent-emerald);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.cell-red {
+  color: var(--accent-crimson);
+  background: rgba(225, 29, 72, 0.1);
+}
+
+.cell-na {
+  color: var(--ink-muted);
+}
+
+.cell-refused,
+.cell-pending {
+  color: var(--accent-amber);
+  background: rgba(245, 158, 11, 0.06);
+}
+
+.cell-prereg {
+  color: var(--ink-muted);
+  border-style: dashed;
+}
+
+.label.cell-pass,
+.label.cell-red,
+.label.cell-na,
+.label.cell-refused,
+.label.cell-pending,
+.label.cell-prereg {
+  padding: 2px 8px;
+}
+
+.cell-detail {
+  margin-top: 12px;
+}
+
+.plain {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plain li {
+  margin: 6px 0;
+}
+
+a {
+  color: var(--ink-bone);
+}
+
+@media (max-width: 600px) {
+  .shell {
+    padding: 10px;
+  }
+  .tabs {
+    flex-wrap: wrap;
+  }
+}

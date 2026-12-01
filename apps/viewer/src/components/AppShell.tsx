@@ -20,9 +20,12 @@ export function useTarget(): TargetState {
 }
 
 const TABS = [
-  { href: "/", label: "1. Clean-Room Prover" },
+  { href: "/", label: "0. The Tribunal" },
+  { href: "/prover/", label: "1. Clean-Room Prover" },
   { href: "/specs/", label: "2. Specs & Code Anchors" },
   { href: "/drift/", label: "3. Live Drift Gate" },
+  { href: "/replay/", label: "Exploit Replay" },
+  { href: "/exhume/", label: "Try Any npm Package" },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
