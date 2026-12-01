@@ -122,7 +122,11 @@ export function buildCapability(impl: { legacy: Impl; modern: Impl }): Capabilit
     supersededBy: (input) => (inSupersededRegion(input.path) ? "CVE-2024-45296" : undefined),
     safety: (input) => {
       const started = performance.now();
-      impl.modern({ ...input, tests: [...input.tests, ATTACK] });
+      try {
+        impl.modern({ ...input, tests: [...input.tests, ATTACK] });
+      } catch {
+        // An invalid route throws in legacy too (same RegExp construction); only time is judged here.
+      }
       return performance.now() - started < 50;
     },
   };
