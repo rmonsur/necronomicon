@@ -1,0 +1,27 @@
+{
+  "counterexample": {
+    "input": {
+      "args": [],
+      "opts": {
+        "boolean": [
+          "_"
+        ]
+      }
+    },
+    "legacy": {
+      "value": {
+        "argv": {
+          "_": false
+        },
+        "leaked": []
+      }
+    },
+    "modern": {
+      "threw": "TypeError"
+    },
+    "reason": "mismatch"
+  },
+  "failedAtTrial": 80,
+  "seed": 20261129,
+  "verdict": "FAILED"
+}

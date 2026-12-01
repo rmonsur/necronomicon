@@ -1,0 +1,9 @@
+{
+  "id": "minimist-resurrected",
+  "legacy": { "source": "legacy/src/index.js", "adapter": "legacy/adapter.cjs", "export": "run" },
+  "modern": { "source": "modern/src/minimist.ts", "export": "run" },
+  "harness": "../../.kiro/necronomicon/conformance/minimist.differential.ts",
+  "trials": 2000,
+  "seed": 20261129,
+  "isolatedImpurity": []
+}
