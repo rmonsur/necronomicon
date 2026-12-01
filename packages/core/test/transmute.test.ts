@@ -80,6 +80,18 @@ describe("differential runner", () => {
     expect(legacyCalls).toBe(0);
   });
 
+  it("treats a throwing safety predicate as a safety failure instead of crashing", () => {
+    const cap: Capability<number, number> = {
+      ...capability(legacyAbs),
+      safety: () => {
+        throw new Error("boom");
+      },
+    };
+    const result = runDifferential(cap, { trials: 10, seed: 1 });
+    expect(result.verdict).toBe("FAILED");
+    if (result.verdict === "FAILED") expect(result.counterexample.reason).toBe("safety");
+  });
+
   it("captures thrown errors as comparable outcomes", () => {
     const cap: Capability<number, number> = {
       ...capability(legacyAbs),

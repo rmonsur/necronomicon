@@ -48,19 +48,27 @@ function capture<I, O>(fn: (input: I) => O, input: I): Outcome<O> {
   }
 }
 
+/** A safety predicate that throws counts as unsafe: a crash must never pass silently. */
+function isSafe<I, O>(cap: Capability<I, O>, input: I, modern: Outcome<O>): boolean {
+  if (!cap.safety) return true;
+  try {
+    return cap.safety(input, modern);
+  } catch {
+    return false;
+  }
+}
+
 /** Returns a counterexample when the modern output is wrong for `input`. */
 export function checkInput<I, O>(cap: Capability<I, O>, input: I): Counterexample<I> | undefined {
   const scarId = cap.supersededBy?.(input);
   const modern = capture(cap.modern, input);
   if (scarId !== undefined) {
-    if (cap.safety && !cap.safety(input, modern)) {
-      return { input, scarId, reason: "safety", modern };
-    }
+    if (!isSafe(cap, input, modern)) return { input, scarId, reason: "safety", modern };
     return undefined;
   }
   const legacy = capture(cap.legacy, input);
   if (!cap.equal(legacy, modern)) return { input, reason: "mismatch", legacy, modern };
-  if (cap.safety && !cap.safety(input, modern)) return { input, reason: "safety", legacy, modern };
+  if (!isSafe(cap, input, modern)) return { input, reason: "safety", legacy, modern };
   return undefined;
 }
 
