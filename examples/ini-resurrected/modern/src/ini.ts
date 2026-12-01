@@ -2,7 +2,9 @@
  * Clean-room INI parser and encoder. Intentional divergences:
  * - scar CVE-2020-7788: sections or key paths that would write through __proto__, constructor,
  *   prototype or any inherited member are dropped instead of mutating shared built-ins;
- * - line endings are always "\n" (the legacy code switched to "\r\n" on Windows).
+ * - scar INI-WIN32-EOL (found by W1 in Tribunal round 1): legacy writes "\r\n" on Windows. The
+ *   rewrite stays pure and takes the line ending as an option; the drop-in entry reads
+ *   process.platform once at load, exactly when legacy does.
  */
 
 export type IniInput =
@@ -11,7 +13,6 @@ export type IniInput =
 
 type Bag = Record<string, unknown>;
 
-const EOL = "\n";
 const FORBIDDEN = new Set(["__proto__", "constructor", "prototype"]);
 
 function isContainer(value: unknown): value is Bag {
@@ -96,7 +97,15 @@ function dotSplit(str: string): string[] {
     );
 }
 
-export function encode(obj: Bag, optIn?: { section?: string; whitespace?: boolean }): string {
+export interface EncodeOptions {
+  section?: string;
+  whitespace?: boolean;
+  /** Line ending between entries. Not part of the legacy API; the drop-in sets it. */
+  eol?: string;
+}
+
+export function encode(obj: Bag, optIn?: EncodeOptions): string {
+  const EOL = optIn?.eol ?? "\n";
   const whitespace = optIn?.whitespace === true;
   const section = optIn?.section;
   const separator = whitespace ? " = " : "=";
@@ -121,6 +130,7 @@ export function encode(obj: Bag, optIn?: { section?: string; whitespace?: boolea
     const child = encode(obj[k] as Bag, {
       section: (section ? `${section}.` : "") + nk,
       whitespace,
+      eol: EOL,
     });
     if (out.length && child.length) out += EOL;
     out += child;
@@ -159,6 +169,8 @@ function nestDottedSections(out: Bag): void {
     const last = parts.pop() ?? "";
     const normalized = last.replace(/\\\./g, ".");
     for (const part of parts) {
+      // Upstream's CVE-2020-7788 fix (56d2805): a __proto__ part is skipped, not followed.
+      if (part === "__proto__") continue;
       if (isUnsafeStep(p, part)) return true;
       if (!p[part] || typeof p[part] !== "object") setProp(p, part, {});
       p = p[part] as Bag;

@@ -120,7 +120,17 @@ function compileString(path: string, keys: Key[], options: Options, flags: strin
   return new RegExp(source, flags);
 }
 
-export function pathToRegexp(path: Path, keys: Key[] = [], options: Options = {}): RegExp {
+/**
+ * Scar R-PTR-NULL-ARGS (found by W1 in Tribunal round 1): legacy uses `keys || []` and
+ * `options || {}`, so callers may pass null for either. Default parameters only cover undefined.
+ */
+export function pathToRegexp(
+  path: Path,
+  keysIn?: Key[] | null,
+  optionsIn?: Options | null,
+): RegExp {
+  const keys = keysIn || [];
+  const options = optionsIn || {};
   const flags = options.sensitive ? "" : "i";
   if (path instanceof RegExp) {
     let name = 0;

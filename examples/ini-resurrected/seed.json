@@ -5,7 +5,26 @@
       "title": "Prototype pollution in ini.parse through [__proto__] sections (fixed upstream in ini 1.3.6)",
       "kind": "cve",
       "source": "https://nvd.nist.gov/vuln/detail/CVE-2020-7788",
-      "regressionVector": { "op": "parse", "text": "[__proto__]\npolluted=1" },
+      "regressionVector": {
+        "op": "parse",
+        "text": "[__proto__]\npolluted=1"
+      },
+      "requirementIds": []
+    },
+    {
+      "id": "R1-W1-INI-WIN32-EOL",
+      "title": "On win32, ini 1.3.5 encodes with \\r\\n; the rewrite wrote \\n. Found by W1 (upstream test/win32.js) in Tribunal round 1; missed by W0, which runs on macOS.",
+      "kind": "regression",
+      "source": "https://github.com/rmonsur/necronomicon/actions/runs/46723708133",
+      "regressionVector": {
+        "platform": "win32",
+        "encode": {
+          "foo": {
+            "bar": "baz"
+          }
+        },
+        "expected": "[foo]\\r\\nbar=baz\\r\\n"
+      },
       "requirementIds": []
     }
   ],
@@ -16,9 +35,18 @@
       "locked": true,
       "scarId": "CVE-2020-7788",
       "anchors": [
-        { "file": "examples/ini-resurrected/modern/src/ini.ts", "symbol": "isUnsafeStep" },
-        { "file": "examples/ini-resurrected/modern/src/ini.ts", "symbol": "openSection" },
-        { "file": "examples/ini-resurrected/modern/src/ini.ts", "symbol": "nestDottedSections" }
+        {
+          "file": "examples/ini-resurrected/modern/src/ini.ts",
+          "symbol": "isUnsafeStep"
+        },
+        {
+          "file": "examples/ini-resurrected/modern/src/ini.ts",
+          "symbol": "openSection"
+        },
+        {
+          "file": "examples/ini-resurrected/modern/src/ini.ts",
+          "symbol": "nestDottedSections"
+        }
       ]
     },
     {
@@ -26,8 +54,26 @@
       "text": "WHEN a value contains = , a line break, a leading [ , surrounding spaces or matching quotes THE SYSTEM SHALL encode it as a JSON string, and decode it back.",
       "locked": false,
       "anchors": [
-        { "file": "examples/ini-resurrected/modern/src/ini.ts", "symbol": "safe" },
-        { "file": "examples/ini-resurrected/modern/src/ini.ts", "symbol": "unsafe" }
+        {
+          "file": "examples/ini-resurrected/modern/src/ini.ts",
+          "symbol": "safe"
+        },
+        {
+          "file": "examples/ini-resurrected/modern/src/ini.ts",
+          "symbol": "unsafe"
+        }
+      ]
+    },
+    {
+      "id": "R-INI-EOL",
+      "text": "WHEN the drop-in is loaded on win32 THE SYSTEM SHALL encode with \\r\\n between entries, as 1.3.5 does; otherwise with \\n.",
+      "locked": true,
+      "scarId": "R1-W1-INI-WIN32-EOL",
+      "anchors": [
+        {
+          "file": "examples/ini-resurrected/modern/src/ini.ts",
+          "symbol": "encode"
+        }
       ]
     }
   ]

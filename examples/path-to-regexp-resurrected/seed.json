@@ -5,7 +5,10 @@
       "title": "Backtracking regex for two parameters in one segment (/:a-:b); GHSA-9wv6-86v2-598j, fixed in 0.1.10",
       "kind": "cve",
       "source": "https://github.com/advisories/GHSA-9wv6-86v2-598j",
-      "regressionVector": { "path": "/:a-:b", "tests": ["/<a- x 4000>/z"] },
+      "regressionVector": {
+        "path": "/:a-:b",
+        "tests": ["/<a- x 4000>/z"]
+      },
       "requirementIds": []
     },
     {
@@ -13,7 +16,10 @@
       "title": "Incomplete fix for CVE-2024-45296; GHSA-rhx6-c78j-4q9w, fixed in 0.1.12",
       "kind": "cve",
       "source": "https://github.com/advisories/GHSA-rhx6-c78j-4q9w",
-      "regressionVector": { "path": "/:a-:b-:c", "tests": ["/<a- x 4000>/z"] },
+      "regressionVector": {
+        "path": "/:a-:b-:c",
+        "tests": ["/<a- x 4000>/z"]
+      },
       "requirementIds": []
     },
     {
@@ -21,7 +27,24 @@
       "title": "Backtracking regex for three or more parameters in one segment; GHSA-37ch-88jc-xwx2, fixed in 0.1.13",
       "kind": "cve",
       "source": "https://github.com/advisories/GHSA-37ch-88jc-xwx2",
-      "regressionVector": { "path": "/:a-:b-:c-:d", "tests": ["/<a- x 4000>/z"] },
+      "regressionVector": {
+        "path": "/:a-:b-:c-:d",
+        "tests": ["/<a- x 4000>/z"]
+      },
+      "requirementIds": []
+    },
+    {
+      "id": "R1-W1-PTR-NULL-ARGS",
+      "title": "pathToRegExp('/test', null, { sensitive: true }) threw on the rewrite; legacy accepts null keys and options. Found by W1 (upstream test 'should do case sensitive matches') in Tribunal round 1; missed by W0.",
+      "kind": "regression",
+      "source": "https://github.com/rmonsur/necronomicon/actions/runs/46723708133",
+      "regressionVector": {
+        "path": "/test",
+        "keys": null,
+        "options": {
+          "sensitive": true
+        }
+      },
       "requirementIds": []
     }
   ],
@@ -43,9 +66,10 @@
       ]
     },
     {
-      "id": "R-PTR-KEYS",
-      "text": "WHEN a RegExp or array path is compiled THE SYSTEM SHALL report unnamed groups as numeric keys in order, as 0.1.7 does.",
-      "locked": false,
+      "id": "R-PTR-NULL-ARGS",
+      "text": "WHEN keys or options are null THE SYSTEM SHALL treat them as an empty array and empty options, as 0.1.7 does.",
+      "locked": true,
+      "scarId": "R1-W1-PTR-NULL-ARGS",
       "anchors": [
         {
           "file": "examples/path-to-regexp-resurrected/modern/src/path-to-regexp.ts",

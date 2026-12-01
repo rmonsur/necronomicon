@@ -4,8 +4,8 @@
     "legacyImportsInModern": 0,
     "legacyLoc": 210,
     "legacySha256": "0feebc85297a35829a4a3a6c5346ddcca582052e5ebf0d33bd024abe8cd5245b",
-    "modernLoc": 241,
-    "modernSha256": "bc5051ddefc3a70dfdd104578988d8aec191a4a4af89e4ac575965328fe9ea1a",
+    "modernLoc": 249,
+    "modernSha256": "d2c4b8d50a97d627d065cd06e3478a83d9980635f64b31e6146c50ce1f5c7866",
     "scarsGuarded": [
       "CVE-2021-44906",
       "CVE-2020-7598"
