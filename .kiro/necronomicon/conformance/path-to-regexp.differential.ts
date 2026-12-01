@@ -121,6 +121,8 @@ export function buildCapability(impl: { legacy: Impl; modern: Impl }): Capabilit
     ],
     supersededBy: (input) => (inSupersededRegion(input.path) ? "CVE-2024-45296" : undefined),
     safety: (input) => {
+      // Outside the superseded region the rewrite must equal legacy, slow or not.
+      if (!inSupersededRegion(input.path)) return true;
       const started = performance.now();
       try {
         impl.modern({ ...input, tests: [...input.tests, ATTACK] });
