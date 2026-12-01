@@ -13,6 +13,7 @@ export default tseslint.config(
       "scripts/**",
       "**/scripts/**",
       "**/next-env.d.ts",
+      "**/src/generated/**",
     ],
   },
   js.configs.recommended,

@@ -2,6 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 type Target = "optimist" | "jsonselect";
 
+// Set when testing the GitHub Pages build (served under /necronomicon).
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 async function open(page: Page, target: Target, path = "/"): Promise<void> {
   const requests: string[] = [];
   page.on("request", (r) => {
@@ -13,7 +16,7 @@ async function open(page: Page, target: Target, path = "/"): Promise<void> {
       requests.push(r.url());
     }
   });
-  await page.goto(path);
+  await page.goto(`${BASE}${path}`);
   await page.getByTestId(`target-${target}`).click();
   expect(requests).toEqual([]);
 }

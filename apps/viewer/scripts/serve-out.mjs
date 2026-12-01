@@ -19,7 +19,10 @@ const TYPES = {
 
 createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
-  let path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, "");
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  let pathname = decodeURIComponent(url.pathname);
+  if (base && pathname.startsWith(base)) pathname = pathname.slice(base.length) || "/";
+  let path = normalize(pathname).replace(/^(\.\.[/\\])+/, "");
   if (path.endsWith("/")) path += "index.html";
   try {
     const body = await readFile(join(OUT, path));

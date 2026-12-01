@@ -1,0 +1,55 @@
+name: pages
+
+# Builds the static Obsidian Grimoire viewer and deploys it to GitHub Pages.
+# One-time setup by the repo owner: Settings -> Pages -> Source: "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [tribunal]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Tribunal rounds (append-only log branch, if it exists)
+        run: |
+          if git ls-remote --exit-code --heads origin tribunal-log >/dev/null 2>&1; then
+            git fetch --depth 1 origin tribunal-log
+            git archive FETCH_HEAD rounds | tar -x -C tribunal
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @necro/core
+      - run: npm run build -w viewer
+        env:
+          NEXT_PUBLIC_BASE_PATH: /necronomicon
+      - run: touch apps/viewer/out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/viewer/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

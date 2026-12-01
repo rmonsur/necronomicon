@@ -1,10 +1,15 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+// GitHub Pages serves the site under /necronomicon; local builds use the root.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
   trailingSlash: true,
+  basePath,
+  assetPrefix: basePath || undefined,
   outputFileTracingRoot: join(dirname(fileURLToPath(import.meta.url)), "../.."),
   images: { unoptimized: true },
   reactStrictMode: true,
