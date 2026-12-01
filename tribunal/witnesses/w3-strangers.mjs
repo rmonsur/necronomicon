@@ -137,7 +137,13 @@ export function w3(target, subject) {
       legacy: count(base.results),
       [subject]: count(other.results),
       greenOnLegacyNotGreenOnSubject: broken,
-      audit: { legacy: base.audit, [subject]: other.audit },
+      audit: {
+        legacy: base.audit,
+        [subject]: other.audit,
+        ...(subject === "rewrite"
+          ? { note: "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence." }
+          : {}),
+      },
     });
   }
   const judged = dependents.filter((d) => !d.discarded);

@@ -1,0 +1,1078 @@
+{
+  "description": "Real Express route strings found in published npm packages",
+  "rule": "npm search keywords:express by popularity; .js files via jsDelivr; string literals starting with / passed to router methods",
+  "collectedAt": "2026-12-01T18:34:58.542Z",
+  "packages": 150,
+  "scannedFiles": 1597,
+  "count": 267,
+  "inputs": [
+    {
+      "input": "/",
+      "source": "express-promise-router@4.1.1/test/express-promise-router.route.test.js"
+    },
+    {
+      "input": "/*",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/1",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/base_middleware.test.js"
+    },
+    {
+      "input": "/100%",
+      "source": "@fastify/express@4.0.14/test/url-encoding.test.js"
+    },
+    {
+      "input": "/2",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/base_middleware.test.js"
+    },
+    {
+      "input": "/:docId",
+      "source": "express-interceptor@1.2.0/examples/modify_html.js"
+    },
+    {
+      "input": "/:file",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/:id",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/:id/admin",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/:lang/admin/users",
+      "source": "@fastify/express@4.0.14/test/optional-group-mount.test.js"
+    },
+    {
+      "input": "/:lang/docs",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/:org/admin",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/:providerName/callback",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/connect",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/deauthorization/callback",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/get/:id",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/list{/:id}",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/logout",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/mutate/:operation",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/preauth",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/redirect",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/refresh-token",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/search",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/send-token",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/simple-auth",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/test-dynamic-oauth-credentials",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:providerName/thumbnail/:id",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/:recording",
+      "source": "@pollyjs/node-server@6.0.6/dist/cjs/pollyjs-node-server.js"
+    },
+    {
+      "input": "/:tenant/admin",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/:x/bar",
+      "source": "restify@12.1.0/lib/request.js"
+    },
+    {
+      "input": "/Admin/users",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/Billing",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/Billing/:invoice",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/CaseSensitive/Endpoint",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/server.test.js"
+    },
+    {
+      "input": "/CaseSensitive/endpoint",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/server.test.js"
+    },
+    {
+      "input": "/Express",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/GET",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/server.test.js"
+    },
+    {
+      "input": "/GRÜẞE/:id",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/Hidden",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/Hidden/:id",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/Other/:name",
+      "source": "@fastify/express@4.0.14/test/path-normalization.test.js"
+    },
+    {
+      "input": "/Public/:id",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/Reports/:id",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/STRAẞE/:id",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/Users/:id",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/Users/:id/:tab",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/Users/:userId{/:Tab}",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/^caret",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/a",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/account/:id",
+      "source": "@fastify/express@4.0.14/test/url-encoding.test.js"
+    },
+    {
+      "input": "/admin",
+      "source": "@fastify/express@4.0.14/test/absolute-form-url.test.js"
+    },
+    {
+      "input": "/admin/",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/admin/:id",
+      "source": "@fastify/express@4.0.14/test/absolute-form-url.test.js"
+    },
+    {
+      "input": "/admin/:section",
+      "source": "@fastify/express@4.0.14/test/absolute-form-url.test.js"
+    },
+    {
+      "input": "/admin/dashboard",
+      "source": "@fastify/express@4.0.14/test/absolute-form-url.test.js"
+    },
+    {
+      "input": "/admin/root-data",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/admin/secret",
+      "source": "@fastify/express@4.0.14/test/router-options.test.js"
+    },
+    {
+      "input": "/admin/users",
+      "source": "@fastify/express@4.0.14/test/multiple-handlers.test.js"
+    },
+    {
+      "input": "/admin/users/:id",
+      "source": "@fastify/express@4.0.14/test/url-encoding.test.js"
+    },
+    {
+      "input": "/admin/x",
+      "source": "@fastify/express@4.0.14/test/nested-mount-path-arrays.test.js"
+    },
+    {
+      "input": "/after",
+      "source": "@fastify/express@4.0.14/test/use-after-register.test.js"
+    },
+    {
+      "input": "/api",
+      "source": "http-proxy-middleware@4.2.2/dist/factory-hono.js"
+    },
+    {
+      "input": "/api/cache/performance",
+      "source": "apicache@1.6.3/src/apicache.js"
+    },
+    {
+      "input": "/api/gzip/movies",
+      "source": "apicache@1.6.3/test/mock_api_gzip_restify.js"
+    },
+    {
+      "input": "/api/gzip/writeandend",
+      "source": "apicache@1.6.3/test/mock_api_gzip_restify.js"
+    },
+    {
+      "input": "/api/html",
+      "source": "apicache@1.6.3/test/api/lib/routes.js"
+    },
+    {
+      "input": "/api/keys",
+      "source": "@fastify/express@4.0.14/test/path-normalization.test.js"
+    },
+    {
+      "input": "/api/missing",
+      "source": "apicache@1.6.3/test/api/lib/routes.js"
+    },
+    {
+      "input": "/api/movies",
+      "source": "apicache@1.6.3/test/api/lib/routes.js"
+    },
+    {
+      "input": "/api/movies/:index",
+      "source": "apicache@1.6.3/test/api/lib/routes.js"
+    },
+    {
+      "input": "/api/params/:where",
+      "source": "apicache@1.6.3/test/api/lib/routes.js"
+    },
+    {
+      "input": "/api/protected",
+      "source": "@clerk/express@2.1.100/dist/index.js"
+    },
+    {
+      "input": "/api/resource",
+      "source": "passport@0.7.0/lib/authenticator.js"
+    },
+    {
+      "input": "/api/testcachegroup",
+      "source": "apicache@1.6.3/test/api/lib/routes.js"
+    },
+    {
+      "input": "/api/testheaderblacklist",
+      "source": "apicache@1.6.3/test/api/lib/routes.js"
+    },
+    {
+      "input": "/api/text",
+      "source": "apicache@1.6.3/test/api/lib/routes.js"
+    },
+    {
+      "input": "/api/v1",
+      "source": "@fastify/express@4.0.14/test/use-after-register.test.js"
+    },
+    {
+      "input": "/api/v1/movies",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/features/controller_inheritance.test.js"
+    },
+    {
+      "input": "/api/v1/ping/endpoint",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/server.test.js"
+    },
+    {
+      "input": "/api/webhooks",
+      "source": "@clerk/express@2.1.100/dist/webhooks.js"
+    },
+    {
+      "input": "/api/writeandend",
+      "source": "apicache@1.6.3/test/api/lib/routes.js"
+    },
+    {
+      "input": "/api/writebufferandend",
+      "source": "apicache@1.6.3/test/api/lib/routes.js"
+    },
+    {
+      "input": "/array/:id",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/async",
+      "source": "express-basic-auth@1.2.1/example.js"
+    },
+    {
+      "input": "/a|b",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/b",
+      "source": "@fastify/express@4.0.14/test/multiple-handlers.test.js"
+    },
+    {
+      "input": "/bar",
+      "source": "express-promise-router@4.1.1/test/express-promise-router.route.test.js"
+    },
+    {
+      "input": "/before",
+      "source": "@fastify/express@4.0.14/test/use-after-register.test.js"
+    },
+    {
+      "input": "/billing/invoices",
+      "source": "@fastify/express@4.0.14/test/nested-mount-path-arrays.test.js"
+    },
+    {
+      "input": "/bubba",
+      "source": "@fastify/express@4.0.14/test/hooks.test.js"
+    },
+    {
+      "input": "/casesensitive/endpoint",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/server.test.js"
+    },
+    {
+      "input": "/challenge",
+      "source": "express-basic-auth@1.2.1/example.js"
+    },
+    {
+      "input": "/child/:id",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/class",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/collection-pairs/",
+      "source": "friendly-words@1.3.1/server.js"
+    },
+    {
+      "input": "/collections/",
+      "source": "friendly-words@1.3.1/server.js"
+    },
+    {
+      "input": "/connect/:oauthProvider{/:override}",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/controller/test",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/issues/issue_420.test.js"
+    },
+    {
+      "input": "/cors",
+      "source": "@fastify/express@4.0.14/test/basic.test.js"
+    },
+    {
+      "input": "/cors/hello",
+      "source": "@fastify/express@4.0.14/test/basic.test.js"
+    },
+    {
+      "input": "/custom",
+      "source": "express-basic-auth@1.2.1/example.js"
+    },
+    {
+      "input": "/custom-compare",
+      "source": "express-basic-auth@1.2.1/test.js"
+    },
+    {
+      "input": "/custombody",
+      "source": "express-basic-auth@1.2.1/example.js"
+    },
+    {
+      "input": "/data",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/dialog/authorize",
+      "source": "oauth2orize@1.12.0/lib/middleware/authorization.js"
+    },
+    {
+      "input": "/dialog/authorize/decision",
+      "source": "oauth2orize@1.12.0/lib/middleware/decision.js"
+    },
+    {
+      "input": "/docs/current/*",
+      "source": "restify@12.1.0/lib/plugins/static.js"
+    },
+    {
+      "input": "/downloads",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/downloads/*",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/echo",
+      "source": "@fastify/express@4.0.14/test/inject.test.js"
+    },
+    {
+      "input": "/empty",
+      "source": "skipper@0.9.8/test/emptybody.test.js"
+    },
+    {
+      "input": "/end",
+      "source": "@fastify/express@4.0.14/test/inject.test.js"
+    },
+    {
+      "input": "/events/trigger",
+      "source": "@novu/framework@2.14.0/dist/esm/chunk-CZKRMHOI.js"
+    },
+    {
+      "input": "/express/:id",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/fields/array",
+      "source": "express-fileupload@1.6.0/test/multipartFields.spec.js"
+    },
+    {
+      "input": "/fields/flattened",
+      "source": "express-fileupload@1.6.0/test/options.spec.js"
+    },
+    {
+      "input": "/fields/nested",
+      "source": "express-fileupload@1.6.0/test/options.spec.js"
+    },
+    {
+      "input": "/fields/user",
+      "source": "express-fileupload@1.6.0/test/multipartFields.spec.js"
+    },
+    {
+      "input": "/files",
+      "source": "@fastify/express@4.0.14/test/path-normalization.test.js"
+    },
+    {
+      "input": "/files/",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/files/*",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/files/*path",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/files/*splat",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/files/*splat.txt",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/files/:id",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/files/:name",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/foo",
+      "source": "express-promise-router@4.1.1/test/express-promise-router.route.test.js"
+    },
+    {
+      "input": "/foo/:bar",
+      "source": "restify@12.1.0/lib/server.js"
+    },
+    {
+      "input": "/foo/:id",
+      "source": "express-promise-router@4.1.1/test/express-promise-router.route.test.js"
+    },
+    {
+      "input": "/foo/bar",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/features/decorator_middleware.test.js"
+    },
+    {
+      "input": "/foo/baz",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/features/decorator_middleware.test.js"
+    },
+    {
+      "input": "/form",
+      "source": "express-fileupload@1.6.0/example/server.js"
+    },
+    {
+      "input": "/get",
+      "source": "@uppy/companion@7.2.4/dist/server/controllers/googlePicker.js"
+    },
+    {
+      "input": "/google-picker",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/graphql",
+      "source": "graphql-http@1.23.1/lib/use/express.js"
+    },
+    {
+      "input": "/graphql/stream",
+      "source": "graphql-sse@2.6.4/lib/use/express.js"
+    },
+    {
+      "input": "/group/:id/private",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/group{/:id}/private",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/health",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/hello",
+      "source": "@fastify/express@4.0.14/test/application.test.js"
+    },
+    {
+      "input": "/hello/:name",
+      "source": "restify@12.1.0/lib/plugins/conditionalHandler.js"
+    },
+    {
+      "input": "/hello/:one",
+      "source": "restify@12.1.0/lib/plugins/pre/dedupeSlashes.js"
+    },
+    {
+      "input": "/hello/:world",
+      "source": "express-ws@5.0.2/examples/params.js"
+    },
+    {
+      "input": "/hello2",
+      "source": "express-interceptor@1.2.0/test/non_streaming_reponses.test.js"
+    },
+    {
+      "input": "/home/([a-z]+[.]html)",
+      "source": "restify@12.1.0/lib/plugins/static.js"
+    },
+    {
+      "input": "/home/*",
+      "source": "restify@12.1.0/lib/plugins/static.js"
+    },
+    {
+      "input": "/hubba",
+      "source": "@fastify/express@4.0.14/test/hooks.test.js"
+    },
+    {
+      "input": "/images/:name.:ext",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/images/:name.png",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/json",
+      "source": "@fastify/express@4.0.14/test/inject.test.js"
+    },
+    {
+      "input": "/jsonbody",
+      "source": "express-basic-auth@1.2.1/example.js"
+    },
+    {
+      "input": "/keys",
+      "source": "@fastify/express@4.0.14/test/path-normalization.test.js"
+    },
+    {
+      "input": "/keys/:id",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/kiosk",
+      "source": "@fastify/express@4.0.14/test/path-normalization.test.js"
+    },
+    {
+      "input": "/kiosk/config",
+      "source": "@fastify/express@4.0.14/test/path-normalization.test.js"
+    },
+    {
+      "input": "/legacy/hello",
+      "source": "@fastify/express@4.0.14/test/encapsulation.test.js"
+    },
+    {
+      "input": "/login",
+      "source": "connect-ensure-login@0.1.1/lib/ensureLoggedOut.js"
+    },
+    {
+      "input": "/login/password",
+      "source": "passport@0.7.0/lib/authenticator.js"
+    },
+    {
+      "input": "/meta",
+      "source": "@uppy/companion@7.2.4/dist/server/controllers/url.js"
+    },
+    {
+      "input": "/multipart",
+      "source": "@uppy/companion@7.2.4/dist/server/controllers/s3.js"
+    },
+    {
+      "input": "/multipart/:uploadId",
+      "source": "@uppy/companion@7.2.4/dist/server/controllers/s3.js"
+    },
+    {
+      "input": "/multipart/:uploadId/:partNumber",
+      "source": "@uppy/companion@7.2.4/dist/server/controllers/s3.js"
+    },
+    {
+      "input": "/multipart/:uploadId/batch",
+      "source": "@uppy/companion@7.2.4/dist/server/controllers/s3.js"
+    },
+    {
+      "input": "/multipart/:uploadId/complete",
+      "source": "@uppy/companion@7.2.4/dist/server/controllers/s3.js"
+    },
+    {
+      "input": "/nested",
+      "source": "@fastify/express@4.0.14/test/basic.test.js"
+    },
+    {
+      "input": "/nested/:one/:two",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/nested/private",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/noop",
+      "source": "skipper@0.9.8/test/req.file.ignore-test.js"
+    },
+    {
+      "input": "/noop2",
+      "source": "skipper@0.9.8/test/req.file.ignore-test.js"
+    },
+    {
+      "input": "/o/:id?",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/oauth/callback/twitter",
+      "source": "passport@0.7.0/lib/authenticator.js"
+    },
+    {
+      "input": "/objects/",
+      "source": "friendly-words@1.3.1/server.js"
+    },
+    {
+      "input": "/open",
+      "source": "@fastify/express@4.0.14/test/url-encoding.test.js"
+    },
+    {
+      "input": "/open/:id",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/orders/:id/items",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/orgs",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/params",
+      "source": "@uppy/companion@7.2.4/dist/server/controllers/s3.js"
+    },
+    {
+      "input": "/path",
+      "source": "@clerk/express@2.1.100/dist/index.js"
+    },
+    {
+      "input": "/ping",
+      "source": "express-fileupload@1.6.0/example/server.js"
+    },
+    {
+      "input": "/plugin",
+      "source": "@fastify/express@4.0.14/test/basic.test.js"
+    },
+    {
+      "input": "/predicates/",
+      "source": "friendly-words@1.3.1/server.js"
+    },
+    {
+      "input": "/prefix",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/prefix/",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/prefix/inner",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/private",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/private/data",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/profile",
+      "source": "connect-ensure-login@0.1.1/lib/ensureLoggedIn.js"
+    },
+    {
+      "input": "/projects",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/protected",
+      "source": "passport@0.7.0/lib/middleware/authenticate.js"
+    },
+    {
+      "input": "/public",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/public/*",
+      "source": "restify@12.1.0/lib/plugins/staticFiles.js"
+    },
+    {
+      "input": "/realm",
+      "source": "express-basic-auth@1.2.1/example.js"
+    },
+    {
+      "input": "/realmfunction",
+      "source": "express-basic-auth@1.2.1/example.js"
+    },
+    {
+      "input": "/regexp/:id/admin",
+      "source": "@fastify/express@4.0.14/test/url-encoding.test.js"
+    },
+    {
+      "input": "/report/:a-:b-:c-:d-:e-:f-:g-:h/export",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/report/:x/:y",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/reports",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/reports/:id",
+      "source": "@fastify/express@4.0.14/test/url-encoding.test.js"
+    },
+    {
+      "input": "/reports/:year-:month",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/root",
+      "source": "@fastify/express@4.0.14/test/path-normalization.test.js"
+    },
+    {
+      "input": "/root/x",
+      "source": "@fastify/express@4.0.14/test/nested-mount-path-arrays.test.js"
+    },
+    {
+      "input": "/router/:id/admin",
+      "source": "@fastify/express@4.0.14/test/url-encoding.test.js"
+    },
+    {
+      "input": "/s3",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/search/:providerName/get/:id",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/search/:providerName/list",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/secret",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/secret/data",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/send",
+      "source": "@fastify/express@4.0.14/test/inject.test.js"
+    },
+    {
+      "input": "/sets",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/settings",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/settings/keys",
+      "source": "@fastify/express@4.0.14/test/nested-mount-path-arrays.test.js"
+    },
+    {
+      "input": "/smiley",
+      "source": "express-interceptor@1.2.0/test/multibyte_characters.test.js"
+    },
+    {
+      "input": "/static",
+      "source": "express-basic-auth@1.2.1/example.js"
+    },
+    {
+      "input": "/static-parent",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/static-parent/:id",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/static/*",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/staticbody",
+      "source": "express-basic-auth@1.2.1/example.js"
+    },
+    {
+      "input": "/sticky/x",
+      "source": "@fastify/express@4.0.14/test/nested-mount-path-arrays.test.js"
+    },
+    {
+      "input": "/stream",
+      "source": "@fastify/express@4.0.14/test/inject.test.js"
+    },
+    {
+      "input": "/string",
+      "source": "express-interceptor@1.2.0/test/issue35.js"
+    },
+    {
+      "input": "/stringAndBuffer",
+      "source": "express-interceptor@1.2.0/test/issue35.js"
+    },
+    {
+      "input": "/sts",
+      "source": "@uppy/companion@7.2.4/dist/server/controllers/s3.js"
+    },
+    {
+      "input": "/team docs",
+      "source": "@fastify/express@4.0.14/test/url-encoding.test.js"
+    },
+    {
+      "input": "/team-pairs/",
+      "source": "friendly-words@1.3.1/server.js"
+    },
+    {
+      "input": "/teams/",
+      "source": "friendly-words@1.3.1/server.js"
+    },
+    {
+      "input": "/teams/:id/admin",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/teams/:team/admin",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/tenant/*",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/tenant/:id/admin",
+      "source": "@fastify/express@4.0.14/test/absolute-form-url.test.js"
+    },
+    {
+      "input": "/tenant/:tenantId",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/tenant/:tenantId/",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/tenants",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/tenants/:id/admin",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/tenants/:tenant/admin",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/test-route",
+      "source": "express-promise-router@4.1.1/test/tracing.test.js"
+    },
+    {
+      "input": "/test/module",
+      "source": "https-localhost@4.7.2/test/test.js"
+    },
+    {
+      "input": "/token",
+      "source": "oauth2orize@1.12.0/lib/middleware/errorHandler.js"
+    },
+    {
+      "input": "/unrelated/:id",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/upload",
+      "source": "express-fileupload@1.6.0/example/server.js"
+    },
+    {
+      "input": "/upload/array",
+      "source": "express-fileupload@1.6.0/test/multipartUploads.spec.js"
+    },
+    {
+      "input": "/upload/multiple",
+      "source": "express-fileupload@1.6.0/test/multipartUploads.spec.js"
+    },
+    {
+      "input": "/upload/single",
+      "source": "express-fileupload@1.6.0/test/multipartUploads.spec.js"
+    },
+    {
+      "input": "/upload/single/promise",
+      "source": "express-fileupload@1.6.0/test/multipartUploads.spec.js"
+    },
+    {
+      "input": "/upload/single/truncated",
+      "source": "express-fileupload@1.6.0/test/fileLimitUploads.spec.js"
+    },
+    {
+      "input": "/upload/single/withfields",
+      "source": "express-fileupload@1.6.0/test/multipartUploads.spec.js"
+    },
+    {
+      "input": "/upload_maxTimeToBuffer",
+      "source": "skipper@0.9.8/test/timeout.maxBuffer.test.js"
+    },
+    {
+      "input": "/upload_maxTimeToWaitForFirstFile",
+      "source": "skipper@0.9.8/test/timeout.firstfile.test.js"
+    },
+    {
+      "input": "/upload_maxWaitTimeBeforePassingControlToApp",
+      "source": "skipper@0.9.8/test/timeout.control.test.js"
+    },
+    {
+      "input": "/url",
+      "source": "@uppy/companion@7.2.4/dist/companion.js"
+    },
+    {
+      "input": "/urlencoded",
+      "source": "skipper@0.9.8/test/urlencoded.parser.test.js"
+    },
+    {
+      "input": "/user",
+      "source": "inversify-express-utils@6.5.0/lib/cjs/test/server.test.js"
+    },
+    {
+      "input": "/user/:id",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/user/:uid/photos/:file",
+      "source": "express@5.3.0/lib/response.js"
+    },
+    {
+      "input": "/users",
+      "source": "express-promise-router@4.1.1/test/express-promise-router.nested-route.test.js"
+    },
+    {
+      "input": "/users/",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/users/:id",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/users/:id/*",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/users/:user/settings",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/v1/users",
+      "source": "@fastify/express@4.0.14/test/use-after-register.test.js"
+    },
+    {
+      "input": "/word-pairs/",
+      "source": "friendly-words@1.3.1/server.js"
+    },
+    {
+      "input": "/word-triples/",
+      "source": "friendly-words@1.3.1/server.js"
+    },
+    {
+      "input": "/world",
+      "source": "@fastify/express@4.0.14/test/basic.test.js"
+    },
+    {
+      "input": "/x",
+      "source": "@fastify/express@4.0.14/test/middleware.test.js"
+    },
+    {
+      "input": "/xy/:id",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/z/admin/:id",
+      "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js"
+    },
+    {
+      "input": "/İletişim/admin",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    },
+    {
+      "input": "/İletişim/admin/messages",
+      "source": "@fastify/express@4.0.14/test/case-insensitive-mounts.test.js"
+    }
+  ]
+}
