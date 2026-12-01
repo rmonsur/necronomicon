@@ -14,3 +14,8 @@ docs/kiro-playbook.md
 .kiro/necronomicon/swarm.json
 **/CONTRACT_DIFF.md
 **/counterexample.json
+tribunal/summon-slate.json
+tribunal/rounds
+tribunal/corpora/*.json
+tribunal/.work
+.kiro/necronomicon/results

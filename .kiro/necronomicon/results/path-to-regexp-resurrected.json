@@ -1,0 +1,24 @@
+{
+  "facts": {
+    "capability": "path-to-regexp-resurrected",
+    "legacyImportsInModern": 0,
+    "legacyLoc": 101,
+    "legacySha256": "c6fca7c07d17e676c51896b785576a118ccffa934959ddcee7ed106d3f8d4d01",
+    "modernLoc": 148,
+    "modernSha256": "831a49708418bef9dd2ff40aac4c44326cd6f462e1652667b3a25b87593bb310",
+    "scarsGuarded": [
+      "CVE-2024-45296",
+      "CVE-2026-4867",
+      "CVE-2024-52798"
+    ],
+    "seed": 20261129,
+    "superseded": [
+      "CVE-2024-45296",
+      "CVE-2026-4867",
+      "CVE-2024-52798"
+    ],
+    "trials": 2000,
+    "verdict": "VERIFIED_EQUIVALENT"
+  },
+  "verdict": "VERIFIED_EQUIVALENT"
+}
