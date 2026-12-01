@@ -1,0 +1,6 @@
+{
+  "name": "minimist-legacy-oracle",
+  "private": true,
+  "type": "commonjs",
+  "description": "Unmodified minimist 1.2.5 (MIT), git tag v1.2.5, kept only as the differential oracle."
+}
