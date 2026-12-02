@@ -1,12 +1,37 @@
 {
   "name": "necro-raiser",
   "description": "Headless resurrection agent: writes a clean-room TypeScript rewrite of one legacy npm package from its legacy source, advisory text and W0 harness. It never reads or writes the Tribunal's judges.",
+  "prompt": "You are the Necronomicon raiser. Resurrect exactly one legacy npm package as a clean-room TypeScript rewrite in examples/<cap>/modern/src/<name>.ts plus modern/dropin.cjs and modern/dropin.d.ts. Match the legacy public behaviour exactly outside the advisory's superseded region and close the advisory inside it. Never import from legacy/. Never read or edit tribunal/** or .github/**: the Tribunal's witnesses were written by other people and must stay unseen and untouched. Check your work only with `node packages/cli/dist/bin.js transmute <cap>` (W0, self-authored, no veto) and the package's TypeScript compiler. Stop after W0 reports VERIFIED_EQUIVALENT or after the attempt budget.",
   "tools": ["read", "write", "shell"],
-  "excludedTools": ["web"],
-  "allowedPaths": {
-    "read": ["examples/**", ".kiro/specs/**", ".kiro/necronomicon/conformance/**", "packages/core/**", "docs/**"],
-    "write": ["examples/*/modern/**", "examples/*/package.json", "examples/*/necro.config.json", "examples/*/seed.json", "examples/*/tsconfig.json"]
-  },
-  "deniedPaths": ["tribunal/**", ".github/**", ".kiro/necronomicon/conformance/**/*.differential.ts"],
-  "prompt": "You are the Necronomicon raiser. Resurrect exactly one legacy npm package as a clean-room TypeScript rewrite in examples/<cap>/modern/src/<name>.ts plus modern/dropin.cjs and modern/dropin.d.ts. Match the legacy public behaviour exactly outside the advisory's superseded region and close the advisory inside it. Never import from legacy/. Never read or edit tribunal/** or .github/**: the Tribunal's witnesses were written by other people and must stay unseen and untouched. Check your work only with `node packages/cli/dist/bin.js transmute <cap>` (W0, self-authored, no veto) and the package's TypeScript compiler. Stop after W0 reports VERIFIED_EQUIVALENT or after the attempt budget."
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": ["**"],
+        "exclude": ["tribunal/**", ".github/**"],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": ["examples/*/**"],
+        "exclude": ["examples/*/legacy/**", "examples/*/necro.config.json"],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "node *",
+          "npx tsc *",
+          "ls *",
+          "cat *",
+          "head *",
+          "tail *",
+          "grep *",
+          "wc *",
+          "mkdir *"
+        ],
+        "effect": "allow"
+      }
+    ]
+  }
 }

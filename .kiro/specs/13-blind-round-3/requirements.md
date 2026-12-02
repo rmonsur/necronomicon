@@ -13,7 +13,7 @@ Round 1 was blind for the rewrites it judged, but the same IDE session wrote bot
 | R13.7 | The W0 harness for each blind target SHALL be written by the `necro-adversary` agent in a Kiro CLI V3 headless run whose workspace contains no `modern/` directory, no `tribunal/` and no `.github/`, with no shell tool. |
 | R13.8 | The rewrite SHALL be written by the `necro-raiser` agent in a Kiro CLI V3 headless run whose workspace contains no `tribunal/` and no `.github/`, with the local command sandbox on (`fsMode: block`, `networkAccess: DEFAULT_BLOCKED`), so shell commands cannot read the main checkout. |
 | R13.9 | Agent permissions SHALL be allow-lists (`allow` with `exclude`), not `deny` rules, and the runs SHALL NOT pass `--trust-tools` or `--trust-all-tools`. Anything not allowed becomes an approval request, which a non-interactive run refuses. |
-| R13.10 | THE SYSTEM SHALL record per attempt: wall seconds, exit code, W0 verdict, the CLI's own usage figures if it prints them (else `null`), in `tribunal/raise-telemetry.json`. |
+| R13.10 | THE SYSTEM SHALL record per attempt: wall seconds, exit code, W0 verdict, the CLI's own usage figures if it prints them (else an empty list), in `docs/raise/telemetry.json`, with the full stream-json log under `docs/raise/logs/`. |
 | R13.11 | IF the headless rewrite fails W0 after the attempt budget THEN round 3 SHALL still be judged, and its red cells reported. Nobody edits the rewrite by hand before judging. |
 
 ## Isolation probes (measured Dec 2 2026, kiro-cli 3.8.1, macOS)
