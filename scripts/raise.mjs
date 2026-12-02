@@ -164,7 +164,28 @@ function raiserTask(t, attempt, previous) {
   return `${base}\n\nThis is attempt ${attempt}. Your files from the previous attempt are still in place. The previous attempt ended with W0 verdict ${previous.w0}. Last transmute output:\n\n${previous.output.slice(-3000)}`;
 }
 
-/** Collect any usage or credit figures the CLI reports in its stream-json events. */
+/**
+ * Credits as reported by Kiro CLI 3.8 in stream-json `sessionUpdate` events
+ * (`data.update._meta.kiro.credits[].usage`). The last report of the run is its total.
+ * Returns null when the CLI printed none: nothing is estimated (R11.5).
+ */
+export function creditsFrom(lines) {
+  let last = null;
+  for (const line of lines) {
+    if (!line.includes('"credits"')) continue;
+    try {
+      const credits = JSON.parse(line)?.data?.update?._meta?.kiro?.credits;
+      if (Array.isArray(credits) && credits.length > 0) {
+        last = credits.reduce((sum, c) => sum + (typeof c.usage === "number" ? c.usage : 0), 0);
+      }
+    } catch {
+      /* non-JSON line */
+    }
+  }
+  return last === null ? null : Math.round(last * 1000) / 1000;
+}
+
+/** Collect any other usage figures the CLI reports in its stream-json events. */
 function usageFrom(lines) {
   const found = [];
   const visit = (v, path) => {
@@ -222,7 +243,8 @@ function kiro(ws, agent, task, minutes, logFile) {
       clearTimeout(timer);
       const stdout = Buffer.concat(out).toString("utf8");
       writeFileSync(logFile, stdout);
-      writeFileSync(`${logFile}.stderr.txt`, Buffer.concat(err).toString("utf8"));
+      const stderr = Buffer.concat(err).toString("utf8");
+      if (stderr.trim() !== "") writeFileSync(`${logFile}.stderr.txt`, stderr);
       resolve({
         code: signal ? 124 : code,
         wallSeconds: Math.round((Date.now() - started) / 1000),
@@ -379,6 +401,7 @@ async function main() {
     w0: check.w0,
     filesCopiedBack: copied,
     streamEvents: lines.length,
+    creditsReported: creditsFrom(lines),
     usageReported: usageFrom(lines),
     log: `docs/raise/logs/${id}-${phase}-attempt${attempt}.jsonl`,
     workspace: ws.replace(homedir(), "~"),
