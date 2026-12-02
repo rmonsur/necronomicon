@@ -1,0 +1,6 @@
+{
+  "name": "word-wrap-legacy-oracle",
+  "private": true,
+  "type": "commonjs",
+  "description": "Unmodified word-wrap 1.2.3, kept only as the differential oracle."
+}

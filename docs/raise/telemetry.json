@@ -1,0 +1,238 @@
+{
+  "records": [
+    {
+      "target": "word-wrap@1.2.3",
+      "phase": "adversary",
+      "attempt": 1,
+      "exportedFrom": "59af64a12104d1f5d2979c48e8993235b605616b",
+      "startedAt": "2026-12-02T18:29:54.469Z",
+      "wallSeconds": 528,
+      "exitCode": 0,
+      "w0": "NOT_RUN",
+      "filesCopiedBack": [
+        ".kiro/necronomicon/conformance/word-wrap.differential.ts",
+        "examples/word-wrap-resurrected/legacy/adapter.cjs",
+        "examples/word-wrap-resurrected/legacy/package.json",
+        "examples/word-wrap-resurrected/necro.config.json"
+      ],
+      "streamEvents": 1350,
+      "log": "docs/raise/logs/word-wrap-adversary-attempt1.jsonl",
+      "workspace": "~/.necronomicon-raise/word-wrap-adversary-2026-12-02T18-29-53-583Z",
+      "creditsReported": 3.372,
+      "usageReported": [
+        {
+          "path": "$.data.update._meta.kiro.breakdown.yourPrompts.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.sessionFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 4.0678
+        },
+        {
+          "path": "$.data.update._meta.kiro.promptTurnSummaries.0.usage",
+          "value": 3.3721394932006636
+        },
+        {
+          "path": "$.data.meteringUsage",
+          "value": [
+            {
+              "value": 3.3721394932006636,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        },
+        {
+          "path": "$.data.contextUsagePercentage",
+          "value": 4.0678
+        },
+        {
+          "path": "$.data.update._meta.kiro.credits",
+          "value": [
+            {
+              "usage": 3.3721394932006636,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        },
+        {
+          "path": "$.data.update._meta.kiro.contextUsage",
+          "value": {
+            "usagePercentage": 4.0678,
+            "summarizationThreshold": 80
+          }
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.0.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.1.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.2.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.tokens",
+          "value": 8293
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.mcp.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.builtin.tokens",
+          "value": 8293
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.memory.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.kiroResponses.tokens",
+          "value": 11387
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.yourPrompts.tokens",
+          "value": 503
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.sessionFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 4.0678
+        }
+      ]
+    },
+    {
+      "target": "nth-check@1.0.2",
+      "phase": "adversary",
+      "attempt": 1,
+      "exportedFrom": "59af64a12104d1f5d2979c48e8993235b605616b",
+      "startedAt": "2026-12-02T18:38:45.144Z",
+      "wallSeconds": 168,
+      "exitCode": 0,
+      "w0": "NOT_RUN",
+      "filesCopiedBack": [
+        ".kiro/necronomicon/conformance/nth-check.differential.ts",
+        "examples/nth-check-resurrected/legacy/adapter.cjs",
+        "examples/nth-check-resurrected/legacy/package.json",
+        "examples/nth-check-resurrected/necro.config.json"
+      ],
+      "streamEvents": 1059,
+      "log": "docs/raise/logs/nth-check-adversary-attempt1.jsonl",
+      "workspace": "~/.necronomicon-raise/nth-check-adversary-2026-12-02T18-38-44-172Z",
+      "creditsReported": 3.169,
+      "usageReported": [
+        {
+          "path": "$.data.update._meta.kiro.breakdown.yourPrompts.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.sessionFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 3.8419
+        },
+        {
+          "path": "$.data.update._meta.kiro.promptTurnSummaries.0.usage",
+          "value": 3.168995132006633
+        },
+        {
+          "path": "$.data.meteringUsage",
+          "value": [
+            {
+              "value": 3.168995132006633,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        },
+        {
+          "path": "$.data.contextUsagePercentage",
+          "value": 3.8419
+        },
+        {
+          "path": "$.data.update._meta.kiro.credits",
+          "value": [
+            {
+              "usage": 3.168995132006633,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        },
+        {
+          "path": "$.data.update._meta.kiro.contextUsage",
+          "value": {
+            "usagePercentage": 3.8419,
+            "summarizationThreshold": 80
+          }
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.0.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.1.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.2.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.tokens",
+          "value": 8293
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.mcp.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.builtin.tokens",
+          "value": 8293
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.memory.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.kiroResponses.tokens",
+          "value": 11461
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.yourPrompts.tokens",
+          "value": 503
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.sessionFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 3.8419
+        }
+      ]
+    }
+  ]
+}
