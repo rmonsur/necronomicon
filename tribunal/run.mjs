@@ -29,6 +29,15 @@ export function assertPreregistered(round) {
   if (tracked.code !== 0) throw new Error(`${file} is not committed`);
   const dirty = sh("git", ["status", "--porcelain", "--", file], { cwd: ROOT });
   if (dirty.stdout.trim() !== "") throw new Error(`${file} has uncommitted changes`);
+  // Frozen judges unchanged, and blind rewrites committed only after the pre-registration.
+  const check = sh(
+    process.execPath,
+    [join(ROOT, "tribunal/preregister.mjs"), "--round", String(round), "--check"],
+    {
+      cwd: ROOT,
+    },
+  );
+  if (check.code !== 0) throw new Error(check.stderr.trim() || check.stdout.trim());
 }
 
 async function main() {

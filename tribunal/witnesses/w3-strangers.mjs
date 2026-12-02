@@ -1,11 +1,25 @@
 // W3 The Strangers: test suites of real public dependents that pin the legacy range.
 // Each dependent runs twice in a fresh checkout: legacy pinned exactly (baseline), then the
 // subject swapped in through package.json (+ overrides for nested copies). A dependent whose
-// baseline produces no results is discarded and counted. PASS when every test green on legacy
-// is green on the subject. `npm audit` advisory counts are recorded before and after.
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// baseline produces no results is discarded and counted. Since round 3 the swap itself is
+// proven twice: every installed copy must resolve to the subject's directory (location check),
+// and a poison package that throws on load must turn at least one legacy-green test red
+// (poison control). PASS when the swap is proven and every test green on legacy is green on
+// the subject. `npm audit` advisory counts are recorded before and after.
 import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { join, relative } from "node:path";
+import {
+  ROOT,
+  WORK,
   checkout,
   count,
   freshDir,
@@ -38,6 +52,55 @@ function installedVersion(dir, pkg) {
   } catch {
     return null;
   }
+}
+
+/**
+ * Every installed copy of `pkg` under the dependent's node_modules (nested copies included),
+ * as { at, resolved }: where npm put it and the real directory it points to. Version strings
+ * cannot tell the rewrite from legacy (the drop-in reports the legacy version on purpose), so
+ * the swap is proven by location instead.
+ */
+export function installedCopies(dir, pkg) {
+  const copies = [];
+  const visit = (nm) => {
+    if (!existsSync(nm)) return;
+    for (const name of readdirSync(nm)) {
+      if (name.startsWith(".")) continue;
+      const entries = name.startsWith("@")
+        ? readdirSync(join(nm, name)).map((n) => `${name}/${n}`)
+        : [name];
+      for (const entry of entries) {
+        const at = join(nm, entry);
+        if (entry === pkg) copies.push({ at: relative(dir, at), resolved: realpathSync(at) });
+        // Only real directories are walked; a symlinked package (file: dependency) is not
+        // descended into, so the drop-in's own tree is never mistaken for the dependent's.
+        if (!lstatSync(at).isSymbolicLink()) visit(join(at, "node_modules"));
+      }
+    }
+  };
+  visit(join(dir, "node_modules"));
+  return copies;
+}
+
+/**
+ * Poison control: a package with the legacy name and version whose entry throws on load.
+ * If the dependent's suite still passes with it installed, the suite never loads the package
+ * and cannot vouch for the rewrite.
+ */
+export function poisonPackageDir(target) {
+  const dir = join(WORK, "packages", `${target.legacy.name}@poison`);
+  if (!existsSync(join(dir, "package.json"))) {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      join(dir, "package.json"),
+      `${JSON.stringify({ name: target.legacy.name, version: target.legacy.version, main: "index.js", license: "MIT" }, null, 2)}\n`,
+    );
+    writeFileSync(
+      join(dir, "index.js"),
+      `throw new Error(${JSON.stringify(`tribunal poison control: ${target.legacy.name} was loaded`)});\n`,
+    );
+  }
+  return dir;
 }
 
 function audit(dir, pkg) {
@@ -95,17 +158,47 @@ function runDependent(target, dep, subject) {
   const label = `${target.id}-w3-${dep.name}-${subject}`;
   const dir = freshDir("w3", label);
   checkout(dep.repo, dep.sha, dir);
-  const spec =
+  const local =
     subject === "rewrite"
-      ? `file:${subjectPackageDir(target, "rewrite")}`
-      : subject === "control"
-        ? target.control.version
-        : target.legacy.version;
+      ? subjectPackageDir(target, "rewrite")
+      : subject === "poison"
+        ? poisonPackageDir(target)
+        : null;
+  const spec = local
+    ? `file:${local}`
+    : subject === "control"
+      ? target.control.version
+      : target.legacy.version;
   pin(dir, target.legacy.name, spec);
   npmInstall(dir);
   const version = installedVersion(dir, target.legacy.name);
+  const copies = installedCopies(dir, target.legacy.name);
+  const expected = local ? realpathSync(local) : null;
+  // Location check: with a local subject, every copy must resolve to that directory.
+  const location = local
+    ? {
+        expected: relative(ROOT, expected) || expected,
+        copies: copies.map((c) => ({
+          at: c.at,
+          resolved: relative(ROOT, c.resolved) || c.resolved,
+        })),
+        ok: copies.length > 0 && copies.every((c) => c.resolved === expected),
+      }
+    : { copies: copies.map((c) => ({ at: c.at })), ok: copies.length > 0 };
   const tests = runTests(dir, dep.run);
-  return { version, audit: audit(dir, target.legacy.name), ...tests };
+  return {
+    version,
+    location,
+    audit: subject === "poison" ? null : audit(dir, target.legacy.name),
+    ...tests,
+  };
+}
+
+/** Tests green on the baseline that are not green on the other run. */
+function brokenTests(base, other, label) {
+  return [...base.results.entries()]
+    .filter(([name, v]) => v === "pass" && other.results.get(name) !== "pass")
+    .map(([name]) => ({ test: name, [label]: other.results.get(name) ?? "missing" }));
 }
 
 export function w3(target, subject) {
@@ -115,6 +208,7 @@ export function w3(target, subject) {
   const dependents = [];
   let discarded = 0;
   let regressions = 0;
+  let unproven = 0;
   for (const dep of deps) {
     const base = runDependent(target, dep, "legacy");
     if (base.results.size === 0 || ![...base.results.values()].includes("pass")) {
@@ -126,14 +220,25 @@ export function w3(target, subject) {
       });
       continue;
     }
+    // Poison control: the suite must go red when the package throws on load.
+    const poison = runDependent(target, dep, "poison");
+    const poisoned = brokenTests(base, poison, "poison");
     const other = runDependent(target, dep, subject);
-    const broken = [...base.results.entries()]
-      .filter(([name, v]) => v === "pass" && other.results.get(name) !== "pass")
-      .map(([name]) => ({ test: name, [subject]: other.results.get(name) ?? "missing" }));
+    const broken = brokenTests(base, other, subject);
+    const swapProven = poisoned.length > 0 && poison.location.ok && other.location.ok;
+    if (!swapProven) unproven++;
     regressions += broken.length;
     dependents.push({
       dependent: `${dep.name}@${dep.version}`,
       installed: { legacy: base.version, [subject]: other.version },
+      location: { legacy: base.location, poison: poison.location, [subject]: other.location },
+      poisonControl: {
+        greenOnLegacyNotGreenOnPoison: poisoned.length,
+        of: count(base.results).pass,
+        poison: count(poison.results),
+        error: poison.error ?? null,
+      },
+      swapProven,
       legacy: count(base.results),
       [subject]: count(other.results),
       greenOnLegacyNotGreenOnSubject: broken,
@@ -149,6 +254,11 @@ export function w3(target, subject) {
     });
   }
   const judged = dependents.filter((d) => !d.discarded);
-  const observed = judged.length === 0 ? "RED" : regressions === 0 ? "PASS" : "RED";
-  return { observed, detail: { dependents, discarded, judged: judged.length, regressions } };
+  // PASS needs at least one judged dependent, no regressions, and a proven swap for every
+  // judged dependent (location check + poison control).
+  const observed = judged.length > 0 && regressions === 0 && unproven === 0 ? "PASS" : "RED";
+  return {
+    observed,
+    detail: { dependents, discarded, judged: judged.length, regressions, swapUnproven: unproven },
+  };
 }

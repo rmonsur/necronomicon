@@ -3,7 +3,7 @@
 // Usage: node tribunal/build-matrix.mjs <round> <cellsDir> <out> [--notary <json>]
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, readJson, writeJson } from "./lib/common.mjs";
+import { ROOT, readJson, sh, sha256File, writeJson } from "./lib/common.mjs";
 
 const WITNESSES = ["W0", "W1", "W2", "W3", "W4", "W5", "W6", "W7"];
 const EXTERNAL = new Set(["W1", "W2", "W3", "W4", "W5", "W6"]);
@@ -28,7 +28,10 @@ function summarize(cell) {
         : (d.reason ?? d.error ?? "");
     case "W3":
       return d.dependents
-        ? `${d.judged} dependent(s) judged, ${d.discarded} discarded, ${d.regressions} regressions`
+        ? `${d.judged} dependent(s) judged, ${d.discarded} discarded, ${d.regressions} regressions` +
+            (d.swapUnproven !== undefined
+              ? `, swap ${d.swapUnproven === 0 ? "proven (location + poison control)" : `unproven for ${d.swapUnproven}`}`
+              : "")
         : (d.reason ?? d.error ?? "");
     case "W4":
       return d.n !== undefined
@@ -44,6 +47,22 @@ function summarize(cell) {
         : (d.reason ?? d.error ?? "");
     default:
       return "";
+  }
+}
+
+/** Commits of the blind rewrites relative to the pre-registration (see preregister.mjs). */
+function blindStatus() {
+  const r = sh(
+    process.execPath,
+    [join(ROOT, "tribunal/preregister.mjs"), "--round", String(round), "--blind-status"],
+    {
+      cwd: ROOT,
+    },
+  );
+  try {
+    return JSON.parse(r.stdout);
+  } catch {
+    return { problems: [r.stderr.trim() || "blind status unavailable"] };
   }
 }
 
@@ -103,9 +122,13 @@ writeJson(out, {
   rule: "VERIFIED only when every applicable external witness (W1-W6) observed PASS and the matrix is notarized (W7). W0 is self-authored and has no veto. predictionHeld compares each cell with its pre-registered expectation.",
   preregister: {
     file: `tribunal/rounds/round-${round}/preregister.json`,
-    sha256: pre.selfSha256 ?? null,
+    // Rounds 1-2 read a field that was never written, so their matrices show null here.
+    sha256: sha256File(join(ROOT, `tribunal/rounds/round-${round}/preregister.json`)),
     createdAt: pre.createdAt,
+    ...(pre.blind ? { blind: { ...pre.blind, ...blindStatus() } } : {}),
   },
+  counting:
+    "Each row has 8 cells (W0-W7). The prediction count is the W0-W6 cells of every row (N/A and REFUSED included, because they are predicted too). W7 is the notary and is reported separately from the Rekor entries.",
   notary,
   generatedAt: new Date().toISOString(),
   rows,

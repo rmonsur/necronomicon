@@ -5,7 +5,8 @@ name: tribunal
 on:
   push:
     branches: [main]
-    paths: ["tribunal/rounds/*/preregister.json"]
+    # judge-request.json asks for a blind round to be judged once its rewrites have landed.
+    paths: ["tribunal/rounds/*/preregister.json", "tribunal/rounds/*/judge-request.json"]
   workflow_dispatch:
     inputs:
       round:
@@ -25,11 +26,12 @@ jobs:
     name: "W7 notary: sign the pre-registration"
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       id-token: write
     outputs:
       round: ${{ steps.round.outputs.round }}
       plan: ${{ steps.plan.outputs.plan }}
+      pending: ${{ steps.plan.outputs.pending }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,13 +50,40 @@ jobs:
           git log -1 --format='pre-registered in %H at %cI' -- "$f"
           node tribunal/preregister.mjs --round "${{ steps.round.outputs.round }}" --check
       - uses: sigstore/cosign-installer@v3
-      - name: Sign preregister.json (keyless, logged in Rekor before any witness runs)
+      # A round is signed once. The first run logs preregister.json in Rekor and appends the
+      # bundle to tribunal-log; later runs (a blind round judged after its rewrites land)
+      # verify that same bundle instead of signing again, so the Rekor time stays the
+      # pre-registration time.
+      - name: Sign preregister.json once (keyless, logged in Rekor before any witness runs)
         run: |
-          f="tribunal/rounds/round-${{ steps.round.outputs.round }}/preregister.json"
-          cosign sign-blob --yes --bundle preregister.sigstore.json "$f"
+          r="${{ steps.round.outputs.round }}"
+          f="tribunal/rounds/round-$r/preregister.json"
+          if git fetch -q origin tribunal-log && git cat-file -e "origin/tribunal-log:rounds/round-$r/preregister.sigstore.json" 2>/dev/null; then
+            git show "origin/tribunal-log:rounds/round-$r/preregister.sigstore.json" > preregister.sigstore.json
+            cosign verify-blob --bundle preregister.sigstore.json \
+              --certificate-identity-regexp "^https://github.com/${{ github.repository }}/.github/workflows/tribunal.yml@" \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com "$f"
+            echo "reusing the round $r pre-registration entry already in Rekor"
+          else
+            cosign sign-blob --yes --bundle preregister.sigstore.json "$f"
+            if [ "$r" -ge 3 ]; then
+              git config user.name "necronomicon-tribunal"
+              git config user.email "tribunal@users.noreply.github.com"
+              git worktree add -B tribunal-log ../log origin/tribunal-log
+              mkdir -p "../log/rounds/round-$r"
+              cp "$f" preregister.sigstore.json "../log/rounds/round-$r/"
+              git -C ../log add -A
+              git -C ../log commit -m "tribunal: round $r pre-registration notarized (run ${GITHUB_RUN_ID})"
+              git -C ../log push origin tribunal-log
+            fi
+          fi
           node tribunal/notarize.mjs notary preregister.sigstore.json /dev/null
       - id: plan
-        run: echo "plan=$(node tribunal/plan.mjs ${{ steps.round.outputs.round }})" >> "$GITHUB_OUTPUT"
+        run: |
+          r="${{ steps.round.outputs.round }}"
+          echo "plan=$(node tribunal/plan.mjs "$r")" >> "$GITHUB_OUTPUT"
+          echo "pending=$(node tribunal/plan.mjs "$r" --pending)" >> "$GITHUB_OUTPUT"
+          node tribunal/preregister.mjs --round "$r" --blind-status || true
       - uses: actions/upload-artifact@v4
         with:
           name: preregister-bundle
@@ -63,6 +92,8 @@ jobs:
   cell:
     name: "${{ matrix.target }} ${{ matrix.witness }}"
     needs: preregister
+    # A blind round waits for its rewrites: the push that pre-registers it only notarizes.
+    if: needs.preregister.outputs.pending != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -92,7 +123,7 @@ jobs:
   verdict:
     name: "Verdict + W7 notary: sign the matrix"
     needs: [preregister, cell]
-    if: always() && needs.preregister.result == 'success'
+    if: always() && needs.preregister.result == 'success' && needs.preregister.outputs.pending != 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
