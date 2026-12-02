@@ -25,7 +25,9 @@ function runPoc(poc, pkgDir, label) {
   const r = sh(process.execPath, ["poc.cjs"], { cwd: dir, timeoutMs: HARD_TIMEOUT_MS });
   if (r.code === 124 || r.signal) return { ms: HARD_TIMEOUT_MS, timedOut: true, polluted: false };
   try {
-    return { ...JSON.parse(r.stdout), timedOut: false };
+    // A verbatim PoC may print its own lines first; the harness record is written last.
+    const at = r.stdout.lastIndexOf('{"ms":');
+    return { ...JSON.parse(at >= 0 ? r.stdout.slice(at) : r.stdout), timedOut: false };
   } catch {
     return {
       error: (r.stderr || r.stdout).slice(-400),

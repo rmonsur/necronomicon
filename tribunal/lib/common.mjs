@@ -200,6 +200,11 @@ export function subjectPackageDir(target, subject) {
     const tgz = packed.stdout.trim().split("\n").pop();
     mkdirSync(dir, { recursive: true });
     must(sh("tar", ["xzf", join(tmp, tgz), "-C", dir, "--strip-components", "1"]), "tar");
+    // Packages with runtime dependencies (nth-check needs boolbase) get them installed at the
+    // versions their own package.json allows, as `npm install <pkg>` would.
+    if (Object.keys(readJson(join(dir, "package.json")).dependencies ?? {}).length > 0) {
+      npmInstall(dir, ["--omit=dev", "--no-package-lock"]);
+    }
   }
   return dir;
 }
