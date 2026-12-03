@@ -1,0 +1,68 @@
+{
+  "id": "N2",
+  "source": "local",
+  "ranAt": "2026-12-03T18:31:32.706Z",
+  "node": "v22.11.0",
+  "baselineTail": "should be equal\nok 42 should be equal\n# hcg(h, c, g) preserves explicit saturation, even for white or black\nok 43 should be equal\nok 44 should be equal\nok 45 should be equal\nok 46 should be equal\n# hcg(format) parses the specified format and converts to hcg\nok 47 should be equal\nok 48 should be equal\nok 49 should be equal\nok 50 should be equal\nok 51 should be equal\nok 52 should be equal\n# hcg(format) returns undefined channel values for unknown formats\nok 53 should be equal\n# hcg(hcg) copies an hcg color\nok 54 should be equal\nok 55 should be equal\nok 56 should be equal\n# hcg(rgb) converts from RGB\nok 57 should be equal\n# hcg(color) returns undefined hue and zero saturation for grays (but not white and black)\nok 58 should be equal\nok 59 should be equal\nok 60 should be equal\n# hcg(color) returns undefined hue and saturation for black and white\nok 61 should be equal\nok 62 should be equal\nok 63 should be equal\nok 64 should be equal\nok 65 should be equal\n# hcg(color) converts from another colorspace via d3_color.rgb()\nok 66 should be equal\n# hcg.displayable() returns true if the color is within the RGB gamut and the opacity is in [0,1]\nok 67 should be equal\nok 68 should be equal\nok 69 should be equal\nok 70 should be equal\nok 71 should be equal\nok 72 should be equal\nok 73 should be equal\nok 74 should be equal\nok 75 should be equal\nok 76 should be equal\nok 77 should be equal\nok 78 should be equal\n# hcg.rgb() converts to RGB\nok 79 should be equal\n\n1..79\n# tests 79\n# pass  79\n\n# ok\n\n\n",
+  "officialTail": "\n/Users/reshadmonsur/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census/N2/test/hcg-test.js:315\nundefined\n             ^\n\nError [ERR_REQUIRE_ESM]: require() of ES Module /Users/reshadmonsur/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census/N2/node_modules/d3-color/src/index.js from /Users/reshadmonsur/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census/N2/test/hcg-test.js not supported.\nInstead change the require of index.js in /Users/reshadmonsur/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census/N2/test/hcg-test.js to a dynamic import() which is available in all CommonJS modules.\n    at TracingChannel.traceSync (node:diagnostics_channel:315:14)\n    at Object.<anonymous> (/Users/reshadmonsur/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census/N2/test/hcg-test.js:2:16) {\n  code: 'ERR_REQUIRE_ESM'\n}\n\nNode.js v22.11.0\n",
+  "legacyPass": 79,
+  "legacyFail": 0,
+  "baseline": {
+    "ms": 2461,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/d3-color",
+        "version": "1.4.1"
+      }
+    ],
+    "attempts": [
+      {
+        "pass": 79,
+        "fail": 0,
+        "exit": 0,
+        "ms": 2461
+      }
+    ]
+  },
+  "officialPass": 0,
+  "officialFail": 0,
+  "officialPending": 0,
+  "official": {
+    "ms": 982,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/d3-color",
+        "version": "3.1.0"
+      }
+    ],
+    "exit": 1,
+    "timedOut": false,
+    "attempts": [
+      {
+        "pass": 0,
+        "fail": 0,
+        "exit": 1,
+        "ms": 982
+      },
+      {
+        "pass": 0,
+        "fail": 0,
+        "exit": 1,
+        "ms": 562
+      },
+      {
+        "pass": 0,
+        "fail": 0,
+        "exit": 1,
+        "ms": 524
+      }
+    ]
+  },
+  "firstError": "Error [ERR_REQUIRE_ESM]: require() of ES Module ./node_modules/d3-color/src/index.js from ./test/hcg-test.js not supported.",
+  "outcome": "official-fix-breaks",
+  "verdict": "STUCK",
+  "predictionHeld": true,
+  "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N2 --out /tmp/N2.json\n# same pair without preregister.json (dependent d3/d3-hcg at v0.0.7 = e302a7c3954797588d1ac7c9526f9a56c8c2fb06):\nnode tribunal/census/run-pair.mjs --package d3-color --legacy 1.4.1 --fix 3.1.0 --dependent d3/d3-hcg@v0.0.7 --sha e302a7c3954797588d1ac7c9526f9a56c8c2fb06 --test \"npm test --silent\" --json"
+}

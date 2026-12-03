@@ -1,0 +1,68 @@
+{
+  "id": "N6",
+  "source": "local",
+  "ranAt": "2026-12-03T18:32:05.284Z",
+  "node": "v22.11.0",
+  "baselineTail": "TAP version 13\n# cssnext-loader\nok 1 css transformed\nok 2 source map annotation not added\n# cssnext-loader source maps\nok 3 source map exists\nok 4 css transformed\nok 5 source map annotation added\n\n1..5\n# tests 5\n# pass  5\n\n# ok\n\n\n",
+  "officialTail": "TAP version 13\n# cssnext-loader\nnot ok 1 css transformed\n  ---\n    operator: ok\n    expected: true\n    actual:   false\n    at: ReadStream.<anonymous> (/Users/reshadmonsur/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census/N6/test/index.js:27:14)\n  ...\nok 2 source map annotation not added\n# cssnext-loader source maps\nok 3 source map exists\nnot ok 4 css transformed\n  ---\n    operator: ok\n    expected: true\n    actual:   false\n    at: ReadStream.<anonymous> (/Users/reshadmonsur/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census/N6/test/index.js:58:14)\n  ...\nok 5 source map annotation added\n\n1..5\n# tests 5\n# pass  3\n# fail  2\n\n\n",
+  "legacyPass": 5,
+  "legacyFail": 0,
+  "baseline": {
+    "ms": 2491,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/loader-utils",
+        "version": "0.2.17"
+      }
+    ],
+    "attempts": [
+      {
+        "pass": 5,
+        "fail": 0,
+        "exit": 0,
+        "ms": 2491
+      }
+    ]
+  },
+  "officialPass": 3,
+  "officialFail": 2,
+  "officialPending": 0,
+  "official": {
+    "ms": 1597,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/loader-utils",
+        "version": "1.4.1"
+      }
+    ],
+    "exit": 1,
+    "timedOut": false,
+    "attempts": [
+      {
+        "pass": 3,
+        "fail": 2,
+        "exit": 1,
+        "ms": 1597
+      },
+      {
+        "pass": 3,
+        "fail": 2,
+        "exit": 1,
+        "ms": 1645
+      },
+      {
+        "pass": 3,
+        "fail": 2,
+        "exit": 1,
+        "ms": 1551
+      }
+    ]
+  },
+  "firstError": "not ok 1 css transformed",
+  "outcome": "official-fix-breaks",
+  "verdict": "STUCK",
+  "predictionHeld": true,
+  "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N6 --out /tmp/N6.json\n# same pair without preregister.json (dependent MoOx/cssnext-loader at 1.0.1 = 477f12ead06f8fbc2d13b0504b4b415a953f6050):\nnode tribunal/census/run-pair.mjs --package loader-utils --legacy 0.2.17 --fix 1.4.1 --dependent MoOx/cssnext-loader@1.0.1 --sha 477f12ead06f8fbc2d13b0504b4b415a953f6050 --test \"npm test --silent\" --json"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "N3",
+  "source": "local",
+  "ranAt": "2026-12-03T18:31:41.064Z",
+  "node": "v22.11.0",
+  "baselineTail": "{\n    > 179 |       rcs.warnings.warn();\n          |                    ^\n      180 |\n      181 |       if (errProcess) {\n      182 |         rej(errProcess);\n\n      at node_modules/rcs-core/dest/allWarnings.js:26:19\n          at Array.forEach (<anonymous>)\n      at Warnings.warnList (node_modules/rcs-core/dest/allWarnings.js:23:28)\n      at Warnings.warn (node_modules/rcs-core/dest/allWarnings.js:81:12)\n      at lib/process/process.ts:179:20\n      at node_modules/async/dist/async.js:473:16\n      at iteratorCallback (node_modules/async/dist/async.js:1067:13)\n      at node_modules/async/dist/async.js:972:16\n\n    console.warn\n          js/complex.js(21): module.exports = {\"table\":\"jp-block\",\"key\":\"jp-pseudo\"};\n\n      177 |       });\n      178 |     }, (errProcess) => {\n    > 179 |       rcs.warnings.warn();\n          |                    ^\n      180 |\n      181 |       if (errProcess) {\n      182 |         rej(errProcess);\n\n      at node_modules/rcs-core/dest/allWarnings.js:28:37\n          at Array.forEach (<anonymous>)\n      at node_modules/rcs-core/dest/allWarnings.js:28:16\n          at Array.forEach (<anonymous>)\n      at Warnings.warnList (node_modules/rcs-core/dest/allWarnings.js:23:28)\n      at Warnings.warn (node_modules/rcs-core/dest/allWarnings.js:81:12)\n      at lib/process/process.ts:179:20\n      at node_modules/async/dist/async.js:473:16\n\n\nTest Suites: 15 passed, 15 total\nTests:       58 passed, 58 total\nSnapshots:   0 total\nTime:        5.553s\nRan all test suites.\n",
+  "officialTail": "nsole.warn\n          js/complex.js(21): module.exports = {\"table\":\"jp-block\",\"key\":\"jp-pseudo\"};\n\n      177 |       });\n      178 |     }, (errProcess) => {\n    > 179 |       rcs.warnings.warn();\n          |                    ^\n      180 |\n      181 |       if (errProcess) {\n      182 |         rej(errProcess);\n\n      at node_modules/rcs-core/dest/allWarnings.js:28:37\n          at Array.forEach (<anonymous>)\n      at node_modules/rcs-core/dest/allWarnings.js:28:16\n          at Array.forEach (<anonymous>)\n      at Warnings.warnList (node_modules/rcs-core/dest/allWarnings.js:23:28)\n      at Warnings.warn (node_modules/rcs-core/dest/allWarnings.js:81:12)\n      at lib/process/process.ts:179:20\n      at node_modules/async/dist/async.js:473:16\n\nPASS __tests__/save.ts\nPASS __tests__/processCss.ts\nPASS __tests__/generateMapping.ts\nPASS __tests__/saveSync.ts\nFAIL __tests__/processAuto.ts\n  ● Test suite failed to run\n\n    Cannot find module 'html-minifier' from 'processAuto.ts'\n\n      3 | import fs from 'fs-extra';\n      4 | import rcsCore from 'rcs-core';\n    > 5 | import { minify } from 'html-minifier';\n        | ^\n      6 |\n      7 | import rcs from '../lib';\n      8 | import reset from './helpers/reset';\n\n      at Resolver.resolveModule (node_modules/jest-resolve/build/index.js:299:11)\n      at Object.<anonymous> (__tests__/processAuto.ts:5:1)\n\nTest Suites: 4 failed, 11 passed, 15 total\nTests:       37 passed, 37 total\nSnapshots:   0 total\nTime:        5.257s\nRan all test suites.\n",
+  "legacyPass": 58,
+  "legacyFail": 0,
+  "baseline": {
+    "ms": 7267,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/html-minifier",
+        "version": "3.5.21"
+      }
+    ],
+    "attempts": [
+      {
+        "pass": 58,
+        "fail": 0,
+        "exit": 0,
+        "ms": 7267
+      }
+    ]
+  },
+  "officialPass": 37,
+  "officialFail": 0,
+  "officialPending": 0,
+  "official": {
+    "ms": 7321,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/html-minifier",
+        "version": "5.0.1"
+      }
+    ],
+    "exit": 1,
+    "timedOut": false,
+    "attempts": [
+      {
+        "pass": 37,
+        "fail": 0,
+        "exit": 1,
+        "ms": 7321
+      },
+      {
+        "pass": 37,
+        "fail": 0,
+        "exit": 1,
+        "ms": 5942
+      },
+      {
+        "pass": 37,
+        "fail": 0,
+        "exit": 1,
+        "ms": 5124
+      }
+    ]
+  },
+  "firstError": "Cannot find module 'html-minifier' from 'processAutoSync.ts'",
+  "outcome": "official-fix-breaks",
+  "verdict": "STUCK",
+  "predictionHeld": true,
+  "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N3 --out /tmp/N3.json\n# same pair without preregister.json (dependent JPeer264/node-rename-css-selectors at v4.1.0 = 89f0c2a3aab597ff8174b49112c263f0d3d4a17a):\nnode tribunal/census/run-pair.mjs --package html-minifier --legacy 3.5.21 --fix 5.0.1 --dependent JPeer264/node-rename-css-selectors@v4.1.0 --sha 89f0c2a3aab597ff8174b49112c263f0d3d4a17a --test \"npm test --silent\" --json"
+}

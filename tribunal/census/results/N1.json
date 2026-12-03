@@ -1,0 +1,56 @@
+{
+  "id": "N1",
+  "source": "local",
+  "ranAt": "2026-12-03T18:31:12.763Z",
+  "node": "v22.11.0",
+  "baselineTail": " start (6 ms)\n  Retry Util\n    ✓ Should call again when exception thrown\n\nPASS src/main.test.ts\n  HashDiff\n    ✓ Empty Client, Empty Server (1 ms)\n    ✓ Minimal Client, Empty Server (12 ms)\n    ✓ Empty Client, Minimal Server (1 ms)\n    ✓ Minimal Client, Minimal Server - No Diffs\n    ✓ Minimal Client, Minimal Server (1 ms)\n    ✓ Minimal Client, Minimal Server 2 (1 ms)\n    ✓ Delete folder with nested content (1 ms)\n  FTP sync commands\n    ✓ upload file (1 ms)\n    ✓ rename file (1 ms)\n    ✓ replace file\n    ✓ remove file (2 ms)\n    ✓ remove folder (1 ms)\n  getLocalFiles\n    ✓ local-dir (3 ms)\n    ✓ exclude node_modules (2 ms)\n    ✓ exclude .git files\n    ✓ exclude none (1 ms)\n    ✓ exclude all js files\n    ✓ exclude globbed folder\n    ✓ exclude existing folder\n    ✓ exclude existing folder while adding new file\n  getDefaultSettings\n    ✓ path validation (13 ms)\n    ✓ verify default settings\n    ✓ verify default settings override\n  error handling\n    ✓ throws on error (213 ms)\n  dry-run\n    ✓ getServerFiles doesn't mutate server\n    ✓ doesn't mutate server\n  Deploy\n    ✓ Full Deploy (338 ms)\n\nA worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.\nTest Suites: 2 passed, 2 total\nTests:       31 passed, 31 total\nSnapshots:   0 total\nTime:        4.003 s\nRan all test suites.\n",
+  "officialTail": " ✓ Should call again when exception thrown\n\nPASS src/main.test.ts\n  HashDiff\n    ✓ Empty Client, Empty Server (2 ms)\n    ✓ Minimal Client, Empty Server (11 ms)\n    ✓ Empty Client, Minimal Server\n    ✓ Minimal Client, Minimal Server - No Diffs\n    ✓ Minimal Client, Minimal Server (1 ms)\n    ✓ Minimal Client, Minimal Server 2 (1 ms)\n    ✓ Delete folder with nested content\n  FTP sync commands\n    ✓ upload file (2 ms)\n    ✓ rename file (12 ms)\n    ✓ replace file (1 ms)\n    ✓ remove file (2 ms)\n    ✓ remove folder (1 ms)\n  getLocalFiles\n    ✓ local-dir (4 ms)\n    ✓ exclude node_modules (2 ms)\n    ✓ exclude .git files\n    ✓ exclude none (1 ms)\n    ✓ exclude all js files\n    ✓ exclude globbed folder\n    ✓ exclude existing folder\n    ✓ exclude existing folder while adding new file (1 ms)\n  getDefaultSettings\n    ✓ path validation (20 ms)\n    ✓ verify default settings (1 ms)\n    ✓ verify default settings override\n  error handling\n    ✓ throws on error (209 ms)\n  dry-run\n    ✓ getServerFiles doesn't mutate server (1 ms)\n    ✓ doesn't mutate server\n  Deploy\n    ✓ Full Deploy (210 ms)\n\nA worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.\nTest Suites: 2 passed, 2 total\nTests:       31 passed, 31 total\nSnapshots:   0 total\nTime:        3.191 s, estimated 4 s\nRan all test suites.\n",
+  "legacyPass": 31,
+  "legacyFail": 0,
+  "baseline": {
+    "ms": 5476,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/basic-ftp",
+        "version": "5.3.1"
+      }
+    ],
+    "attempts": [
+      {
+        "pass": 31,
+        "fail": 0,
+        "exit": 0,
+        "ms": 5476
+      }
+    ]
+  },
+  "officialPass": 31,
+  "officialFail": 0,
+  "officialPending": 0,
+  "official": {
+    "ms": 4338,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/basic-ftp",
+        "version": "6.2.1"
+      }
+    ],
+    "exit": 0,
+    "timedOut": false,
+    "attempts": [
+      {
+        "pass": 31,
+        "fail": 0,
+        "exit": 0,
+        "ms": 4338
+      }
+    ]
+  },
+  "firstError": null,
+  "outcome": "official-fix-passes",
+  "verdict": "USE OFFICIAL FIX",
+  "predictionHeld": true,
+  "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N1 --out /tmp/N1.json\n# same pair without preregister.json (dependent SamKirkland/ftp-deploy at v1.2.5 = 7b6446d1e7d5f815973bca53814e4d4338018d5e):\nnode tribunal/census/run-pair.mjs --package basic-ftp --legacy 5.3.1 --fix 6.2.1 --dependent SamKirkland/ftp-deploy@v1.2.5 --sha 7b6446d1e7d5f815973bca53814e4d4338018d5e --test \"npm test --silent\" --json"
+}
