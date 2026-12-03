@@ -1,0 +1,40 @@
+name: protected-paths
+
+# Enforces the tribunal firewall on every pull request and every push to main. No `paths`
+# filter: branch protection requires this check, so it must report on every pull request.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  protected-paths:
+    name: protected-paths
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the commits of this change
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.event.after }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            base="$(git merge-base "$PR_BASE" "$PR_HEAD")"; head="$PR_HEAD"
+            bot=""; [ "$PR_AUTHOR_TYPE" = "Bot" ] && bot="--bot"
+          else
+            base="$PUSH_BEFORE"; head="$PUSH_AFTER"; bot=""
+            if [ "$base" = "0000000000000000000000000000000000000000" ]; then echo "new branch, nothing to compare"; exit 0; fi
+          fi
+          node .github/scripts/protected-paths.mjs "$base" "$head" $bot
