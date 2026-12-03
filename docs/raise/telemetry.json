@@ -233,6 +233,243 @@
           "value": 3.8419
         }
       ]
+    },
+    {
+      "target": "nth-check@1.0.2",
+      "phase": "raiser",
+      "attempt": 1,
+      "exportedFrom": "ea856648811f08cae5f9252f6a6222a7da9d3649",
+      "startedAt": "2026-12-02T18:44:06.274Z",
+      "wallSeconds": 74,
+      "exitCode": 0,
+      "w0": "NOT_RUN",
+      "filesCopiedBack": [
+        "examples/nth-check-resurrected/modern",
+        "examples/nth-check-resurrected/package.json",
+        "examples/nth-check-resurrected/tsconfig.json",
+        "examples/nth-check-resurrected/seed.json"
+      ],
+      "streamEvents": 495,
+      "creditsReported": 1.408,
+      "usageReported": [
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 2.397
+        },
+        {
+          "path": "$.data.update._meta.kiro.contextUsage",
+          "value": {
+            "usagePercentage": 2.397
+          }
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.0.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.1.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.2.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.3.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.4.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.tokens",
+          "value": 6766
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.mcp.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.builtin.tokens",
+          "value": 6766
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.memory.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.kiroResponses.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.yourPrompts.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.sessionFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 2.397
+        },
+        {
+          "path": "$.data.update._meta.kiro.promptTurnSummaries.0.usage",
+          "value": 1.4077340650082917
+        },
+        {
+          "path": "$.data.meteringUsage",
+          "value": [
+            {
+              "value": 1.4077340650082917,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        },
+        {
+          "path": "$.data.contextUsagePercentage",
+          "value": 2.397
+        },
+        {
+          "path": "$.data.update._meta.kiro.credits",
+          "value": [
+            {
+              "usage": 1.4077340650082917,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        }
+      ],
+      "log": "docs/raise/logs/nth-check-raiser-attempt1.jsonl",
+      "workspace": "~/.necronomicon-raise/nth-check-raiser-2026-12-02T18-43-58-940Z",
+      "notes": "W0 could not run inside the workspace: the legacy oracle requires boolbase, which this repository did not install (our setup gap). The agent stopped and reported it. After the run, boolbase@1.0.0 was added as a root devDependency without changing the rewrite. W0 then reported FAILED at trial 0 on the CVE-2021-3803 attack vector: the harness's safety check calls impl.modern(input) without a try/catch, and that input throws SyntaxError on legacy and on the rewrite alike. Neither the harness nor the rewrite was edited. W0 has no veto.",
+      "w0AfterRun": "FAILED",
+      "deniedShellCommands": 4
+    },
+    {
+      "target": "word-wrap@1.2.3",
+      "phase": "raiser",
+      "attempt": 1,
+      "exportedFrom": "ea856648811f08cae5f9252f6a6222a7da9d3649",
+      "startedAt": "2026-12-02T18:44:06.206Z",
+      "wallSeconds": 75,
+      "exitCode": 0,
+      "w0": "VERIFIED_EQUIVALENT",
+      "filesCopiedBack": [
+        "examples/word-wrap-resurrected/modern",
+        "examples/word-wrap-resurrected/package.json",
+        "examples/word-wrap-resurrected/tsconfig.json",
+        "examples/word-wrap-resurrected/seed.json"
+      ],
+      "streamEvents": 440,
+      "creditsReported": 1.386,
+      "usageReported": [
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 3.0567
+        },
+        {
+          "path": "$.data.update._meta.kiro.contextUsage",
+          "value": {
+            "usagePercentage": 3.0567
+          }
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.0.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.1.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.2.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.3.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.4.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.tokens",
+          "value": 6766
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.mcp.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.builtin.tokens",
+          "value": 6766
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.memory.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.kiroResponses.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.yourPrompts.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.sessionFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 3.0567
+        },
+        {
+          "path": "$.data.update._meta.kiro.promptTurnSummaries.0.usage",
+          "value": 1.3857124026533998
+        },
+        {
+          "path": "$.data.meteringUsage",
+          "value": [
+            {
+              "value": 1.3857124026533998,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        },
+        {
+          "path": "$.data.contextUsagePercentage",
+          "value": 3.0567
+        },
+        {
+          "path": "$.data.update._meta.kiro.credits",
+          "value": [
+            {
+              "usage": 1.3857124026533998,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        }
+      ],
+      "log": "docs/raise/logs/word-wrap-raiser-attempt1.jsonl",
+      "workspace": "~/.necronomicon-raise/word-wrap-raiser-2026-12-02T18-43-59-204Z",
+      "notes": "The [denied] lines in the stderr log are shell commands starting with cd, git or find, which the shell allow-list does not cover. The agent switched to the read tool.",
+      "deniedShellCommands": 3
     }
   ]
 }

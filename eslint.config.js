@@ -9,6 +9,7 @@ export default tseslint.config(
       "**/.next/**",
       "**/out/**",
       "examples/**/legacy/**",
+      ".kiro/skills/**",
       "docs/**",
       "scripts/**",
       "**/scripts/**",

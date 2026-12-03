@@ -19,3 +19,5 @@ tribunal/rounds
 tribunal/corpora/*.json
 tribunal/.work
 .kiro/necronomicon/results
+.kiro/skills
+docs/raise/logs
