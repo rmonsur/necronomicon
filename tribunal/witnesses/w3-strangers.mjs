@@ -2,7 +2,8 @@
 // Each dependent runs twice in a fresh checkout: legacy pinned exactly (baseline), then the
 // subject swapped in through package.json (+ overrides for nested copies). A dependent whose
 // baseline produces no results is discarded and counted. Since round 3 the swap itself is
-// proven twice: every installed copy must resolve to the subject's directory (location check),
+// proven twice: every installed copy must hold the subject's exact files (location check, by
+// tree hash; since round 4 local subjects install from a packed tarball),
 // and a poison package that throws on load must turn at least one legacy-green test red
 // (poison control). PASS when the swap is proven and every test green on legacy is green on
 // the subject. `npm audit` advisory counts are recorded before and after.
@@ -16,11 +17,13 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { join, relative } from "node:path";
+import { createHash } from "node:crypto";
+import { join, relative, sep } from "node:path";
 import {
   ROOT,
   WORK,
   checkout,
+  must,
   count,
   freshDir,
   npmInstall,
@@ -80,6 +83,42 @@ export function installedCopies(dir, pkg) {
   };
   visit(join(dir, "node_modules"));
   return copies;
+}
+
+/** SHA-256 over a package tree's relative paths and contents, ignoring its node_modules. */
+export function treeHash(dir) {
+  const files = [];
+  const walk = (d) => {
+    for (const name of readdirSync(d).sort()) {
+      if (name === "node_modules") continue;
+      const path = join(d, name);
+      if (lstatSync(path).isDirectory()) walk(path);
+      else files.push(path);
+    }
+  };
+  walk(dir);
+  const hash = createHash("sha256");
+  for (const f of files) {
+    hash.update(relative(dir, f).split(sep).join("/"));
+    hash.update("\0");
+    hash.update(readFileSync(f));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+}
+
+/** `npm pack` a local package; returns the tarball and the tree hash of its contents. */
+export function packLocal(sourceDir, label) {
+  const out = freshDir("w3-packs", label);
+  const packed = must(
+    sh("npm", ["pack", "--silent", "--pack-destination", out, sourceDir], { cwd: out }),
+    `npm pack ${sourceDir}`,
+  );
+  const tgz = join(out, packed.stdout.trim().split("\n").pop());
+  const extracted = join(out, "contents");
+  mkdirSync(extracted, { recursive: true });
+  must(sh("tar", ["xzf", tgz, "-C", extracted, "--strip-components", "1"]), "tar");
+  return { tgz, treeSha256: treeHash(extracted) };
 }
 
 /**
@@ -164,8 +203,12 @@ function runDependent(target, dep, subject) {
       : subject === "poison"
         ? poisonPackageDir(target)
         : null;
-  const spec = local
-    ? `file:${local}`
+  // Since round 4 a local subject is installed from a packed tarball, as a published package
+  // would be: npm copies it into node_modules and dedupes its dependencies with the
+  // dependent's. A symlinked file: directory would load its own copy of every dependency.
+  const packed = local ? packLocal(local, label) : null;
+  const spec = packed
+    ? `file:${packed.tgz}`
     : subject === "control"
       ? target.control.version
       : target.legacy.version;
@@ -173,16 +216,13 @@ function runDependent(target, dep, subject) {
   npmInstall(dir);
   const version = installedVersion(dir, target.legacy.name);
   const copies = installedCopies(dir, target.legacy.name);
-  const expected = local ? realpathSync(local) : null;
-  // Location check: with a local subject, every copy must resolve to that directory.
-  const location = local
+  // Location check: with a local subject, every installed copy must hold exactly the packed
+  // subject's files (same tree hash), so the dependent cannot be running another build.
+  const location = packed
     ? {
-        expected: relative(ROOT, expected) || expected,
-        copies: copies.map((c) => ({
-          at: c.at,
-          resolved: relative(ROOT, c.resolved) || c.resolved,
-        })),
-        ok: copies.length > 0 && copies.every((c) => c.resolved === expected),
+        expected: { source: relative(ROOT, local) || local, treeSha256: packed.treeSha256 },
+        copies: copies.map((c) => ({ at: c.at, treeSha256: treeHash(c.resolved) })),
+        ok: copies.length > 0 && copies.every((c) => treeHash(c.resolved) === packed.treeSha256),
       }
     : { copies: copies.map((c) => ({ at: c.at })), ok: copies.length > 0 };
   const tests = runTests(dir, dep.run);

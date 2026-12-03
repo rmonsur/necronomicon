@@ -8,7 +8,28 @@ import { test } from "node:test";
 
 const work = mkdtempSync(join(tmpdir(), "tribunal-w3-"));
 process.env.TRIBUNAL_WORK = work;
-const { installedCopies, poisonPackageDir } = await import("../witnesses/w3-strangers.mjs");
+const { installedCopies, packLocal, poisonPackageDir, treeHash } =
+  await import("../witnesses/w3-strangers.mjs");
+
+test("treeHash covers paths and contents, ignores node_modules", () => {
+  const a = mkdtempSync(join(tmpdir(), "tribunal-tree-"));
+  pkg(a, "x", "1.0.0");
+  writeFileSync(join(a, "index.js"), "module.exports = 1;\n");
+  const before = treeHash(a);
+  pkg(join(a, "node_modules", "dep"), "dep", "1.0.0");
+  assert.equal(treeHash(a), before);
+  writeFileSync(join(a, "index.js"), "module.exports = 2;\n");
+  assert.notEqual(treeHash(a), before);
+});
+
+test("packLocal's tree hash equals the source package's, so an installed copy can be matched", () => {
+  const src = mkdtempSync(join(tmpdir(), "tribunal-src-"));
+  pkg(src, "demo-pkg", "1.2.3");
+  writeFileSync(join(src, "index.js"), "module.exports = 42;\n");
+  const packed = packLocal(src, "demo");
+  assert.match(packed.tgz, /demo-pkg-1\.2\.3\.tgz$/);
+  assert.equal(packed.treeSha256, treeHash(src));
+});
 
 function pkg(dir, name, version) {
   mkdirSync(dir, { recursive: true });
