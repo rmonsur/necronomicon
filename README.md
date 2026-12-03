@@ -13,11 +13,11 @@ It is for maintainers who are stuck on an old, vulnerable version because the fi
 
 Each round commits its expected verdicts (`preregister.json`) before any witness runs, and a public GitHub Actions job logs that file in Sigstore's Rekor transparency log. Results go to the append-only [`tribunal-log`](https://github.com/rmonsur/necronomicon/tree/tribunal-log) branch.
 
-| Round                                                                 | What it tests                                                                         | Predictions held | External cells | Rekor (pre-registration, matrix)                                                                                               |
-| :-------------------------------------------------------------------- | :------------------------------------------------------------------------------------ | :--------------- | :------------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| [1](https://github.com/rmonsur/necronomicon/actions/runs/46723708133) | **Blind test.** No witness W1 to W6 had seen the rewrites.                            | 47 of 49         | 12 PASS, 7 RED | [4203912743](https://search.sigstore.dev/?logIndex=4203912743), [4203917522](https://search.sigstore.dev/?logIndex=4203917522) |
-| [2](https://github.com/rmonsur/necronomicon/actions/runs/46727270133) | **Repair round.** Same witnesses, rewrites fixed after round 1.                       | 49 of 49         | 17 PASS, 2 RED | [4203945940](https://search.sigstore.dev/?logIndex=4203945940), [4203948736](https://search.sigstore.dev/?logIndex=4203948736) |
-| 3                                                                     | **Blind, written headless by Kiro CLI.** Verdicts logged before the rewrites existed. | pending          | pending        | [4219452524](https://search.sigstore.dev/?logIndex=4219452524) (18:17:42 UTC, Dec 2)                                           |
+| Round                                                                 | What it tests                                                                   | Predictions held | External cells | Rekor (pre-registration, matrix)                                                                                               |
+| :-------------------------------------------------------------------- | :------------------------------------------------------------------------------ | :--------------- | :------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| [1](https://github.com/rmonsur/necronomicon/actions/runs/46723708133) | **Blind test.** No witness W1 to W6 had seen the rewrites.                      | 47 of 49         | 12 PASS, 7 RED | [4203912743](https://search.sigstore.dev/?logIndex=4203912743), [4203917522](https://search.sigstore.dev/?logIndex=4203917522) |
+| [2](https://github.com/rmonsur/necronomicon/actions/runs/46727270133) | **Repair round.** Same witnesses, rewrites fixed after round 1.                 | 49 of 49         | 17 PASS, 2 RED | [4203945940](https://search.sigstore.dev/?logIndex=4203945940), [4203948736](https://search.sigstore.dev/?logIndex=4203948736) |
+| [3](https://github.com/rmonsur/necronomicon/actions/runs/47014469602) | **Blind and headless.** Verdicts logged before Kiro CLI wrote two new rewrites. | 61 of 63         | 21 PASS, 4 RED | [4219452524](https://search.sigstore.dev/?logIndex=4219452524), [4224080607](https://search.sigstore.dev/?logIndex=4224080607) |
 
 ### Round 1 was the blind test
 
@@ -44,25 +44,35 @@ Round 3 adds `word-wrap@1.2.3` (CVE-2023-26115) and `nth-check@1.0.2` (CVE-2021-
 1. `necro-adversary` wrote the W0 harness in a workspace with no rewrite code, no `tribunal/` and no `.github/`, and with no shell tool.
 2. `necro-raiser` wrote the rewrite in a second workspace with no `tribunal/` and no `.github/`, with Kiro's local command sandbox blocking file access outside the workspace and all network access.
 
-`tribunal/preregister.mjs --check` refuses to judge a blind rewrite unless its first commit comes after the commit that added the pre-registration.
+`tribunal/preregister.mjs --check` refuses to judge a blind rewrite unless its first commit comes after the commit that added the pre-registration. In round 3 it did: the rewrites landed in `a90fb17`, a descendant of `59af64a`.
 
-Round 3 also strengthens W3 for every package. A drop-in reports the legacy version on purpose, so a version string cannot prove that a dependent's suite loaded the rewrite. W3 now checks that every installed copy resolves to the drop-in's directory, and runs a poison control: a package with the legacy name and version that throws on load. Measured on legacy before round 3, the poison breaks 1,284 of 1,284 Express tests, 126 of 126 send tests, 3 of 3 rc tests (ini), 2 of 3 rc tests (minimist), 147 of 147 optionator tests and 155 of 155 css-select tests.
+The four headless runs took 845 s of wall time and 9.335 credits as reported by Kiro CLI, about 4.7 credits per package for a harness plus a rewrite. The word-wrap rewrite passed W0 inside its sandbox on the first attempt.
 
-## Round 2 matrix
+Round 3 held 61 of 63 predictions. Both misses were nth-check, and both are worth reading in [the round 3 write-up](docs/tribunal-round-3.md):
 
-| Package                | W0 self | W1 Author | W2 Healer |     W3 Strangers      |     W4 World      | W5 Attacker | W6 Typesmith | W7 Notary | Verdict                              |
-| :--------------------- | :-----: | :-------: | :-------: | :-------------------: | :---------------: | :---------: | :----------: | :-------: | :----------------------------------- |
-| `path-to-regexp@0.1.7` |  PASS   |   PASS    |  **RED**  | PASS (Express 4.19.2) | PASS (267 routes) |    PASS     |     N/A      |   PASS    | RED (W2)                             |
-| `minimist@1.2.5`       |  PASS   |   PASS    |   PASS    |       PASS (rc)       |        N/A        |    PASS     |     PASS     |   PASS    | **VERIFIED**                         |
-| `ini@1.3.5`            |  PASS   |   PASS    |   PASS    |       PASS (rc)       |        N/A        |    PASS     |     PASS     |   PASS    | **VERIFIED**                         |
-| `ms@0.7.1`             |  PASS   |   PASS    |    N/A    |      PASS (send)      |        N/A        |    PASS     |   **RED**    |   PASS    | RED (W6)                             |
-| `JSONSelect@0.4.0`     |  PASS   |    N/A    |    N/A    |          N/A          |        N/A        |     N/A     |     N/A      |   PASS    | no external witness yet              |
-| `node-uuid@1.4.7`      | REFUSED |           |           |                       |                   |             |              |   PASS    | **REFUSED (impure)**                 |
-| `semver@5.7.1`         | REFUSED |           |           |                       |                   |             |              |   PASS    | **REFUSED (not raised: budget cut)** |
+- **W3, css-select.** css-select 2.1.0 compares the function `nthCheck()` returns by identity with boolbase's shared `falseFunc` and `trueFunc`, to drop selectors that can never match. The rewrite returns its own `() => false`, which behaves the same when called. W0 cannot see the difference. css-select can: 153 of 155 tests pass, and the 2 that fail are about unsatisfiable selectors in `:not` and `:has`.
+- **W0, the adversary's own harness.** Its safety check calls the implementation again without a `try`/`catch`, so it throws on the attack input that both legacy and the rewrite reject with `SyntaxError`. W5 measured the advisory's PoC at 2,172 ms on legacy and 2.2 ms on the rewrite. W0 has no veto, and this is why.
 
-The four judged versions had 14,309,759 npm downloads in the week of Dec 1 (`api.npmjs.org`). W3 runs one dependent project per package: Express 4.19.2 (1,286 tests), send 0.13.2 (126 tests) and rc 1.2.8 (3 test scripts, used for both minimist and ini).
+Round 3 also strengthens W3 for every package. A drop-in reports the legacy version on purpose, so a version string cannot prove that a dependent's suite loaded the rewrite. W3 now checks that every installed copy resolves to the drop-in's directory, and runs a poison control: a package with the legacy name and version that throws on load. In the round 3 run the poison broke 1,286 of 1,286 Express tests, 126 of 126 send tests, 3 of 3 rc tests (ini), 2 of 3 rc tests (minimist), 147 of 147 optionator tests and 155 of 155 css-select tests, and every installed copy resolved to the drop-in. All six swaps are proven.
 
-### The two red cells
+## Round 3 matrix
+
+| Package                   | W0 self | W1 Author | W2 Healer |     W3 Strangers      |     W4 World      | W5 Attacker | W6 Typesmith | W7 Notary | Verdict                              |
+| :------------------------ | :-----: | :-------: | :-------: | :-------------------: | :---------------: | :---------: | :----------: | :-------: | :----------------------------------- |
+| `word-wrap@1.2.3` (blind) |  PASS   |   PASS    |  **RED**  |   PASS (optionator)   |        N/A        |     N/A     |     N/A      |   PASS    | RED (W2)                             |
+| `nth-check@1.0.2` (blind) | **RED** |   PASS    |    N/A    | **RED** (css-select)  |        N/A        |    PASS     |     N/A      |   PASS    | RED (W3)                             |
+| `path-to-regexp@0.1.7`    |  PASS   |   PASS    |  **RED**  | PASS (Express 4.19.2) | PASS (267 routes) |    PASS     |     N/A      |   PASS    | RED (W2)                             |
+| `minimist@1.2.5`          |  PASS   |   PASS    |   PASS    |       PASS (rc)       |        N/A        |    PASS     |     PASS     |   PASS    | **VERIFIED**                         |
+| `ini@1.3.5`               |  PASS   |   PASS    |   PASS    |       PASS (rc)       |        N/A        |    PASS     |     PASS     |   PASS    | **VERIFIED**                         |
+| `ms@0.7.1`                |  PASS   |   PASS    |    N/A    |      PASS (send)      |        N/A        |    PASS     |   **RED**    |   PASS    | RED (W6)                             |
+| `JSONSelect@0.4.0`        |  PASS   |    N/A    |    N/A    |          N/A          |        N/A        |     N/A     |     N/A      |   PASS    | no external witness yet              |
+| `node-uuid@1.4.7`         | REFUSED |           |           |                       |                   |             |              |   PASS    | **REFUSED (impure)**                 |
+| `semver@5.7.1`            | REFUSED |           |           |                       |                   |             |              |   PASS    | **REFUSED (not raised: budget cut)** |
+
+Matrix: `rounds/round-3/matrix.json` on `tribunal-log`. The two blind rows are new in round 3. The other rows are the round 2 rewrites, unchanged, judged again with the stronger W3.
+The four round 1 and 2 versions had 14,309,759 npm downloads in the week of Dec 1, and `word-wrap@1.2.3` and `nth-check@1.0.2` had 5,119,145 and 5,682,233 in the week of Dec 2 (`api.npmjs.org`). W3 runs one dependent project per package: Express 4.19.2 (1,286 tests), send 0.13.2 (126 tests), rc 1.2.8 (3 test scripts, used for both minimist and ini), optionator 0.8.3 (147 tests) and css-select 2.1.0 (155 tests).
+
+### The red cells we predicted
 
 **`path-to-regexp` W2.** The CVE-2024-52798 fix commit adds one test, and it compares the whole regex for `/:a-:b` with `deepEqual`:
 
@@ -72,9 +82,11 @@ rewrite produces   ^\/(?:([^\/]+?))-(?:((?:(?!\/|-).)+?))\/?$
 legacy 0.1.7       ^\/(?:([^\/]+?))-(?:([^\/]+?))\/?$
 ```
 
-The second capture group, the part that stops the backtracking, is identical to upstream's. The rest is 0.1.7's own layout: the leading `\/` outside the group and an escaped `/` in the character class. Both strings match the same paths. The rewrite keeps 0.1.7's layout because W4 compares its output byte for byte with 0.1.7 on 267 real routes. The CVE-2026-4867 healer test passes, the PoC runs in under 1 ms, and `recheck` rates the generated regexes safe. The cell stays red.
+The second capture group, the part that stops the backtracking, is identical to upstream's. The rest is 0.1.7's own layout: the leading `\/` outside the group and an escaped `/` in the character class. The two regexes are equivalent: moving `\/` out of a non-capturing group, and escaping `/` inside a character class, change no match. The rewrite keeps 0.1.7's layout because W4 compares its output byte for byte with 0.1.7 on 267 real routes. The CVE-2026-4867 healer test passes, the PoC runs in under 1 ms, and `recheck` rates the generated regexes safe. The cell stays red.
 
 **`ms` W6.** The rewrite types `ms(string)` as `number | undefined`, because `ms('x')` returns `undefined` at runtime. DefinitelyTyped's test file passes `ms(string)` into functions that take a `number`, so it does not type-check against the rewrite. This is our type choice. We have not checked current `@types/ms` against current `ms`, and we make no claim about DefinitelyTyped.
+
+**`word-wrap` W2.** The only test added by the CVE-2023-26115 fix expects `wrap("a \n\nb \n \nc\t", {trim: true})` to be `"a\n\nb\n\nc"`. That value depends on 1.2.4's default indent of `''`, which upstream reverted to `'  '` in 1.2.5. The test fails on 1.2.3, on upstream 1.2.5 and on the rewrite. We predicted this before the rewrite existed.
 
 ### How the cells are counted
 
