@@ -1,0 +1,21 @@
+{
+  "target": "JSONSelect",
+  "witness": "W0",
+  "subject": "rewrite",
+  "round": 4,
+  "observed": "PASS",
+  "detail": {
+    "trials": 2000,
+    "seed": 20261129,
+    "superseded": [
+      "HASOWN-KEY"
+    ]
+  },
+  "startedAt": "2026-12-03T06:42:36.117Z",
+  "finishedAt": "2026-12-03T06:42:36.748Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47051958050"
+}

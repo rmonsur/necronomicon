@@ -1,0 +1,26 @@
+{
+  "target": "ini",
+  "witness": "W6",
+  "subject": "rewrite",
+  "round": 4,
+  "observed": "PASS",
+  "detail": {
+    "definitelyTyped": "types/ini@451dc8fc1938",
+    "testFile": "ini-tests.ts",
+    "dtDeclarations": {
+      "errors": 0,
+      "output": []
+    },
+    "rewrite": {
+      "errors": 0,
+      "output": []
+    }
+  },
+  "startedAt": "2026-12-03T06:42:37.106Z",
+  "finishedAt": "2026-12-03T06:42:39.152Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47051958050"
+}

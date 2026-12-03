@@ -1,0 +1,35 @@
+{
+  "target": "minimist",
+  "witness": "W2",
+  "subject": "rewrite",
+  "round": 4,
+  "observed": "PASS",
+  "detail": {
+    "healerTests": 2,
+    "failOnLegacy": 2,
+    "passOnRewrite": 2,
+    "tests": [
+      {
+        "advisory": "GHSA-xvch-5gv4-984h (CVE-2021-44906)",
+        "fix": "bc8ecee43875",
+        "title": "proto pollution (constructor function)",
+        "legacy": "fail",
+        "rewrite": "pass"
+      },
+      {
+        "advisory": "GHSA-xvch-5gv4-984h (CVE-2021-44906)",
+        "fix": "bc8ecee43875",
+        "title": "proto pollution (constructor function) snyk",
+        "legacy": "fail",
+        "rewrite": "pass"
+      }
+    ]
+  },
+  "startedAt": "2026-12-03T06:42:11.398Z",
+  "finishedAt": "2026-12-03T06:42:20.792Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47051958050"
+}
