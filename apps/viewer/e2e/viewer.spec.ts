@@ -230,3 +230,20 @@ test("Stuck List is the landing tab and shows M1 to M3 as local rows", async ({ 
     "git clone --depth 1 --branch v2.1.0 https://github.com/fb55/css-select.git",
   );
 });
+
+test("Exploit Replay: unlit candle, then live curse and seal timings", async ({ page }) => {
+  await page.goto(`${BASE}/replay/`);
+  await page.getByTestId("replay-nth-check").click();
+  await expect(page.locator('[data-state="unlit"]').first()).toContainText("candle is unlit");
+  await expect(page.getByTestId("replay-recorded")).toContainText("round 4 run");
+  await expect(page.getByTestId("replay-recorded")).toContainText("2,054 ms");
+  await page.getByTestId("fire").click();
+  await expect(page.getByTestId("replay-legacy-title")).toHaveText(
+    /^THE CURSE LANDED \((over 3,000|\d+(\.\d+)?) ms\)$/,
+    { timeout: 20_000 },
+  );
+  await expect(page.getByTestId("replay-rewrite-title")).toHaveText(
+    /^CURSE BROKEN \(\d+(\.\d+)? ms\)$/,
+    { timeout: 20_000 },
+  );
+});

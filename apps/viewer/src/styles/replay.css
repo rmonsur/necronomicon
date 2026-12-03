@@ -1,0 +1,103 @@
+/* Exploit Replay: unlit candle, hourglass, curse shake, wax seal. */
+.replay-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.replay-art {
+  flex: none;
+}
+
+.hourglass {
+  animation: hourglass-turn 2.4s var(--ease-out) infinite;
+}
+
+@keyframes hourglass-turn {
+  0%,
+  60% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+.curse-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.curse-landed {
+  color: var(--accent-crimson-text);
+}
+
+.curse-broken {
+  color: var(--accent-emerald);
+}
+
+/* About 250 ms: the panel jolts and the heading splits into crimson and emerald ghosts. */
+.curse-shake {
+  animation: curse-shake 250ms linear 1;
+}
+
+.curse-shake .curse-landed {
+  animation: curse-split 250ms linear 1;
+}
+
+@keyframes curse-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-5px);
+  }
+  30% {
+    transform: translateX(5px);
+  }
+  45% {
+    transform: translateX(-4px);
+  }
+  60% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes curse-split {
+  0%,
+  100% {
+    text-shadow: none;
+  }
+  20%,
+  80% {
+    text-shadow:
+      -3px 0 var(--accent-crimson),
+      3px 0 var(--accent-emerald);
+  }
+}
+
+.wax-seal {
+  animation: seal-stamp 220ms var(--ease-out) 1;
+}
+
+@keyframes seal-stamp {
+  from {
+    transform: scale(1.5) rotate(-12deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
