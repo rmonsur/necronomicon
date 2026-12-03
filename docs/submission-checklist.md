@@ -46,7 +46,7 @@ Status: `[x]` done and verified, `[ ]` open, `[user]` needs the account owner, `
 ## B. Skills to install and apply
 
 - [x] B1 Writing: `vtno/skills` unslop and technical-writing, installed under `.kiro/skills/`, applied to README, ABOUT, docs. Vendored in `.kiro/skills/` and applied to README, ABOUT and the round 3 write-up.
-- [x] B2 Frontend: `pbakaus/impeccable`, `Nutlope/hallmark`, `emilkowalski/skills`, applied to `apps/viewer`. Polish pass Dec 3 with `impeccable` (polish + craft floor); detector clean; Playwright 16/16.
+- [ ] B2 Frontend skills on `apps/viewer`. Done: `impeccable` polish pass (Dec 3, detector clean, Playwright 16/16). Not applied: `hallmark` (its own rules limit it to new designs unless named), and the Emil Kowalski animation skills (next).
 - [ ] B3 Engineering: `mattpocock/skills` engineering set, used for a code review, architecture fixes and bug diagnosis (`docs/code-review-2026-12-03.md`).
 
 ## C. Honesty fixes from the review
