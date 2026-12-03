@@ -1,4 +1,9 @@
 {
+  "environment": {
+    "cliVersion": "kiro-cli 3.8.1",
+    "measured": "kiro-cli --version on Dec 2 2026 before the runs and on Dec 3 2026 after them, same install; scripts/raise.mjs records it per run from now on",
+    "flags": "chat --v3 --no-interactive --trust-workspace --agent <name> --output-format stream-json. --trust-workspace only skips the workspace-trust prompt (non-interactive runs skip it anyway) and grants no tool permission; it was dropped from scripts/raise.mjs after round 3."
+  },
   "records": [
     {
       "target": "word-wrap@1.2.3",
@@ -349,9 +354,12 @@
       ],
       "log": "docs/raise/logs/nth-check-raiser-attempt1.jsonl",
       "workspace": "~/.necronomicon-raise/nth-check-raiser-2026-12-02T18-43-58-940Z",
-      "notes": "W0 could not run inside the workspace: the legacy oracle requires boolbase, which this repository did not install (our setup gap). The agent stopped and reported it. After the run, boolbase@1.0.0 was added as a root devDependency without changing the rewrite. W0 then reported FAILED at trial 0 on the CVE-2021-3803 attack vector: the harness's safety check calls impl.modern(input) without a try/catch, and that input throws SyntaxError on legacy and on the rewrite alike. Neither the harness nor the rewrite was edited. W0 has no veto.",
-      "w0AfterRun": "FAILED",
-      "deniedShellCommands": 4
+      "annotations": {
+        "addedBy": "hand, after the run, from the run's own stderr log and a later W0 run; not written by scripts/raise.mjs",
+        "notes": "W0 could not run inside the workspace: the legacy oracle requires boolbase, which this repository did not install (our setup gap). The agent stopped and reported it. After the run, boolbase@1.0.0 was added as a root devDependency without changing the rewrite. W0 then reported FAILED at trial 0 on the CVE-2021-3803 attack vector: the harness's safety check calls impl.modern(input) without a try/catch, and that input throws SyntaxError on legacy and on the rewrite alike. Neither the harness nor the rewrite was edited. W0 has no veto.",
+        "w0AfterRun": "FAILED",
+        "deniedShellCommands": 4
+      }
     },
     {
       "target": "word-wrap@1.2.3",
@@ -468,8 +476,11 @@
       ],
       "log": "docs/raise/logs/word-wrap-raiser-attempt1.jsonl",
       "workspace": "~/.necronomicon-raise/word-wrap-raiser-2026-12-02T18-43-59-204Z",
-      "notes": "The [denied] lines in the stderr log are shell commands starting with cd, git or find, which the shell allow-list does not cover. The agent switched to the read tool.",
-      "deniedShellCommands": 3
+      "annotations": {
+        "addedBy": "hand, after the run, from the run's own stderr log and a later W0 run; not written by scripts/raise.mjs",
+        "notes": "The [denied] lines in the stderr log are shell commands starting with cd, git or find, which the shell allow-list does not cover. The agent switched to the read tool.",
+        "deniedShellCommands": 3
+      }
     }
   ]
 }

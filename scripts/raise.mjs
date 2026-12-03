@@ -3,7 +3,9 @@
 //
 //   node scripts/raise.mjs adversary <target> [--minutes 20]
 //   node scripts/raise.mjs raiser    <target> [--minutes 25] [--attempt N]
-//   node scripts/raise.mjs ... --dry-run     print the workspace plan and agent profile only
+//   node scripts/raise.mjs raiser    <target> --attempt 2 --workspace <dir from attempt 1>
+//   node scripts/raise.mjs ... --dry-run     export the workspace and print the agent profile
+//                                            and task; Kiro CLI is not started
 //
 // Each run gets a fresh workspace outside the repository and outside /tmp
 // (~/.necronomicon-raise/<target>-<phase>-<time>), exported with `git archive HEAD`:
@@ -16,14 +18,25 @@
 // allow-list becomes an approval request, which a non-interactive run refuses (spec 13 probes).
 // Outputs are copied back into this checkout; nothing is committed by this script.
 import { spawn, spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  closeSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const TELEMETRY = join(ROOT, "docs/raise/telemetry.json");
 const LOGS = join(ROOT, "docs/raise/logs");
+/** Every workspace lives here; nothing outside it is ever deleted by this script. */
+const WORKSPACES = join(homedir(), ".necronomicon-raise");
 
 /** Round 3 blind targets. Inputs only: nothing here describes a witness. */
 const TARGETS = {
@@ -209,8 +222,30 @@ function usageFrom(lines) {
   return found.slice(-20);
 }
 
+function withLock(path, fn) {
+  const lock = `${path}.lock`;
+  for (let i = 0; i < 200; i++) {
+    try {
+      closeSync(openSync(lock, "wx"));
+      try {
+        return fn();
+      } finally {
+        rmSync(lock, { force: true });
+      }
+    } catch (error) {
+      if (error?.code !== "EEXIST") throw error;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+    }
+  }
+  throw new Error(`could not lock ${path} (stale ${lock}?)`);
+}
+
 function record(entry) {
   mkdirSync(dirname(TELEMETRY), { recursive: true });
+  withLock(TELEMETRY, () => recordUnlocked(entry));
+}
+
+function recordUnlocked(entry) {
   const doc = existsSync(TELEMETRY) ? JSON.parse(readFileSync(TELEMETRY, "utf8")) : { records: [] };
   doc.records.push(entry);
   writeFileSync(TELEMETRY, `${JSON.stringify(doc, null, 2)}\n`);
@@ -225,7 +260,6 @@ function kiro(ws, agent, task, minutes, logFile) {
         "chat",
         "--v3",
         "--no-interactive",
-        "--trust-workspace",
         "--agent",
         agent,
         "--output-format",
@@ -283,7 +317,7 @@ async function main() {
   const t = TARGETS[id];
   if (!["adversary", "raiser"].includes(phase) || !t) {
     console.error(
-      `usage: node scripts/raise.mjs adversary|raiser <${Object.keys(TARGETS).join("|")}> [--minutes M] [--attempt N] [--dry-run]`,
+      `usage: node scripts/raise.mjs adversary|raiser <${Object.keys(TARGETS).join("|")}> [--minutes M] [--attempt N --workspace DIR] [--dry-run]`,
     );
     process.exit(1);
   }
@@ -300,8 +334,17 @@ async function main() {
     }
   }
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const ws = arg("workspace", join(homedir(), ".necronomicon-raise", `${id}-${phase}-${stamp}`));
-  if (attempt === 1 || !existsSync(ws)) {
+  const ws = resolve(arg("workspace", join(WORKSPACES, `${id}-${phase}-${stamp}`)));
+  const inside = relative(WORKSPACES, ws);
+  if (inside === "" || inside.startsWith("..") || resolve(WORKSPACES, inside) !== ws) {
+    throw new Error(`--workspace must be a directory inside ${WORKSPACES}, got ${ws}`);
+  }
+  if (attempt > 1 && !existsSync(ws)) {
+    throw new Error(
+      `attempt ${attempt} continues an earlier run: pass --workspace <its directory>`,
+    );
+  }
+  if (attempt === 1) {
     rmSync(ws, { recursive: true, force: true });
     if (phase === "adversary") {
       exportHead(ws, [
@@ -328,8 +371,7 @@ async function main() {
       ]) {
         rmSync(join(ws, p), { recursive: true, force: true });
       }
-      mkdirSync(join(ws, "docs"), { recursive: true });
-      cpSync(join(ROOT, "docs/CODE_HYGIENE.md"), join(ws, "docs/CODE_HYGIENE.md"));
+      exportHead(ws, ["docs/CODE_HYGIENE.md"]);
       if (!dry) {
         // APFS clones (cp -c) make the 470 MB node_modules copy near-instant on macOS.
         run("cp", ["-cR", join(ROOT, "node_modules"), join(ws, "node_modules")]);
@@ -395,6 +437,7 @@ async function main() {
     phase,
     attempt,
     exportedFrom: head,
+    cliVersion: spawnSync("kiro-cli", ["--version"], { encoding: "utf8" }).stdout.trim() || null,
     startedAt,
     wallSeconds: result.wallSeconds,
     exitCode: result.code,
@@ -410,4 +453,7 @@ async function main() {
   console.log(JSON.stringify(entry, null, 2));
 }
 
-await main();
+// Run only as a script, so tests can import creditsFrom.
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  await main();
+}

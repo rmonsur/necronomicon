@@ -29,4 +29,11 @@ Round 1 was blind for the rewrites it judged, but the same IDE session wrote bot
 
 Conclusions used by the design: rely on allow-lists with `exclude`, never on `deny`; never pass a trust flag; keep the workspace outside `/tmp`; keep secrets out of the readable set.
 
+## Known limits (from the Dec 3 review)
+
+- **R13.6 proves commit order, not authorship time.** The check shows each rewrite's first commit descends from the pre-registration commit. When the code was written is shown by the telemetry `startedAt` (raiser runs at 18:44 UTC on Dec 2, after the 18:17:42 Rekor entry) and the stream-json logs.
+- **`--trust-workspace` was passed in round 3.** It skips Kiro CLI's workspace-trust prompt and grants no tool permission. Non-interactive runs skip that prompt anyway, and probes 1 to 6 ran without it, so `scripts/raise.mjs` no longer passes it.
+- **The raiser workspace clones the root `node_modules`.** It holds third-party packages and symlinks to workspace packages; no judge code is a package, and the `apps/` links dangle because `apps/` is not exported.
+- **The nth-check raiser had no W0 feedback.** Its oracle needed `boolbase`, which was not installed, so R13.11's attempt budget was never used.
+
 Exit gate: round 3 matrix on `tribunal-log` with `preregister.blind.rewrites[*].firstRewriteCommit` after the pre-registration, and telemetry records for every attempt.
