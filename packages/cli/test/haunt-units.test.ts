@@ -10,8 +10,8 @@ import {
   type Finding,
   type FindingStatus,
   type Ledger,
+  exitCodeFor,
 } from "../src/haunt/ledger.js";
-import { exitCodeFor } from "../src/haunt/pipeline.js";
 import { chainTo, parseLock } from "../src/haunt/lockfile.js";
 import { fixedFor } from "../src/haunt/osv.js";
 import { verdictFromMatrix } from "../src/haunt/judged.js";

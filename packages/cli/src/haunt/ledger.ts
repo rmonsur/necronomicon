@@ -53,6 +53,29 @@ export interface Ledger {
 /** The only wording allowed for a swap. Never "npm audit cleared" (final-push evidence rule 5). */
 export const REPLACED_LINE = "advisory no longer applies: package replaced";
 
+/** The only end states where the tests stay green with the advisory addressed (R14.7). */
+const GREEN_END: ReadonlySet<FindingStatus> = new Set(["RECOMMEND_OFFICIAL", "SWAPPED"]);
+
+/**
+ * R14.7: exit 0 only when the tests stay green. Every finding must end on a green official fix
+ * or a green swap (SWAPPED requires a passing swap proof and green tests); anything else exits 1.
+ */
+export function exitCodeFor(findings: readonly Finding[]): number {
+  return findings.every((f) => GREEN_END.has(f.status)) ? 0 : 1;
+}
+
+/** Set the exit code from the findings and name every finding that keeps it non-zero. */
+export function settleExit(l: Ledger): void {
+  l.exitCode = exitCodeFor(l.findings);
+  const open = l.findings.filter((f) => !GREEN_END.has(f.status));
+  if (open.length > 0)
+    l.notes.push(
+      `exit 1: ${open.length} dependency(ies) ended without the official fix or a green swap: ${open
+        .map((f) => `${f.name}@${f.version} ${f.status}`)
+        .join(", ")}`,
+    );
+}
+
 const short = (hash: string): string => hash.slice(0, 16);
 
 function tribunalLines(t: TribunalVerdict): string[] {
