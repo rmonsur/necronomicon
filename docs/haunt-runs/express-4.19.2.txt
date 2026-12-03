@@ -1,34 +1,14 @@
-# npm run haunt -- https://github.com/expressjs/express/tree/4.19.2 --yes
-# date 2026-12-03T17:22:17Z  node v22.11.0  npm 10.9.2  Darwin arm64
-# git b4928e5  banner not printed (stdout is not a TTY)
-# exit code 0  wall time 86s
+# npm run haunt -- https://github.com/expressjs/express/tree/4.19.2 --target path-to-regexp --yes
+# date 2026-12-03T18:41:52Z  node v22.11.0  npm 10.9.2  Darwin arm64
+# git f8b58ea  banner not printed (stdout is not a TTY)
+# exit code 0  wall time 59s
+# scope: the register M2 claim (path-to-regexp only). The unscoped scan is docs/haunt-runs/express-4.19.2-full-scan.txt (exploratory, not a register claim).
 
 ## stdout
 HAUNT LEDGER  expressjs/express @ 4.19.2
   date 2026-12-03  node v22.11.0
   baseline npm test: 1286 pass, 0 fail
   scope: production dependencies in the lockfile
-
-body-parser@1.20.2  NO_REWRITE
-  advisory GHSA-27r3-jxmh-p828: body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body
-  advisory GHSA-qwcr-r2fm-qrc7: body-parser vulnerable to denial of service when url encoding is enabled
-  advisory GHSA-v422-hmwv-36x6: body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement
-  chain: express@4.19.2 -> body-parser@1.20.2
-  tests before: 1286 pass, 0 fail
-  official fix 1.20.9: 585 pass, 1 fail  (first error: SyntaxError: Unexpected token 'q', "[querystrin"... is not valid JSON)
-  no judged drop-in exists for this package; run with --raise to request one (unjudged until a Tribunal round runs)
-
-cookie@0.6.0  RECOMMEND_OFFICIAL
-  advisory GHSA-pxg6-pf52-xh8x: cookie accepts cookie name, path, and domain with out of bounds characters
-  chain: express@4.19.2 -> cookie@0.6.0
-  tests before: 1286 pass, 0 fail
-  official fix 0.7.0: 1286 pass, 0 fail
-  add to package.json:
-    {
-      "overrides": {
-        "cookie": "0.7.0"
-      }
-    }
 
 path-to-regexp@0.1.7  RECOMMEND_OFFICIAL
   advisory GHSA-37ch-88jc-xwx2: path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters
@@ -44,37 +24,7 @@ path-to-regexp@0.1.7  RECOMMEND_OFFICIAL
       }
     }
 
-qs@6.11.0  NO_REWRITE
-  advisory GHSA-4mjr-xmp4-gh2g: qs: Denial of Service via Attacker Controlled isBuffer
-  advisory GHSA-6pq8-jhm2-2vcw: qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)
-  advisory GHSA-6rw7-vpxm-498p: qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion
-  advisory GHSA-w7fw-mjwx-w883: qs's arrayLimit bypass in comma parsing allows denial of service
-  chain: express@4.19.2 -> qs@6.11.0
-  tests before: 1286 pass, 0 fail
-  official fix 6.16.1: 124 pass, 1 fail
-  no judged drop-in exists for this package; run with --raise to request one (unjudged until a Tribunal round runs)
-
-send@0.18.0  RECOMMEND_OFFICIAL
-  advisory GHSA-m6fv-jmcg-4jfg: send vulnerable to template injection that can lead to XSS
-  chain: express@4.19.2 -> send@0.18.0
-  tests before: 1286 pass, 0 fail
-  official fix 0.19.0: 1286 pass, 0 fail
-  add to package.json:
-    {
-      "overrides": {
-        "send": "0.19.0"
-      }
-    }
-
-serve-static@1.15.0  NO_REWRITE
-  advisory GHSA-cm22-4g7w-348p: serve-static vulnerable to template injection that can lead to XSS
-  chain: express@4.19.2 -> serve-static@1.15.0
-  tests before: 1286 pass, 0 fail
-  official fix 1.16.0: 488 pass, 1 fail
-  no judged drop-in exists for this package; run with --raise to request one (unjudged until a Tribunal round runs)
-
-note: baseline: 1 earlier npm test run(s) were red (491 pass, 1 fail); run 2 was green (1286 pass, 0 fail)
-note: cookie@0.6.0 official fix 0.7.0: 1 earlier npm test run(s) were red (1025 pass, 1 fail); run 2 was green (1286 pass, 0 fail)
+note: baseline: 1 earlier npm test run(s) were red (353 pass, 1 fail (partial: suite stops at first failure, not totals)); run 2 was green (1286 pass, 0 fail)
 credits spent: 0
 exit 0
 
@@ -82,12 +32,4 @@ exit 0
 haunt: cloning expressjs/express at 4.19.2
 haunt: baseline: install and test
 haunt: scanning the lockfile through OSV
-haunt: trying the official fix body-parser@1.20.9
-haunt: body-parser@1.20.2 is STUCK: the official fix 1.20.9 breaks tests
-haunt: trying the official fix cookie@0.7.0
 haunt: trying the official fix path-to-regexp@0.1.13
-haunt: trying the official fix qs@6.16.1
-haunt: qs@6.11.0 is STUCK: the official fix 6.16.1 breaks tests
-haunt: trying the official fix send@0.19.0
-haunt: trying the official fix serve-static@1.16.0
-haunt: serve-static@1.15.0 is STUCK: the official fix 1.16.0 breaks tests
