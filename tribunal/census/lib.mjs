@@ -193,6 +193,7 @@ export function sha256Of(path) {
 }
 
 /** Parse mocha's default `dot`/`spec` summary lines: "N passing", "M failing", "K pending". */
+// eslint-disable-next-line no-control-regex -- ESC is the ANSI escape being stripped
 export const stripAnsi = (t) => t.replace(/\u001b\[[0-9;]*[A-Za-z]/g, "");
 
 export function parseMochaSummary(text) {

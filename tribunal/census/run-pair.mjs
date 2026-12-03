@@ -144,7 +144,8 @@ function runSuite(dir, pair) {
 }
 
 function strip(s) {
-  const { tail, ...rest } = s;
+  const rest = { ...s };
+  delete rest.tail;
   return rest;
 }
 

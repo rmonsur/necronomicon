@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { compileRange, parseVersion, compareVersions, pinsVulnerable } from "./lib.mjs";
+import { parseVersion, compareVersions, pinsVulnerable } from "./lib.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const CACHE = join(here, "../.work/census-cache");

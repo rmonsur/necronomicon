@@ -5,16 +5,17 @@
   "honesty": [
     "Rows M1 to M3 are known outcomes from the evidence register (Dec 3) and a development run on 2026-12-03 at 23:18 UTC+6; they are flagged blind false and are not counted as blind predictions.",
     "Rows N1 to N7 were predicted from registry metadata (npm view, the fix's package.json and type declarations) and the dependents' source only. For these rows only the legacy baseline had been run (probe.mjs) when this file was committed; no official fix had been installed under any N dependent.",
-    "officialFix is the highest first-patched version among the pair's advisories whose patched major is higher than legacy, from data/advisories.json. M2 and M3 keep the register's measured versions (same-major patches)."
+    "officialFix is the highest first-patched version among the pair's advisories whose patched major is higher than legacy, from data/advisories.json. M2 and M3 keep the register's measured versions (same-major patches).",
+    "Hash refresh: the predictions (expected, rationale, pairs) are those committed in b4f5d8f64a2eb81ff76affc2ce83cb0c0ad0eba6 and are unchanged. A first local batch started after that commit was stopped when npm run lint failed on three census scripts; M1 to M3, N1 and N2 had finished, and their results were set aside unread. The scripts then got lint-only fixes, prettier formatting of the markdown output and path scrubbing of probe details, and this file got the new script hashes. All pairs were rerun on the new scripts. `git diff b4f5d8f -- tribunal/census/preregister.json` shows that only scripts, predictionsCommit and this note changed."
   ],
   "scripts": {
-    "tribunal/census/lib.mjs": "bed207a7347e38429187d28324ccda0103fbabcffa3600a111b080aa1fb7ddbe",
+    "tribunal/census/lib.mjs": "a1f6dfdbfc9567c6242cfe5525032e41437f9025a13712de7e482153ca9be479",
     "tribunal/census/fetch-advisories.mjs": "ec31e53ace10cf71dda2ebb3cf5f2df710ce79dc4411920217409cb63dbe9b05",
     "tribunal/census/filter.mjs": "c54eaf65cabe81c8fc413bf92fb6ef3048c7d34fe2f264e7e2441f7d83d0a15b",
-    "tribunal/census/dependents.mjs": "57342d9942b5bff9eaa9e5df1af42e5bb77bdfc9ea0abe1153c5e08f719ef1f7",
+    "tribunal/census/dependents.mjs": "42a859617c6795317fee4ae1f97296d459cbd14941f972427b58dddedd65aaee",
     "tribunal/census/probe.mjs": "4949ff3bc8ae2a3abc6958620eac0b0c3badb40e00e968cf7beeabf105bf43dd",
-    "tribunal/census/run-pair.mjs": "39f95322ab590d325eaaa6c454a5fd07a8532ed8e874120babae36607baa854c",
-    "tribunal/census/generate.mjs": "b4280b71858ffc37df41c47cf1bcc6e621c4d1c80e368b283f51aaef569d2548",
+    "tribunal/census/run-pair.mjs": "51e183a634f0346176bf8de22185c0491111bee34cfca0790b2ab4422c5e31a1",
+    "tribunal/census/generate.mjs": "792e46c7985858d25cc8efe056bafe7b16be690a6e96fe64eb9bece398a1021d",
     "tribunal/census/plan.mjs": "388769b1c1d4110aa1ea067682ef137d3f46e21ad260a10915e577e8494dcfa9",
     "tribunal/census/data/advisories.json": "ec85581e02fab8574dc575046d82ed55448c4d52f9bab762696eb1d9e0e75774",
     "tribunal/census/data/candidates.json": "a3fac4f206b9a13ee796c96df422535a5cefd708827191e2d993633fdf4f51d3",
@@ -291,5 +292,6 @@
       },
       "rationale": "okwolo calls pathToRegexp(path, keys, {strict: true}), and 3.3.0 still exports the function as module.exports. The 3.0 changes (prefix as delimiter token, removed partial and delimiters options) affect optional segments; okwolo's route tests use plain named params such as '/:test/:id-:0', which we expect to match the same way."
     }
-  ]
+  ],
+  "predictionsCommit": "b4f5d8f64a2eb81ff76affc2ce83cb0c0ad0eba6"
 }
