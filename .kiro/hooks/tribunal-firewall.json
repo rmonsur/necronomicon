@@ -3,7 +3,7 @@
   "hooks": [
     {
       "name": "tribunal-firewall-write",
-      "description": "PreToolUse hook. Blocks (exit 2) write tools aimed at tribunal/**, .github/**, scripts/build-dropins.mjs, .kiro/necronomicon/conformance/**, examples/*/modern/**, examples/*/dropin/** or the tribunal-log branch. Guardrail, not a sandbox; protected-paths in CI is the enforcing layer. The repository owner bypasses it on purpose by launching Kiro with NECRO_OWNER_OVERRIDE=1. Agents (necro-raiser, necro-adversary) must never have that variable.",
+      "description": "PreToolUse write firewall for file-write tools. Blocks (exit 2) a write aimed at tribunal/**, .github/**, scripts/build-dropins.mjs, .kiro/necronomicon/conformance/**, examples/*/modern/**, examples/*/dropin/** or the tribunal-log branch. It is a guardrail, not a sandbox; protected-paths in CI is the enforcing layer. The repository owner bypasses it on purpose by launching Kiro with NECRO_OWNER_OVERRIDE=1. Agents (necro-raiser, necro-adversary) must never have that variable.",
       "trigger": "PreToolUse",
       "matcher": "write",
       "action": {
@@ -14,7 +14,7 @@
     },
     {
       "name": "tribunal-firewall-shell",
-      "description": "PreToolUse hook for shell tools. Same rules and same NECRO_OWNER_OVERRIDE=1 owner bypass as tribunal-firewall-write; it scans the command words for protected paths and the tribunal-log branch.",
+      "description": "PreToolUse write firewall for shell tools, with the same NECRO_OWNER_OVERRIDE=1 owner bypass as tribunal-firewall-write. Reads are allowed (cat, ls, grep, node --test, git log/show/fetch/diff). It blocks (exit 2) only a command that mutates a protected path (redirection, tee, cp/mv/rsync/install/ln destination, rm/mkdir/touch/chmod and similar, sed -i, perl -i, git checkout/restore/rm/mv, git apply, patch, node -e or python -c writes) or writes the tribunal-log branch (git push, git branch -d/-D/-f, git update-ref). Each part of a chained command is checked. It is a guardrail that parses command text and cannot see run-time paths; protected-paths in CI is the enforcing layer.",
       "trigger": "PreToolUse",
       "matcher": "shell",
       "action": {
