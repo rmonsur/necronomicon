@@ -361,7 +361,11 @@ export function buildCapability(impl: {
 
       // Modern must stay fast on adversarial whitespace runs (generous budget to avoid flakiness).
       const started = performance.now();
-      impl.modern(input);
+      try {
+        impl.modern(input);
+      } catch {
+        // A thrown error (e.g. SyntaxError for an invalid formula) is an ordinary outcome.
+      }
       if (performance.now() - started > 250) return false;
 
       const expected = referenceParse(input.formula);

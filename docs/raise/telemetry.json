@@ -481,6 +481,127 @@
         "notes": "The [denied] lines in the stderr log are shell commands starting with cd, git or find, which the shell allow-list does not cover. The agent switched to the read tool.",
         "deniedShellCommands": 3
       }
+    },
+    {
+      "target": "nth-check@1.0.2",
+      "phase": "adversary",
+      "attempt": 1,
+      "exportedFrom": "c42f28613a771736f8c93c3d5f678afaf4b5c3da",
+      "cliVersion": "kiro-cli 3.8.1",
+      "startedAt": "2026-12-03T06:37:46.777Z",
+      "wallSeconds": 15,
+      "exitCode": 0,
+      "w0": "NOT_RUN",
+      "filesCopiedBack": [
+        ".kiro/necronomicon/conformance/nth-check.differential.ts",
+        "examples/nth-check-resurrected/legacy/adapter.cjs",
+        "examples/nth-check-resurrected/legacy/package.json",
+        "examples/nth-check-resurrected/necro.config.json"
+      ],
+      "scar": "scripts/raise/scars/W0-NTH-SAFETY-THROWS.md",
+      "mode": "harness repair",
+      "streamEvents": 78,
+      "creditsReported": 0.163,
+      "usageReported": [
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 1.518
+        },
+        {
+          "path": "$.data.update._meta.kiro.contextUsage",
+          "value": {
+            "usagePercentage": 1.5478001
+          }
+        },
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 1.5478001
+        },
+        {
+          "path": "$.data.update._meta.kiro.contextUsage",
+          "value": {
+            "usagePercentage": 1.5478001
+          }
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.0.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.1.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.2.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.tokens",
+          "value": 6678
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.mcp.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.builtin.tokens",
+          "value": 6678
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.memory.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.kiroResponses.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.yourPrompts.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.sessionFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 1.5478001
+        },
+        {
+          "path": "$.data.update._meta.kiro.promptTurnSummaries.0.usage",
+          "value": 0.16345101061359868
+        },
+        {
+          "path": "$.data.meteringUsage",
+          "value": [
+            {
+              "value": 0.16345101061359868,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        },
+        {
+          "path": "$.data.contextUsagePercentage",
+          "value": 1.5478001
+        },
+        {
+          "path": "$.data.update._meta.kiro.credits",
+          "value": [
+            {
+              "usage": 0.16345101061359868,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        }
+      ],
+      "log": "docs/raise/logs/nth-check-adversary-W0-NTH-SAFETY-THROWS-attempt1.jsonl",
+      "workspace": "~/.necronomicon-raise/nth-check-adversary-2026-12-03T06-37-45-944Z"
     }
   ]
 }
