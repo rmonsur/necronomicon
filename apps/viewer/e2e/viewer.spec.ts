@@ -328,3 +328,27 @@ for (const width of [390, 1440]) {
     await expect(page.getByTestId("ghost")).toHaveCount(0);
   });
 }
+
+test("Stuck List says so plainly when stuck-list.json is broken", async ({ page }) => {
+  await page.route("**/stuck-list.json", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: '[{"id":"X"}]' }),
+  );
+  await page.goto(`${BASE}/`);
+  await expect(page.getByTestId("stuck-problem")).toContainText("was rejected");
+  await expect(page.getByTestId("stuck-row-M1")).toBeVisible();
+});
+
+test("reduced motion: no flip transform, no shake, faces still swap", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${BASE}/tribunal/`);
+  await page.getByTestId("cell-nth-check-W3").click();
+  await page.getByTestId("card-flip").click();
+  const inner = page.locator(".flip-inner");
+  expect(await inner.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+  await expect(page.getByRole("link", { name: "Public Actions log" })).toBeVisible();
+  const anim = await page
+    .locator(".candle-flicker .candle-flame")
+    .first()
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(anim).toBe("none");
+});
