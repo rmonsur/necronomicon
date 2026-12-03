@@ -28,19 +28,23 @@ Kiro rewrites abandoned npm packages that have a known CVE. Seven witnesses it d
 
 ## What it does
 
+Our own 2,000 fast-check trials said the nth-check rewrite was equivalent to the original. css-select's test suite disagreed: it checks the function `nthCheck()` returns by identity, which input/output fuzzing cannot see, and 2 of its 155 tests failed. Kiro CLI fixed it unattended for 0.991 credits, in a sandbox that could not read the judges, and the same 155-test suite now passes.
+
 Millions of projects still install npm packages that have a known CVE and no maintainer. Their owners are stuck: the fixed release is a breaking major version, or it doesn't exist. `nth-check@1.0.2` is a real example. It has a ReDoS advisory and 5.7 million downloads a week, because css-select pins `^1.0.2` and nth-check 2.x no longer exports a function.
 
 Necronomicon rewrites such a package as clean-room TypeScript that closes the CVE and keeps every other behaviour. Then it asks whether the rewrite is safe to drop in. The answer doesn't come from tests we wrote. It comes from seven witnesses:
 
-| Witness          | Who wrote it                                                                                             |
-| :--------------- | :------------------------------------------------------------------------------------------------------- |
-| W1 The Author    | the package's own test suite at the legacy tag                                                           |
-| W2 The Healer    | the tests added by the CVE fix commit                                                                    |
-| W3 The Strangers | the test suite of a real project that depends on the package (Express, send, rc, optionator, css-select) |
-| W4 The World     | 267 real Express routes from 150 published packages                                                      |
-| W5 The Attacker  | the published proof of concept, run verbatim, plus the `recheck` ReDoS analyzer                          |
-| W6 The Typesmith | DefinitelyTyped's type tests                                                                             |
-| W7 The Notary    | Sigstore: every prediction and every result is signed and logged in Rekor                                |
+| Witness          | Who wrote it                                                                                                                                    |
+| :--------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
+| W1 The Author    | the package's own test suite at the legacy tag (nth-check's is a single test script)                                                            |
+| W2 The Healer    | the tests added by the CVE fix commit                                                                                                           |
+| W3 The Strangers | the test suite of a real project that depends on the package (Express 1,286 tests, send 126, rc 3 test scripts, optionator 147, css-select 155) |
+| W4 The World     | 267 real Express routes from 150 published packages                                                                                             |
+| W5 The Attacker  | the published proof of concept, run verbatim, plus the `recheck` ReDoS analyzer                                                                 |
+| W6 The Typesmith | DefinitelyTyped's type tests                                                                                                                    |
+| W7 The Notary    | Sigstore: every prediction and every result is signed and logged in Rekor                                                                       |
+
+One exception to "closes the CVE": the `word-wrap@1.2.3` row is behavioural evidence only. Its W2 is red for an unrelated reason (the fix's only test depends on an indent default that upstream reverted in 1.2.5), its W5 is N/A because the published proof of concept exploits nothing, and Snyk's advisory page says the vulnerable regex is not reachable as shipped.
 
 The One Rule: Necronomicon writes the rewrite. It may not write, choose or tune anything that decides whether the rewrite passes. Every round commits its expected verdicts first, and a public GitHub Actions job logs them in Rekor before any witness runs.
 
@@ -68,7 +72,7 @@ Kiro wrote the code. These are the Kiro features we used and what each one did.
 ## Challenges
 
 - **Kiro CLI permissions did not work the way we first assumed.** In our probes, `deny` rules in an agent profile did not stop reads, and `--trust-tools` let an agent read files its profile denied. Only `allow` rules with `exclude`, and no trust flag, kept the adversary away from the rewrite code. The sandbox's `fsMode: block` stopped shell commands from reading the main checkout. We wrote this up in spec 13 rather than assume isolation.
-- **Proving that a stranger's suite ran our code.** A drop-in reports the legacy version on purpose, so `package.json` can't tell you which one loaded. W3 now checks where every installed copy resolves, and runs a poison control: a package with the same name and version that throws on load. It broke 1,286 of 1,286 Express tests, so the swap reaches the code under test.
+- **Proving that a stranger's suite ran our code.** A drop-in reports the legacy version on purpose, so `package.json` can't tell you which one loaded. W3 now checks where every installed copy resolves, and runs a poison control: a package with the same name and version that throws on load. It broke 1,286 of 1,286 Express tests. Because the poison throws when it is loaded, that proves Express loads the rewrite. It does not prove that every test exercises it.
 - **Staying honest when a round looks too good.** Round 2's 49 of 49 was a repair round, so the README leads with round 1 and labels round 2 as a repair.
 
 ## Accomplishments

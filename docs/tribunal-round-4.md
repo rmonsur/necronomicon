@@ -23,28 +23,28 @@ The change was validated on legacy and control only, before the pre-registration
 
 ## Matrix
 
-| Package                |   W0    |  W1  |   W2    |  W3  |  W4  |  W5  |   W6    |  W7  | Verdict              |
-| :--------------------- | :-----: | :--: | :-----: | :--: | :--: | :--: | :-----: | :--: | :------------------- |
-| `word-wrap@1.2.3`      |  PASS   | PASS | **RED** | PASS | N/A  | N/A  |   N/A   | PASS | RED (W2)             |
-| `nth-check@1.0.2`      |  PASS   | PASS |   N/A   | PASS | N/A  | PASS |   N/A   | PASS | **VERIFIED**         |
-| `path-to-regexp@0.1.7` |  PASS   | PASS | **RED** | PASS | PASS | PASS |   N/A   | PASS | RED (W2)             |
-| `minimist@1.2.5`       |  PASS   | PASS |  PASS   | PASS | N/A  | PASS |  PASS   | PASS | **VERIFIED**         |
-| `ini@1.3.5`            |  PASS   | PASS |  PASS   | PASS | N/A  | PASS |  PASS   | PASS | **VERIFIED**         |
-| `ms@0.7.1`             |  PASS   | PASS |   N/A   | PASS | N/A  | PASS | **RED** | PASS | RED (W6)             |
-| `JSONSelect@0.4.0`     |  PASS   | N/A  |   N/A   | N/A  | N/A  | N/A  |   N/A   | PASS | no external witness  |
-| `node-uuid@1.4.7`      | REFUSED |      |         |      |      |      |         | PASS | REFUSED (impure)     |
-| `semver@5.7.1`         | REFUSED |      |         |      |      |      |         | PASS | REFUSED (not raised) |
+| Package                |   W0    |      W1       |   W2    |  W3  |  W4  |  W5  |   W6    |  W7  | Verdict              |
+| :--------------------- | :-----: | :-----------: | :-----: | :--: | :--: | :--: | :-----: | :--: | :------------------- |
+| `word-wrap@1.2.3`      |  PASS   |     PASS      | **RED** | PASS | N/A  | N/A  |   N/A   | PASS | RED (W2)             |
+| `nth-check@1.0.2`      |  PASS   | PASS (1 test) |   N/A   | PASS | N/A  | PASS |   N/A   | PASS | **VERIFIED**         |
+| `path-to-regexp@0.1.7` |  PASS   |     PASS      | **RED** | PASS | PASS | PASS |   N/A   | PASS | RED (W2)             |
+| `minimist@1.2.5`       |  PASS   |     PASS      |  PASS   | PASS | N/A  | PASS |  PASS   | PASS | **VERIFIED**         |
+| `ini@1.3.5`            |  PASS   |     PASS      |  PASS   | PASS | N/A  | PASS |  PASS   | PASS | **VERIFIED**         |
+| `ms@0.7.1`             |  PASS   |     PASS      |   N/A   | PASS | N/A  | PASS | **RED** | PASS | RED (W6)             |
+| `JSONSelect@0.4.0`     |  PASS   |      N/A      |   N/A   | N/A  | N/A  | N/A  |   N/A   | PASS | no external witness  |
+| `node-uuid@1.4.7`      | REFUSED |               |         |      |      |      |         | PASS | REFUSED (impure)     |
+| `semver@5.7.1`         | REFUSED |               |         |      |      |      |         | PASS | REFUSED (not raised) |
 
 Predictions held: 63 of 63. External cells: 22 PASS, 3 RED. All three red cells were predicted, and the README explains each one.
 
-| Package        | Dependent        | Green on legacy | Broken by the poison |     Green on the rewrite |
-| :------------- | :--------------- | --------------: | -------------------: | -----------------------: |
-| nth-check      | css-select 2.1.0 |             155 |                  155 | **155** (153 in round 3) |
-| path-to-regexp | Express 4.19.2   |           1,286 |                1,286 |                    1,286 |
-| ms             | send 0.13.2      |             126 |                  126 |                      126 |
-| word-wrap      | optionator 0.8.3 |             147 |                  147 |                      147 |
-| minimist       | rc 1.2.8         |               3 |                    2 |                        3 |
-| ini            | rc 1.2.8         |               3 |                    3 |                        3 |
+| Package        | Dependent                 | Green on legacy | Broken by the poison |     Green on the rewrite |
+| :------------- | :------------------------ | --------------: | -------------------: | -----------------------: |
+| nth-check      | css-select 2.1.0          |             155 |                  155 | **155** (153 in round 3) |
+| path-to-regexp | Express 4.19.2            |           1,286 |                1,286 |                    1,286 |
+| ms             | send 0.13.2               |             126 |                  126 |                      126 |
+| word-wrap      | optionator 0.8.3          |             147 |                  147 |                      147 |
+| minimist       | rc 1.2.8 (3 test scripts) |               3 |                    2 |                        3 |
+| ini            | rc 1.2.8 (3 test scripts) |               3 |                    3 |                        3 |
 
 W5 ran the advisory's nth-check PoC in 2,054 ms on legacy and 1.8 ms on the rewrite.
 

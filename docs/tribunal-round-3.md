@@ -35,17 +35,17 @@ The raiser's shell allow-list does not cover `cd`, `git` or `find`. Kiro refused
 
 ## Matrix
 
-| Package                   |    W0 self     | W1 Author |      W2 Healer      |        W3 Strangers        | W4 World | W5 Attacker |    W6 Typesmith     | W7 Notary | Verdict              |
-| :------------------------ | :------------: | :-------: | :-----------------: | :------------------------: | :------: | :---------: | :-----------------: | :-------: | :------------------- |
-| `word-wrap@1.2.3` (blind) |      PASS      |   PASS    | **RED** (predicted) |     PASS (optionator)      |   N/A    |     N/A     |         N/A         |   PASS    | RED (W2)             |
-| `nth-check@1.0.2` (blind) | **RED** (miss) |   PASS    |         N/A         | **RED** (miss, css-select) |   N/A    |    PASS     |         N/A         |   PASS    | RED (W3)             |
-| `path-to-regexp@0.1.7`    |      PASS      |   PASS    | **RED** (predicted) |       PASS (Express)       |   PASS   |    PASS     |         N/A         |   PASS    | RED (W2)             |
-| `minimist@1.2.5`          |      PASS      |   PASS    |        PASS         |         PASS (rc)          |   N/A    |    PASS     |        PASS         |   PASS    | **VERIFIED**         |
-| `ini@1.3.5`               |      PASS      |   PASS    |        PASS         |         PASS (rc)          |   N/A    |    PASS     |        PASS         |   PASS    | **VERIFIED**         |
-| `ms@0.7.1`                |      PASS      |   PASS    |         N/A         |        PASS (send)         |   N/A    |    PASS     | **RED** (predicted) |   PASS    | RED (W6)             |
-| `JSONSelect@0.4.0`        |      PASS      |    N/A    |         N/A         |            N/A             |   N/A    |     N/A     |         N/A         |   PASS    | no external witness  |
-| `node-uuid@1.4.7`         |    REFUSED     |           |                     |                            |          |             |                     |   PASS    | REFUSED (impure)     |
-| `semver@5.7.1`            |    REFUSED     |           |                     |                            |          |             |                     |   PASS    | REFUSED (not raised) |
+| Package                   |    W0 self     |   W1 Author   |      W2 Healer      |        W3 Strangers        | W4 World | W5 Attacker |    W6 Typesmith     | W7 Notary | Verdict              |
+| :------------------------ | :------------: | :-----------: | :-----------------: | :------------------------: | :------: | :---------: | :-----------------: | :-------: | :------------------- |
+| `word-wrap@1.2.3` (blind) |      PASS      |     PASS      | **RED** (predicted) |     PASS (optionator)      |   N/A    |     N/A     |         N/A         |   PASS    | RED (W2)             |
+| `nth-check@1.0.2` (blind) | **RED** (miss) | PASS (1 test) |         N/A         | **RED** (miss, css-select) |   N/A    |    PASS     |         N/A         |   PASS    | RED (W3)             |
+| `path-to-regexp@0.1.7`    |      PASS      |     PASS      | **RED** (predicted) |       PASS (Express)       |   PASS   |    PASS     |         N/A         |   PASS    | RED (W2)             |
+| `minimist@1.2.5`          |      PASS      |     PASS      |        PASS         |         PASS (rc)          |   N/A    |    PASS     |        PASS         |   PASS    | **VERIFIED**         |
+| `ini@1.3.5`               |      PASS      |     PASS      |        PASS         |         PASS (rc)          |   N/A    |    PASS     |        PASS         |   PASS    | **VERIFIED**         |
+| `ms@0.7.1`                |      PASS      |     PASS      |         N/A         |        PASS (send)         |   N/A    |    PASS     | **RED** (predicted) |   PASS    | RED (W6)             |
+| `JSONSelect@0.4.0`        |      PASS      |      N/A      |         N/A         |            N/A             |   N/A    |     N/A     |         N/A         |   PASS    | no external witness  |
+| `node-uuid@1.4.7`         |    REFUSED     |               |                     |                            |          |             |                     |   PASS    | REFUSED (impure)     |
+| `semver@5.7.1`            |    REFUSED     |               |                     |                            |          |             |                     |   PASS    | REFUSED (not raised) |
 
 Predictions held: 61 of 63 (W0 to W6 of 9 rows). External cells (W1 to W6 that ran): 21 PASS, 4 RED. Both misses are nth-check.
 
@@ -59,16 +59,16 @@ Predictions held: 61 of 63 (W0 to W6 of 9 rows). External cells (W1 to W6 that r
 
 ## What the poison control proved
 
-For every package, W3 now checks where the package resolved and runs a poison package (the legacy name and version, throwing on load) before trusting the suite. All six swaps were proven in this run:
+For every package, W3 now checks where the package resolved and runs a poison package (the legacy name and version, throwing on load) before trusting the suite. The poison throws at load time, so it proves each dependent loads the rewrite, not that each test exercises it. All six dependents loaded the rewrite in this run:
 
-| Package        | Dependent        | Tests green on legacy | Broken by the poison | Green on the rewrite |
-| :------------- | :--------------- | --------------------: | -------------------: | -------------------: |
-| path-to-regexp | Express 4.19.2   |                 1,286 |                1,286 |                1,286 |
-| ms             | send 0.13.2      |                   126 |                  126 |                  126 |
-| minimist       | rc 1.2.8         |                     3 |                    2 |                    3 |
-| ini            | rc 1.2.8         |                     3 |                    3 |                    3 |
-| word-wrap      | optionator 0.8.3 |                   147 |                  147 |                  147 |
-| nth-check      | css-select 2.1.0 |                   155 |                  155 |                  153 |
+| Package        | Dependent                 | Tests green on legacy | Broken by the poison | Green on the rewrite |
+| :------------- | :------------------------ | --------------------: | -------------------: | -------------------: |
+| path-to-regexp | Express 4.19.2            |                 1,286 |                1,286 |                1,286 |
+| ms             | send 0.13.2               |                   126 |                  126 |                  126 |
+| minimist       | rc 1.2.8 (3 test scripts) |                     3 |                    2 |                    3 |
+| ini            | rc 1.2.8 (3 test scripts) |                     3 |                    3 |                    3 |
+| word-wrap      | optionator 0.8.3          |                   147 |                  147 |                  147 |
+| nth-check      | css-select 2.1.0          |                   155 |                  155 |                  153 |
 
 Every installed copy of each package resolved to the rewrite's `dropin/` directory.
 
