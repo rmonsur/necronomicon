@@ -64,7 +64,8 @@ function fakeRun(scenario: Scenario, calls: string[]): RunFn {
   return async (cmd, args, opts) => {
     calls.push(`${cmd} ${args.join(" ")}`);
     if (cmd === "git") {
-      await cp(FIXTURE, args[args.length - 1] ?? "", { recursive: true });
+      const dest = args[args.length - 1] ?? "";
+      await cp(FIXTURE, dest, { recursive: true });
       return done(0);
     }
     if (cmd === "npm" && args[0] === "test") {
@@ -144,7 +145,7 @@ describe("haunt pipeline on the FIXTURE repository (offline)", () => {
     expect(await readdir(tmpRoot)).toEqual([]);
   });
 
-  it("FIXTURE: red official fix with no judged drop-in is STUCK, NO_REWRITE, exit 0, nothing swapped", async () => {
+  it("FIXTURE: red official fix with no judged drop-in is STUCK, NO_REWRITE, exit 1, nothing swapped", async () => {
     const t = setup("official-red");
     const r = await haunt(t.opts, t.deps);
     if (r.kind !== "ledger") throw new Error("expected a ledger");
@@ -154,7 +155,12 @@ describe("haunt pipeline on the FIXTURE repository (offline)", () => {
       fail: 3,
       firstError: "TypeError: fixture is not a function",
     });
-    expect(r.ledger.exitCode).toBe(0);
+    expect(r.ledger.exitCode).toBe(1);
+    const text = formatLedger(r.ledger);
+    expect(text).toContain(
+      "note: exit 1: 1 dependency(ies) ended without the official fix or a green swap: fixture-vuln-dep@1.0.0 NO_REWRITE",
+    );
+    expect(text).toMatch(/exit 1$/);
     expect(t.calls.some((c) => c.includes("file:"))).toBe(false);
   });
 

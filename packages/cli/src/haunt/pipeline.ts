@@ -6,7 +6,7 @@ import { detectImpurity } from "@necro/core";
 import type { Fetcher } from "../summon/summon-io.js";
 import { isGreen } from "./counts.js";
 import type { RunFn } from "./exec.js";
-import type { Finding, Ledger } from "./ledger.js";
+import type { Finding, FindingStatus, Ledger } from "./ledger.js";
 import { chainTo, parseLock, type LockGraph } from "./lockfile.js";
 import { scanLock, type VulnerablePackage } from "./osv.js";
 import { dropinTrial } from "./dropin.js";
@@ -192,6 +192,17 @@ async function assess(
   return f;
 }
 
+/** The only end states where the tests stay green with the advisory addressed (R14.7). */
+const GREEN_END: ReadonlySet<FindingStatus> = new Set(["RECOMMEND_OFFICIAL", "SWAPPED"]);
+
+/**
+ * R14.7: exit 0 only when the tests stay green. Every finding must end on a green official fix
+ * or a green swap (SWAPPED requires a passing swap proof and green tests); anything else exits 1.
+ */
+export function exitCodeFor(findings: readonly Finding[]): number {
+  return findings.every((f) => GREEN_END.has(f.status)) ? 0 : 1;
+}
+
 async function inClone(
   o: HauntOptions,
   d: HauntDeps,
@@ -271,7 +282,14 @@ async function inClone(
   const sources = new Map<string, string | undefined>();
   for (const v of chosen) sources.set(v.pkg.key, await entrySource(dir, v.pkg.key));
   for (const v of chosen) ledger.findings.push(await assess(s, v, sources.get(v.pkg.key)));
-  if (ledger.findings.some((f) => f.status === "SWAP_RED")) ledger.exitCode = 1;
+  ledger.exitCode = exitCodeFor(ledger.findings);
+  const open = ledger.findings.filter((f) => !GREEN_END.has(f.status));
+  if (open.length > 0)
+    ledger.notes.push(
+      `exit 1: ${open.length} dependency(ies) ended without the official fix or a green swap: ${open
+        .map((f) => `${f.name}@${f.version} ${f.status}`)
+        .join(", ")}`,
+    );
   return { kind: "ledger", ledger };
 }
 

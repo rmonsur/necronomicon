@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { formatCounts, isGreen, parseCounts } from "../src/haunt/counts.js";
-import { REPLACED_LINE, formatLedger, type Finding, type Ledger } from "../src/haunt/ledger.js";
+import {
+  REPLACED_LINE,
+  formatLedger,
+  type Finding,
+  type FindingStatus,
+  type Ledger,
+} from "../src/haunt/ledger.js";
+import { exitCodeFor } from "../src/haunt/pipeline.js";
 import { chainTo, parseLock } from "../src/haunt/lockfile.js";
 import { fixedFor } from "../src/haunt/osv.js";
 import { verdictFromMatrix } from "../src/haunt/judged.js";
@@ -39,6 +46,24 @@ describe("haunt test-count parsing", () => {
     expect(isGreen(parseCounts("no counts here", 0))).toBe(true);
     expect(isGreen(parseCounts("no counts here", 1))).toBe(false);
     expect(formatCounts(parseCounts(MOCHA_RED, 1))).toBe("135 pass, 20 fail");
+  });
+});
+
+describe("haunt exit code (R14.7)", () => {
+  const f = (status: FindingStatus) => ({ status }) as Finding;
+  it("exits 0 only when every finding ends on the official fix or a green swap", () => {
+    expect(exitCodeFor([])).toBe(0);
+    expect(exitCodeFor([f("RECOMMEND_OFFICIAL"), f("SWAPPED")])).toBe(0);
+    for (const s of [
+      "SWAP_RED",
+      "NOT_JUDGED",
+      "REFUSED",
+      "NO_REWRITE",
+      "NO_PATCH",
+      "RAISED_UNJUDGED",
+      "RAISE_BLOCKED",
+    ] as const)
+      expect(exitCodeFor([f("RECOMMEND_OFFICIAL"), f(s)])).toBe(1);
   });
 });
 
