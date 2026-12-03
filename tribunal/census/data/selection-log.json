@@ -1,4 +1,21 @@
 {
+  "probingClosedAt": "2026-12-03T18:22:48.881Z",
+  "note": "Probing closed. Every dependent probed is listed; selected entries have reason null. The selected dependents plus the register rows M1 to M3 form preregister.json.",
+  "selected": [
+    "basic-ftp@5.3.1 SamKirkland/ftp-deploy@v1.2.5",
+    "d3-color@1.4.1 d3/d3-hcg@v0.0.7",
+    "html-minifier@3.5.21 JPeer264/node-rename-css-selectors@v4.1.0",
+    "linkify-it@3.0.3 nteract/ansi-to-react@v6.2.6",
+    "linkify-it@2.2.0 tasti/react-linkify@v0.2.2",
+    "loader-utils@0.2.17 MoOx/cssnext-loader@1.0.1",
+    "path-to-regexp@2.4.0 okwolo/okwolo@v3.4.5"
+  ],
+  "excludedByReason": {
+    "not-headless": 4,
+    "over-3-min": 2,
+    "baseline-red": 2,
+    "missing-build-tool": 2
+  },
   "entries": [
     {
       "package": "basic-ftp",
@@ -11,11 +28,7 @@
       "tests": 31,
       "parser": "jest",
       "ms": 5760,
-      "testArgv": [
-        "npm",
-        "test",
-        "--silent"
-      ]
+      "testArgv": ["npm", "test", "--silent"]
     },
     {
       "package": "cross-spawn",
@@ -48,11 +61,7 @@
       "tests": 79,
       "parser": "tap",
       "ms": 2112,
-      "testArgv": [
-        "npm",
-        "test",
-        "--silent"
-      ]
+      "testArgv": ["npm", "test", "--silent"]
     },
     {
       "package": "d3-color",
@@ -85,11 +94,7 @@
       "tests": 58,
       "parser": "jest",
       "ms": 7764,
-      "testArgv": [
-        "npm",
-        "test",
-        "--silent"
-      ]
+      "testArgv": ["npm", "test", "--silent"]
     },
     {
       "package": "linkify-it",
@@ -102,11 +107,7 @@
       "tests": 24,
       "parser": "jest",
       "ms": 2787,
-      "testArgv": [
-        "npm",
-        "test",
-        "--silent"
-      ]
+      "testArgv": ["npm", "test", "--silent"]
     },
     {
       "package": "linkify-it",
@@ -119,11 +120,7 @@
       "tests": 14,
       "parser": "jest",
       "ms": 1399,
-      "testArgv": [
-        "npm",
-        "test",
-        "--silent"
-      ]
+      "testArgv": ["npm", "test", "--silent"]
     },
     {
       "package": "loader-utils",
@@ -136,11 +133,7 @@
       "tests": 5,
       "parser": "tap",
       "ms": 1967,
-      "testArgv": [
-        "npm",
-        "test",
-        "--silent"
-      ]
+      "testArgv": ["npm", "test", "--silent"]
     },
     {
       "package": "node-forge",
@@ -183,11 +176,7 @@
       "tests": 366,
       "parser": "jest",
       "ms": 2574,
-      "testArgv": [
-        "npx",
-        "--no-install",
-        "jest"
-      ]
+      "testArgv": ["npx", "--no-install", "jest"]
     },
     {
       "package": "protobufjs",

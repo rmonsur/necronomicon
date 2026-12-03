@@ -4,6 +4,7 @@
 // (funnel), data/selection-log.json (exclusions). Nothing in the output is hand-written.
 //   node tribunal/census/generate.mjs [--results tribunal/census/results] [--out-md docs/stuck-list.md]
 //        [--out-json apps/viewer/public/stuck-list.json] [--generated-at <iso>]
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,6 +20,20 @@ function arg(name, fallback) {
 
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 
+/** Commit that last changed preregister.json (null outside a git checkout). */
+function preregisteredAt() {
+  try {
+    const sha = execFileSync(
+      "git",
+      ["log", "-1", "--format=%H", "--", "tribunal/census/preregister.json"],
+      { cwd: ROOT, encoding: "utf8" },
+    ).trim();
+    return /^[0-9a-f]{40}$/.test(sha) ? sha : null;
+  } catch {
+    return null;
+  }
+}
+
 /** One published row per pre-registered pair, in pre-registered order. */
 export function buildRows(pre, results) {
   const byId = new Map(results.map((r) => [r.id, r]));
@@ -33,6 +48,7 @@ export function buildRows(pre, results) {
       expected: p.expected,
       weeklyDownloads: p.weeklyDownloads ?? null,
       necronomicon: p.necronomicon ?? null,
+      blind: p.blind !== false,
     };
     if (!r)
       return {
@@ -61,8 +77,16 @@ export function buildRows(pre, results) {
 
 export function tally(rows) {
   const judged = rows.filter((r) => r.predictionHeld !== null);
+  const blind = judged.filter((r) => r.blind);
+  const known = judged.filter((r) => !r.blind);
   return {
     total: rows.length,
+    blindTotal: rows.filter((r) => r.blind).length,
+    blindJudged: blind.length,
+    blindHeld: blind.filter((r) => r.predictionHeld).length,
+    blindMissed: blind.filter((r) => !r.predictionHeld).map((r) => r.id),
+    knownJudged: known.length,
+    knownHeld: known.filter((r) => r.predictionHeld).length,
     judged: judged.length,
     held: judged.filter((r) => r.predictionHeld).length,
     missed: judged.filter((r) => !r.predictionHeld).map((r) => r.id),
@@ -92,15 +116,23 @@ export function renderMarkdown({
     "Each row is one (dependent, advisory) pair: the dependent's own test suite, run at its release tag, with the vulnerable package pinned to the legacy version and then to the official fix. A prediction for each pair was committed before any pair was run (`tribunal/census/preregister.json`). Rows labelled `local` were measured on one laptop and are not yet reproduced in CI.",
     "",
   );
+  L.push(
+    "**Local results until the pre-registered CI run.** Every row below with source `local` was measured on one laptop (Node " +
+      (pre.node ?? "n/a") +
+      ") after `preregister.json` was committed. The Rekor signature and the CI run (`.github/workflows/stuck-list.yml`) have not happened yet unless a row's source reads `ci:<run-id>`.",
+    "",
+  );
   L.push("## Results", "");
   L.push(
-    `Predictions held: **${tallies.held} of ${tallies.judged}** judged` +
-      (tallies.excluded
-        ? ` (${tallies.excluded} excluded at run time, ${tallies.notRun} not run)`
-        : tallies.notRun
-          ? ` (${tallies.notRun} not run)`
-          : "") +
-      `. Missed: ${tallies.missed.length ? tallies.missed.join(", ") : "none"}. Stuck: ${tallies.stuck}. Use the official fix: ${tallies.useOfficialFix}.`,
+    `Blind predictions held: **${tallies.blindHeld} of ${tallies.blindJudged}** judged blind rows` +
+      (tallies.blindTotal - tallies.blindJudged
+        ? ` (${tallies.blindTotal - tallies.blindJudged} blind rows excluded at run time or not run)`
+        : "") +
+      `. Blind misses: ${tallies.blindMissed.length ? tallies.blindMissed.join(", ") : "none"}.`,
+    "",
+    `Known rows M1 to M3 (not blind): ${tallies.knownHeld} of ${tallies.knownJudged} reproduce the register's expected outcome. They are not counted in the blind figure. Stuck: ${tallies.stuck}. Use the official fix: ${tallies.useOfficialFix}. Excluded at run time: ${tallies.excluded}. Not run: ${tallies.notRun}.`,
+    "",
+    "Disclosure: rows M1 to M3 reproduce measurements already in `docs/evidence-register.md` (M1 to M3, Dec 3). Their outcomes were known when the prediction was written, and a development run of `run-pair.mjs` on M1 to M3 happened at 23:18 UTC+6 on Dec 3, before this pre-registration. They are marked `blind: false`. Only the N rows are blind predictions: written from registry metadata and the dependents' source, before any N row's official fix was installed.",
     "",
   );
   L.push(
@@ -168,6 +200,16 @@ export function renderMarkdown({
   L.push("- SHA-256 of the census scripts at pre-registration:", "");
   for (const [f, h] of Object.entries(pre.scripts)) L.push(`  - \`${f}\` ${h}`);
   L.push("");
+  L.push("## Running one pair (`run-pair.mjs`)", "");
+  L.push(
+    "No LLM, no Kiro credits. Two modes:",
+    "",
+    "- `node tribunal/census/run-pair.mjs --pair <id> [--out <file>] [--source local|ci:<run-id>] [--preregister <file>]` runs a pre-registered pair and writes the full result JSON (default `tribunal/census/results/<id>.json`).",
+    '- `node tribunal/census/run-pair.mjs --package <p> --legacy <x.y.z> --fix <x.y.z> --dependent <owner/repo@tag> [--sha <40-hex>] [--test "<cmd args>"] --json` runs an ad hoc pair (used by the stuck-intake workflow). It prints exactly one JSON line to stdout: `{"total":N,"passed":N,"failed":N,"firstError":"..."|null,"verdict":"STUCK|USE OFFICIAL FIX|EXCLUDED","legacyPass":N|null}`. `total`, `passed`, `failed` and `firstError` describe the official-fix run; they are `null` when the legacy baseline was not green. Without `--sha` the tag is resolved with `git ls-remote`. Without `--test` the suite is `npm test --silent` and the summary parser is chosen from the output (mocha, jest, tap). Every flag is validated against a strict pattern and none is passed through a shell.',
+    "",
+    "Both modes check out the dependent at the commit, pin the package in the manifest plus an `overrides` entry (so nested copies move too), install with `--ignore-scripts`, run the suite on legacy and then on the fix (up to 3 attempts each, first green attempt kept, every attempt published), and verify that every installed copy has the pinned version.",
+    "",
+  );
   L.push("## JSON schema (`apps/viewer/public/stuck-list.json`)", "");
   L.push(
     "Lane C builds against this. `schemaVersion` is 1.",
@@ -178,7 +220,13 @@ export function renderMarkdown({
         schemaVersion: 1,
         generatedAt: "ISO-8601",
         preregisteredAt: "commit SHA of preregister.json",
-        predictions: { total: 0, judged: 0, held: 0, missed: ["id"] },
+        predictions: {
+          total: "blind rows",
+          judged: 0,
+          held: 0,
+          missed: ["id"],
+          known: { judged: 3, held: 3, blind: false },
+        },
         funnel: [{ step: 0, label: "string", counts: "string" }],
         rows: [
           {
@@ -198,6 +246,7 @@ export function renderMarkdown({
             exclusion:
               "only when excluded: flaky | not-headless | missing-build-tool | baseline-red | over-3-min",
             necronomicon: { pass: 155, round: 4 },
+            blind: false,
             predictionHeld: true,
             rerun: "multi-line shell string",
             source: "local | ci:<run-id>",
@@ -219,7 +268,7 @@ export function renderMarkdown({
     ),
     "```",
     "",
-    "`necronomicon` is `null` when no rewrite exists for the package; where it is set it cites the register row (round 4). Rows keep the pre-registered order. A `local` source means one laptop run, not yet reproduced in CI.",
+    "`necronomicon` is `null` when no rewrite exists for the package; it is set only for M1 to M3 and cites the register (round 4). `blind` is `false` for M1 to M3 (known outcomes) and `true` for every N row. `predictions` counts blind rows only; `predictions.known` counts M1 to M3. Rows keep the pre-registered order. A `local` source means one laptop run, not yet reproduced in CI.",
     "",
   );
   return `${L.join("\n")}\n`;
@@ -290,12 +339,13 @@ async function main() {
   const json = {
     schemaVersion: SCHEMA_VERSION,
     generatedAt,
-    preregistered: pre.preregisteredNote ?? null,
+    preregisteredAt: preregisteredAt(),
     predictions: {
-      total: tallies.total,
-      judged: tallies.judged,
-      held: tallies.held,
-      missed: tallies.missed,
+      total: tallies.blindTotal,
+      judged: tallies.blindJudged,
+      held: tallies.blindHeld,
+      missed: tallies.blindMissed,
+      known: { judged: tallies.knownJudged, held: tallies.knownHeld, blind: false },
     },
     funnel: steps,
     rows,
@@ -317,7 +367,7 @@ async function main() {
   writeFileSync(outMd, md);
   writeFileSync(outJson, `${JSON.stringify(json, null, 2)}\n`);
   console.log(
-    `wrote ${outMd} and ${outJson}: ${tallies.held} of ${tallies.judged} predictions held`,
+    `wrote ${outMd} and ${outJson}: blind ${tallies.blindHeld} of ${tallies.blindJudged} held, known ${tallies.knownHeld} of ${tallies.knownJudged}`,
   );
 }
 
