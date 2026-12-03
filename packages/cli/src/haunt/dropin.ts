@@ -12,6 +12,7 @@ export interface DropinResult {
   counts: TestCounts;
   proof: SwapProof | undefined;
   error: string | undefined;
+  flake?: string | undefined;
 }
 
 interface Ctx {

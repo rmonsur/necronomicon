@@ -22,7 +22,8 @@ const done = (code: number, stdout = ""): RunResult => ({
   timedOut: false,
 });
 
-type Scenario = "official-green" | "official-red" | "baseline-red" | "test-throws";
+type Scenario =
+  "flaky-official" | "official-green" | "official-red" | "baseline-red" | "test-throws";
 
 function fakeFetcher(seen: string[]): Fetcher {
   return {
@@ -59,6 +60,7 @@ function fakeFetcher(seen: string[]): Fetcher {
 }
 
 function fakeRun(scenario: Scenario, calls: string[]): RunFn {
+  let flakyRuns = 0;
   return async (cmd, args, opts) => {
     calls.push(`${cmd} ${args.join(" ")}`);
     if (cmd === "git") {
@@ -72,7 +74,9 @@ function fakeRun(scenario: Scenario, calls: string[]): RunFn {
       };
       if (scenario === "baseline-red" && !m.overrides) return done(1, "  1 passing\n  2 failing\n");
       if (!m.overrides) return done(0, "  10 passing (1s)\n");
-      return scenario === "official-green"
+      if (scenario === "flaky-official" && flakyRuns++ === 0)
+        return done(1, "  3 passing\n  1 failing\n");
+      return scenario === "official-green" || scenario === "flaky-official"
         ? done(0, "  10 passing (1s)\n")
         : done(
             1,
@@ -182,6 +186,15 @@ describe("haunt pipeline on the FIXTURE repository (offline)", () => {
     expect(r.ledger.findings[0]?.status).toBe("NOT_JUDGED");
     expect(formatLedger(r.ledger)).toContain("red cell W2 RED: fixture red cell");
     expect(t.calls.some((c) => c.startsWith("npm pack"))).toBe(false);
+  });
+
+  it("FIXTURE: a red that turns green on the single rerun is reported as a flake, not hidden", async () => {
+    const t = setup("flaky-official");
+    const r = await haunt(t.opts, t.deps);
+    if (r.kind !== "ledger") throw new Error("expected a ledger");
+    expect(r.ledger.findings[0]?.status).toBe("RECOMMEND_OFFICIAL");
+    expect(r.ledger.notes.join("\n")).toContain("first npm test run was red (3 pass, 1 fail)");
+    expect(formatLedger(r.ledger)).toContain("note: fixture-vuln-dep@1.0.0 official fix");
   });
 
   it("FIXTURE: a red baseline stops with exit 1 before any scan", async () => {

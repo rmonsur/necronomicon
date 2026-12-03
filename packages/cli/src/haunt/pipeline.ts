@@ -89,6 +89,7 @@ interface Session {
   dir: string;
   graph: LockGraph;
   baseline: Ledger["baseline"];
+  notes: string[];
 }
 
 async function handleStuck(
@@ -109,6 +110,7 @@ async function handleStuck(
     const r = await dropinTrial(s, judged, name);
     f.dropin.tests = r.counts;
     f.dropin.swapProof = r.proof;
+    if (r.flake) s.notes.push(`${name}@${version} drop-in trial: ${r.flake}`);
     f.status = r.proof?.ok && isGreen(r.counts) ? "SWAPPED" : "SWAP_RED";
     if (r.error) f.reason = r.error;
     return;
@@ -176,6 +178,7 @@ async function assess(
     dropLock: false,
     mutate: (m) => pinManifest(m, name, patched, false),
   });
+  if (trial.flake) s.notes.push(`${name}@${version} official fix ${patched}: ${trial.flake}`);
   f.official = trial.installError
     ? { ...trial.counts, firstError: trial.installError }
     : trial.counts;
@@ -233,6 +236,7 @@ async function inClone(
     notes: [],
     exitCode: 0,
   };
+  if (base0.flake) ledger.notes.push(`baseline: ${base0.flake}`);
   if (base0.installError || !isGreen(base0.counts)) {
     ledger.notes.push(
       `baseline is red${base0.installError ? ` (install: ${base0.installError})` : ""}; nothing was changed. Fix the baseline first.`,
@@ -263,7 +267,7 @@ async function inClone(
     ledger.notes.push(
       `--target ${o.target}: no vulnerable copy of it in the production dependencies`,
     );
-  const s: Session = { o, d, dir, graph, baseline: base0.counts };
+  const s: Session = { o, d, dir, graph, baseline: base0.counts, notes: ledger.notes };
   const sources = new Map<string, string | undefined>();
   for (const v of chosen) sources.set(v.pkg.key, await entrySource(dir, v.pkg.key));
   for (const v of chosen) ledger.findings.push(await assess(s, v, sources.get(v.pkg.key)));

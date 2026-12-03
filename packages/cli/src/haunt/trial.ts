@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { cp, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { parseCounts, type TestCounts } from "./counts.js";
+import { formatCounts, isGreen, parseCounts, type TestCounts } from "./counts.js";
 import type { RunFn } from "./exec.js";
 
 export const INSTALL_MS = 15 * 60_000;
@@ -49,6 +49,32 @@ export function overridesSnippet(name: string, version: string): string {
 export interface TrialResult {
   counts: TestCounts;
   installError: string | undefined;
+  /** Set when the first `npm test` was red and the single rerun was green. Never hidden. */
+  flake: string | undefined;
+}
+
+/**
+ * `npm test`, rerun once when red. Express 4.19.2's suite intermittently dies mid-run on this
+ * machine (observed: 916 and 249 passing with one failure, then 1286 on the next run); a red
+ * that goes green on the rerun is reported as a flake in the ledger, a red that stays red is
+ * the result.
+ */
+async function testsOnce(
+  run: RunFn,
+  dir: string,
+): Promise<{ counts: TestCounts; flake: string | undefined }> {
+  const attempt = async (): Promise<TestCounts> => {
+    const r = await run("npm", ["test"], { cwd: dir, timeoutMs: TEST_MS });
+    return parseCounts(`${r.stdout}\n${r.stderr}`, r.code);
+  };
+  const first = await attempt();
+  if (isGreen(first)) return { counts: first, flake: undefined };
+  const second = await attempt();
+  if (!isGreen(second)) return { counts: first, flake: undefined };
+  return {
+    counts: second,
+    flake: `first npm test run was red (${formatCounts(first)}${first.firstError ? `; ${first.firstError}` : ""}), the rerun was green (${formatCounts(second)})`,
+  };
 }
 
 export interface TrialInput {
@@ -90,13 +116,10 @@ export async function runTrial(t: TrialInput): Promise<TrialResult> {
       return {
         counts: { pass: null, fail: null, exitCode: install.code, firstError: undefined },
         installError: installFailure(install.stderr),
+        flake: undefined,
       };
     await t.afterInstall?.(trialDir);
-    const tests = await t.run("npm", ["test"], { cwd: trialDir, timeoutMs: TEST_MS });
-    return {
-      counts: parseCounts(`${tests.stdout}\n${tests.stderr}`, tests.code),
-      installError: undefined,
-    };
+    return { ...(await testsOnce(t.run, trialDir)), installError: undefined };
   } finally {
     await rm(trialDir, { recursive: true, force: true });
   }
@@ -112,10 +135,7 @@ export async function baselineTrial(dir: string, run: RunFn): Promise<TrialResul
     return {
       counts: { pass: null, fail: null, exitCode: install.code, firstError: undefined },
       installError: installFailure(install.stderr),
+      flake: undefined,
     };
-  const tests = await run("npm", ["test"], { cwd: dir, timeoutMs: TEST_MS });
-  return {
-    counts: parseCounts(`${tests.stdout}\n${tests.stderr}`, tests.code),
-    installError: undefined,
-  };
+  return { ...(await testsOnce(run, dir)), installError: undefined };
 }

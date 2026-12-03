@@ -101,7 +101,7 @@ export function formatLedger(l: Ledger): string {
   const out = [
     `HAUNT LEDGER  ${l.target}${l.ref ? ` @ ${l.ref}` : ""}`,
     `  date ${l.date}  node ${l.node}`,
-    `  baseline npm test: ${l.baseline ? formatCounts(l.baseline) : "not run"}`,
+    `  baseline npm test: ${l.baseline ? formatCounts(l.baseline) : "not run"}${l.baseline?.firstError ? `  (first error: ${l.baseline.firstError})` : ""}`,
     `  scope: ${l.scope}`,
     "",
   ];
