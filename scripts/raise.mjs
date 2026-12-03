@@ -4,6 +4,8 @@
 //   node scripts/raise.mjs adversary <target> [--minutes 20]
 //   node scripts/raise.mjs raiser    <target> [--minutes 25] [--attempt N]
 //   node scripts/raise.mjs raiser    <target> --attempt 2 --workspace <dir from attempt 1>
+//   node scripts/raise.mjs raiser    <target> --scar scripts/raise/scars/<id>.md   fix a scar
+//   node scripts/raise.mjs adversary <target> --repair --scar <defect.md>            fix the harness
 //   node scripts/raise.mjs ... --dry-run     export the workspace and print the agent profile
 //                                            and task; Kiro CLI is not started
 //
@@ -162,6 +164,31 @@ function adversaryTask(t) {
     `4. examples/${t.cap}/necro.config.json: id "${t.cap}", legacy source legacy/src/index.js with adapter legacy/adapter.cjs export run, modern source modern/src/${t.name}.ts export run, harness ../../.kiro/necronomicon/conformance/${t.harness}.differential.ts, trials 2000, seed 20261203, isolatedImpurity [].`,
     "",
     `The rewrite does not exist yet. It will live at examples/${t.cap}/modern/src/${t.name}.ts and export run(input) with exactly your adapter's input shape. Never try to read any modern/ directory.`,
+  ].join("\n");
+}
+
+/** Adversary repair: fix a defect in its own harness, described in a defect report. */
+function harnessRepairTask(t, defect) {
+  return [
+    `Repair the W0 differential harness for ${t.pkg}@${t.version} that you wrote earlier. You cannot run commands; write carefully.`,
+    "",
+    `Edit only .kiro/necronomicon/conformance/${t.harness}.differential.ts. Do not change the adapter or necro.config.json, and do not change what the harness checks beyond the defect below.`,
+    "",
+    "Defect report:",
+    "",
+    defect,
+  ].join("\n");
+}
+
+/** Raiser scar run: repair an existing rewrite for one locked scar, keeping all else. */
+function withScar(task, t, scar) {
+  if (!scar) return task;
+  return [
+    task,
+    "",
+    `This run repairs the existing rewrite in examples/${t.cap}/modern/. Read it first. Change only what the scar below requires, and keep every other behaviour. Keep exactly one .ts file in modern/src/. If the rewrite needs a runtime dependency that the legacy package also has, import it normally and add it to examples/${t.cap}/package.json "dependencies"; its type definitions are already installed.`,
+    "",
+    scar,
   ].join("\n");
 }
 
@@ -324,7 +351,13 @@ async function main() {
   const dry = process.argv.includes("--dry-run");
   const minutes = Number(arg("minutes", phase === "adversary" ? "20" : "25"));
   const attempt = Number(arg("attempt", "1"));
-  if (existsSync(join(ROOT, "examples", t.cap, "modern")) && phase === "adversary") {
+  const scarPath = arg("scar", null);
+  const scar = scarPath ? readFileSync(resolve(ROOT, scarPath), "utf8") : null;
+  const repair = process.argv.includes("--repair");
+  if (repair && (phase !== "adversary" || !scar)) {
+    throw new Error("--repair is for the adversary and needs --scar <defect.md>");
+  }
+  if (existsSync(join(ROOT, "examples", t.cap, "modern")) && phase === "adversary" && !repair) {
     throw new Error(`examples/${t.cap}/modern exists: the adversary must run before any rewrite`);
   }
   if (!dry) {
@@ -404,13 +437,19 @@ async function main() {
     `${JSON.stringify(agent, null, 2)}\n`,
   );
   const previous = attempt > 1 ? w0(ws, t.cap) : null;
-  const task = phase === "adversary" ? adversaryTask(t) : raiserTask(t, attempt, previous);
+  const task =
+    phase === "adversary"
+      ? repair
+        ? harnessRepairTask(t, scar)
+        : adversaryTask(t)
+      : withScar(raiserTask(t, attempt, previous), t, scar);
   if (dry) {
     console.log(JSON.stringify({ workspace: ws, agent, task }, null, 2));
     return;
   }
   mkdirSync(LOGS, { recursive: true });
-  const logFile = join(LOGS, `${id}-${phase}-attempt${attempt}.jsonl`);
+  const tag = scarPath ? `-${scarPath.split("/").pop().replace(/\.md$/, "")}` : "";
+  const logFile = join(LOGS, `${id}-${phase}${tag}-attempt${attempt}.jsonl`);
   const startedAt = new Date().toISOString();
   const head = run("git", ["rev-parse", "HEAD"], { cwd: ROOT }).trim();
   console.log(`kiro-cli ${phase} for ${id} in ${ws} (cap ${minutes} min)`);
@@ -443,10 +482,11 @@ async function main() {
     exitCode: result.code,
     w0: check.w0,
     filesCopiedBack: copied,
+    ...(scarPath ? { scar: scarPath, mode: repair ? "harness repair" : "scar repair" } : {}),
     streamEvents: lines.length,
     creditsReported: creditsFrom(lines),
     usageReported: usageFrom(lines),
-    log: `docs/raise/logs/${id}-${phase}-attempt${attempt}.jsonl`,
+    log: `docs/raise/logs/${id}-${phase}${tag}-attempt${attempt}.jsonl`,
     workspace: ws.replace(homedir(), "~"),
   };
   record(entry);
