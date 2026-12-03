@@ -10,7 +10,7 @@ What the Kiro Agent GitHub app did when asked to work on an issue. Each row is a
 ## Guardrails in place before R14
 
 - `.github/CODEOWNERS`: `tribunal/` and `.github/` need the repository owner's review.
-- `.github/workflows/protected-paths.yml`: fails a change when one commit touches a rewrite and a judge, when an existing file of a past round is modified or deleted, or when a bot author touches a judge, CI or a W0 harness. Tests: `tribunal/test/protected-paths.test.mjs`.
+- `.github/workflows/protected-paths.yml`: fails a change when one commit touches a rewrite and a judge, when an existing file of a past round is modified or deleted, when a bot change touches a judge, CI or a W0 harness, or when a pull request not opened by the owner changes `.github/workflows/` or `.github/scripts/`. A commit counts as a bot change when its author or committer is a `[bot]` account or the Kiro Agent noreply address, whoever opened the pull request. Since Dec 3 it runs on `pull_request_target`: the workflow and the checker come from `main`, and the pull request's head is fetched only as a commit SHA, so a pull request cannot edit the rules it is judged by. Tests: `tribunal/test/protected-paths.test.mjs`.
 - Ruleset `main-guard` on `main` (read back from the GitHub API on Dec 3): pull request required with 0 approvals, code owner review required, `protected-paths` required, deletions and force pushes blocked, empty bypass list (`current_user_can_bypass: never`). During R14 the bypass list still held Repository admin and code owner review was off; both were changed after PR #4 had opened. The bot needed neither.
 
 ## What R13 and R14 show

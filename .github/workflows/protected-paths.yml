@@ -1,8 +1,17 @@
 name: protected-paths
 
-# Enforces the tribunal firewall on every pull request and every push to main. No `paths`
-# filter: branch protection requires this check, so it must report on every pull request.
+# Enforces the tribunal firewall. No `paths` filter: the main-guard ruleset requires this
+# check, so it must report on every pull request.
+#
+# pull_request_target runs this file and the checker from main, never from the pull
+# request. The job checks out the base commit only and fetches the pull request's head as
+# data (a SHA passed to the checker); no code from the pull request is ever run.
 on:
+  pull_request_target:
+  # MIGRATION ONLY: kept for the pull request that introduces pull_request_target (main's old
+  # workflow listens only on pull_request, so without it that pull request gets no check).
+  # The next pull request removes this trigger. It still runs main's checker, but the
+  # workflow file itself comes from the pull request, so it must not stay.
   pull_request:
   push:
     branches: [main]
@@ -10,31 +19,47 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: protected-paths-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   protected-paths:
     name: protected-paths
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out the base commit (never the pull request)
+        uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Check the commits of this change
         env:
           EVENT: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           PR_AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
           PUSH_BEFORE: ${{ github.event.before }}
           PUSH_AFTER: ${{ github.event.after }}
         run: |
-          if [ "$EVENT" = "pull_request" ]; then
-            base="$(git merge-base "$PR_BASE" "$PR_HEAD")"; head="$PR_HEAD"
-            bot=""; [ "$PR_AUTHOR_TYPE" = "Bot" ] && bot="--bot"
-          else
-            base="$PUSH_BEFORE"; head="$PUSH_AFTER"; bot=""
-            if [ "$base" = "0000000000000000000000000000000000000000" ]; then echo "new branch, nothing to compare"; exit 0; fi
+          sha() { [[ "$1" =~ ^[0-9a-f]{40}$ ]] || { echo "not a commit SHA: $1" >&2; exit 1; }; }
+          if [ "$EVENT" = "push" ]; then
+            if [ "$PUSH_BEFORE" = "0000000000000000000000000000000000000000" ]; then echo "new branch, nothing to compare"; exit 0; fi
+            sha "$PUSH_BEFORE"; sha "$PUSH_AFTER"
+            node .github/scripts/protected-paths.mjs "$PUSH_BEFORE" "$PUSH_AFTER"
+            exit 0
           fi
-          node .github/scripts/protected-paths.mjs "$base" "$head" $bot
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || { echo "bad pull request number" >&2; exit 1; }
+          sha "$PR_BASE"; sha "$PR_HEAD"
+          # The pull request's commits are fetched as data only: nothing is checked out or run.
+          git fetch --no-tags --quiet origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/pr/head"
+          git cat-file -e "${PR_HEAD}^{commit}"
+          base="$(git merge-base "$PR_BASE" "$PR_HEAD")"
+          node .github/scripts/protected-paths.mjs "$base" "$PR_HEAD" \
+            --pr-author "$PR_AUTHOR" --pr-author-type "$PR_AUTHOR_TYPE"
