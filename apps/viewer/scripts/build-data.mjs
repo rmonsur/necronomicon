@@ -44,8 +44,12 @@ const readIf = (path) => (existsSync(join(REPO, path)) ? read(path) : null);
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "harness"), { recursive: true });
 
+// Copy only the harnesses the in-browser prover imports. The others (for example the round 3
+// harnesses written headless by necro-adversary) are not type-checked under the viewer's
+// tsconfig, and copying them would make the viewer build depend on code it never runs.
 const conformance = join(REPO, ".kiro/necronomicon/conformance");
-for (const file of readdirSync(conformance).filter((f) => f.endsWith(".differential.ts"))) {
+for (const t of TARGETS) {
+  const file = `${t.key}.differential.ts`;
   cpSync(join(conformance, file), join(OUT, "harness", file));
 }
 

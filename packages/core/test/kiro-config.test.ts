@@ -55,21 +55,32 @@ describe("power (agent-plugins v1.0.0, R6.1-R6.2, R6.7)", () => {
 });
 
 describe("kiro configuration (R6.3-R6.8)", () => {
-  it("necro-adversary denies modern code and web tools, writes only differential harnesses", () => {
+  // Kiro CLI V3 enforces `permissions.rules`; spec 13's probes showed that only allow rules
+  // with `exclude` block reads, so the profile must be an allow-list with no deny rules.
+  it("necro-adversary is a V3 allow-list: no shell or web, no modern code, writes only harness files", () => {
+    interface Rule {
+      capability: string;
+      match: string[];
+      exclude?: string[];
+      effect: string;
+    }
     const agent = json(".kiro/agents/necro-adversary.json") as {
-      excludedTools: string[];
-      deniedPaths: string[];
-      allowedPaths: { write: string[] };
+      tools: string[];
+      permissions: { rules: Rule[] };
       prompt: string;
     };
-    expect(agent.excludedTools).toContain("web");
-    expect(agent.deniedPaths).toEqual(
-      expect.arrayContaining(["examples/**/modern/src/**", "modern/src/**"]),
+    expect(agent.tools).toEqual(["read", "write"]);
+    const rules = agent.permissions.rules;
+    expect(rules.every((r) => r.effect === "allow")).toBe(true);
+    const read = rules.find((r) => r.capability === "fs_read");
+    expect(read?.exclude).toEqual(expect.arrayContaining(["examples/*/modern/**", "tribunal/**"]));
+    const write = rules.find((r) => r.capability === "fs_write");
+    expect(write?.match).toContain(".kiro/necronomicon/conformance/*.differential.ts");
+    expect(write?.match.some((m) => m.includes("modern"))).toBe(false);
+    expect(rules.some((r) => r.capability === "shell" || r.capability.startsWith("web"))).toBe(
+      false,
     );
-    expect(agent.allowedPaths.write).toEqual([
-      ".kiro/necronomicon/conformance/**/*.differential.ts",
-    ]);
-    expect(agent.prompt).toMatch(/NEVER read or inspect modern\/src/);
+    expect(agent.prompt).toMatch(/NEVER read or inspect any modern\/ directory/);
     expect(json("power/skills/transmute/references/necro-adversary.json")).toEqual(agent);
   });
 
