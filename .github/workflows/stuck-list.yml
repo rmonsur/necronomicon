@@ -1,0 +1,162 @@
+name: stuck-list
+
+# The Stuck List census (spec 15, Lane B). Mirrors tribunal.yml: no LLM, no Kiro credits.
+#   1. preregister: check the committed pre-registration, sign it once with cosign keyless
+#      (Rekor), append the bundle to the tribunal-log branch under census/.
+#   2. pair: one matrix job per pair. Refuses to start until the signed bundle exists on
+#      tribunal-log and verifies against the committed file.
+#   3. publish: generate docs/stuck-list.md and stuck-list.json from the results, append them
+#      to tribunal-log under census/runs/<run id>/.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tribunal/census/preregister.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stuck-list
+  cancel-in-progress: false
+
+jobs:
+  preregister:
+    name: "Notary: sign the census pre-registration"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    outputs:
+      plan: ${{ steps.plan.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pre-registration is committed, hashes match, rows 1 to 3 are M1 to M3
+        run: |
+          git ls-files --error-unmatch tribunal/census/preregister.json
+          git log -1 --format='pre-registered in %H at %cI' -- tribunal/census/preregister.json
+          node tribunal/census/plan.mjs --check
+      - uses: sigstore/cosign-installer@v3
+      # Signed once. A later run verifies the existing bundle instead of signing again, so the
+      # Rekor time stays the pre-registration time.
+      - name: Sign preregister.json once (keyless, logged in Rekor before any pair runs)
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          f=tribunal/census/preregister.json
+          if git fetch -q origin tribunal-log && git cat-file -e origin/tribunal-log:census/preregister.sigstore.json 2>/dev/null; then
+            git show origin/tribunal-log:census/preregister.sigstore.json > preregister.sigstore.json
+            git show origin/tribunal-log:census/preregister.json > registered.json
+            cmp registered.json "$f" || { echo "the committed preregister.json differs from the one already signed" >&2; exit 1; }
+            cosign verify-blob --bundle preregister.sigstore.json \
+              --certificate-identity-regexp "^https://github.com/${REPO}/.github/workflows/stuck-list.yml@" \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com "$f"
+            echo "reusing the census pre-registration entry already in Rekor"
+          else
+            cosign sign-blob --yes --bundle preregister.sigstore.json "$f"
+            git config user.name "necronomicon-tribunal"
+            git config user.email "tribunal@users.noreply.github.com"
+            git worktree add -B tribunal-log ../log origin/tribunal-log
+            mkdir -p ../log/census
+            cp "$f" preregister.sigstore.json ../log/census/
+            git -C ../log add -A
+            git -C ../log commit -m "census: pre-registration notarized (run ${GITHUB_RUN_ID})"
+            git -C ../log push origin tribunal-log
+          fi
+      - id: plan
+        run: echo "plan=$(node tribunal/census/plan.mjs)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: census-preregister-bundle
+          path: preregister.sigstore.json
+
+  pair:
+    name: "pair ${{ matrix.pair }}"
+    needs: preregister
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.preregister.outputs.plan) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: sigstore/cosign-installer@v3
+      # Refuse to run a pair unless the signed bundle exists on tribunal-log and verifies.
+      - name: Refuse to start without the signed pre-registration
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          git fetch -q origin tribunal-log
+          git cat-file -e origin/tribunal-log:census/preregister.sigstore.json || { echo "no signed census pre-registration on tribunal-log; refusing to run" >&2; exit 1; }
+          git show origin/tribunal-log:census/preregister.sigstore.json > preregister.sigstore.json
+          cosign verify-blob --bundle preregister.sigstore.json \
+            --certificate-identity-regexp "^https://github.com/${REPO}/.github/workflows/stuck-list.yml@" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com tribunal/census/preregister.json
+          node tribunal/census/plan.mjs --check
+      # The pair id reaches the shell only through env and must match a strict pattern.
+      - name: Run the pair
+        env:
+          PAIR: ${{ matrix.pair }}
+        run: |
+          if ! [[ "$PAIR" =~ ^[A-Za-z0-9-]{1,16}$ ]]; then echo "bad pair id" >&2; exit 1; fi
+          mkdir -p results
+          node tribunal/census/run-pair.mjs --pair "$PAIR" --source "ci:${GITHUB_RUN_ID}" --out "results/${PAIR}.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: census-result-${{ matrix.pair }}
+          path: results/
+
+  publish:
+    name: "Generate the Stuck List and append to tribunal-log"
+    needs: [preregister, pair]
+    if: always() && needs.preregister.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Collect results and generate the documents
+        run: |
+          mkdir -p results out
+          find artifacts -path '*census-result-*' -name '*.json' -exec cp {} results/ \;
+          cp artifacts/census-preregister-bundle/preregister.sigstore.json .
+          ls results
+          node tribunal/census/generate.mjs --results results --out-md out/stuck-list.md --out-json out/stuck-list.json
+      - name: Append to the tribunal-log branch under census/
+        run: |
+          git config user.name "necronomicon-tribunal"
+          git config user.email "tribunal@users.noreply.github.com"
+          git fetch origin tribunal-log
+          git worktree add -B tribunal-log ../log origin/tribunal-log
+          dest="../log/census/runs/${GITHUB_RUN_ID}"
+          mkdir -p "$dest/results"
+          cp results/*.json "$dest/results/"
+          cp out/stuck-list.md out/stuck-list.json "$dest/"
+          cp out/stuck-list.json ../log/census/stuck-list.json
+          cd ../log
+          git add -A
+          git commit -m "census: results, run ${GITHUB_RUN_ID}"
+          git push origin tribunal-log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stuck-list
+          path: out/
