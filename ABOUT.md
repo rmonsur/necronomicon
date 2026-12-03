@@ -1,6 +1,16 @@
 # About Necronomicon: The Tribunal
 
-**Built during Kiroween 2026**, from an empty repository.
+Built from an empty repository during Kiroween 2026. Every number below is backed by a public GitHub Actions log, a Sigstore Rekor timestamp, or a copy-paste rerun command.
+
+Necronomicon finds the npm security fixes that break the code depending on them, the reason millions of installs stay vulnerable, and uses Kiro to rebuild those packages so the fix lands without breaking anything, judged by the dependents' own tests.
+
+**The 29-second pitch**
+
+Millions of installs stay vulnerable because the security fix is a breaking major version. `css-select@2.1.0`'s own 155 tests pass on `nth-check@1.0.2` and 20 fail on the official fix, 2.0.1. That is measured locally; the rerun commands are in `docs/evidence-register.md` (M1).
+
+Necronomicon uses Kiro to rewrite the old package so the fix lands without that break. Every prediction is sealed in Sigstore Rekor before the rewrite is judged by the dependent's tests, the original author's tests and the attacker's own exploit. In round 3, css-select's suite caught our rewrite (153 of 155). Kiro CLI repaired it headless for 1.154 credits, and 155 of 155 now pass. That was a repair round.
+
+Not every vulnerable package is stuck. Express 4.19.2 passes 1,286 of 1,286 tests on `path-to-regexp@0.1.13`, and optionator 0.8.3 passes 147 of 147 on `word-wrap@1.2.5`. For those, use the official fix. Across the two blind rounds, 108 of 112 predictions held, and three cells stay red in public.
 
 > [Origin hook: one or two sentences in your own words about why this matters to you. Left blank on purpose; it should not be written by an AI.]
 
@@ -41,13 +51,23 @@ Four public rounds. Raw cells, Sigstore bundles and matrices are on the append-o
 
 **Round 3 is blind and headless.** Its expected verdicts were logged before `word-wrap@1.2.3` and `nth-check@1.0.2` had rewrites. Kiro CLI then wrote the W0 harnesses and the rewrites in four unattended runs (845 s, 9.335 credits as reported by the CLI) in workspaces that held no judge code. The Tribunal found a real incompatibility: css-select compares `nthCheck()`'s result by identity with boolbase's `falseFunc`, and the rewrite returns its own function, so 2 of css-select's 155 tests fail. It also found a bug in the adversary's own harness, which is why W0 has no veto. Details: [`docs/tribunal-round-3.md`](docs/tribunal-round-3.md).
 
-**Round 4 is a repair round.** The css-select finding became a locked scar, and Kiro CLI fixed it headless (55 s, 0.991 credits). The adversary repaired its own harness (15 s, 0.163 credits). W3 now installs drop-ins from a packed tarball, because a symlinked package loads its own copy of boolbase. All 63 predictions held, and css-select passed 155 of 155. Details: [`docs/tribunal-round-4.md`](docs/tribunal-round-4.md).
+**Round 4 is a repair round.** The css-select finding became a locked scar, and Kiro CLI fixed it headless (55 s, 0.991 credits). The adversary repaired its own harness (15 s, 0.163 credits). The repair cost 1.154 credits together. W3 now installs drop-ins from a packed tarball, because a symlinked package loads its own copy of boolbase. All 63 predictions held, and css-select passed 155 of 155. Because the fix was written knowing the witness, this is not a blind result. The blind totals are 47 of 49 (round 1) and 61 of 63 (round 3), 108 of 112. Details: [`docs/tribunal-round-4.md`](docs/tribunal-round-4.md).
 
 **Counting rule.** Each `matrix.json` row has 8 cells. "Predictions held" counts W0 to W6 of every row, N/A and REFUSED included. W7 is reported through its Rekor entries. Round 1's committed `matrix.json` shows 56 cells with 9 not held, because its 7 W7 cells read PENDING (see limits).
 
 I fetched each Rekor entry from `rekor.sigstore.dev` and checked that its hash matches the committed `preregister.json` or `matrix.unsigned.json`.
 
 **Honest red cells after round 4:** `path-to-regexp` W2 (one healer test compares the whole regex string, and the rewrite keeps 0.1.7's equivalent layout), `ms` W6 (our types say `ms(string)` can return `undefined`, which matches runtime behaviour), `word-wrap` W2 (the fix's only test depends on 1.2.4's default indent, which upstream reverted in 1.2.5). All three were predicted RED. Round 3's `nth-check` W3 red cell was fixed in round 4.
+
+**Stuck, and not stuck.** Measured on Dec 3 with Node 22.11.0 on macOS, running each dependent's own tests against the official fix. These are local measurements, not CI runs; the rerun commands are in `docs/evidence-register.md`.
+
+| Dependent's tests        | Legacy                             | Official fix                         | Necronomicon (round 4) | Verdict                              |
+| :----------------------- | :--------------------------------- | :----------------------------------- | :--------------------- | :----------------------------------- |
+| `css-select@2.1.0` (155) | `nth-check@1.0.2`: 155 pass        | `nth-check@2.0.1`: 135 pass, 20 fail | 155 pass               | stuck (M1, measured locally)         |
+| `express@4.19.2` (1,286) | `path-to-regexp@0.1.7`: 1,286 pass | `0.1.13`: 1,286 pass                 | 1,286 pass; W2 red     | not stuck, use the official fix (M2) |
+| `optionator@0.8.3` (147) | `word-wrap@1.2.3`: 147 pass        | `1.2.5`: 147 pass                    | 147 pass; W2 red       | not stuck, use the official fix (M3) |
+
+For `path-to-regexp` and `word-wrap`, Necronomicon's rewrites are not the recommended route. The official fix works for the dependent we tested.
 
 **Refused:** `node-uuid@1.4.7` is impure (`Math.random`, `crypto`, `new Date`) and gets no rewrite. `semver@5.7.1` was not raised (budget cut; SUMMON also flags `process.env` in its main file).
 
@@ -82,9 +102,9 @@ Witness runs also fetch, at pinned commits, the test suites of those packages an
 - **Headless runs needed one setup fix.** nth-check's legacy oracle requires `boolbase`, which was not installed, so the raiser could not run W0 inside its workspace. `boolbase` was added afterwards; the rewrite was not touched.
 - **Round 1's W7 cell reads PENDING.** cosign 2.x wrote the older bundle shape and our verdict job did not parse it. The signatures and Rekor entries exist (table above); the parser was fixed before round 2. Round 1's file was not edited.
 - **Bounded proof.** W0's 2,000 trials found no difference, and the witnesses still found three bugs (two in round 1, one in round 3). Neither is a formal proof.
-- **Credits are measured for round 3 only.** The four Kiro CLI runs reported 9.335 credits. The IDE sessions that built everything else did not report per-task figures, so none are given.
+- **Credits are measured for the six Kiro CLI runs only.** They cost 0.163 to 3.372 credits each and 10.49 in total (round 3's four runs 9.335, round 4's two repair runs 1.154). The IDE sessions that built everything else did not report per-task figures, so none are given.
 - **Not run:** Kiro Web, Kiro Bots, and `necronomicon-crew` inside a live Kiro Crew (it is tested against real git worktrees).
-- **Not done here:** npm `--provenance` publishing, the demo video, the blog post and the social post.
+- **Not done here:** publishing any package to npm, the demo video, the blog post and the social post. `npm run haunt -- <url>`, a command that checks one package, is in progress (spec 14).
 
 ## How Kiro was used
 
@@ -99,7 +119,7 @@ Witness runs also fetch, at pinned commits, the test suites of those packages an
 | Power                                | `power/`                                                            | Agent Plugins v1 manifest, `mcp.json`, skills `/exhume`, `/haunt`, `/transmute`, `/tribunal`.                                                                                                                                                                                                                                                                                                                                                                            |
 | CLI (headless)                       | `scripts/raise.mjs`                                                 | Round 3: `kiro-cli chat --v3 --no-interactive`, no `--trust-tools` or `--trust-all-tools` (`--trust-workspace` was passed; it only skips the workspace-trust prompt), local command sandbox (`fsMode: block`, network blocked). Telemetry and full stream-json logs in `docs/raise/`.                                                                                                                                                                                    |
 | Skills                               | `.kiro/skills/`                                                     | Eleven vendored skills (`.kiro/skills/VENDORED.md`): `unslop`, `technical-writing`, `impeccable`, `hallmark`, Emil Kowalski's `find-animation-opportunities`, `review-animations`, `improve-animations` and `fix-layout-shift`, and Matt Pocock's `code-review`, `diagnosing-bugs` and `improve-codebase-architecture`. Applied: the writing skills to the docs, `impeccable` and two animation skills to the viewer, `code-review` to `docs/code-review-2026-12-03.md`. |
-| Crew                                 | [`necronomicon-crew`](https://github.com/rmonsur/necronomicon-crew) | Separate repository, as the Best Kiro Crew App rules require. Referee app with a real two-worktree collision test.                                                                                                                                                                                                                                                                                                                                                       |
+| Crew                                 | [`necronomicon-crew`](https://github.com/rmonsur/necronomicon-crew) | Separate repository, as the Best Kiro Crew App rules require. Tested against real git worktrees. Not yet run inside a live Kiro Crew.                                                                                                                                                                                                                                                                                                                                    |
 
 Kiro never lets an agent write `.kiroignore` or `.kiro/settings/`, so those files are created by hand.
 
