@@ -128,5 +128,9 @@ describe("necro CLI (spec 05)", () => {
       "haunt <github-url> [--target pkg] [--raise] [--yes] [--dry-run] [--json] [--no-banner] [--keep-tmp]",
     );
     expect(necro(root, ["bogus"]).code).toBe(1);
+    const hauntHelp = necro(root, ["haunt", "--help"]);
+    expect(hauntHelp.code).toBe(0);
+    expect(hauntHelp.out).toContain("usage: npm run haunt -- <github-url>");
+    expect(necro(root, ["haunt"]).code).toBe(1);
   });
 });

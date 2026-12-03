@@ -21,10 +21,14 @@ async function askOnTerminal(question: string): Promise<boolean> {
 /** `npm run haunt -- <github-url>` (spec 14). Not published to npm, never called `necro haunt`. */
 export async function haunt(args: ParsedArgs, ctx: Context): Promise<number> {
   const url = args.positionals[0];
+  const usage =
+    "usage: npm run haunt -- <github-url> [--target pkg] [--raise] [--yes] [--dry-run] [--json] [--no-banner] [--keep-tmp]";
+  if (args.flags.has("help")) {
+    ctx.out(usage);
+    return 0;
+  }
   if (url === undefined) {
-    ctx.err(
-      "usage: npm run haunt -- <github-url> [--target pkg] [--raise] [--yes] [--dry-run] [--json] [--no-banner] [--keep-tmp]",
-    );
+    ctx.err(usage);
     return 1;
   }
   if (
