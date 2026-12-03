@@ -1,3 +1,4 @@
+# Paths Prettier skips when running `npm run format` and `npm run format:check`
 node_modules
 dist
 .next
