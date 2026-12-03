@@ -26,32 +26,41 @@ export interface ReplayResponse {
 
 const PROCESS_SHIM = { platform: "browser", env: {}, argv: [], cwd: () => "/" };
 
-function loadCommonJs(source: string, require: (name: string) => unknown): unknown {
-  const module: { exports: unknown } = { exports: {} };
+function runCommonJs(
+  source: string,
+  module: { exports: unknown },
+  require: (name: string) => unknown,
+): void {
   new Function("module", "exports", "require", "process", source)(
     module,
     module.exports,
     require,
     PROCESS_SHIM,
   );
-  return module.exports;
 }
 
 function load(req: ReplayRequest): unknown {
-  const impl = req.impl;
   const modules = new Map(Object.entries(req.modules ?? {}));
-  const cache = new Map<string, unknown>();
+  if (req.impl !== undefined) modules.set("./impl.cjs", req.impl);
+  // Node semantics: a module is cached before it runs, so a circular require sees the
+  // partial exports instead of recursing forever.
+  const cache = new Map<string, { exports: unknown }>();
   const require = (name: string): unknown => {
-    if (name === "./impl.cjs" && impl !== undefined) return loadCommonJs(impl, require);
     if (name === "path") return { normalize: (p: string) => p };
     const key = modules.has(name) ? name : `${name}.js`;
+    const cached = cache.get(key);
+    if (cached) return cached.exports;
     const source = modules.get(key);
     if (source === undefined)
       throw new Error(`require("${name}") is not available in the replay sandbox`);
-    if (!cache.has(key)) cache.set(key, loadCommonJs(source, require));
-    return cache.get(key);
+    const module: { exports: unknown } = { exports: {} };
+    cache.set(key, module);
+    runCommonJs(source, module, require);
+    return module.exports;
   };
-  return loadCommonJs(req.index, require);
+  const entry: { exports: unknown } = { exports: {} };
+  runCommonJs(req.index, entry, require);
+  return entry.exports;
 }
 
 self.onmessage = (event: MessageEvent<ReplayRequest>): void => {
