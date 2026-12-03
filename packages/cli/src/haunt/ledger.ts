@@ -33,6 +33,8 @@ export interface Finding {
     | undefined;
   /** Why a finding ended without a fix: refusal reason, missing drop-in, blocked raise. */
   reason: string | undefined;
+  /** Set when a red result comes only from a run that stopped at the first failure. */
+  caveat: string | undefined;
 }
 
 export interface Ledger {
@@ -93,6 +95,7 @@ function findingLines(f: Finding, baseline: TestCounts | undefined): string[] {
     else lines.push("  Tribunal: no committed round has a row for this package");
   }
   if (f.reason) lines.push(`  ${f.reason}`);
+  if (f.caveat) lines.push(`  caveat: ${f.caveat}`);
   if (f.status === "SWAPPED") lines.push(`  ${REPLACED_LINE}`);
   return lines;
 }

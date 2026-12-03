@@ -9,6 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { RunFn, RunResult } from "../src/haunt/exec.js";
+import { PARTIAL_NOTE } from "../src/haunt/bail.js";
 import { formatLedger, REPLACED_LINE } from "../src/haunt/ledger.js";
 import { haunt, type HauntDeps, type HauntOptions } from "../src/haunt/pipeline.js";
 import type { Fetcher } from "../src/summon/summon-io.js";
@@ -23,7 +24,12 @@ const done = (code: number, stdout = ""): RunResult => ({
 });
 
 type Scenario =
-  "flaky-official" | "official-green" | "official-red" | "baseline-red" | "test-throws";
+  | "flaky-official"
+  | "official-green"
+  | "official-red"
+  | "official-red-bail"
+  | "baseline-red"
+  | "test-throws";
 
 function fakeFetcher(seen: string[]): Fetcher {
   return {
@@ -66,6 +72,14 @@ function fakeRun(scenario: Scenario, calls: string[]): RunFn {
     if (cmd === "git") {
       const dest = args[args.length - 1] ?? "";
       await cp(FIXTURE, dest, { recursive: true });
+      if (scenario === "official-red-bail") {
+        const m = JSON.parse(await readFile(join(dest, "package.json"), "utf8")) as Record<
+          string,
+          unknown
+        >;
+        m["scripts"] = { test: "mocha --reporter spec --bail test/" };
+        await writeFile(join(dest, "package.json"), JSON.stringify(m));
+      }
       return done(0);
     }
     if (cmd === "npm" && args[0] === "test") {
@@ -155,6 +169,8 @@ describe("haunt pipeline on the FIXTURE repository (offline)", () => {
       fail: 3,
       firstError: "TypeError: fixture is not a function",
     });
+    expect(r.ledger.findings[0]?.official?.partial).toBeUndefined();
+    expect(r.ledger.findings[0]?.caveat).toBeUndefined();
     expect(r.ledger.exitCode).toBe(1);
     const text = formatLedger(r.ledger);
     expect(text).toContain(
@@ -162,6 +178,24 @@ describe("haunt pipeline on the FIXTURE repository (offline)", () => {
     );
     expect(text).toMatch(/exit 1$/);
     expect(t.calls.some((c) => c.includes("file:"))).toBe(false);
+  });
+
+  it("FIXTURE: a red official fix under mocha --bail is marked partial and carries a caveat", async () => {
+    const t = setup("official-red-bail");
+    const r = await haunt(t.opts, t.deps);
+    if (r.kind !== "ledger") throw new Error("expected a ledger");
+    const f = r.ledger.findings[0];
+    expect(f?.official).toMatchObject({ pass: 7, fail: 3, partial: PARTIAL_NOTE });
+    expect(r.ledger.baseline?.partial).toBeUndefined();
+    expect(f?.caveat).toContain("failed only in a run that stops at the first failure");
+    const text = formatLedger(r.ledger);
+    expect(text).toContain(
+      "official fix 1.0.5: 7 pass, 3 fail (partial: suite stops at first failure, not totals)",
+    );
+    expect(text).toContain("caveat: the official fix 1.0.5 failed only in a run");
+    expect(text).toContain("baseline npm test: 10 pass, 0 fail\n");
+    expect(JSON.parse(JSON.stringify(r.ledger)).findings[0].official.partial).toBe(PARTIAL_NOTE);
+    expect(r.ledger.exitCode).toBe(1);
   });
 
   it("FIXTURE: a drop-in whose latest verdict is RED is not swapped and its red cells are printed", async () => {

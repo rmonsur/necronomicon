@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { cp, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { formatCounts, isGreen, parseCounts, type TestCounts } from "./counts.js";
+import { detectBail, PARTIAL_NOTE } from "./bail.js";
 import type { RunFn } from "./exec.js";
 
 export const INSTALL_MS = 15 * 60_000;
@@ -67,9 +68,12 @@ async function testsOnce(
   dir: string,
 ): Promise<{ counts: TestCounts; flake: string | undefined }> {
   const reds: TestCounts[] = [];
+  const bails = await detectBail(dir);
   for (let i = 0; i < MAX_TEST_ATTEMPTS; i++) {
     const r = await run("npm", ["test"], { cwd: dir, timeoutMs: TEST_MS });
-    const counts = parseCounts(`${r.stdout}\n${r.stderr}`, r.code);
+    const parsed = parseCounts(`${r.stdout}\n${r.stderr}`, r.code);
+    // A green run under --bail ran every test; only a red one stopped early.
+    const counts = bails && !isGreen(parsed) ? { ...parsed, partial: PARTIAL_NOTE } : parsed;
     if (isGreen(counts)) {
       if (reds.length === 0) return { counts, flake: undefined };
       const earlier = reds

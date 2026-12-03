@@ -6,6 +6,8 @@ export interface TestCounts {
   exitCode: number | null;
   /** First error line of the first failure, when the output has one. */
   firstError: string | undefined;
+  /** Set when a red run stopped at the first failure (mocha --bail): the counts are not totals. */
+  partial?: string;
 }
 
 function num(text: string, re: RegExp): number | undefined {
@@ -57,5 +59,6 @@ export function isGreen(c: TestCounts): boolean {
 export function formatCounts(c: TestCounts): string {
   if (c.pass === null || c.fail === null)
     return `exit code ${c.exitCode ?? "none"} (no test counts found)`;
-  return `${c.pass} pass, ${c.fail} fail`;
+  const counts = `${c.pass} pass, ${c.fail} fail`;
+  return c.partial ? `${counts} (${c.partial}, not totals)` : counts;
 }

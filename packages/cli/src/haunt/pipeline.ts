@@ -165,6 +165,7 @@ async function assess(
     overridesSnippet: undefined,
     dropin: undefined,
     reason: undefined,
+    caveat: undefined,
   };
   if (v.patched === undefined) {
     f.reason = "OSV lists no patched version for this advisory";
@@ -187,6 +188,8 @@ async function assess(
     f.overridesSnippet = overridesSnippet(name, patched);
     return f;
   }
+  if (trial.counts.partial)
+    f.caveat = `the official fix ${patched} failed only in a run that stops at the first failure, so its counts are partial and the full number of failing tests is unknown`;
   s.d.log(`${name}@${version} is STUCK: the official fix ${patched} breaks tests`);
   await handleStuck(s, v, f, source);
   return f;

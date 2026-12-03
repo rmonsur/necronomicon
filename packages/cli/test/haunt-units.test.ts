@@ -1,4 +1,8 @@
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { detectBail, PARTIAL_NOTE, scriptBails, testScriptText } from "../src/haunt/bail.js";
 import { formatCounts, isGreen, parseCounts } from "../src/haunt/counts.js";
 import {
   REPLACED_LINE,
@@ -46,6 +50,56 @@ describe("haunt test-count parsing", () => {
     expect(isGreen(parseCounts("no counts here", 0))).toBe(true);
     expect(isGreen(parseCounts("no counts here", 1))).toBe(false);
     expect(formatCounts(parseCounts(MOCHA_RED, 1))).toBe("135 pass, 20 fail");
+  });
+
+  it("marks bailed counts as partial, never as totals", () => {
+    const c = { ...parseCounts("  585 passing\n  1 failing\n", 1), partial: PARTIAL_NOTE };
+    expect(formatCounts(c)).toBe(
+      "585 pass, 1 fail (partial: suite stops at first failure, not totals)",
+    );
+    expect(JSON.parse(JSON.stringify(c))).toMatchObject({ partial: PARTIAL_NOTE });
+  });
+});
+
+describe("haunt bail detection", () => {
+  it("finds a bail flag passed to a test runner in the test script", () => {
+    const express =
+      "mocha --require test/support/env --reporter spec --bail --check-leaks test/ test/acceptance/";
+    expect(scriptBails(express)).toBe(true);
+    expect(scriptBails("mocha -b test/")).toBe(true);
+    expect(scriptBails("jest --bail=1")).toBe(true);
+    expect(scriptBails("jest --bail")).toBe(true);
+    expect(scriptBails("mocha --reporter spec test/")).toBe(false);
+    expect(scriptBails("tsc -b && mocha test/")).toBe(false);
+    expect(scriptBails("mocha --no-bail")).toBe(false);
+  });
+
+  it("follows npm run into other scripts", () => {
+    const m = { scripts: { test: "npm run lint && npm run test-ci", "test-ci": "mocha --bail" } };
+    expect(testScriptText(m)).toContain("mocha --bail");
+    expect(scriptBails(testScriptText(m))).toBe(true);
+  });
+
+  it("reads package.json, .mocharc and test/mocha.opts", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "haunt-bail-"));
+    try {
+      await writeFile(join(dir, "package.json"), JSON.stringify({ scripts: { test: "mocha" } }));
+      expect(await detectBail(dir)).toBe(false);
+      await writeFile(join(dir, ".mocharc.json"), JSON.stringify({ bail: true }));
+      expect(await detectBail(dir)).toBe(true);
+      await rm(join(dir, ".mocharc.json"));
+      await mkdir(join(dir, "test"));
+      await writeFile(join(dir, "test/mocha.opts"), "--require x\n--bail\n");
+      expect(await detectBail(dir)).toBe(true);
+      await rm(join(dir, "test/mocha.opts"));
+      await writeFile(
+        join(dir, "package.json"),
+        JSON.stringify({ scripts: { test: "jest" }, jest: { bail: 1 } }),
+      );
+      expect(await detectBail(dir)).toBe(true);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });
 
@@ -234,6 +288,7 @@ describe("haunt ledger formatting (R14.7)", () => {
       tribunal: verdictFromMatrix(matrix, "bad"),
     },
     reason: undefined,
+    caveat: undefined,
   };
 
   it("prints counts, error, swap proof, Rekor links, red cells and the replaced line", () => {
