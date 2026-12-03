@@ -602,6 +602,123 @@
       ],
       "log": "docs/raise/logs/nth-check-adversary-W0-NTH-SAFETY-THROWS-attempt1.jsonl",
       "workspace": "~/.necronomicon-raise/nth-check-adversary-2026-12-03T06-37-45-944Z"
+    },
+    {
+      "target": "nth-check@1.0.2",
+      "phase": "raiser",
+      "attempt": 1,
+      "exportedFrom": "57927064f5109173d91f4343fbfe53ab22ff3b97",
+      "cliVersion": "kiro-cli 3.8.1",
+      "startedAt": "2026-12-03T06:39:13.911Z",
+      "wallSeconds": 55,
+      "exitCode": 0,
+      "w0": "VERIFIED_EQUIVALENT",
+      "filesCopiedBack": [
+        "examples/nth-check-resurrected/modern",
+        "examples/nth-check-resurrected/package.json",
+        "examples/nth-check-resurrected/tsconfig.json",
+        "examples/nth-check-resurrected/seed.json"
+      ],
+      "scar": "scripts/raise/scars/R3-W3-NTH-BOOLBASE-IDENTITY.md",
+      "mode": "scar repair",
+      "streamEvents": 311,
+      "creditsReported": 0.991,
+      "usageReported": [
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.6.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.7.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.8.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.9.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.10.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.11.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.12.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.13.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.tokens",
+          "value": 7667
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.mcp.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.builtin.tokens",
+          "value": 7667
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.memory.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.kiroResponses.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.yourPrompts.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.sessionFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 1.9323001
+        },
+        {
+          "path": "$.data.update._meta.kiro.promptTurnSummaries.0.usage",
+          "value": 0.991052112769486
+        },
+        {
+          "path": "$.data.meteringUsage",
+          "value": [
+            {
+              "value": 0.991052112769486,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        },
+        {
+          "path": "$.data.contextUsagePercentage",
+          "value": 1.9323001
+        },
+        {
+          "path": "$.data.update._meta.kiro.credits",
+          "value": [
+            {
+              "usage": 0.991052112769486,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        }
+      ],
+      "log": "docs/raise/logs/nth-check-raiser-R3-W3-NTH-BOOLBASE-IDENTITY-attempt1.jsonl",
+      "workspace": "~/.necronomicon-raise/nth-check-raiser-2026-12-03T06-39-07-081Z"
     }
   ]
 }

@@ -110,6 +110,7 @@ export default function ReplayPage() {
       ...base,
       index: target.rewriteIndex,
       impl: target.rewriteImpl,
+      modules: target.rewriteModules,
     });
     setResults((r) => ({ ...r, [id]: { legacy, rewrite } }));
     setBusy(false);
