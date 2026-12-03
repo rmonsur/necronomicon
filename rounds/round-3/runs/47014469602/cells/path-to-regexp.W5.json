@@ -1,0 +1,63 @@
+{
+  "target": "path-to-regexp",
+  "witness": "W5",
+  "subject": "rewrite",
+  "round": 3,
+  "observed": "PASS",
+  "detail": {
+    "pocs": [
+      {
+        "advisory": "GHSA-37ch-88jc-xwx2 (CVE-2026-4867)",
+        "source": "https://github.com/pillarjs/path-to-regexp/commit/7ccf02cee33402f06ed2125085992ee9cd3a7c45 (test.js, verbatim)",
+        "kind": "redos",
+        "legacy": {
+          "ms": 10000,
+          "timedOut": true,
+          "polluted": false
+        },
+        "rewrite": {
+          "ms": 0.559003,
+          "polluted": false,
+          "timedOut": false
+        },
+        "legacyExploited": true,
+        "subjectSafe": true
+      }
+    ],
+    "recheck": [
+      {
+        "input": "pathToRegExp('/:a-:b')",
+        "legacy": {
+          "status": "vulnerable",
+          "complexity": "polynomial",
+          "source": "^\\/(?:([^\\/]+?))-(?:([^\\/]+?))\\/?$"
+        },
+        "rewrite": {
+          "status": "safe",
+          "complexity": "safe",
+          "source": "^\\/(?:([^\\/]+?))-(?:((?:(?!\\/|-).)+?))\\/?$"
+        }
+      },
+      {
+        "input": "pathToRegExp('/:a-:b-:c-:d')",
+        "legacy": {
+          "status": "vulnerable",
+          "complexity": "polynomial",
+          "source": "^\\/(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))\\/?$"
+        },
+        "rewrite": {
+          "status": "safe",
+          "complexity": "safe",
+          "source": "^\\/(?:([^\\/]+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))\\/?$"
+        }
+      }
+    ]
+  },
+  "startedAt": "2026-12-03T01:48:47.750Z",
+  "finishedAt": "2026-12-03T01:49:00.755Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47014469602"
+}

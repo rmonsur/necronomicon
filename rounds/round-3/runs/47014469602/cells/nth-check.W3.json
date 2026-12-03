@@ -1,0 +1,110 @@
+{
+  "target": "nth-check",
+  "witness": "W3",
+  "subject": "rewrite",
+  "round": 3,
+  "observed": "RED",
+  "detail": {
+    "dependents": [
+      {
+        "dependent": "css-select@2.1.0",
+        "installed": {
+          "legacy": "1.0.2",
+          "rewrite": "1.0.2"
+        },
+        "location": {
+          "legacy": {
+            "copies": [
+              {
+                "at": "node_modules/nth-check"
+              }
+            ],
+            "ok": true
+          },
+          "poison": {
+            "expected": "tribunal/.work/packages/nth-check@poison",
+            "copies": [
+              {
+                "at": "node_modules/nth-check",
+                "resolved": "tribunal/.work/packages/nth-check@poison"
+              }
+            ],
+            "ok": true
+          },
+          "rewrite": {
+            "expected": "examples/nth-check-resurrected/dropin",
+            "copies": [
+              {
+                "at": "node_modules/nth-check",
+                "resolved": "examples/nth-check-resurrected/dropin"
+              }
+            ],
+            "ok": true
+          }
+        },
+        "poisonControl": {
+          "greenOnLegacyNotGreenOnPoison": 155,
+          "of": 155,
+          "poison": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "total": 0
+          },
+          "error": "rgs.js:575:25)\n    at exports.main (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/nth-check-w3-css-select-poison/node_modules/mocha/lib/cli/cli.js:68:6)\n    at Object.<anonymous> (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/nth-check-w3-css-select-poison/node_modules/mocha/bin/mocha:162:29)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+        },
+        "swapProven": true,
+        "legacy": {
+          "pass": 155,
+          "fail": 0,
+          "pending": 0,
+          "total": 155
+        },
+        "rewrite": {
+          "pass": 153,
+          "fail": 2,
+          "pending": 0,
+          "total": 155
+        },
+        "greenOnLegacyNotGreenOnSubject": [
+          {
+            "test": "API unsatisfiable and universally valid selectors in :not#1",
+            "rewrite": "fail"
+          },
+          {
+            "test": "API unsatisfiable and universally valid selectors in :has#1",
+            "rewrite": "fail"
+          }
+        ],
+        "audit": {
+          "legacy": {
+            "total": 1,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-rp65-9cf3-cjxr"
+            ],
+            "severity": "high"
+          },
+          "rewrite": {
+            "total": 1,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-rp65-9cf3-cjxr"
+            ],
+            "severity": "high"
+          },
+          "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+        }
+      }
+    ],
+    "discarded": 0,
+    "judged": 1,
+    "regressions": 2,
+    "swapUnproven": 0
+  },
+  "startedAt": "2026-12-03T01:49:07.221Z",
+  "finishedAt": "2026-12-03T01:49:23.658Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47014469602"
+}

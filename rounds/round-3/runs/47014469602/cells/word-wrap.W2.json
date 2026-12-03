@@ -1,0 +1,28 @@
+{
+  "target": "word-wrap",
+  "witness": "W2",
+  "subject": "rewrite",
+  "round": 3,
+  "observed": "RED",
+  "detail": {
+    "healerTests": 1,
+    "failOnLegacy": 1,
+    "passOnRewrite": 0,
+    "tests": [
+      {
+        "advisory": "GHSA-j8xg-fqg3-53r7 (CVE-2023-26115)",
+        "fix": "420dce9a2412",
+        "title": "should trim trailing whitespace (even for empty lines):",
+        "legacy": "fail",
+        "rewrite": "fail"
+      }
+    ]
+  },
+  "startedAt": "2026-12-03T01:48:42.023Z",
+  "finishedAt": "2026-12-03T01:48:49.034Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47014469602"
+}

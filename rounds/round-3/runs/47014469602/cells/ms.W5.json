@@ -1,0 +1,36 @@
+{
+  "target": "ms",
+  "witness": "W5",
+  "subject": "rewrite",
+  "round": 3,
+  "observed": "PASS",
+  "detail": {
+    "pocs": [
+      {
+        "advisory": "GHSA-w9mr-4mfr-499f (CVE-2017-20162)",
+        "source": "https://github.com/vercel/ms/pull/89 (PoC in the PR description, verbatim; the PR states it takes about 0.3 s)",
+        "kind": "redos",
+        "legacy": {
+          "ms": 459.875164,
+          "polluted": false,
+          "timedOut": false
+        },
+        "rewrite": {
+          "ms": 0.302028,
+          "polluted": false,
+          "timedOut": false
+        },
+        "legacyExploited": true,
+        "subjectSafe": true
+      }
+    ],
+    "recheck": []
+  },
+  "startedAt": "2026-12-03T01:48:40.716Z",
+  "finishedAt": "2026-12-03T01:48:41.595Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47014469602"
+}

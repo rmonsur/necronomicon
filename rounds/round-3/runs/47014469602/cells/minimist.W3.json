@@ -1,0 +1,101 @@
+{
+  "target": "minimist",
+  "witness": "W3",
+  "subject": "rewrite",
+  "round": 3,
+  "observed": "PASS",
+  "detail": {
+    "dependents": [
+      {
+        "dependent": "rc@1.2.8",
+        "installed": {
+          "legacy": "1.2.5",
+          "rewrite": "1.2.5"
+        },
+        "location": {
+          "legacy": {
+            "copies": [
+              {
+                "at": "node_modules/minimist"
+              }
+            ],
+            "ok": true
+          },
+          "poison": {
+            "expected": "tribunal/.work/packages/minimist@poison",
+            "copies": [
+              {
+                "at": "node_modules/minimist",
+                "resolved": "tribunal/.work/packages/minimist@poison"
+              }
+            ],
+            "ok": true
+          },
+          "rewrite": {
+            "expected": "examples/minimist-resurrected/dropin",
+            "copies": [
+              {
+                "at": "node_modules/minimist",
+                "resolved": "examples/minimist-resurrected/dropin"
+              }
+            ],
+            "ok": true
+          }
+        },
+        "poisonControl": {
+          "greenOnLegacyNotGreenOnPoison": 2,
+          "of": 3,
+          "poison": {
+            "pass": 1,
+            "fail": 2,
+            "pending": 0,
+            "total": 3
+          },
+          "error": null
+        },
+        "swapProven": true,
+        "legacy": {
+          "pass": 3,
+          "fail": 0,
+          "pending": 0,
+          "total": 3
+        },
+        "rewrite": {
+          "pass": 3,
+          "fail": 0,
+          "pending": 0,
+          "total": 3
+        },
+        "greenOnLegacyNotGreenOnSubject": [],
+        "audit": {
+          "legacy": {
+            "total": 1,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-xvch-5gv4-984h"
+            ],
+            "severity": "critical"
+          },
+          "rewrite": {
+            "total": 1,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-xvch-5gv4-984h"
+            ],
+            "severity": "critical"
+          },
+          "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+        }
+      }
+    ],
+    "discarded": 0,
+    "judged": 1,
+    "regressions": 0,
+    "swapUnproven": 0
+  },
+  "startedAt": "2026-12-03T01:48:29.402Z",
+  "finishedAt": "2026-12-03T01:48:31.560Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47014469602"
+}

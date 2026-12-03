@@ -1,0 +1,49 @@
+{
+  "target": "path-to-regexp",
+  "witness": "W2",
+  "subject": "rewrite",
+  "round": 3,
+  "observed": "RED",
+  "detail": {
+    "healerTests": 4,
+    "failOnLegacy": 2,
+    "passOnRewrite": 3,
+    "tests": [
+      {
+        "advisory": "GHSA-9wv6-86v2-598j (CVE-2024-45296)",
+        "fix": "29b96b4a1de5",
+        "title": "should match after a non-slash or format character",
+        "legacy": "pass",
+        "rewrite": "pass"
+      },
+      {
+        "advisory": "GHSA-9wv6-86v2-598j (CVE-2024-45296)",
+        "fix": "29b96b4a1de5",
+        "title": "should replace asterisk in capture group",
+        "legacy": "pass",
+        "rewrite": "pass"
+      },
+      {
+        "advisory": "GHSA-rhx6-c78j-4q9w (CVE-2024-52798)",
+        "fix": "f01c26a013b1",
+        "title": "should generate a regex without backtracking",
+        "legacy": "fail",
+        "rewrite": "fail"
+      },
+      {
+        "advisory": "GHSA-37ch-88jc-xwx2 (CVE-2026-4867)",
+        "fix": "7ccf02cee334",
+        "title": "should generate a regex without backtracking for 3+ params",
+        "legacy": "fail",
+        "rewrite": "pass"
+      }
+    ]
+  },
+  "startedAt": "2026-12-03T01:49:08.344Z",
+  "finishedAt": "2026-12-03T01:50:14.937Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47014469602"
+}

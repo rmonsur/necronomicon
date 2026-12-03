@@ -1,0 +1,101 @@
+{
+  "target": "ms",
+  "witness": "W3",
+  "subject": "rewrite",
+  "round": 3,
+  "observed": "PASS",
+  "detail": {
+    "dependents": [
+      {
+        "dependent": "send@0.13.2",
+        "installed": {
+          "legacy": "0.7.1",
+          "rewrite": "0.7.1"
+        },
+        "location": {
+          "legacy": {
+            "copies": [
+              {
+                "at": "node_modules/ms"
+              }
+            ],
+            "ok": true
+          },
+          "poison": {
+            "expected": "tribunal/.work/packages/ms@poison",
+            "copies": [
+              {
+                "at": "node_modules/ms",
+                "resolved": "tribunal/.work/packages/ms@poison"
+              }
+            ],
+            "ok": true
+          },
+          "rewrite": {
+            "expected": "examples/ms-resurrected/dropin",
+            "copies": [
+              {
+                "at": "node_modules/ms",
+                "resolved": "examples/ms-resurrected/dropin"
+              }
+            ],
+            "ok": true
+          }
+        },
+        "poisonControl": {
+          "greenOnLegacyNotGreenOnPoison": 126,
+          "of": 126,
+          "poison": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "total": 0
+          },
+          "error": "ol: ms was loaded\n    at Object.<anonymous> (/home/runner/work/necronomicon/necronomicon/tribunal/.work/packages/ms@poison/index.js:1:7)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at Object.<anonymous> (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/ms-w3-send-poison/node_modules/debug/debug.js:14:20)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n\nNode.js v22.23.5\n"
+        },
+        "swapProven": true,
+        "legacy": {
+          "pass": 126,
+          "fail": 0,
+          "pending": 0,
+          "total": 126
+        },
+        "rewrite": {
+          "pass": 126,
+          "fail": 0,
+          "pending": 0,
+          "total": 126
+        },
+        "greenOnLegacyNotGreenOnSubject": [],
+        "audit": {
+          "legacy": {
+            "total": 4,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-w9mr-4mfr-499f"
+            ],
+            "severity": "moderate"
+          },
+          "rewrite": {
+            "total": 4,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-w9mr-4mfr-499f"
+            ],
+            "severity": "moderate"
+          },
+          "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+        }
+      }
+    ],
+    "discarded": 0,
+    "judged": 1,
+    "regressions": 0,
+    "swapUnproven": 0
+  },
+  "startedAt": "2026-12-03T01:48:53.244Z",
+  "finishedAt": "2026-12-03T01:49:00.582Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47014469602"
+}

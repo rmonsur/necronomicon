@@ -1,0 +1,105 @@
+{
+  "target": "path-to-regexp",
+  "witness": "W3",
+  "subject": "rewrite",
+  "round": 3,
+  "observed": "PASS",
+  "detail": {
+    "dependents": [
+      {
+        "dependent": "express@4.19.2",
+        "installed": {
+          "legacy": "0.1.7",
+          "rewrite": "0.1.7"
+        },
+        "location": {
+          "legacy": {
+            "copies": [
+              {
+                "at": "node_modules/path-to-regexp"
+              }
+            ],
+            "ok": true
+          },
+          "poison": {
+            "expected": "tribunal/.work/packages/path-to-regexp@poison",
+            "copies": [
+              {
+                "at": "node_modules/path-to-regexp",
+                "resolved": "tribunal/.work/packages/path-to-regexp@poison"
+              }
+            ],
+            "ok": true
+          },
+          "rewrite": {
+            "expected": "examples/path-to-regexp-resurrected/dropin",
+            "copies": [
+              {
+                "at": "node_modules/path-to-regexp",
+                "resolved": "examples/path-to-regexp-resurrected/dropin"
+              }
+            ],
+            "ok": true
+          }
+        },
+        "poisonControl": {
+          "greenOnLegacyNotGreenOnPoison": 1286,
+          "of": 1286,
+          "poison": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "total": 0
+          },
+          "error": "tribunal/.work/w3/path-to-regexp-w3-express-poison/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async exports.requireOrImport (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/path-to-regexp-w3-express-poison/node_modules/mocha/lib/nodejs/esm-utils.js:42:28)\n    at async exports.loadFilesAsync (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/path-to-regexp-w3-express-poison/node_modules/mocha/lib/nodejs/esm-utils.js:100:20)\n    at async singleRun (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/path-to-regexp-w3-express-poison/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/path-to-regexp-w3-express-poison/node_modules/mocha/lib/cli/run.js:370:5)\n"
+        },
+        "swapProven": true,
+        "legacy": {
+          "pass": 1286,
+          "fail": 0,
+          "pending": 0,
+          "total": 1286
+        },
+        "rewrite": {
+          "pass": 1286,
+          "fail": 0,
+          "pending": 0,
+          "total": 1286
+        },
+        "greenOnLegacyNotGreenOnSubject": [],
+        "audit": {
+          "legacy": {
+            "total": 6,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-9wv6-86v2-598j",
+              "https://github.com/advisories/GHSA-rhx6-c78j-4q9w",
+              "https://github.com/advisories/GHSA-37ch-88jc-xwx2"
+            ],
+            "severity": "high"
+          },
+          "rewrite": {
+            "total": 6,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-9wv6-86v2-598j",
+              "https://github.com/advisories/GHSA-rhx6-c78j-4q9w",
+              "https://github.com/advisories/GHSA-37ch-88jc-xwx2"
+            ],
+            "severity": "high"
+          },
+          "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+        }
+      }
+    ],
+    "discarded": 0,
+    "judged": 1,
+    "regressions": 0,
+    "swapUnproven": 0
+  },
+  "startedAt": "2026-12-03T01:48:15.839Z",
+  "finishedAt": "2026-12-03T01:48:40.014Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47014469602"
+}

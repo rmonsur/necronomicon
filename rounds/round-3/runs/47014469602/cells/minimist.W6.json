@@ -1,0 +1,26 @@
+{
+  "target": "minimist",
+  "witness": "W6",
+  "subject": "rewrite",
+  "round": 3,
+  "observed": "PASS",
+  "detail": {
+    "definitelyTyped": "types/minimist@451dc8fc1938",
+    "testFile": "minimist-tests.ts",
+    "dtDeclarations": {
+      "errors": 0,
+      "output": []
+    },
+    "rewrite": {
+      "errors": 0,
+      "output": []
+    }
+  },
+  "startedAt": "2026-12-03T01:48:17.045Z",
+  "finishedAt": "2026-12-03T01:48:19.463Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47014469602"
+}

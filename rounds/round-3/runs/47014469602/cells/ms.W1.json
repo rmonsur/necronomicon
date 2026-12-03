@@ -1,0 +1,30 @@
+{
+  "target": "ms",
+  "witness": "W1",
+  "subject": "rewrite",
+  "round": 3,
+  "observed": "PASS",
+  "detail": {
+    "suite": "https://github.com/vercel/ms.git@0.7.1 (713dcf26d9e6)",
+    "legacy": {
+      "pass": 30,
+      "fail": 0,
+      "pending": 0,
+      "total": 30
+    },
+    "rewrite": {
+      "pass": 30,
+      "fail": 0,
+      "pending": 0,
+      "total": 30
+    },
+    "diff": []
+  },
+  "startedAt": "2026-12-03T01:48:15.491Z",
+  "finishedAt": "2026-12-03T01:48:21.400Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47014469602"
+}
