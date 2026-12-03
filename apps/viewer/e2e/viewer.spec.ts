@@ -4,12 +4,13 @@ type Target = "optimist" | "jsonselect";
 
 // Set when testing the GitHub Pages build (served under /necronomicon).
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const ORIGIN = `http://localhost:${process.env.PORT ?? "3100"}`;
 
 async function open(page: Page, target: Target, path = "/prover/"): Promise<void> {
   const requests: string[] = [];
   page.on("request", (r) => {
     if (
-      !r.url().startsWith("http://localhost:3100") &&
+      !r.url().startsWith(ORIGIN) &&
       !r.url().startsWith("blob:") &&
       !r.url().startsWith("data:")
     ) {
@@ -116,7 +117,7 @@ test("R12.2-R12.5 Tribunal matrix renders every witness with text labels and cel
   const external: string[] = [];
   page.on("request", (r) => {
     if (
-      !r.url().startsWith("http://localhost:3100") &&
+      !r.url().startsWith(ORIGIN) &&
       !r.url().startsWith("blob:") &&
       !r.url().startsWith("data:")
     ) {
