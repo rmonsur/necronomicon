@@ -1,0 +1,19 @@
+{
+  "round": 3,
+  "requestedAt": "2026-12-03T01:47:23.076Z",
+  "reason": "both blind rewrites are committed; judge round 3 under the pre-registration already notarized in Rekor (logIndex 4219452524)",
+  "rewrites": {
+    "word-wrap": {
+      "preregisteredIn": "59af64a12104d1f5d2979c48e8993235b605616b",
+      "firstRewriteCommit": "a90fb17b1d866fc00c5da0ba6d19bd676f9c9e83",
+      "firstRewriteCommittedAt": "2026-12-03T07:46:56+06:00",
+      "lastRewriteCommit": "a90fb17b1d866fc00c5da0ba6d19bd676f9c9e83"
+    },
+    "nth-check": {
+      "preregisteredIn": "59af64a12104d1f5d2979c48e8993235b605616b",
+      "firstRewriteCommit": "a90fb17b1d866fc00c5da0ba6d19bd676f9c9e83",
+      "firstRewriteCommittedAt": "2026-12-03T07:46:56+06:00",
+      "lastRewriteCommit": "a90fb17b1d866fc00c5da0ba6d19bd676f9c9e83"
+    }
+  }
+}
