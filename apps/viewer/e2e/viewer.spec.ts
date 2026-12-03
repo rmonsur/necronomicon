@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 type Target = "optimist" | "jsonselect";
@@ -204,6 +205,10 @@ test("Exploit Replay loads a legacy package split across files (nth-check + bool
 });
 
 test("Stuck List is the landing tab and shows the census rows as local rows", async ({ page }) => {
+  test.skip(
+    !existsSync(new URL("../public/stuck-list.json", import.meta.url)),
+    "public/stuck-list.json comes from the census branch",
+  );
   await page.goto(`${BASE}/`);
   await expect(page.getByRole("link", { name: "Stuck List" })).toHaveAttribute(
     "aria-current",
