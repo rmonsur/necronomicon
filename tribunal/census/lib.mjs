@@ -216,20 +216,36 @@ export function parseMochaSummary(text) {
 export function firstError(raw) {
   const text = stripAnsi(raw);
   const lines = text.split("\n");
+  // Absolute work-dir paths are replaced by the path inside the dependent checkout.
+  const clean = (l) =>
+    l
+      .trim()
+      .replace(/\S*\/\.work\/census\/[^/\s]+\//g, "./")
+      .slice(0, 300);
   const failing = lines.findIndex((l) => /^\s*[\d,]+ failing/.test(l));
   if (failing >= 0) {
     const at = lines.findIndex((l, i) => i > failing && /^\s*1\) /.test(l));
     if (at >= 0) {
       for (let i = at + 1; i < Math.min(lines.length, at + 40); i++) {
         const l = lines[i].trim();
-        if (/^(?:[A-Za-z]*Error|Error)\b/.test(l)) return l.slice(0, 300);
+        if (/^(?:[A-Za-z]*Error|Error)\b/.test(l)) return clean(l);
       }
     }
   }
-  const other = lines.find((l) => /^\s*(?:at )?(?:[A-Za-z]*Error)\b.{0,3}:/.test(l));
-  return other && failing < 0 && !/\b(fail|failing|failed)\b/i.test(text)
-    ? null
-    : (other?.trim().slice(0, 300) ?? null);
+  // jest: a test file that cannot load ("Test suite failed to run") reports its reason next.
+  const suite = lines.findIndex((l) => /●\s+Test suite failed to run/.test(l));
+  if (suite >= 0) {
+    const reason = lines.slice(suite + 1, suite + 10).find((l) => l.trim());
+    if (reason) return clean(reason);
+  }
+  // An uncaught error, including Node's "Error [ERR_CODE]: ..." form.
+  const thrown = lines.find((l) =>
+    /^\s*(?:at )?(?:[A-Za-z]*Error)(?: \[[A-Z0-9_]+\])?.{0,3}:/.test(l),
+  );
+  if (thrown) return clean(thrown);
+  // tap/tape: the first failed assertion.
+  const notOk = lines.find((l) => /^not ok \d+ /.test(l));
+  return notOk ? clean(notOk) : null;
 }
 
 /** Parse tap-style totals: "# pass N", "# fail N" (node-tap/tape) or node:test "ℹ pass N". */
@@ -318,7 +334,8 @@ export function classify(pair, phases) {
       timedOut: o.timedOut,
       attempts: o.attempts ?? null,
     },
-    firstError: o.firstError,
+    // Only a breaking run has a first error; stray error lines in a green run are not published.
+    firstError: breaks ? o.firstError : null,
     outcome,
     verdict,
     ...(verdict === "EXCLUDED"

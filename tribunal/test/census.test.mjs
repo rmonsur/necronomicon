@@ -151,6 +151,20 @@ test("mocha summary and first error", () => {
   assert.deepEqual(parseMochaSummary(MOCHA_FAIL), { pass: 135, fail: 20, pending: 0 });
   assert.equal(firstError(MOCHA_FAIL), "TypeError: getNCheck is not a function");
   assert.equal(firstError("  155 passing (1s)\n"), null);
+  assert.equal(
+    firstError(
+      "Error [ERR_REQUIRE_ESM]: require() of ES Module /x/tribunal/.work/census/N2/node_modules/d/src/index.js not supported.\n",
+    ),
+    "Error [ERR_REQUIRE_ESM]: require() of ES Module ./node_modules/d/src/index.js not supported.",
+  );
+  assert.equal(
+    firstError("  ● Test suite failed to run\n\n    Cannot find module 'h' from 'a.ts'\n"),
+    "Cannot find module 'h' from 'a.ts'",
+  );
+  assert.equal(
+    firstError("TAP version 13\nnot ok 1 css transformed\n# fail  1\n"),
+    "not ok 1 css transformed",
+  );
   assert.deepEqual(parseMochaSummary("  1,286 passing (9s)\n  3 pending\n"), {
     pass: 1286,
     fail: 0,
