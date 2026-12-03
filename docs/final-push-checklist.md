@@ -64,9 +64,9 @@ Status: `[x]` done with proof named, `[ ]` open, `[user]` needs the account owne
 
 ## Lane E, hook and issue flow (R15.13, R15.14)
 
-- [ ] E1 Hook trigger confirmed (docs or probe) and recorded in `kiro-schemas.md`. Result: ______
-- [ ] E2 Hook blocks `tribunal/**`, `.github/**` and frozen files with exit 2; test proves it.
-- [ ] E3 `stuck.yml` and `stuck-intake.yml` merged by the owner.
+- [x] E1 Hook trigger confirmed (docs or probe) and recorded in `kiro-schemas.md`. Result: `PreToolUse` exists (IDE, CLI, Web); exit non-zero blocks; no single path field, docs only, no live probe (`4d1fc76`).
+- [x] E2 Hook blocks `tribunal/**`, `.github/**` and frozen files with exit 2; test proves it (`4d1fc76`, `tribunal/test/hook-firewall.test.mjs`). Not yet seen blocking inside a live Kiro session.
+- [ ] E3 `stuck.yml` and `stuck-intake.yml` merged by the owner. Built and actionlint-clean in `60a8a43`, not merged; needs Lane B `tribunal/census/run-pair.mjs`.
 - [ ] E4 One real end-to-end run: issue ___ , Rekor ___ , PR ___ . IF not run, THEN every mention says "built, not yet run".
 
 ## Lane F, round 5 (R15.9, R15.10)
