@@ -66,7 +66,7 @@ function SealIcon() {
       <path
         d="M6 10.5l2.7 2.7L14 7.5"
         fill="none"
-        stroke="#07080c"
+        stroke="var(--bg-obsidian)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"

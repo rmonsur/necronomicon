@@ -240,7 +240,7 @@ a:hover {
 
 .btn-danger {
   border-color: var(--accent-crimson);
-  color: var(--accent-crimson);
+  color: var(--accent-crimson-text);
 }
 
 .btn-amber {
@@ -268,7 +268,7 @@ a:hover {
   color: var(--accent-emerald);
 }
 .label-crimson {
-  color: var(--accent-crimson);
+  color: var(--accent-crimson-text);
 }
 .label-amber {
   color: var(--accent-amber);
@@ -335,7 +335,7 @@ a:hover {
 }
 
 .result-banner.failed {
-  color: var(--accent-crimson);
+  color: var(--accent-crimson-text);
 }
 .result-banner.proven {
   color: var(--accent-emerald);
@@ -412,7 +412,7 @@ a:hover {
 }
 
 .hard-gate strong {
-  color: var(--accent-crimson);
+  color: var(--accent-crimson-text);
 }
 
 .trace {
@@ -644,7 +644,7 @@ a:hover {
   display: inline;
   padding: 0 4px;
   border: 1px solid var(--accent-crimson);
-  color: var(--accent-crimson);
+  color: var(--accent-crimson-text);
 }
 
 .matrix-legend {
@@ -734,7 +734,8 @@ a:hover {
 }
 
 .cell-red {
-  color: var(--accent-crimson);
+  color: var(--accent-crimson-text);
+  border-color: var(--accent-crimson);
   background: color-mix(in srgb, var(--accent-crimson) 10%, transparent);
 }
 

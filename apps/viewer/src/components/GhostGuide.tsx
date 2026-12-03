@@ -90,17 +90,17 @@ function GhostArt() {
     >
       <path
         d="M32 4C17 4 8 15 8 29v33c0 3 3 4 5 2l6-6 6 6c2 2 5 2 7 0l0 0 6-6 6 6c2 2 5 1 5-2l5-2V29C54 15 47 4 32 4Z"
-        fill="#f1efea"
+        fill="var(--ink-bone)"
         fillOpacity="0.92"
-        stroke="#6b5b40"
+        stroke="var(--border-brass-bright)"
         strokeWidth="2"
       />
-      <ellipse cx="24" cy="30" rx="4" ry="5.5" fill="#07080c" />
-      <ellipse cx="40" cy="30" rx="4" ry="5.5" fill="#07080c" />
+      <ellipse cx="24" cy="30" rx="4" ry="5.5" fill="var(--bg-obsidian)" />
+      <ellipse cx="40" cy="30" rx="4" ry="5.5" fill="var(--bg-obsidian)" />
       <path
         d="M26 44q6 5 12 0"
         fill="none"
-        stroke="#07080c"
+        stroke="var(--bg-obsidian)"
         strokeWidth="2.4"
         strokeLinecap="round"
       />

@@ -5,12 +5,6 @@
   border-bottom-color: var(--border-brass-bright);
 }
 
-/* Small crimson text uses the AA-safe tint; the border and fill keep the token crimson. */
-.cell-red {
-  color: var(--accent-crimson-text);
-  border-color: var(--accent-crimson);
-}
-
 .seal-icon {
   vertical-align: -2px;
   margin-right: 4px;
@@ -77,7 +71,8 @@
 .flip-inner {
   display: grid;
   transform-style: preserve-3d;
-  transition: transform 450ms var(--ease-out);
+  /* 280 ms: inside the 300 ms UI budget, long enough to read as a card turning. */
+  transition: transform 280ms var(--ease-out);
 }
 
 .flip-card.is-flipped .flip-inner {
@@ -99,13 +94,13 @@
   margin: 4px 0 8px;
 }
 
-.big-label {
+.label.big-label {
   font-size: 18px;
   padding: 6px 14px;
 }
 
 /* A RED verdict breathes slowly: the one cell we predicted would fail, and it did. */
-.verdict-face-RED .big-label {
+.verdict-face-RED .label.big-label {
   animation: red-pulse 2.8s ease-in-out infinite;
 }
 
