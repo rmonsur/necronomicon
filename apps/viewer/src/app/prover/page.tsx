@@ -161,7 +161,7 @@ export default function ProverPage() {
           {result?.verdict === "FAILED" ? (
             <>
               <p className="muted">Shrunk counterexample</p>
-              <pre className="json crimson mono" data-testid="counterexample">
+              <pre className="json crimson mono reveal" data-testid="counterexample">
                 {JSON.stringify(result.counterexample, null, 2)}
               </pre>
               <SigilBadge state="failed" />

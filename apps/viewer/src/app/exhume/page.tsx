@@ -103,7 +103,7 @@ export default function ExhumePage() {
       </GrimoirePanel>
 
       {result ? (
-        <div className="grid-2" style={{ marginTop: 16 }} data-testid="exhume-result">
+        <div className="grid-2 panel-gap reveal" data-testid="exhume-result">
           <GrimoirePanel title={`${result.pkg.name}@${result.pkg.version}`}>
             <p className="muted">
               published {result.pkg.publishedAt?.slice(0, 10) ?? "unknown"} · main file{" "}

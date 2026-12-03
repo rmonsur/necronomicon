@@ -163,13 +163,13 @@ export default function ReplayPage() {
           <span className={`label ${legacy.cls}`} data-testid="replay-legacy">
             {legacy.text}
           </span>
-          {legacyLine ? <p className="verdict-line">{legacyLine}</p> : null}
+          {legacyLine ? <p className="verdict-line reveal">{legacyLine}</p> : null}
         </GrimoirePanel>
         <GrimoirePanel title="resurrected rewrite">
           <span className={`label ${rewrite.cls}`} data-testid="replay-rewrite">
             {rewrite.text}
           </span>
-          {rewriteLine ? <p className="verdict-line">{rewriteLine}</p> : null}
+          {rewriteLine ? <p className="verdict-line reveal">{rewriteLine}</p> : null}
         </GrimoirePanel>
       </div>
     </>

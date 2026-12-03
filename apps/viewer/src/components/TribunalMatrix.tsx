@@ -58,7 +58,7 @@ function Detail({
   const meta = WITNESSES.find((w) => w.id === witness);
   const logIndex = witness === "W7" ? (round.notary?.matrix.logIndex ?? null) : null;
   return (
-    <div className="grimoire-panel cell-detail" data-testid="cell-detail">
+    <div className="grimoire-panel cell-detail reveal" data-testid="cell-detail">
       <h3 className="panel-title">
         {target} · {witness} {meta?.name} <span className="muted">({meta?.who})</span>
       </h3>
@@ -241,7 +241,12 @@ export function TribunalMatrix({
       </p>
       <div ref={detailRef}>
         {selected ? (
-          <Detail round={round} target={selected.target} witness={selected.witness} />
+          <Detail
+            key={`${round.round}:${selected.target}:${selected.witness}`}
+            round={round}
+            target={selected.target}
+            witness={selected.witness}
+          />
         ) : null}
       </div>
     </>
