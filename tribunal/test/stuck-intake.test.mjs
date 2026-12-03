@@ -9,7 +9,7 @@ const form = (o = {}) => {
     "Vulnerable (legacy) version": "1.0.2",
     Advisory: "GHSA-rp65-9cf3-cjxr",
     "Official fixed version": "2.0.1",
-    "Dependent package (optional)": "_No response_",
+    "Dependent repository": "fb55/css-select@v2.1.0",
     ...o,
   };
   return Object.entries(f)
@@ -21,7 +21,7 @@ test("parses an issue form body and accepts a good pair", () => {
   const v = validate(parseForm(form()));
   assert.equal(v.ok, true, v.errors.join());
   assert.equal(v.pair.advisory, "ghsa-rp65-9cf3-cjxr");
-  assert.equal(v.pair.dependent, "");
+  assert.equal(v.pair.dependent, "fb55/css-select@v2.1.0");
 });
 
 test("rejects shell metacharacters and bad shapes", () => {
@@ -37,7 +37,11 @@ test("rejects shell metacharacters and bad shapes", () => {
     { Advisory: "CVE-2021-3803" },
     { Advisory: "ghsa-xxxx" },
     { "Official fixed version": "latest" },
-    { "Dependent package (optional)": "a&b" },
+    { "Dependent repository": "a&b" },
+    { "Dependent repository": "css-select" },
+    { "Dependent repository": "_No response_" },
+    { "Dependent repository": "a/b@v1;id" },
+    { "Dependent repository": "a/../b@v1" },
   ]) {
     assert.equal(validate(parseForm(form(bad))).ok, false, JSON.stringify(bad));
   }
@@ -78,7 +82,52 @@ test("a valid pair passes argv, not a shell string, to the runner", () => {
   const r = intake({ ISSUE_BODY: form() }, { runner: "package.json", spawn });
   assert.deepEqual(seen, [
     "node",
-    ["package.json", "--package", "nth-check", "--legacy", "1.0.2", "--fix", "2.0.1", "--json"],
+    [
+      "package.json",
+      "--package",
+      "nth-check",
+      "--legacy",
+      "1.0.2",
+      "--fix",
+      "2.0.1",
+      "--dependent",
+      "fb55/css-select@v2.1.0",
+      "--json",
+    ],
   ]);
   assert.match(r.body, /2 of 2 tests pass/);
+});
+
+test("dependent keeps its case; the runner's verdict decides the comment", () => {
+  const v = validate(parseForm(form({ "Dependent repository": "SamKirkland/ftp-deploy@v1.2.5" })));
+  assert.equal(v.ok, true, v.errors.join());
+  assert.equal(v.pair.dependent, "SamKirkland/ftp-deploy@v1.2.5");
+  const pair = {
+    package: "p",
+    legacy: "1.0.0",
+    fix: "2.0.0",
+    advisory: "ghsa-aaaa-bbbb-cccc",
+    dependent: "o/r@v1",
+  };
+  // A suite that partly fails to load on the fix: 37 pass, 0 fail, 58 on legacy (census N3 shape).
+  const s = comment(pair, {
+    total: 37,
+    passed: 37,
+    failed: 0,
+    legacyPass: 58,
+    verdict: "STUCK",
+    firstError: "Cannot find module",
+  });
+  assert.match(s, /STUCK: official fix breaks 21 of 58 dependent tests/);
+  assert.doesNotMatch(s, /Official fix works/);
+  assert.match(
+    comment(pair, {
+      total: 14,
+      passed: 14,
+      failed: 0,
+      legacyPass: 14,
+      verdict: "USE OFFICIAL FIX",
+    }),
+    /Official fix works, use overrides \(14 of 14 tests pass\)/,
+  );
 });

@@ -8,7 +8,7 @@ Files: `.github/ISSUE_TEMPLATE/stuck.yml`, `.github/workflows/stuck-intake.yml`,
 
 1. Merge the Lane E pull request and the Lane B census pull request. The intake needs `tribunal/census/run-pair.mjs` on `main`. If it is missing, the comment says "census runner not available" and the run does not count.
 2. Confirm the runner prints one JSON line `{ "total", "passed", "failed", "firstError" }`. If Lane B uses other key names, edit `comment()` in `scripts/stuck-intake.mjs` first.
-3. Pick one real stuck row from the census (a pair where the official fix breaks dependents). Note package, legacy version, advisory id, fixed version.
+3. Pick one real stuck row from the census (a pair where the official fix breaks dependents). Note package, legacy version, advisory id, fixed version, and the dependent as `owner/repo@tag` (for example `fb55/css-select@v2.1.0` for M1).
 
 ## Run
 

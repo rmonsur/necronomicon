@@ -42,8 +42,8 @@ body:
   - type: input
     id: dependent
     attributes:
-      label: Dependent package (optional)
-      description: One npm package that depends on this one. Leave empty to use the census default set.
-      placeholder: css-select
+      label: Dependent repository
+      description: A GitHub project that depends on this package, with the release tag whose tests should run, as `owner/repo@tag`.
+      placeholder: fb55/css-select@v2.1.0
     validations:
-      required: false
+      required: true
