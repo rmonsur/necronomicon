@@ -1,6 +1,6 @@
-/** One install-and-test trial in the cloned target (R14.3, R14.5). Restores the manifest after. */
+/** One install-and-test trial in a copy of the cloned target (R14.3, R14.5). */
 import { existsSync } from "node:fs";
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { cp, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseCounts, type TestCounts } from "./counts.js";
 import type { RunFn } from "./exec.js";
@@ -57,8 +57,8 @@ export interface TrialInput {
   mutate: (m: Manifest) => Manifest;
   /** Drop the lockfile first, as W3 does for a local-tarball swap. */
   dropLock: boolean;
-  /** Called after install and before tests, while the trial's tree is in place. */
-  afterInstall?: () => Promise<void>;
+  /** Called after install and before tests, with the trial's own directory. */
+  afterInstall?: (trialDir: string) => Promise<void>;
 }
 
 function installFailure(stderr: string): string {
@@ -68,17 +68,22 @@ function installFailure(stderr: string): string {
   return (line ?? stderr.trim().split("\n").pop() ?? "npm install failed").trim();
 }
 
+/**
+ * Each trial runs in a fresh copy of the baseline tree. Reusing one node_modules lets an earlier
+ * trial's upgraded packages stay installed (npm keeps a copy that still satisfies its range),
+ * which contaminates the next result.
+ */
 export async function runTrial(t: TrialInput): Promise<TrialResult> {
-  const manifestPath = join(t.dir, "package.json");
-  const lockPath = join(t.dir, "package-lock.json");
-  const manifestText = await readFile(manifestPath, "utf8");
-  const lockText = existsSync(lockPath) ? await readFile(lockPath, "utf8") : undefined;
+  const trialDir = `${t.dir}-trial`;
+  await rm(trialDir, { recursive: true, force: true });
+  await cp(t.dir, trialDir, { recursive: true, verbatimSymlinks: true });
   try {
-    const next = t.mutate(JSON.parse(manifestText) as Manifest);
-    await writeFile(manifestPath, `${JSON.stringify(next, null, 2)}\n`);
-    if (t.dropLock) await rm(lockPath, { force: true });
+    const manifestPath = join(trialDir, "package.json");
+    const current = JSON.parse(await readFile(manifestPath, "utf8")) as Manifest;
+    await writeFile(manifestPath, `${JSON.stringify(t.mutate(current), null, 2)}\n`);
+    if (t.dropLock) await rm(join(trialDir, "package-lock.json"), { force: true });
     const install = await t.run("npm", ["install", ...NPM_ARGS], {
-      cwd: t.dir,
+      cwd: trialDir,
       timeoutMs: INSTALL_MS,
     });
     if (install.code !== 0)
@@ -86,15 +91,14 @@ export async function runTrial(t: TrialInput): Promise<TrialResult> {
         counts: { pass: null, fail: null, exitCode: install.code, firstError: undefined },
         installError: installFailure(install.stderr),
       };
-    await t.afterInstall?.();
-    const tests = await t.run("npm", ["test"], { cwd: t.dir, timeoutMs: TEST_MS });
+    await t.afterInstall?.(trialDir);
+    const tests = await t.run("npm", ["test"], { cwd: trialDir, timeoutMs: TEST_MS });
     return {
       counts: parseCounts(`${tests.stdout}\n${tests.stderr}`, tests.code),
       installError: undefined,
     };
   } finally {
-    await writeFile(manifestPath, manifestText);
-    if (lockText !== undefined) await writeFile(lockPath, lockText);
+    await rm(trialDir, { recursive: true, force: true });
   }
 }
 

@@ -240,9 +240,11 @@ async function inClone(
     ledger.exitCode = 1;
     return { kind: "ledger", ledger };
   }
+  // The hidden lockfile always has the v2/v3 `packages` map and reflects what npm installed;
+  // a committed package-lock.json may be the old v1 format (css-select 2.1.0).
   const lockFile = [
-    join(dir, "package-lock.json"),
     join(dir, "node_modules/.package-lock.json"),
+    join(dir, "package-lock.json"),
   ].find(existsSync);
   const graph = lockFile
     ? parseLock(await readFile(lockFile, "utf8"), await readFile(join(dir, "package.json"), "utf8"))

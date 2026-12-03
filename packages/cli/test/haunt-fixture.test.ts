@@ -193,6 +193,21 @@ describe("haunt pipeline on the FIXTURE repository (offline)", () => {
     expect(t.fetched).toEqual([]);
   });
 
+  it("FIXTURE: each trial installs and tests in its own copy, never in the baseline tree", async () => {
+    const t = setup("official-red");
+    const cwds: string[] = [];
+    const inner = t.deps.run;
+    t.deps.run = async (cmd, args, opts) => {
+      if (cmd === "npm") cwds.push(opts.cwd);
+      return inner(cmd, args, opts);
+    };
+    await haunt(t.opts, t.deps);
+    const [baseCi, baseTest, ...trial] = cwds;
+    expect(baseCi).toBe(baseTest);
+    expect(trial.length).toBeGreaterThan(0);
+    for (const c of trial) expect(c).toBe(`${baseCi}-trial`);
+  });
+
   it("FIXTURE: dev-only packages are not queried", async () => {
     const t = setup("official-green");
     await haunt(t.opts, t.deps);

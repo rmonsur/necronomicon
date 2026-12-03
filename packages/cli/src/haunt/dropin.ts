@@ -70,8 +70,8 @@ export async function dropinTrial(
     run,
     dropLock: true,
     mutate: (m) => pinManifest(m, name, `file:${tgz}`, true),
-    afterInstall: async () => {
-      proof = await checkLocation(s.dir, name, expected);
+    afterInstall: async (trialDir) => {
+      proof = await checkLocation(trialDir, name, expected);
     },
   });
   return {
