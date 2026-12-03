@@ -203,7 +203,7 @@ test("Exploit Replay loads a legacy package split across files (nth-check + bool
   await expect(page.getByTestId("replay-legacy")).toContainText(/ms/);
 });
 
-test("Stuck List is the landing tab and shows M1 to M3 as local rows", async ({ page }) => {
+test("Stuck List is the landing tab and shows the census rows as local rows", async ({ page }) => {
   await page.goto(`${BASE}/`);
   await expect(page.getByRole("link", { name: "Stuck List" })).toHaveAttribute(
     "aria-current",
@@ -211,7 +211,12 @@ test("Stuck List is the landing tab and shows M1 to M3 as local rows", async ({ 
   );
   const tabs = await page.locator("nav.tabs a").allTextContents();
   expect(tabs[0]).toBe("Stuck List");
-  for (const id of ["M1", "M2", "M3"]) {
+  // public/stuck-list.json is Lane B's generated file: M1 to M3 known, N1 to N7 blind.
+  const ids = ["M1", "M2", "M3", "N1", "N2", "N3", "N4", "N5", "N6", "N7"];
+  await expect(page.locator('[data-testid^="stuck-row-"]')).toHaveCount(ids.length);
+  await expect(page.getByTestId("stuck-problem")).toHaveCount(0);
+  await expect(page.getByTestId("stuck-fixture-note")).toHaveCount(0);
+  for (const id of ids) {
     await expect(page.getByTestId(`stuck-row-${id}`)).toBeVisible();
     await expect(page.getByTestId(`stuck-source-${id}`)).toContainText("local");
   }
@@ -225,9 +230,11 @@ test("Stuck List is the landing tab and shows M1 to M3 as local rows", async ({ 
   await expect(page.getByTestId("stuck-row-M2")).toContainText("1,286");
   // No census totals exist yet, so none may be shown.
   await expect(page.locator("main, body")).not.toContainText(/\b\d+ (packages )?checked\b/i);
-  // The rerun command is present and starts with the register's clone line.
+  await expect(page.getByTestId("stuck-official-N2")).toContainText("79 red");
+  await expect(page.getByTestId("stuck-necro-N2")).toContainText("none yet");
+  // The rerun command is present and runs the pre-registered pair.
   await expect(page.getByTestId("stuck-rerun-M1")).toContainText(
-    "git clone --depth 1 --branch v2.1.0 https://github.com/fb55/css-select.git",
+    "node tribunal/census/run-pair.mjs --pair M1",
   );
 });
 
