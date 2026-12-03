@@ -30,7 +30,14 @@ function summarize(cell) {
       return d.dependents
         ? `${d.judged} dependent(s) judged, ${d.discarded} discarded, ${d.regressions} regressions` +
             (d.swapUnproven !== undefined
-              ? `, swap ${d.swapUnproven === 0 ? "proven (location + poison control)" : `unproven for ${d.swapUnproven}`}`
+              ? `, swap ${
+                  d.swapUnproven === 0
+                    ? "proven (location + poison control)"
+                    : `unproven: ${d.dependents
+                        .filter((x) => x.swapFailures)
+                        .map((x) => `${x.dependent} (${x.swapFailures.join("; ")})`)
+                        .join(", ")}`
+                }`
               : "")
         : (d.reason ?? d.error ?? "");
     case "W4":

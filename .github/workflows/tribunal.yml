@@ -36,9 +36,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # The dispatch input reaches the shell only through env and must be a plain integer,
+      # so every later ${{ steps.round.outputs.round }} interpolation is a validated number.
       - id: round
+        env:
+          INPUT_ROUND: ${{ github.event.inputs.round }}
         run: |
-          if [ -n "${{ github.event.inputs.round }}" ]; then r="${{ github.event.inputs.round }}"; else r="$(cat tribunal/ACTIVE_ROUND)"; fi
+          if [ -n "$INPUT_ROUND" ]; then r="$INPUT_ROUND"; else r="$(cat tribunal/ACTIVE_ROUND)"; fi
+          if ! [[ "$r" =~ ^[0-9]{1,4}$ ]]; then echo "round must be an integer, got: $r" >&2; exit 1; fi
           echo "round=$r" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:

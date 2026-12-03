@@ -88,7 +88,7 @@ export function installedCopies(dir, pkg) {
  * and cannot vouch for the rewrite.
  */
 export function poisonPackageDir(target) {
-  const dir = join(WORK, "packages", `${target.legacy.name}@poison`);
+  const dir = join(WORK, "packages", `${target.legacy.name}@${target.legacy.version}-poison`);
   if (!existsSync(join(dir, "package.json"))) {
     mkdirSync(dir, { recursive: true });
     writeFileSync(
@@ -225,7 +225,12 @@ export function w3(target, subject) {
     const poisoned = brokenTests(base, poison, "poison");
     const other = runDependent(target, dep, subject);
     const broken = brokenTests(base, other, subject);
-    const swapProven = poisoned.length > 0 && poison.location.ok && other.location.ok;
+    const swapFailures = [
+      ...(poisoned.length === 0 ? ["poison control broke no legacy-green test"] : []),
+      ...(poison.location.ok ? [] : ["poison package did not resolve where it was installed"]),
+      ...(other.location.ok ? [] : [`not every installed copy resolves to the ${subject}`]),
+    ];
+    const swapProven = swapFailures.length === 0;
     if (!swapProven) unproven++;
     regressions += broken.length;
     dependents.push({
@@ -239,6 +244,7 @@ export function w3(target, subject) {
         error: poison.error ?? null,
       },
       swapProven,
+      ...(swapProven ? {} : { swapFailures }),
       legacy: count(base.results),
       [subject]: count(other.results),
       greenOnLegacyNotGreenOnSubject: broken,
