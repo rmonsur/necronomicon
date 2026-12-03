@@ -2,7 +2,7 @@
   "version": "v1",
   "hooks": [
     {
-      "name": "necro-tribunal-firewall-write",
+      "name": "tribunal-firewall-write",
       "description": "PreToolUse hook. Blocks (exit 2) write tools aimed at tribunal/**, .github/**, scripts/build-dropins.mjs, .kiro/necronomicon/conformance/**, examples/*/modern/**, examples/*/dropin/** or the tribunal-log branch. Guardrail, not a sandbox; protected-paths in CI is the enforcing layer. The repository owner bypasses it on purpose by launching Kiro with NECRO_OWNER_OVERRIDE=1. Agents (necro-raiser, necro-adversary) must never have that variable.",
       "trigger": "PreToolUse",
       "matcher": "write",
@@ -13,8 +13,8 @@
       }
     },
     {
-      "name": "necro-tribunal-firewall-shell",
-      "description": "PreToolUse hook for shell tools. Same rules and same NECRO_OWNER_OVERRIDE=1 owner bypass as necro-tribunal-firewall-write; it scans the command words for protected paths and the tribunal-log branch.",
+      "name": "tribunal-firewall-shell",
+      "description": "PreToolUse hook for shell tools. Same rules and same NECRO_OWNER_OVERRIDE=1 owner bypass as tribunal-firewall-write; it scans the command words for protected paths and the tribunal-log branch.",
       "trigger": "PreToolUse",
       "matcher": "shell",
       "action": {
