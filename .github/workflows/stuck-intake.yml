@@ -1,0 +1,58 @@
+name: stuck-intake
+
+# Issue flow (spec 15, R15.14). No AI and no Kiro credits.
+# A "Stuck package" issue form (.github/ISSUE_TEMPLATE/stuck.yml) opens an issue labelled
+# stuck-intake. This workflow reads the form fields as DATA, validates them, runs the census
+# check for that one pair and comments the verdict.
+#
+# Built, not yet run end to end (task E4 is owner-run).
+#
+# Kiro handoff (existing proven flow, R13 and R14, docs/kiro-github-integration.md): when the
+# verdict is STUCK, a maintainer comments `/kiro` on the issue. Kiro opens a pull request, and
+# protected-paths plus the Tribunal judge it. This workflow adds no Kiro automation.
+#
+# Dependency: node tribunal/census/run-pair.mjs --package --legacy --fix --dependent --json
+# (Lane B). If that file is absent the comment says "census runner not available".
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: stuck-intake-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    name: census check
+    # The census installs and runs packages named by the issue, so only people with write
+    # access to the repository can start it.
+    if: >-
+      contains(github.event.issue.labels.*.name, 'stuck-intake') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Issue content reaches the script only through env, never through a shell string.
+      - name: Validate and run the census check
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT_FILE: ${{ runner.temp }}/stuck-intake-comment.md
+        run: node scripts/stuck-intake.mjs
+      - name: Comment the verdict
+        if: always() && hashFiles(format('{0}/stuck-intake-comment.md', runner.temp)) != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_FILE: ${{ runner.temp }}/stuck-intake-comment.md
+        run: gh issue comment "$ISSUE_NUMBER" --body-file "$COMMENT_FILE"

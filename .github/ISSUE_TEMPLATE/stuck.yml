@@ -1,0 +1,49 @@
+name: Stuck package
+description: Report a package whose official security fix may break its dependents (R15.14).
+title: "stuck: <package>@<version>"
+labels: ["stuck-intake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A workflow with no AI checks this pair against the census. Values are read as data and must match `^[a-z0-9@/._-]+$`.
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: npm package name, for example `nth-check`.
+      placeholder: nth-check
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Vulnerable (legacy) version
+      description: Exact semver of the version with the advisory.
+      placeholder: 1.0.2
+    validations:
+      required: true
+  - type: input
+    id: advisory
+    attributes:
+      label: Advisory
+      description: GitHub advisory id, lower case, for example `ghsa-rp65-9cf3-cjxr`.
+      placeholder: ghsa-rp65-9cf3-cjxr
+    validations:
+      required: true
+  - type: input
+    id: fix
+    attributes:
+      label: Official fixed version
+      description: Exact semver of the release the advisory names as the fix. The census runner needs it (`--fix`).
+      placeholder: 2.0.1
+    validations:
+      required: true
+  - type: input
+    id: dependent
+    attributes:
+      label: Dependent package (optional)
+      description: One npm package that depends on this one. Leave empty to use the census default set.
+      placeholder: css-select
+    validations:
+      required: false
