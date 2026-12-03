@@ -193,7 +193,9 @@ describe("haunt pipeline on the FIXTURE repository (offline)", () => {
     const r = await haunt(t.opts, t.deps);
     if (r.kind !== "ledger") throw new Error("expected a ledger");
     expect(r.ledger.findings[0]?.status).toBe("RECOMMEND_OFFICIAL");
-    expect(r.ledger.notes.join("\n")).toContain("first npm test run was red (3 pass, 1 fail)");
+    expect(r.ledger.notes.join("\n")).toContain(
+      "1 earlier npm test run(s) were red (3 pass, 1 fail)",
+    );
     expect(formatLedger(r.ledger)).toContain("note: fixture-vuln-dep@1.0.0 official fix");
   });
 

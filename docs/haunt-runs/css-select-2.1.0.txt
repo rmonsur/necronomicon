@@ -1,0 +1,36 @@
+# npm run haunt -- https://github.com/fb55/css-select/tree/v2.1.0 --yes
+# date 2026-12-03T17:18:15Z  node v22.11.0  npm 10.9.2  Darwin arm64
+# git 0850c59  banner not printed (stdout is not a TTY)
+# exit code 0  wall time 30s
+
+## stdout
+HAUNT LEDGER  fb55/css-select @ v2.1.0
+  date 2026-12-03  node v22.11.0
+  baseline npm test: 155 pass, 0 fail
+  scope: production dependencies in the lockfile
+
+nth-check@1.0.2  SWAPPED
+  advisory GHSA-rp65-9cf3-cjxr: Inefficient Regular Expression Complexity in nth-check
+  chain: css-select@2.1.0 -> nth-check@1.0.2
+  tests before: 155 pass, 0 fail
+  official fix 2.0.1: 135 pass, 20 fail  (first error: TypeError: getNCheck is not a function)
+  drop-in examples/nth-check-resurrected/dropin: 155 pass, 0 fail
+  swap proof: ok, 1 installed copy, expected tree sha256 d6b26fab778143dc...
+    node_modules/nth-check tree sha256 d6b26fab778143dc...
+  Tribunal: round 4 VERIFIED
+    cells: W0 PASS  W1 PASS  W2 N/A  W3 PASS  W4 N/A  W5 PASS  W6 N/A  W7 PASS  (W0 is self-authored and has no veto)
+    pre-registration Rekor 4226119886  https://search.sigstore.dev/?logIndex=4226119886
+    matrix Rekor 4226157913  https://search.sigstore.dev/?logIndex=4226157913
+    run https://github.com/rmonsur/necronomicon/actions/runs/47051958050
+    red cells: none
+  advisory no longer applies: package replaced
+
+credits spent: 0
+exit 0
+
+## stderr (progress)
+haunt: cloning fb55/css-select at v2.1.0
+haunt: baseline: install and test
+haunt: scanning the lockfile through OSV
+haunt: trying the official fix nth-check@2.0.1
+haunt: nth-check@1.0.2 is STUCK: the official fix 2.0.1 breaks tests

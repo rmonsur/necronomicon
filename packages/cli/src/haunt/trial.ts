@@ -53,29 +53,39 @@ export interface TrialResult {
   flake: string | undefined;
 }
 
+/** A red `npm test` is rerun up to this many times in total before it counts as red. */
+export const MAX_TEST_ATTEMPTS = 3;
+
 /**
- * `npm test`, rerun once when red. Express 4.19.2's suite intermittently dies mid-run on this
- * machine (observed: 916 and 249 passing with one failure, then 1286 on the next run); a red
- * that goes green on the rerun is reported as a flake in the ledger, a red that stays red is
- * the result.
+ * `npm test`, rerun after a red. Express 4.19.2's script uses `mocha --bail`, and some of its
+ * tests are timing-sensitive (observed on a loaded machine: "should send custom ETag" failed
+ * once in six identical runs, stopping the suite at 1046 of 1286). A red that turns green on a
+ * rerun is reported as a flake in the ledger; a red that stays red on every attempt is the result.
  */
 async function testsOnce(
   run: RunFn,
   dir: string,
 ): Promise<{ counts: TestCounts; flake: string | undefined }> {
-  const attempt = async (): Promise<TestCounts> => {
+  const reds: TestCounts[] = [];
+  for (let i = 0; i < MAX_TEST_ATTEMPTS; i++) {
     const r = await run("npm", ["test"], { cwd: dir, timeoutMs: TEST_MS });
-    return parseCounts(`${r.stdout}\n${r.stderr}`, r.code);
-  };
-  const first = await attempt();
-  if (isGreen(first)) return { counts: first, flake: undefined };
-  const second = await attempt();
-  if (!isGreen(second)) return { counts: first, flake: undefined };
-  return {
-    counts: second,
-    flake: `first npm test run was red (${formatCounts(first)}${first.firstError ? `; ${first.firstError}` : ""}), the rerun was green (${formatCounts(second)})`,
-  };
+    const counts = parseCounts(`${r.stdout}\n${r.stderr}`, r.code);
+    if (isGreen(counts)) {
+      if (reds.length === 0) return { counts, flake: undefined };
+      const earlier = reds
+        .map((c) => `${formatCounts(c)}${c.firstError ? `; ${c.firstError}` : ""}`)
+        .join(" | ");
+      return {
+        counts,
+        flake: `${reds.length} earlier npm test run(s) were red (${earlier}); run ${reds.length + 1} was green (${formatCounts(counts)})`,
+      };
+    }
+    reds.push(counts);
+  }
+  return { counts: reds[0] ?? NO_COUNTS, flake: undefined };
 }
+
+const NO_COUNTS: TestCounts = { pass: null, fail: null, exitCode: null, firstError: undefined };
 
 export interface TrialInput {
   dir: string;
