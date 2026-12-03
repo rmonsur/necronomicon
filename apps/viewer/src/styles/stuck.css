@@ -1,0 +1,113 @@
+.label-crimson,
+.num-red {
+  color: var(--accent-crimson-text);
+}
+
+.stuck-rows {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.stuck-row {
+  position: relative;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--border-brass);
+  background: var(--bg-slate);
+}
+
+/* A STUCK row carries a crimson spine; a neutral row is plain brass. Text labels say which. */
+.stuck-stuck {
+  border-left: 3px solid var(--accent-crimson);
+}
+
+.stuck-neutral {
+  border-left: 3px solid var(--border-brass-bright);
+}
+
+.stuck-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stuck-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.stuck-dependent {
+  margin: 4px 0 12px;
+}
+
+.stuck-versus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stuck-count {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-brass);
+  background: var(--bg-obsidian);
+}
+
+.stuck-number {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.num-green {
+  color: var(--accent-emerald);
+}
+
+.num-neutral {
+  color: var(--ink-bone);
+}
+
+.stuck-plain {
+  margin: 12px 0 0;
+}
+
+.stuck-rerun {
+  margin-top: 12px;
+}
+
+.stuck-rerun summary {
+  cursor: pointer;
+}
+
+.stuck-rerun pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.stuck-source {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.stuck-problem {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+.btn-small {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .stuck-versus {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

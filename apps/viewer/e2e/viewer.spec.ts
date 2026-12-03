@@ -124,7 +124,7 @@ test("R12.2-R12.5 Tribunal matrix renders every witness with text labels and cel
       external.push(r.url());
     }
   });
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/tribunal/`);
   await expect(page.getByTestId("tribunal-matrix")).toBeVisible();
   for (const w of ["W0", "W1", "W2", "W3", "W4", "W5", "W6", "W7"]) {
     await expect(page.getByTestId(`cell-path-to-regexp-${w}`)).toHaveText(
@@ -166,7 +166,7 @@ test("R12.6 Try Any npm Package exhumes a real package (needs network)", async (
 
 test("R12.10 Tribunal page is usable at 375 px", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/tribunal/`);
   await expect(page.getByTestId("headline")).toBeVisible();
   await page.getByTestId("cell-minimist-W5").click();
   await expect(page.getByTestId("cell-detail")).toBeVisible();
@@ -175,7 +175,7 @@ test("R12.10 Tribunal page is usable at 375 px", async ({ page }) => {
 test("Tribunal guide opens the first missed external prediction; blind rows are labelled", async ({
   page,
 }) => {
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/tribunal/`);
   await page.getByTestId("round-3").click();
   await expect(page.getByTestId("round-kind")).toContainText("Blind and headless");
   await expect(page.getByTestId("tribunal-matrix")).toContainText("blind");
@@ -201,4 +201,32 @@ test("Exploit Replay loads a legacy package split across files (nth-check + bool
   await expect(page.getByTestId("replay-rewrite")).toContainText(" ms", { timeout: 20_000 });
   await expect(page.getByTestId("replay-legacy")).not.toContainText("error");
   await expect(page.getByTestId("replay-legacy")).toContainText(/ms/);
+});
+
+test("Stuck List is the landing tab and shows M1 to M3 as local rows", async ({ page }) => {
+  await page.goto(`${BASE}/`);
+  await expect(page.getByRole("link", { name: "Stuck List" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  const tabs = await page.locator("nav.tabs a").allTextContents();
+  expect(tabs[0]).toBe("Stuck List");
+  for (const id of ["M1", "M2", "M3"]) {
+    await expect(page.getByTestId(`stuck-row-${id}`)).toBeVisible();
+    await expect(page.getByTestId(`stuck-source-${id}`)).toContainText("local");
+  }
+  await expect(page.getByTestId("stuck-verdict-M1")).toContainText("STUCK");
+  await expect(page.getByTestId("stuck-official-M1")).toContainText("20 red");
+  await expect(page.getByTestId("stuck-necro-M1")).toContainText("155 green");
+  await expect(page.getByTestId("stuck-row-M1")).toContainText("getNCheck is not a function");
+  await expect(page.getByTestId("stuck-row-M1")).toContainText("5,720,000");
+  await expect(page.getByTestId("stuck-verdict-M2")).toContainText("USE OFFICIAL FIX");
+  await expect(page.getByTestId("stuck-verdict-M3")).toContainText("USE OFFICIAL FIX");
+  await expect(page.getByTestId("stuck-row-M2")).toContainText("1,286");
+  // No census totals exist yet, so none may be shown.
+  await expect(page.locator("main, body")).not.toContainText(/\b\d+ (packages )?checked\b/i);
+  // The rerun command is present and starts with the register's clone line.
+  await expect(page.getByTestId("stuck-rerun-M1")).toContainText(
+    "git clone --depth 1 --branch v2.1.0 https://github.com/fb55/css-select.git",
+  );
 });
