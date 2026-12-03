@@ -30,12 +30,49 @@
     {
       "package": "d3-color",
       "legacy": "1.4.1",
+      "repo": "clinicjs/node-clinic-bubbleprof",
+      "tag": "v10.0.0",
+      "sha": "cf801d49299b8ecd25c5d9e88f662defc4bbad71",
+      "testScript": "standard | snazzy && tap --no-cov test/*.test.js",
+      "reason": "over-3-min",
+      "detail": "180012 ms"
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
       "repo": "d3/d3-hcg",
       "tag": "v0.0.7",
       "sha": "e302a7c3954797588d1ac7c9526f9a56c8c2fb06",
       "testScript": "tape 'test/**/*-test.js' && eslint index.js src test",
-      "reason": "not-headless",
-      "detail": "no parsable result, exit 0: al ok 74 should be equal ok 75 should be equal ok 76 should be equal ok 77 should be equal ok 78 should be equal # hcg.rgb() converts to RGB ok 79 should be equal 1..79 # tests 79 # pass 79 # ok "
+      "reason": null,
+      "tests": 79,
+      "parser": "tap",
+      "ms": 2112,
+      "testArgv": [
+        "npm",
+        "test",
+        "--silent"
+      ]
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "repo": "nextstrain/auspice",
+      "tag": "v3.2.0",
+      "sha": "db211cc6b44296d92529844502a95a3e68710449",
+      "testScript": "jest test/*.js test/*.ts",
+      "reason": "baseline-red",
+      "detail": "175 pass, 0 fail, exit 1"
+    },
+    {
+      "package": "graphql-scalars",
+      "legacy": "1.26.0",
+      "repo": "anvilco/spectaql",
+      "tag": "v1.1.0",
+      "sha": "b13556608ab56180948f833d67c31ef6d0a1e623",
+      "testScript": "mocha --config ./test/mocha-config.js",
+      "reason": "missing-build-tool",
+      "detail": "no parsable result, exit 1: at Object.exports.handler (/Users/reshadmonsur/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census-probe/anvilco__spectaql-v1.1.0/node_modules/mocha/lib/cli/run.js:374:5) "
     },
     {
       "package": "html-minifier",
@@ -78,8 +115,15 @@
       "tag": "v0.2.2",
       "sha": "e751f7377bc30cfa1515f6ccea37f9f6f7da3f6e",
       "testScript": "BABEL_JEST_STAGE=0 jest",
-      "reason": "not-headless",
-      "detail": "no parsable result, exit 0: [22m\u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m, 1 total \u001b[1mTests: \u001b[22m\u001b[1m\u001b[32m14 passed\u001b[39m\u001b[22m, 14 total \u001b[1mSnapshots: \u001b[22m0 total \u001b[1mTime:\u001b[22m 0.576s \u001b[2mRan all test suites\u001b[22m\u001b[2m.\u001b[22m "
+      "reason": null,
+      "tests": 14,
+      "parser": "jest",
+      "ms": 1399,
+      "testArgv": [
+        "npm",
+        "test",
+        "--silent"
+      ]
     },
     {
       "package": "loader-utils",
@@ -88,8 +132,15 @@
       "tag": "1.0.1",
       "sha": "477f12ead06f8fbc2d13b0504b4b415a953f6050",
       "testScript": "tape test/**.js",
-      "reason": "not-headless",
-      "detail": "no parsable result, exit 0: r ok 1 css transformed ok 2 source map annotation not added # cssnext-loader source maps ok 3 source map exists ok 4 css transformed ok 5 source map annotation added 1..5 # tests 5 # pass 5 # ok "
+      "reason": null,
+      "tests": 5,
+      "parser": "tap",
+      "ms": 1967,
+      "testArgv": [
+        "npm",
+        "test",
+        "--silent"
+      ]
     },
     {
       "package": "node-forge",
@@ -110,6 +161,63 @@
       "testScript": "./node_modules/.bin/mocha -r ts-node/register ./tests/*.test.ts",
       "reason": "baseline-red",
       "detail": "1 pass, 1 fail, exit 1"
+    },
+    {
+      "package": "pacote",
+      "legacy": "13.6.2",
+      "repo": "ember-cli/ember-cli-update",
+      "tag": "v2.0.1",
+      "sha": "3e221b860d632f6c4b2992254d91945e5e1a6a80",
+      "testScript": "mocha",
+      "reason": "over-3-min",
+      "detail": "180028 ms"
+    },
+    {
+      "package": "path-to-regexp",
+      "legacy": "2.4.0",
+      "repo": "okwolo/okwolo",
+      "tag": "v3.4.5",
+      "sha": "9b3f724eddb73a4482b98d07185a7b1df9439a9a",
+      "testScript": "run-s test:*",
+      "reason": null,
+      "tests": 366,
+      "parser": "jest",
+      "ms": 2574,
+      "testArgv": [
+        "npx",
+        "--no-install",
+        "jest"
+      ]
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "repo": "peerlinks/peerlinks",
+      "tag": "v7.4.8",
+      "sha": "a4e92c0f1b419f53e3b8c55ddafc0fbc8a608ceb",
+      "testScript": "npm run mocha && npm run lint",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 134: ts/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census-probe/peerlinks__peerlinks-v7.4.8/node_modules/esm/esm.js:1:262740) sh: line 1: 25886 Abort trap: 6 npm run mocha "
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "repo": "SilentNotaryEcosystem/Cil-core",
+      "tag": "v0.1.0",
+      "sha": "fad1161a24ad0d5dd02c8d190792c95053b9bffa",
+      "testScript": "mocha --exit ./tests/*.spec.js ./tests/**/*.spec.js",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 1: nsus-probe/SilentNotaryEcosystem__Cil-core-v0.1.0/node_modules/leveldown/build/default/leveldown.node', '/Users/reshadmonsur/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.wo"
+    },
+    {
+      "package": "semver-regex",
+      "legacy": "1.0.0",
+      "repo": "YMFE/ykit",
+      "tag": "2.3.2",
+      "sha": "afd95ef09b296b8da5821ecedeb9391630f53f25",
+      "testScript": "mocha --recursive --timeout 0",
+      "reason": "missing-build-tool",
+      "detail": "install failed: "
     }
   ]
 }

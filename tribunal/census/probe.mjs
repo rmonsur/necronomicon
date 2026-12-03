@@ -20,7 +20,7 @@ if (!sha) {
 
 const BROWSER = /\b(karma|playwright|cypress|puppeteer|webdriver|wdio|selenium|testcafe)\b/i;
 const NEEDS_BUILD =
-  /(command not found|ENOENT|Cannot find module|gyp ERR|tsc: not found|node-gyp|not found: )/i;
+  /(command not found|does not yet support your current environment|MODULE_NOT_FOUND|ENOENT|Cannot find module|gyp ERR|tsc: not found|node-gyp|not found: )/i;
 
 function decide() {
   const dir = freshDir("census-probe", `${repo.replace("/", "__")}-${tag}`);
