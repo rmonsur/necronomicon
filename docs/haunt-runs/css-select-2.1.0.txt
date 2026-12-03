@@ -1,7 +1,7 @@
 # npm run haunt -- https://github.com/fb55/css-select/tree/v2.1.0 --yes
-# date 2026-12-03T17:18:15Z  node v22.11.0  npm 10.9.2  Darwin arm64
-# git 0850c59  banner not printed (stdout is not a TTY)
-# exit code 0  wall time 30s
+# date 2026-12-03T17:20:51Z  node v22.11.0  npm 10.9.2  Darwin arm64
+# git b4928e5  banner not printed (stdout is not a TTY)
+# exit code 0  wall time 22s
 
 ## stdout
 HAUNT LEDGER  fb55/css-select @ v2.1.0
