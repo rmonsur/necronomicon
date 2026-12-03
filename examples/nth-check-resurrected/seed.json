@@ -1,0 +1,32 @@
+{
+  "scars": [
+    {
+      "id": "REDOS-NTH-CHECK",
+      "title": "Regex backtracking on long whitespace runs in nth-check formulas (CVE-2021-3803, GHSA-rp65-9cf3-cjxr)",
+      "kind": "cve",
+      "source": "https://github.com/advisories/GHSA-rp65-9cf3-cjxr",
+      "regressionVector": {
+        "formula": "2n<10000 spaces>!"
+      },
+      "requirementIds": []
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-NTH-PARSE",
+      "text": "WHEN an nth-check formula is parsed THE SYSTEM SHALL scan it in linear time, with no backtracking over whitespace, and throw SyntaxError for invalid formulas as the legacy parser does.",
+      "locked": true,
+      "scarId": "REDOS-NTH-CHECK",
+      "anchors": [
+        {
+          "file": "examples/nth-check-resurrected/modern/src/nth-check.ts",
+          "symbol": "scanFormula"
+        },
+        {
+          "file": "examples/nth-check-resurrected/modern/src/nth-check.ts",
+          "symbol": "parse"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "scars": [
+    {
+      "id": "REDOS-WORD-WRAP",
+      "title": "Regex backtracking in the trim step on long space or tab runs (CVE-2023-26115, GHSA-j8xg-fqg3-53r7)",
+      "kind": "cve",
+      "source": "https://github.com/advisories/GHSA-j8xg-fqg3-53r7",
+      "regressionVector": {
+        "value": "a<60000 spaces>b with trim: true",
+        "long": false
+      },
+      "requirementIds": []
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-WRAP-TRIM",
+      "text": "WHEN trim is true and the wrapped text contains a long run of spaces or tabs THE SYSTEM SHALL strip trailing spaces and tabs from each line in linear time, without a backtracking regular expression.",
+      "locked": true,
+      "scarId": "REDOS-WORD-WRAP",
+      "anchors": [
+        {
+          "file": "examples/word-wrap-resurrected/modern/src/word-wrap.ts",
+          "symbol": "trimLineEnds"
+        },
+        {
+          "file": "examples/word-wrap-resurrected/modern/src/word-wrap.ts",
+          "symbol": "wrap"
+        }
+      ]
+    }
+  ]
+}
