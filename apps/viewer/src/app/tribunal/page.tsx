@@ -1,8 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { GHOST_LINES } from "../../components/ghost-lines";
+import { useGhostLine } from "../../components/GhostGuide";
 import { GrimoirePanel } from "../../components/GrimoirePanel";
-import { firstFinding, TribunalMatrix, type Selection } from "../../components/TribunalMatrix";
+import { RoundCandle } from "../../components/RoundCandle";
+import {
+  firstFinding,
+  REFUSED_REASON,
+  TribunalMatrix,
+  type Selection,
+} from "../../components/TribunalMatrix";
 import { TRIBUNAL_ROUNDS } from "../../generated/data";
 import { rekorUrl, WITNESSES, type TribunalRound } from "../../tribunal/types";
 
@@ -81,6 +89,22 @@ function Guide({ round, onOpen }: { round: TribunalRound; onOpen: (s: Selection)
   );
 }
 
+/** The Clerk's line for what is open: a refused package, a missed prediction, a red cell. */
+function ghostLine(round: TribunalRound, selected: Selection | undefined): string {
+  if (!selected) return GHOST_LINES.matrix;
+  const refused = REFUSED_REASON[selected.target];
+  const row = round.matrix?.rows.find((r) => r.target === selected.target);
+  if (refused && row?.verdict.startsWith("REFUSED")) return refused;
+  const cell = row?.cells[selected.witness];
+  if (cell && !cell.predictionHeld && selected.witness !== "W7") return GHOST_LINES.missed;
+  if (cell?.observed === "RED") return GHOST_LINES.redCell;
+  return GHOST_LINES.matrix;
+}
+
+function utcTime(seconds: number): string {
+  return new Date(seconds * 1000).toISOString().slice(11, 19);
+}
+
 export default function TribunalPage() {
   const ran = TRIBUNAL_ROUNDS.filter((r) => r.matrix);
   const latest = ran[ran.length - 1] ?? TRIBUNAL_ROUNDS[TRIBUNAL_ROUNDS.length - 1];
@@ -92,6 +116,7 @@ export default function TribunalPage() {
   );
   const [selected, setSelected] = useState<Selection | undefined>();
   const round = TRIBUNAL_ROUNDS.find((r) => r.round === roundNo) ?? latest;
+  useGhostLine(round ? ghostLine(round, selected) : null);
 
   if (!round) {
     return (
@@ -121,6 +146,7 @@ export default function TribunalPage() {
                 setSelected(undefined);
               }}
             >
+              <RoundCandle repair={ROUND_KIND[r.round]?.name === "Repair round"} />
               Round {r.round}
               {ROUND_KIND[r.round] ? (
                 <span className="chip-badge">{ROUND_KIND[r.round]?.name}</span>
@@ -156,6 +182,23 @@ export default function TribunalPage() {
         <GrimoirePanel title="W7 · The Notary">
           {round.notary ? (
             <ul className="plain">
+              {round.preregister.blind && round.notary.preregister.integratedTime ? (
+                <li className="sealed-line" data-testid="notary-sealed">
+                  <strong>
+                    Sealed {utcTime(round.notary.preregister.integratedTime)} UTC, before the
+                    rewrite existed
+                  </strong>{" "}
+                  (
+                  <a
+                    href={rekorUrl(round.notary.preregister.logIndex) ?? "#"}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Rekor logIndex {round.notary.preregister.logIndex}
+                  </a>
+                  )
+                </li>
+              ) : null}
               <li>
                 Pre-registration signed and logged:{" "}
                 <a

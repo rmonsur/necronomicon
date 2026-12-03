@@ -1,0 +1,151 @@
+/* Tribunal: brass hairlines, candles, the flip card and its verdict marks. */
+
+/* Antique-brass hairlines: the header rule is the brighter brass so the grid reads as engraved. */
+.matrix thead th {
+  border-bottom-color: var(--border-brass-bright);
+}
+
+/* Small crimson text uses the AA-safe tint; the border and fill keep the token crimson. */
+.cell-red {
+  color: var(--accent-crimson-text);
+  border-color: var(--accent-crimson);
+}
+
+.seal-icon {
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+
+.refused-why {
+  display: block;
+  max-width: 24ch;
+  margin: 4px auto 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+/* Round candles. */
+.round-candle {
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+
+.candle-wax {
+  fill: var(--ink-bone);
+  fill-opacity: 0.85;
+}
+
+.candle-flame {
+  fill: var(--accent-amber);
+  transform-origin: 6px 8px;
+}
+
+.candle-flicker .candle-flame {
+  animation: candle-flicker 1.6s steps(1, end) infinite;
+}
+
+@keyframes candle-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  20% {
+    opacity: 0.55;
+    transform: scale(0.9, 1.05);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.4;
+    transform: scale(0.85, 0.95);
+  }
+  75% {
+    opacity: 1;
+  }
+}
+
+/* The flip card. Both faces share one grid cell so the card is as tall as its taller face. */
+.flip-card {
+  margin-top: 12px;
+  perspective: 1400px;
+}
+
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 450ms var(--ease-out);
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  margin: 0;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+.verdict-face {
+  margin: 4px 0 8px;
+}
+
+.big-label {
+  font-size: 18px;
+  padding: 6px 14px;
+}
+
+/* A RED verdict breathes slowly: the one cell we predicted would fail, and it did. */
+.verdict-face-RED .big-label {
+  animation: red-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes red-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-crimson) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 14px 2px color-mix(in srgb, var(--accent-crimson) 45%, transparent);
+  }
+}
+
+.verdict-face-PASS .seal-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.sealed-line {
+  padding: 6px 10px;
+  border-left: 2px solid var(--accent-emerald);
+  background: color-mix(in srgb, var(--accent-emerald) 6%, transparent);
+}
+
+/* Reduced motion: no flip, no flicker, no pulse, no float, no shake. The faces swap instantly. */
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none !important;
+    transform: none !important;
+  }
+  .flip-face {
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transform: none;
+  }
+  .flip-card .flip-back,
+  .flip-card.is-flipped .flip-front {
+    visibility: hidden;
+  }
+  .flip-card.is-flipped .flip-back {
+    visibility: visible;
+  }
+}

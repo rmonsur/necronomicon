@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { GHOST_LINES } from "./ghost-lines";
 import { rekorUrl, WITNESSES, type Cell, type TribunalRound } from "../tribunal/types";
 
 const CLASS: Record<string, string> = {
@@ -45,6 +46,39 @@ function view(round: TribunalRound, target: string, witness: string): CellView {
   return { label: observed, className: CLASS[observed] ?? "cell-na", cell, expected };
 }
 
+/** Cheeky but true: why each REFUSED package was left in the ground (evidence register). */
+export const REFUSED_REASON: Record<string, string> = {
+  "node-uuid": GHOST_LINES.nodeUuid,
+  semver: GHOST_LINES.semver,
+};
+
+function VerdictMark({ label }: { label: string }) {
+  if (label === "PASS") return <SealIcon />;
+  if (label === "RED") return <span aria-hidden="true">✕</span>;
+  if (label === "REFUSED") return <span aria-hidden="true">⊘</span>;
+  return null;
+}
+
+function SealIcon() {
+  return (
+    <svg className="seal-icon" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+      <circle cx="10" cy="10" r="8.5" fill="currentColor" fillOpacity="0.85" />
+      <path
+        d="M6 10.5l2.7 2.7L14 7.5"
+        fill="none"
+        stroke="#07080c"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/**
+ * The selected cell as a card. Face up: the verdict and whether our prediction held.
+ * Turned over: the evidence (summary, public Actions log, Rekor entry, raw result).
+ */
 function Detail({
   round,
   target,
@@ -54,42 +88,107 @@ function Detail({
   target: string;
   witness: string;
 }) {
+  const [flipped, setFlipped] = useState(false);
+  const backRef = useRef<HTMLDivElement>(null);
+  const frontRef = useRef<HTMLDivElement>(null);
   const v = view(round, target, witness);
   const meta = WITNESSES.find((w) => w.id === witness);
   const logIndex = witness === "W7" ? (round.notary?.matrix.logIndex ?? null) : null;
+  const preLog = round.notary?.preregister.logIndex ?? null;
+  const prediction = v.cell
+    ? v.cell.predictionHeld || witness === "W7"
+      ? "prediction held"
+      : "prediction missed"
+    : "pre-registered, not yet run";
+  const title = `${target} · ${witness} ${meta?.name ?? ""}`;
+
+  const turn = (next: boolean): void => {
+    setFlipped(next);
+    // Move focus to the control on the face that is now showing.
+    window.requestAnimationFrame(() => {
+      const face = next ? backRef.current : frontRef.current;
+      face?.querySelector<HTMLElement>("[data-flip]")?.focus();
+    });
+  };
+
   return (
-    <div className="grimoire-panel cell-detail reveal" data-testid="cell-detail">
-      <h3 className="panel-title">
-        {target} · {witness} {meta?.name} <span className="muted">({meta?.who})</span>
-      </h3>
-      <p>
-        <span className={`label ${v.className}`}>{v.label}</span>{" "}
-        {v.cell
-          ? v.cell.predictionHeld || witness === "W7"
-            ? "prediction held"
-            : "prediction missed"
-          : "pre-registered, not yet run"}
-      </p>
-      <p className="muted">Pre-registered: {v.expected}</p>
-      {v.cell?.summary ? <p>{v.cell.summary}</p> : null}
-      <div className="row">
-        {v.cell?.runUrl ? (
-          <a className="btn" href={v.cell.runUrl} target="_blank" rel="noreferrer">
-            Public Actions log
-          </a>
-        ) : null}
-        {rekorUrl(logIndex) ? (
-          <a className="btn" href={rekorUrl(logIndex) ?? "#"} target="_blank" rel="noreferrer">
-            Rekor entry {logIndex}
-          </a>
-        ) : null}
+    <div
+      className={`flip-card reveal${flipped ? " is-flipped" : ""}`}
+      data-testid="cell-detail"
+      data-flipped={flipped}
+    >
+      <div className="flip-inner">
+        <div
+          ref={frontRef}
+          className={`grimoire-panel flip-face flip-front verdict-face-${v.label.replace(/[^A-Z]/g, "")}`}
+          inert={flipped}
+          aria-hidden={flipped}
+        >
+          <h3 className="panel-title">
+            {title} <span className="muted">({meta?.who})</span>
+          </h3>
+          <p className="verdict-face">
+            <span className={`label big-label ${v.className}`} data-testid="card-verdict">
+              <VerdictMark label={v.label} /> {v.label}
+            </span>
+          </p>
+          <p>{prediction}</p>
+          <p className="muted">Pre-registered: {v.expected}</p>
+          <button
+            type="button"
+            className="btn"
+            data-flip
+            data-testid="card-flip"
+            aria-label={`Turn over ${title} to see the evidence`}
+            onClick={() => turn(true)}
+          >
+            Turn over: evidence ↻
+          </button>
+        </div>
+        <div
+          ref={backRef}
+          className="grimoire-panel flip-face flip-back"
+          inert={!flipped}
+          aria-hidden={!flipped}
+        >
+          <h3 className="panel-title">Evidence · {title}</h3>
+          {v.cell?.summary ? <p>{v.cell.summary}</p> : <p className="muted">Not yet run.</p>}
+          <div className="row">
+            {v.cell?.runUrl ? (
+              <a className="btn" href={v.cell.runUrl} target="_blank" rel="noreferrer">
+                Public Actions log
+              </a>
+            ) : null}
+            {rekorUrl(logIndex) ? (
+              <a className="btn" href={rekorUrl(logIndex) ?? "#"} target="_blank" rel="noreferrer">
+                Rekor entry {logIndex}
+              </a>
+            ) : null}
+            {witness !== "W7" && rekorUrl(preLog) ? (
+              <a className="btn" href={rekorUrl(preLog) ?? "#"} target="_blank" rel="noreferrer">
+                Prediction in Rekor {preLog}
+              </a>
+            ) : null}
+            <button
+              type="button"
+              className="btn"
+              data-flip
+              data-testid="card-unflip"
+              onClick={() => turn(false)}
+            >
+              Turn back ↺
+            </button>
+          </div>
+          {v.cell?.detail ? (
+            <details>
+              <summary>Raw cell result</summary>
+              <pre className="json mono">
+                {JSON.stringify(v.cell.detail, null, 2).slice(0, 6000)}
+              </pre>
+            </details>
+          ) : null}
+        </div>
       </div>
-      {v.cell?.detail ? (
-        <details>
-          <summary>Raw cell result</summary>
-          <pre className="json mono">{JSON.stringify(v.cell.detail, null, 2).slice(0, 6000)}</pre>
-        </details>
-      ) : null}
     </div>
   );
 }
@@ -177,9 +276,16 @@ function MatrixRow({
         <span
           className={`label ${verdictClass(row?.verdict ?? "")}`}
           data-testid={`verdict-${target}`}
+          {...(REFUSED_REASON[target] && row?.verdict.startsWith("REFUSED")
+            ? { title: REFUSED_REASON[target] }
+            : {})}
         >
+          {row?.verdict.startsWith("VERIFIED") ? <SealIcon /> : null}
           {row?.verdict ?? "not yet run"}
         </span>
+        {REFUSED_REASON[target] && row?.verdict.startsWith("REFUSED") ? (
+          <span className="refused-why">{REFUSED_REASON[target]}</span>
+        ) : null}
       </td>
     </tr>
   );
@@ -235,9 +341,10 @@ export function TribunalMatrix({
         </table>
       </div>
       <p className="muted matrix-legend">
-        Open a cell for its pre-registered expectation, the measured result, the public Actions log
-        and the Rekor entry. A cell marked <span className="miss-tag inline">missed</span> is one
-        where the Tribunal disagreed with our prediction.
+        Open a cell to deal its card face up: the verdict and our pre-registered expectation. Turn
+        the card over for the public Actions log and the Rekor entry. A cell marked{" "}
+        <span className="miss-tag inline">missed</span> is one where the Tribunal disagreed with our
+        prediction.
       </p>
       <div ref={detailRef}>
         {selected ? (
