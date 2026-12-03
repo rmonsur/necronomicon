@@ -51,7 +51,7 @@ export default tseslint.config(
     rules: { "max-lines-per-function": "off" },
   },
   {
-    files: ["apps/viewer/src/app/**/{page,layout}.tsx", "**/*.config.{ts,js,mjs}"],
+    files: ["apps/viewer/src/app/**/{page,layout,not-found}.tsx", "**/*.config.{ts,js,mjs}"],
     rules: { "no-restricted-syntax": "off" },
   },
   {

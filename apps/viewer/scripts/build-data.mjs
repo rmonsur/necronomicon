@@ -77,6 +77,24 @@ const dropins = spawnSync(process.execPath, [join(REPO, "scripts/build-dropins.m
   encoding: "utf8",
 });
 if (dropins.status !== 0) throw new Error(`build-dropins failed: ${dropins.stderr}`);
+/**
+ * Sibling files of a legacy entry ("./parse.js") and its runtime dependencies ("boolbase"),
+ * so the replay worker can load packages that span several files.
+ */
+function legacyModules(dir, entry) {
+  const srcDir = join(dir, entry, "..");
+  const modules = {};
+  for (const f of readdirSync(join(REPO, srcDir)).filter((n) => n.endsWith(".js"))) {
+    modules[`./${f}`] = read(`${srcDir}/${f}`);
+  }
+  const upstream = JSON.parse(read(`${dir}/legacy/package.upstream.json`));
+  for (const dep of Object.keys(upstream.dependencies ?? {})) {
+    const pkg = JSON.parse(read(`node_modules/${dep}/package.json`));
+    modules[dep] = read(`node_modules/${dep}/${pkg.main ?? "index.js"}`);
+  }
+  return modules;
+}
+
 const tribunalTargets = JSON.parse(read("tribunal/targets.json")).targets;
 const replay = [];
 for (const t of tribunalTargets) {
@@ -94,6 +112,7 @@ for (const t of tribunalTargets) {
     code: poc.code,
     pollutionCheck: poc.pollutionCheck ?? "false",
     legacySource: read(`${dir}/${config.legacy.source}`),
+    legacyModules: legacyModules(dir, config.legacy.source),
     rewriteIndex: read(`${dir}/dropin/index.js`),
     rewriteImpl: read(`${dir}/dropin/impl.cjs`),
   });

@@ -110,17 +110,25 @@ test("R7.9/R7.10 Drift gate: whitespace is invisible, soft drift quarantines, lo
   await expect(page.getByTestId("hard-gate")).toContainText("HARD GATE — EXIT 2 BLOCKED");
 });
 
-test("R12.2-R12.5 Tribunal matrix renders every witness with text labels and cell detail", async ({ page }) => {
+test("R12.2-R12.5 Tribunal matrix renders every witness with text labels and cell detail", async ({
+  page,
+}) => {
   const external: string[] = [];
   page.on("request", (r) => {
-    if (!r.url().startsWith("http://localhost:3100") && !r.url().startsWith("blob:") && !r.url().startsWith("data:")) {
+    if (
+      !r.url().startsWith("http://localhost:3100") &&
+      !r.url().startsWith("blob:") &&
+      !r.url().startsWith("data:")
+    ) {
       external.push(r.url());
     }
   });
   await page.goto(`${BASE}/`);
   await expect(page.getByTestId("tribunal-matrix")).toBeVisible();
   for (const w of ["W0", "W1", "W2", "W3", "W4", "W5", "W6", "W7"]) {
-    await expect(page.getByTestId(`cell-path-to-regexp-${w}`)).toHaveText(/PASS|RED|N\/A|REFUSED|PENDING/);
+    await expect(page.getByTestId(`cell-path-to-regexp-${w}`)).toHaveText(
+      /PASS|RED|N\/A|REFUSED|PENDING/,
+    );
   }
   await page.getByTestId("cell-path-to-regexp-W3").click();
   await expect(page.getByTestId("cell-detail")).toContainText("Pre-registered");
@@ -128,11 +136,15 @@ test("R12.2-R12.5 Tribunal matrix renders every witness with text labels and cel
   expect(external).toEqual([]);
 });
 
-test("R12.8 Exploit Replay: the PoC lands on legacy and bounces off the rewrite", async ({ page }) => {
+test("R12.8 Exploit Replay: the PoC lands on legacy and bounces off the rewrite", async ({
+  page,
+}) => {
   await page.goto(`${BASE}/replay/`);
   await page.getByTestId("replay-minimist").click();
   await page.getByTestId("fire").click();
-  await expect(page.getByTestId("replay-rewrite")).toContainText("no pollution", { timeout: 20_000 });
+  await expect(page.getByTestId("replay-rewrite")).toContainText("no pollution", {
+    timeout: 20_000,
+  });
   await expect(page.getByTestId("replay-legacy")).toContainText("POLLUTED");
 
   await page.getByTestId("replay-path-to-regexp").click();
@@ -157,4 +169,35 @@ test("R12.10 Tribunal page is usable at 375 px", async ({ page }) => {
   await expect(page.getByTestId("headline")).toBeVisible();
   await page.getByTestId("cell-minimist-W5").click();
   await expect(page.getByTestId("cell-detail")).toBeVisible();
+});
+
+test("Tribunal guide opens the first missed external prediction; blind rows are labelled", async ({
+  page,
+}) => {
+  await page.goto(`${BASE}/`);
+  await page.getByTestId("round-3").click();
+  await expect(page.getByTestId("round-kind")).toContainText("Blind and headless");
+  await expect(page.getByTestId("tribunal-matrix")).toContainText("blind");
+  await page.getByTestId("guide-open").click();
+  await expect(page.getByTestId("cell-detail")).toContainText("nth-check · W3");
+  await expect(page.getByTestId("cell-detail")).toContainText("prediction missed");
+  await expect(page.getByTestId("cell-nth-check-W3")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the demo-package switcher only appears on the screens that use it", async ({ page }) => {
+  await page.goto(`${BASE}/`);
+  await expect(page.getByTestId("target-optimist")).toHaveCount(0);
+  await page.goto(`${BASE}/prover/`);
+  await expect(page.getByTestId("target-optimist")).toBeVisible();
+});
+
+test("Exploit Replay loads a legacy package split across files (nth-check + boolbase)", async ({
+  page,
+}) => {
+  await page.goto(`${BASE}/replay/`);
+  await page.getByTestId("replay-nth-check").click();
+  await page.getByTestId("fire").click();
+  await expect(page.getByTestId("replay-rewrite")).toContainText(" ms", { timeout: 20_000 });
+  await expect(page.getByTestId("replay-legacy")).not.toContainText("error");
+  await expect(page.getByTestId("replay-legacy")).toContainText(/ms/);
 });

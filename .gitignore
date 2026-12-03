@@ -24,3 +24,4 @@ examples/*/dropin/
 # Round results live on the append-only tribunal-log branch; fetched for viewer builds.
 tribunal/rounds/*/matrix.json
 tribunal/rounds/*/runs/
+.impeccable/

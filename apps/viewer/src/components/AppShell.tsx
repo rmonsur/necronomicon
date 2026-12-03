@@ -20,13 +20,16 @@ export function useTarget(): TargetState {
 }
 
 const TABS = [
-  { href: "/", label: "0. The Tribunal" },
-  { href: "/prover/", label: "1. Clean-Room Prover" },
-  { href: "/specs/", label: "2. Specs & Code Anchors" },
-  { href: "/drift/", label: "3. Live Drift Gate" },
+  { href: "/", label: "The Tribunal" },
   { href: "/replay/", label: "Exploit Replay" },
   { href: "/exhume/", label: "Try Any npm Package" },
+  { href: "/prover/", label: "Clean-Room Prover" },
+  { href: "/specs/", label: "Specs & Code Anchors" },
+  { href: "/drift/", label: "Live Drift Gate" },
 ] as const;
+
+/** Screens that work on the two in-browser demo targets (optimist, JSONSelect). */
+const TARGETED = new Set(["/prover/", "/specs/", "/drift/"]);
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [target, setTarget] = useState<TargetKey>("optimist");
@@ -38,20 +41,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     <TargetContext.Provider value={value}>
       <div className="shell">
         <header className="topbar">
-          <h1 className="wordmark">NECRONOMICON</h1>
-          <div className="switcher" role="group" aria-label="Target repository">
-            {(Object.keys(TARGET_DATA) as TargetKey[]).map((key) => (
-              <button
-                key={key}
-                className="chip"
-                aria-pressed={target === key}
-                data-testid={`target-${key}`}
-                onClick={() => setTarget(key)}
-              >
-                {TARGET_DATA[key].label} [{TARGET_DATA[key].badge}]
-              </button>
-            ))}
-          </div>
+          <h1 className="wordmark">
+            <Link href="/">NECRONOMICON</Link>
+          </h1>
           <nav className="tabs" aria-label="Screens">
             {TABS.map((tab) => (
               <Link
@@ -65,6 +57,23 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
         </header>
+        {TARGETED.has(current) ? (
+          <div className="switcher" role="group" aria-label="Demo package">
+            <span className="muted">Demo package</span>
+            {(Object.keys(TARGET_DATA) as TargetKey[]).map((key) => (
+              <button
+                key={key}
+                className="chip"
+                aria-pressed={target === key}
+                data-testid={`target-${key}`}
+                onClick={() => setTarget(key)}
+              >
+                {TARGET_DATA[key].label}{" "}
+                <span className="chip-badge mono">{TARGET_DATA[key].badge}</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
         {children}
       </div>
     </TargetContext.Provider>

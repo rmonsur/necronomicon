@@ -32,7 +32,43 @@ function runOnce(req: ReplayRequest): Promise<ReplayResponse & { timedOut?: bool
   });
 }
 
-function describe(kind: string, o: Outcome): { text: string; cls: string } {
+/** Render the PoC's source note with its URL as a link. */
+function SourceNote({ text }: { text: string }) {
+  const parts = text.split(/(https:\/\/\S+?)(?=[\s,)]|$)/);
+  return (
+    <>
+      {parts.map((p, i) =>
+        p.startsWith("https://") ? (
+          <a key={i} href={p} target="_blank" rel="noreferrer">
+            {p.replace("https://", "")}
+          </a>
+        ) : (
+          <span key={i}>{p}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+/** One line of verdict in plain words, under the measured label. */
+function verdictLine(side: "legacy" | "rewrite", cls: string): string | null {
+  if (cls === "label-crimson")
+    return side === "legacy" ? "The curse landed." : "The rewrite is still cursed.";
+  if (cls === "label-emerald")
+    return side === "rewrite" ? "The curse is broken." : "Legacy shrugged this one off.";
+  return null;
+}
+
+function describe(
+  kind: string,
+  o: Outcome,
+  pending: boolean,
+  waiting = false,
+): { text: string; cls: string } {
+  if (!o && pending)
+    return waiting
+      ? { text: "waiting for legacy", cls: "label-muted" }
+      : { text: "running…", cls: "label-amber" };
   if (!o) return { text: "not run", cls: "label-muted" };
   if (o.error) return { text: `error: ${o.error}`, cls: "label-amber" };
   if (o.timedOut)
@@ -64,7 +100,11 @@ export default function ReplayPage() {
       code: target.code,
       pollutionCheck: target.pollutionCheck,
     };
-    const legacy = await runOnce({ ...base, index: target.legacySource });
+    const legacy = await runOnce({
+      ...base,
+      index: target.legacySource,
+      modules: target.legacyModules,
+    });
     setResults((r) => ({ ...r, [id]: { legacy, rewrite: undefined } }));
     const rewrite = await runOnce({
       ...base,
@@ -76,8 +116,10 @@ export default function ReplayPage() {
   };
 
   const r = results[id];
-  const legacy = describe(target.kind, r?.legacy);
-  const rewrite = describe(target.kind, r?.rewrite);
+  const legacy = describe(target.kind, r?.legacy, busy);
+  const rewrite = describe(target.kind, r?.rewrite, busy, !r?.legacy);
+  const legacyLine = verdictLine("legacy", legacy.cls);
+  const rewriteLine = verdictLine("rewrite", rewrite.cls);
 
   return (
     <>
@@ -100,24 +142,34 @@ export default function ReplayPage() {
             </button>
           ))}
         </div>
-        <p className="muted">
-          {target.advisory} · source: {target.source}
+        <p className="muted source-note">
+          {target.advisory} · source: <SourceNote text={target.source} />
         </p>
         <pre className="json mono">{target.code}</pre>
-        <button className="btn btn-danger" disabled={busy} onClick={fire} data-testid="fire">
-          {busy ? "Running…" : "Fire the PoC"}
-        </button>
+        <div className="row">
+          <button className="btn btn-danger" disabled={busy} onClick={fire} data-testid="fire">
+            {busy ? "Running…" : "Fire the PoC"}
+          </button>
+          {r ? null : (
+            <span className="muted">
+              The legacy run can freeze its worker for up to {TIMEOUT_MS.toLocaleString("en-US")}{" "}
+              ms. That freeze is the vulnerability.
+            </span>
+          )}
+        </div>
       </GrimoirePanel>
-      <div className="grid-2" style={{ marginTop: 16 }}>
+      <div className="grid-2 panel-gap" aria-live="polite">
         <GrimoirePanel title={`legacy ${target.package}`}>
           <span className={`label ${legacy.cls}`} data-testid="replay-legacy">
             {legacy.text}
           </span>
+          {legacyLine ? <p className="verdict-line">{legacyLine}</p> : null}
         </GrimoirePanel>
         <GrimoirePanel title="resurrected rewrite">
           <span className={`label ${rewrite.cls}`} data-testid="replay-rewrite">
             {rewrite.text}
           </span>
+          {rewriteLine ? <p className="verdict-line">{rewriteLine}</p> : null}
         </GrimoirePanel>
       </div>
     </>

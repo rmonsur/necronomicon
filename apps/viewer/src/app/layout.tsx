@@ -8,9 +8,9 @@ import "../styles/globals.css";
 import { AppShell } from "../components/AppShell";
 
 export const metadata: Metadata = {
-  title: "Necronomicon: clean-room compiler for legacy code",
+  title: "Necronomicon: The Tribunal",
   description:
-    "Delete the legacy source, keep the behaviour. A deterministic, in-browser differential prover built with Kiro.",
+    "Abandoned npm packages with a known CVE, rewritten in TypeScript and judged by seven witnesses we did not write. Every verdict is predicted and logged in Sigstore Rekor first. Built with Kiro.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

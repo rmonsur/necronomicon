@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import { rekorUrl, WITNESSES, type Cell, type TribunalRound } from "../tribunal/types";
 
 const CLASS: Record<string, string> = {
@@ -94,9 +94,115 @@ function Detail({
   );
 }
 
-export function TribunalMatrix({ round }: { round: TribunalRound }) {
-  const [selected, setSelected] = useState<{ target: string; witness: string } | undefined>();
+export interface Selection {
+  target: string;
+  witness: string;
+}
+
+/**
+ * The cell a first-time visitor should open: a missed prediction by an external witness,
+ * then one by W0 (self-authored), then any red cell.
+ */
+export function firstFinding(
+  round: TribunalRound,
+): (Selection & { kind: "miss" | "red" }) | undefined {
+  const rows = round.matrix?.rows ?? [];
+  const external = WITNESSES.filter((w) => w.id !== "W0" && w.id !== "W7");
+  const self = WITNESSES.filter((w) => w.id === "W0");
+  const passes = [
+    { kind: "miss" as const, witnesses: external },
+    { kind: "miss" as const, witnesses: self },
+    { kind: "red" as const, witnesses: external },
+  ];
+  for (const pass of passes) {
+    for (const row of rows) {
+      for (const w of pass.witnesses) {
+        const c = row.cells[w.id];
+        if (!c) continue;
+        if (pass.kind === "miss" ? !c.predictionHeld : c.observed === "RED")
+          return { target: row.target, witness: w.id, kind: pass.kind };
+      }
+    }
+  }
+  return undefined;
+}
+
+function MatrixRow({
+  round,
+  target,
+  isBlind,
+  selected,
+  onSelect,
+}: {
+  round: TribunalRound;
+  target: string;
+  isBlind: boolean;
+  selected: Selection | undefined;
+  onSelect: (s: Selection) => void;
+}) {
+  const row = round.matrix?.rows.find((r) => r.target === target);
+  return (
+    <tr>
+      <th scope="row">
+        <span className="mono">{target}</span>
+        {isBlind ? (
+          <span
+            className="blind-badge"
+            title="Expected verdicts were logged in Rekor before this rewrite existed; Kiro CLI wrote it headless"
+          >
+            blind
+          </span>
+        ) : null}
+      </th>
+      {WITNESSES.map((w) => {
+        const v = view(round, target, w.id);
+        const missed = Boolean(v.cell && !v.cell.predictionHeld && w.id !== "W7");
+        const isSelected = selected?.target === target && selected.witness === w.id;
+        return (
+          <td key={w.id}>
+            <button
+              className={`cell ${v.className}${missed ? " cell-missed" : ""}`}
+              data-testid={`cell-${target}-${w.id}`}
+              aria-label={`${target} ${w.id} ${v.label}${missed ? ", prediction missed" : ""}`}
+              aria-pressed={isSelected}
+              onClick={() => onSelect({ target, witness: w.id })}
+            >
+              {v.label}
+              {missed ? <span className="miss-tag">missed</span> : null}
+            </button>
+          </td>
+        );
+      })}
+      <td>
+        <span
+          className={`label ${verdictClass(row?.verdict ?? "")}`}
+          data-testid={`verdict-${target}`}
+        >
+          {row?.verdict ?? "not yet run"}
+        </span>
+      </td>
+    </tr>
+  );
+}
+
+export function TribunalMatrix({
+  round,
+  selected,
+  onSelect,
+}: {
+  round: TribunalRound;
+  selected: Selection | undefined;
+  onSelect: (s: Selection) => void;
+}) {
+  const detailRef = useRef<HTMLDivElement>(null);
   const targets = Object.keys(round.preregister.expectations);
+  const blind = new Set(round.preregister.blind?.targets ?? []);
+
+  useEffect(() => {
+    if (!selected || !detailRef.current) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    detailRef.current.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  }, [selected]);
   return (
     <>
       <div className="matrix-scroll">
@@ -115,51 +221,29 @@ export function TribunalMatrix({ round }: { round: TribunalRound }) {
             </tr>
           </thead>
           <tbody>
-            {targets.map((target) => {
-              const row = round.matrix?.rows.find((r) => r.target === target);
-              return (
-                <tr key={target}>
-                  <th scope="row" className="mono">
-                    {target}
-                  </th>
-                  {WITNESSES.map((w) => {
-                    const v = view(round, target, w.id);
-                    const missed = v.cell && !v.cell.predictionHeld && w.id !== "W7";
-                    return (
-                      <td key={w.id}>
-                        <button
-                          className={`cell ${v.className}`}
-                          data-testid={`cell-${target}-${w.id}`}
-                          aria-label={`${target} ${w.id} ${v.label}`}
-                          onClick={() => setSelected({ target, witness: w.id })}
-                        >
-                          {v.label}
-                          {missed ? <span title="prediction missed"> ✱</span> : null}
-                        </button>
-                      </td>
-                    );
-                  })}
-                  <td>
-                    <span
-                      className={`label ${verdictClass(row?.verdict ?? "")}`}
-                      data-testid={`verdict-${target}`}
-                    >
-                      {row?.verdict ?? "not yet run"}
-                    </span>
-                  </td>
-                </tr>
-              );
-            })}
+            {targets.map((target) => (
+              <MatrixRow
+                key={target}
+                round={round}
+                target={target}
+                isBlind={blind.has(target)}
+                selected={selected}
+                onSelect={onSelect}
+              />
+            ))}
           </tbody>
         </table>
       </div>
-      <p className="muted">
-        Click a cell for its pre-registered expectation, the measured result, the public Actions log
-        and the Rekor entry. ✱ marks a cell where the observed verdict differed from the prediction.
+      <p className="muted matrix-legend">
+        Open a cell for its pre-registered expectation, the measured result, the public Actions log
+        and the Rekor entry. A cell marked <span className="miss-tag inline">missed</span> is one
+        where the Tribunal disagreed with our prediction.
       </p>
-      {selected ? (
-        <Detail round={round} target={selected.target} witness={selected.witness} />
-      ) : null}
+      <div ref={detailRef}>
+        {selected ? (
+          <Detail round={round} target={selected.target} witness={selected.witness} />
+        ) : null}
+      </div>
     </>
   );
 }

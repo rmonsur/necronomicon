@@ -8,9 +8,14 @@ export interface ReplayRequest {
   binding: string;
   code: string;
   pollutionCheck: string;
-  /** CommonJS module source; for the rewrite, `index` requires "./impl.cjs". */
+  /** CommonJS entry source; for the rewrite, `index` requires "./impl.cjs". */
   index: string;
   impl?: string;
+  /**
+   * Other modules the entry may require, keyed by the specifier it uses ("./parse.js",
+   * "boolbase"). Legacy packages split across files (nth-check) need this.
+   */
+  modules?: Record<string, string>;
 }
 
 export interface ReplayResponse {
@@ -34,11 +39,19 @@ function loadCommonJs(source: string, require: (name: string) => unknown): unkno
 
 function load(req: ReplayRequest): unknown {
   const impl = req.impl;
-  return loadCommonJs(req.index, (name) => {
-    if (name === "./impl.cjs" && impl !== undefined) return loadCommonJs(impl, () => ({}));
+  const modules = new Map(Object.entries(req.modules ?? {}));
+  const cache = new Map<string, unknown>();
+  const require = (name: string): unknown => {
+    if (name === "./impl.cjs" && impl !== undefined) return loadCommonJs(impl, require);
     if (name === "path") return { normalize: (p: string) => p };
-    throw new Error(`require("${name}") is not available in the replay sandbox`);
-  });
+    const key = modules.has(name) ? name : `${name}.js`;
+    const source = modules.get(key);
+    if (source === undefined)
+      throw new Error(`require("${name}") is not available in the replay sandbox`);
+    if (!cache.has(key)) cache.set(key, loadCommonJs(source, require));
+    return cache.get(key);
+  };
+  return loadCommonJs(req.index, require);
 }
 
 self.onmessage = (event: MessageEvent<ReplayRequest>): void => {

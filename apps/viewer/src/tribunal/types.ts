@@ -27,7 +27,8 @@ export interface TribunalRound {
     createdAt: string;
     rule: string;
     expectations: Record<string, Record<string, string>>;
-    follows?: { round: number; run: string; findings: string };
+    follows?: { round: number; run: string; findings?: string };
+    blind?: { targets: string[]; statement?: string };
     strangerToScar?: { scar: string; foundBy: string; change: string }[];
   };
   matrix: { rows: Row[]; notary: { runUrl: string | null } | null; generatedAt: string } | null;
