@@ -91,3 +91,21 @@
     transform: translateY(-4px);
   }
 }
+
+@media (max-width: 639px) {
+  .ghost {
+    gap: 8px;
+    padding: 6px 8px;
+  }
+  .ghost-art {
+    width: 28px;
+    height: 32px;
+  }
+  .ghost-name {
+    display: none;
+  }
+  .ghost-line {
+    margin: 0;
+    font-size: 12.5px;
+  }
+}

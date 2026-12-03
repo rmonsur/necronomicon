@@ -7,6 +7,8 @@ import {
   type SymbolRecord,
 } from "@necro/core";
 import { useState, type FormEvent } from "react";
+import { GHOST_LINES } from "../../components/ghost-lines";
+import { useGhostLine } from "../../components/GhostGuide";
 import { GrimoirePanel } from "../../components/GrimoirePanel";
 import { exhumePackage, FetchStepError, type ExhumedPackage } from "../../exhume/fetch";
 
@@ -24,6 +26,7 @@ export default function ExhumePage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
   const [result, setResult] = useState<Analysis | undefined>();
+  useGhostLine(error?.startsWith("registry") ? GHOST_LINES.registryError : null);
 
   const run = async (value: string): Promise<void> => {
     setBusy(true);

@@ -247,3 +247,84 @@ test("Exploit Replay: unlit candle, then live curse and seal timings", async ({ 
     { timeout: 20_000 },
   );
 });
+
+test("Tribunal defaults to Round 3, badged, with the sealed notary line", async ({ page }) => {
+  await page.goto(`${BASE}/tribunal/`);
+  await expect(page.getByTestId("round-3")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("round-3")).toContainText("the css-select catch");
+  await expect(page.getByTestId("round-kind")).toContainText("Blind and headless");
+  await expect(page.getByTestId("notary-sealed")).toContainText(
+    "Sealed 18:17:42 UTC, before the rewrite existed",
+  );
+  await expect(page.getByTestId("notary-sealed").getByRole("link")).toHaveAttribute(
+    "href",
+    "https://search.sigstore.dev/?logIndex=4219452524",
+  );
+});
+
+test("Tribunal card deals face up and turns over to evidence from the keyboard", async ({
+  page,
+}) => {
+  await page.goto(`${BASE}/tribunal/`);
+  await page.getByTestId("cell-nth-check-W3").click();
+  const card = page.getByTestId("cell-detail");
+  await expect(card.getByTestId("card-verdict")).toBeVisible();
+  await expect(card.getByTestId("card-verdict")).toContainText("RED");
+  await expect(card).toHaveAttribute("data-flipped", "false");
+  await card.getByTestId("card-flip").focus();
+  await page.keyboard.press("Enter");
+  await expect(card).toHaveAttribute("data-flipped", "true");
+  await expect(card.getByRole("link", { name: "Public Actions log" })).toBeVisible();
+  await expect(card.getByTestId("card-unflip")).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(card).toHaveAttribute("data-flipped", "false");
+  await expect(page.getByTestId("ghost-line")).toHaveText(
+    "Our 2,000 trials missed this. A stranger's tests didn't.",
+  );
+});
+
+const INTERACTIVE = "a[href], button, input, select, textarea, summary, [tabindex]";
+
+for (const width of [390, 1440]) {
+  test(`Ghost Guide renders, never overlaps a control, and dismisses at ${width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: width < 640 ? 844 : 900 });
+    for (const path of ["/", "/tribunal/", "/replay/"]) {
+      await page.goto(`${BASE}${path}`);
+      const ghost = page.getByTestId("ghost");
+      await expect(ghost).toBeVisible();
+      await expect(page.getByTestId("ghost-line")).not.toBeEmpty();
+      // Check at the top and the bottom of the page: the desktop ghost is fixed.
+      for (const scroll of [0, 1e6]) {
+        await page.evaluate((y) => window.scrollTo(0, y), scroll);
+        const overlaps = await page.evaluate((selector) => {
+          const ghostEl = document.querySelector('[data-testid="ghost"]');
+          if (!ghostEl) return ["no ghost"];
+          const g = ghostEl.getBoundingClientRect();
+          const hits: string[] = [];
+          for (const el of document.querySelectorAll<HTMLElement>(selector)) {
+            if (ghostEl.contains(el)) continue;
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) continue;
+            const style = getComputedStyle(el);
+            if (style.visibility === "hidden" || el.closest("[inert]")) continue;
+            if (r.left < g.right && r.right > g.left && r.top < g.bottom && r.bottom > g.top)
+              hits.push(el.outerHTML.slice(0, 80));
+          }
+          return hits;
+        }, INTERACTIVE);
+        expect(overlaps, `${path} at scroll ${scroll}`).toEqual([]);
+      }
+    }
+    await page.goto(`${BASE}/`);
+    await expect(page.getByTestId("ghost-line")).toHaveText(
+      "The cure that kills: nth-check's fix breaks 20 of css-select's tests.",
+    );
+    await page.getByTestId("ghost-dismiss").click();
+    await expect(page.getByTestId("ghost")).toHaveCount(0);
+    await expect(page.getByTestId("ghost-restore")).toBeVisible();
+    await page.goto(`${BASE}/tribunal/`);
+    await expect(page.getByTestId("ghost")).toHaveCount(0);
+  });
+}
