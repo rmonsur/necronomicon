@@ -193,7 +193,10 @@ export function sha256Of(path) {
 }
 
 /** Parse mocha's default `dot`/`spec` summary lines: "N passing", "M failing", "K pending". */
+export const stripAnsi = (t) => t.replace(/\u001b\[[0-9;]*[A-Za-z]/g, "");
+
 export function parseMochaSummary(text) {
+  text = stripAnsi(text);
   const grab = (re) => {
     const m = re.exec(text);
     return m ? Number(m[1].replace(/,/g, "")) : 0;
@@ -205,22 +208,32 @@ export function parseMochaSummary(text) {
   };
 }
 
-/** First error line of the first failure in mocha output (after the "N failing" line). */
-export function firstError(text) {
+/**
+ * First error line of the first failure. Mocha: after "N failing". Otherwise (jest, tape): the first
+ * "SomeError: message" line anywhere in the output, which is the first failure printed.
+ */
+export function firstError(raw) {
+  const text = stripAnsi(raw);
   const lines = text.split("\n");
   const failing = lines.findIndex((l) => /^\s*[\d,]+ failing/.test(l));
-  if (failing < 0) return null;
-  const at = lines.findIndex((l, i) => i > failing && /^\s*1\) /.test(l));
-  if (at < 0) return null;
-  for (let i = at + 1; i < Math.min(lines.length, at + 40); i++) {
-    const l = lines[i].trim();
-    if (/^(?:[A-Za-z]*Error|Error)\b/.test(l)) return l.slice(0, 300);
+  if (failing >= 0) {
+    const at = lines.findIndex((l, i) => i > failing && /^\s*1\) /.test(l));
+    if (at >= 0) {
+      for (let i = at + 1; i < Math.min(lines.length, at + 40); i++) {
+        const l = lines[i].trim();
+        if (/^(?:[A-Za-z]*Error|Error)\b/.test(l)) return l.slice(0, 300);
+      }
+    }
   }
-  return null;
+  const other = lines.find((l) => /^\s*(?:at )?(?:[A-Za-z]*Error)\b.{0,3}:/.test(l));
+  return other && failing < 0 && !/\b(fail|failing|failed)\b/i.test(text)
+    ? null
+    : (other?.trim().slice(0, 300) ?? null);
 }
 
 /** Parse tap-style totals: "# pass N", "# fail N" (node-tap/tape) or node:test "ℹ pass N". */
 export function parseTapSummary(text) {
+  text = stripAnsi(text);
   const grab = (re) => {
     const m = re.exec(text);
     return m ? Number(m[1]) : 0;
@@ -234,6 +247,7 @@ export function parseTapSummary(text) {
 
 /** Jest summary: "Tests:       2 failed, 5 passed, 7 total". */
 export function parseJestSummary(text) {
+  text = stripAnsi(text);
   const line = /^Tests:\s+(.*)$/m.exec(text)?.[1] ?? "";
   const grab = (word) => {
     const m = new RegExp(`(\\d+) ${word}`).exec(line);
@@ -327,9 +341,10 @@ export function rerunCommand(pair) {
 
 /** Pick a summary parser from the output itself: mocha, then jest, then tap/node:test. */
 export function parseAuto(text) {
+  text = stripAnsi(text);
   if (/^\s*[\d,]+ (passing|failing)/m.test(text))
     return { parser: "mocha", ...parseMochaSummary(text) };
   if (/^Tests:\s+/m.test(text)) return { parser: "jest", ...parseJestSummary(text) };
-  if (/^(?:#|ℹ) pass \d+/m.test(text)) return { parser: "tap", ...parseTapSummary(text) };
+  if (/^(?:#|ℹ) pass\s+\d+/m.test(text)) return { parser: "tap", ...parseTapSummary(text) };
   return { parser: null, pass: 0, fail: 0, pending: 0 };
 }

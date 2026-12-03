@@ -324,3 +324,16 @@ test("classify: a baseline that differs between attempts and never goes green is
   };
   assert.equal(classify(pair, { baseline: same }).exclusion, "baseline-red");
 });
+
+test("parseAuto: tape's double-space totals and ANSI-coloured old jest output", async () => {
+  const { parseAuto } = await import("../census/lib.mjs");
+  assert.deepEqual(parseAuto("# tests  5\n# pass  5\n\n# ok\n"), {
+    parser: "tap",
+    pass: 5,
+    fail: 0,
+    pending: 0,
+  });
+  const jest = "\u001b[1mTests:\u001b[22m \u001b[32m14 passed\u001b[39m, 14 total\n";
+  assert.equal(parseAuto(jest).pass, 14);
+  assert.equal(parseAuto(jest).parser, "jest");
+});

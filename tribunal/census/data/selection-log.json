@@ -1,0 +1,115 @@
+{
+  "entries": [
+    {
+      "package": "basic-ftp",
+      "legacy": "5.3.1",
+      "repo": "SamKirkland/ftp-deploy",
+      "tag": "v1.2.5",
+      "sha": "7b6446d1e7d5f815973bca53814e4d4338018d5e",
+      "testScript": "jest",
+      "reason": null,
+      "tests": 31,
+      "parser": "jest",
+      "ms": 5760,
+      "testArgv": [
+        "npm",
+        "test",
+        "--silent"
+      ]
+    },
+    {
+      "package": "cross-spawn",
+      "legacy": "5.1.0",
+      "repo": "reptar/reptar",
+      "tag": "v3.3.1",
+      "sha": "f091c35ec61ad6eefa00e88bfd5cea78b3f7e2c4",
+      "testScript": "mocha --recursive --require ./test/setup.js --reporter spec",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 1:  (node:internal/modules/cjs/loader:218:24) at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5) at node:internal/main/run_main_module:36:49 Node.js v22.11.0 "
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "repo": "d3/d3-hcg",
+      "tag": "v0.0.7",
+      "sha": "e302a7c3954797588d1ac7c9526f9a56c8c2fb06",
+      "testScript": "tape 'test/**/*-test.js' && eslint index.js src test",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 0: al ok 74 should be equal ok 75 should be equal ok 76 should be equal ok 77 should be equal ok 78 should be equal # hcg.rgb() converts to RGB ok 79 should be equal 1..79 # tests 79 # pass 79 # ok "
+    },
+    {
+      "package": "html-minifier",
+      "legacy": "3.5.21",
+      "repo": "JPeer264/node-rename-css-selectors",
+      "tag": "v4.1.0",
+      "sha": "89f0c2a3aab597ff8174b49112c263f0d3d4a17a",
+      "testScript": "jest --coverage",
+      "reason": null,
+      "tests": 58,
+      "parser": "jest",
+      "ms": 7764,
+      "testArgv": [
+        "npm",
+        "test",
+        "--silent"
+      ]
+    },
+    {
+      "package": "linkify-it",
+      "legacy": "3.0.3",
+      "repo": "nteract/ansi-to-react",
+      "tag": "v6.2.6",
+      "sha": "145140971e9d83ccac32265f24b1c55dea437896",
+      "testScript": "jest",
+      "reason": null,
+      "tests": 24,
+      "parser": "jest",
+      "ms": 2787,
+      "testArgv": [
+        "npm",
+        "test",
+        "--silent"
+      ]
+    },
+    {
+      "package": "linkify-it",
+      "legacy": "2.2.0",
+      "repo": "tasti/react-linkify",
+      "tag": "v0.2.2",
+      "sha": "e751f7377bc30cfa1515f6ccea37f9f6f7da3f6e",
+      "testScript": "BABEL_JEST_STAGE=0 jest",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 0: [22m\u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m, 1 total \u001b[1mTests: \u001b[22m\u001b[1m\u001b[32m14 passed\u001b[39m\u001b[22m, 14 total \u001b[1mSnapshots: \u001b[22m0 total \u001b[1mTime:\u001b[22m 0.576s \u001b[2mRan all test suites\u001b[22m\u001b[2m.\u001b[22m "
+    },
+    {
+      "package": "loader-utils",
+      "legacy": "0.2.17",
+      "repo": "MoOx/cssnext-loader",
+      "tag": "1.0.1",
+      "sha": "477f12ead06f8fbc2d13b0504b4b415a953f6050",
+      "testScript": "tape test/**.js",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 0: r ok 1 css transformed ok 2 source map annotation not added # cssnext-loader source maps ok 3 source map exists ok 4 css transformed ok 5 source map annotation added 1..5 # tests 5 # pass 5 # ok "
+    },
+    {
+      "package": "node-forge",
+      "legacy": "0.10.0",
+      "repo": "apHarmony/jsharmony-cms",
+      "tag": "v1.8.2",
+      "sha": "1aeb0ffba0b844a60bb2d94f6f161d7773ba219c",
+      "testScript": "mocha --reporter spec",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 8: /Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census-probe/apHarmony__jsharmony-cms-v1.8.2/data/ not found. Please create this folder or change the config to use a different path. "
+    },
+    {
+      "package": "node-forge",
+      "legacy": "0.10.0",
+      "repo": "storycraft/node-kakao",
+      "tag": "v4.5.0",
+      "sha": "e1a627ffc5031010c2d0224e28103ec85eb5595b",
+      "testScript": "./node_modules/.bin/mocha -r ts-node/register ./tests/*.test.ts",
+      "reason": "baseline-red",
+      "detail": "1 pass, 1 fail, exit 1"
+    }
+  ]
+}
