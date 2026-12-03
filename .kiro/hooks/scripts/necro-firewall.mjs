@@ -3,9 +3,11 @@
 // Kiro passes the tool call as JSON on stdin: { hook_event_name, cwd, session_id, tool_name,
 // tool_input }. Exit 2 blocks the tool call and sends stderr to the agent; exit 0 allows it.
 //
-// This is a guardrail, not a sandbox: it inspects the strings in tool_input. It cannot see
-// paths built at run time by a shell (variables, command substitution). The enforcing layer
-// is .github/scripts/protected-paths.mjs on GitHub.
+// It is a write firewall and a guardrail, not a sandbox. File-write tools are blocked when any
+// location string in tool_input is protected. Shell tools (tool_input.command) are blocked
+// only when a protected path is the target of a mutation, or the tribunal-log branch is
+// written; reads are allowed (firewall-shell.mjs). It cannot see paths built at run time by a
+// shell (variables, globs, xargs). The enforcing layer is .github/scripts/protected-paths.mjs.
 //
 // Owner bypass: the repository owner edits tribunal/ and .github/ legitimately. Set
 // NECRO_OWNER_OVERRIDE=1 explicitly in the environment that launches Kiro. Never set it in
@@ -13,6 +15,7 @@
 import { existsSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { shellWriteReason } from "./firewall-shell.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, "..", "..", "..");
@@ -91,6 +94,14 @@ function* strings(value, key = "") {
 /** Returns a reason string when the tool call must be blocked, otherwise null. */
 export function check(payload, root = ROOT) {
   const cwd = typeof payload.cwd === "string" ? payload.cwd : root;
+  const input = payload.tool_input;
+  if (input && typeof input === "object" && typeof input.command === "string") {
+    const dir = ["cwd", "working_dir", "workingDirectory", "directory"]
+      .map((k) => input[k])
+      .find((v) => typeof v === "string" && v !== "");
+    const base = path.resolve(path.isAbsolute(cwd) ? cwd : root, dir ?? ".");
+    return shellWriteReason(input.command, base, (w, at) => protectedArea(w, at, root));
+  }
   for (const s of strings(payload.tool_input)) {
     if (s.toLowerCase().includes(LOG_BRANCH)) {
       return `references the frozen branch ${LOG_BRANCH}`;
