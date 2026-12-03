@@ -4,6 +4,9 @@
   "private": true,
   "license": "BSD-2-Clause",
   "type": "module",
+  "dependencies": {
+    "boolbase": "~1.0.0"
+  },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit"
   }

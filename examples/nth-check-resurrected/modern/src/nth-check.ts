@@ -1,3 +1,8 @@
+// css-select compares compiled matchers by identity with boolbase's shared functions.
+import boolbase from "boolbase";
+
+const { falseFunc, trueFunc } = boolbase;
+
 export type Parsed = [number, number];
 export type Matcher = (pos: number) => boolean;
 
@@ -67,9 +72,6 @@ export function parse(formula: string): Parsed {
   }
   return parsed;
 }
-
-const trueFunc: Matcher = () => true;
-const falseFunc: Matcher = () => false;
 
 export function compile(parsed: readonly number[]): Matcher {
   let a = parsed[0] as number;
