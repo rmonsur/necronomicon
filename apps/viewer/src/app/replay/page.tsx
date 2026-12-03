@@ -273,7 +273,7 @@ export default function ReplayPage() {
           />
         </GrimoirePanel>
       </div>
-      {target.package === "nth-check" ? (
+      {target.id === "nth-check" ? (
         <p className="muted panel-gap" data-testid="replay-recorded">
           Recorded in the Tribunal&rsquo;s round 4 run: legacy 2,054 ms, rewrite 1.8 ms. Browser
           timings differ from that run; the numbers above are measured live in your browser.
