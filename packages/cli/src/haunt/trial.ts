@@ -1,0 +1,117 @@
+/** One install-and-test trial in the cloned target (R14.3, R14.5). Restores the manifest after. */
+import { existsSync } from "node:fs";
+import { readFile, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { parseCounts, type TestCounts } from "./counts.js";
+import type { RunFn } from "./exec.js";
+
+export const INSTALL_MS = 15 * 60_000;
+export const TEST_MS = 25 * 60_000;
+const NPM_ARGS = ["--no-audit", "--no-fund", "--progress=false"];
+
+export type Manifest = Record<string, unknown>;
+
+function dictOf(value: unknown): Record<string, string> {
+  const out: Record<string, string> = Object.create(null) as Record<string, string>;
+  if (typeof value === "object" && value !== null)
+    for (const [k, v] of Object.entries(value)) if (typeof v === "string") out[k] = v;
+  return out;
+}
+
+/**
+ * Pin `name` to `spec`: rewrite the direct dependency when there is one, add it when `addDirect`,
+ * and always set `overrides[name]` so nested copies follow. A direct dependency forces the
+ * override to `$name`, which npm requires to avoid EOVERRIDE.
+ */
+export function pinManifest(m: Manifest, name: string, spec: string, addDirect: boolean): Manifest {
+  const next: Manifest = { ...m };
+  let direct = false;
+  for (const field of ["dependencies", "devDependencies", "optionalDependencies"]) {
+    const group = dictOf(m[field]);
+    if (group[name] !== undefined) {
+      group[name] = spec;
+      next[field] = { ...group };
+      direct = true;
+    }
+  }
+  if (!direct && addDirect) next["dependencies"] = { ...dictOf(m["dependencies"]), [name]: spec };
+  next["overrides"] = {
+    ...dictOf(m["overrides"]),
+    [name]: direct || addDirect ? `$${name}` : spec,
+  };
+  return next;
+}
+
+export function overridesSnippet(name: string, version: string): string {
+  return JSON.stringify({ overrides: { [name]: version } }, null, 2);
+}
+
+export interface TrialResult {
+  counts: TestCounts;
+  installError: string | undefined;
+}
+
+export interface TrialInput {
+  dir: string;
+  run: RunFn;
+  mutate: (m: Manifest) => Manifest;
+  /** Drop the lockfile first, as W3 does for a local-tarball swap. */
+  dropLock: boolean;
+  /** Called after install and before tests, while the trial's tree is in place. */
+  afterInstall?: () => Promise<void>;
+}
+
+function installFailure(stderr: string): string {
+  const line = stderr
+    .split("\n")
+    .find((l) => l.includes("npm error") && !l.includes("A complete log"));
+  return (line ?? stderr.trim().split("\n").pop() ?? "npm install failed").trim();
+}
+
+export async function runTrial(t: TrialInput): Promise<TrialResult> {
+  const manifestPath = join(t.dir, "package.json");
+  const lockPath = join(t.dir, "package-lock.json");
+  const manifestText = await readFile(manifestPath, "utf8");
+  const lockText = existsSync(lockPath) ? await readFile(lockPath, "utf8") : undefined;
+  try {
+    const next = t.mutate(JSON.parse(manifestText) as Manifest);
+    await writeFile(manifestPath, `${JSON.stringify(next, null, 2)}\n`);
+    if (t.dropLock) await rm(lockPath, { force: true });
+    const install = await t.run("npm", ["install", ...NPM_ARGS], {
+      cwd: t.dir,
+      timeoutMs: INSTALL_MS,
+    });
+    if (install.code !== 0)
+      return {
+        counts: { pass: null, fail: null, exitCode: install.code, firstError: undefined },
+        installError: installFailure(install.stderr),
+      };
+    await t.afterInstall?.();
+    const tests = await t.run("npm", ["test"], { cwd: t.dir, timeoutMs: TEST_MS });
+    return {
+      counts: parseCounts(`${tests.stdout}\n${tests.stderr}`, tests.code),
+      installError: undefined,
+    };
+  } finally {
+    await writeFile(manifestPath, manifestText);
+    if (lockText !== undefined) await writeFile(lockPath, lockText);
+  }
+}
+
+export async function baselineTrial(dir: string, run: RunFn): Promise<TrialResult> {
+  const hasLock = existsSync(join(dir, "package-lock.json"));
+  const install = await run("npm", [hasLock ? "ci" : "install", ...NPM_ARGS], {
+    cwd: dir,
+    timeoutMs: INSTALL_MS,
+  });
+  if (install.code !== 0)
+    return {
+      counts: { pass: null, fail: null, exitCode: install.code, firstError: undefined },
+      installError: installFailure(install.stderr),
+    };
+  const tests = await run("npm", ["test"], { cwd: dir, timeoutMs: TEST_MS });
+  return {
+    counts: parseCounts(`${tests.stdout}\n${tests.stderr}`, tests.code),
+    installError: undefined,
+  };
+}
