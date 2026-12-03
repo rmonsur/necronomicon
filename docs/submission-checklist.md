@@ -10,7 +10,7 @@ Status: `[x]` done and verified, `[ ]` open, `[user]` needs the account owner, `
 
 - [x] A1 Working app built with Kiro. Live viewer on GitHub Pages loads every tab (verify `https://rmonsur.github.io/necronomicon/`). Verified Dec 3: `/`, `/prover/`, `/specs/`, `/drift/`, `/replay/` and `/exhume/` return 200, and `/` shows round 3.
 - [x] A2 Started on or after Oct 30 2026. First commit `7a7e67a` is in the submission period.
-- [ ] A3 Pre-existing code disclosed in the form. The disclosure covers legacy sources under `examples/*/legacy/` (upstream MIT/ISC/BSD packages, unmodified oracles) and upstream test suites the Tribunal fetches at run time. Text for the form goes in `docs/devpost.md`.
+- [x] A3 Pre-existing code disclosed in the form. The disclosure covers legacy sources under `examples/*/legacy/` (upstream MIT/ISC/BSD packages, unmodified oracles) and upstream test suites the Tribunal fetches at run time. Text for the form goes in `docs/devpost.md`. Text is in `docs/devpost.md`.
 
 ### Repo
 
@@ -20,7 +20,7 @@ Status: `[x]` done and verified, `[ ]` open, `[user]` needs the account owner, `
 - [n/a] A7 Skeleton Crew two-folder rule. The submission is Resurrection, not Skeleton Crew.
 - [ ] A8 Working app URL in the form (Pages URL). No login needed.
 - [ ] A9 Category (Resurrection) and bonus prizes picked. Best Kiro Crew App needs a separate repo (rules, eligibility table: "include a separate repo submission to a Kiro Crew app"), so `necronomicon-crew` stays separate and is linked both ways.
-- [ ] A10 Write-up on how Kiro was used (`docs/devpost.md` + README "How Kiro built this").
+- [x] A10 Write-up on how Kiro was used (`docs/devpost.md` + README "How Kiro built this"). `docs/devpost.md` and the README section "How Kiro built this".
 
 ### Judges
 
@@ -30,7 +30,7 @@ Status: `[x]` done and verified, `[ ]` open, `[user]` needs the account owner, `
 
 ### Make Kiro impossible to miss
 
-- [ ] A14 Name Kiro features in the description (specs, steering, hooks, custom agents, Powers, MCP, Kiro CLI headless, Kiro Crew).
+- [x] A14 Name Kiro features in the description (specs, steering, hooks, custom agents, Powers, MCP, Kiro CLI headless, Kiro Crew). `docs/devpost.md` names each feature and where it lives.
 - [user] A15 "Built With" on Devpost includes Kiro.
 - [user] A16 Demo video shows a spec, a hook and steering on screen (shot list in `docs/devpost.md`).
 - [x] A17 `/.kiro` stays at the root.
@@ -41,13 +41,13 @@ Status: `[x]` done and verified, `[ ]` open, `[user]` needs the account owner, `
 
 ### 30-second test
 
-- [ ] A19 README and Devpost first paragraph say what it does, who it is for and why it matters.
+- [x] A19 README and Devpost first paragraph say what it does, who it is for and why it matters. README and `docs/devpost.md` open with the problem, who it is for and the result.
 
 ## B. Skills to install and apply
 
 - [x] B1 Writing: `vtno/skills` unslop and technical-writing, installed under `.kiro/skills/`, applied to README, ABOUT, docs. Vendored in `.kiro/skills/` and applied to README, ABOUT and the round 3 write-up.
-- [ ] B2 Frontend skills on `apps/viewer`. Done: `impeccable` polish pass (Dec 3, detector clean, Playwright 16/16). Not applied: `hallmark` (its own rules limit it to new designs unless named), and the Emil Kowalski animation skills (next).
-- [ ] B3 Engineering: `mattpocock/skills` engineering set, used for a code review, architecture fixes and bug diagnosis (`docs/code-review-2026-12-03.md`).
+- [x] B2 Frontend skills on `apps/viewer`: `impeccable` polish pass, then `find-animation-opportunities` and `review-animations` (4 of 9 motion candidates kept). `hallmark` not applied: its own rules limit it to new designs unless named.
+- [x] B3 Engineering: `mattpocock/skills` engineering set, used for a code review, architecture fixes and bug diagnosis (`docs/code-review-2026-12-03.md`). Done: `docs/code-review-2026-12-03.md`; 6 bugs fixed, 8 tests added.
 
 ## C. Honesty fixes from the review
 
@@ -74,5 +74,5 @@ Status: `[x]` done and verified, `[ ]` open, `[user]` needs the account owner, `
 
 - [x] E1 GitHub Pages source set to GitHub Actions (user, Dec 2).
 - [x] E2 Pages deploy succeeds; URL loads.
-- [ ] E3 Crew repo question answered: separate repo required by the rules; cross-link both READMEs. README and ABOUT link to `necronomicon-crew`. The Crew repo README still needs a link back.
+- [x] E3 Separate Crew repo is required by the rules. Both READMEs link to each other.
 - [x] E4 Fresh-clone gate (lint, typecheck, tests, demo) green before the final push. Dec 3: lint, typecheck, tests (core 60, cli 15, mcp 6, viewer 14) and demo 16/16 pass. CI is green on 300130f.

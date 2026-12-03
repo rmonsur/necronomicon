@@ -46,7 +46,7 @@ Round 3 adds `word-wrap@1.2.3` (CVE-2023-26115) and `nth-check@1.0.2` (CVE-2021-
 
 `tribunal/preregister.mjs --check` refuses to judge a blind rewrite unless its first commit comes after the commit that added the pre-registration. In round 3 it did: the rewrites landed in `a90fb17`, a descendant of `59af64a`.
 
-The four headless runs took 845 s of wall time and 9.335 credits as reported by Kiro CLI, about 4.7 credits per package for a harness plus a rewrite. The word-wrap rewrite passed W0 inside its sandbox on the first attempt.
+The four headless runs took 845 s of wall time and 9.335 credits as reported by Kiro CLI, about 4.7 credits per package for a harness plus a rewrite. The word-wrap raiser ran W0 itself inside its sandbox and got VERIFIED_EQUIVALENT on the first attempt; `scripts/raise.mjs` then ran W0 again outside the sandbox with the same verdict.
 
 Round 3 held 61 of 63 predictions. Both misses were nth-check, and both are worth reading in [the round 3 write-up](docs/tribunal-round-3.md):
 

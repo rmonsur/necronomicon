@@ -19,7 +19,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "npm run build && npm test --workspaces --if-present",
+    "test": "npm run build && npm test --workspaces --if-present && node --test tribunal/test/*.test.mjs",
     "demo": "npm run build && node scripts/demo.mjs",
     "bench": "node scripts/bench.mjs"
   },

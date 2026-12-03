@@ -19,7 +19,7 @@ The rewrites were committed about 7.5 hours after the pre-registration because t
 
 ## Headless runs
 
-All four runs used `kiro-cli 3.8.1`, `chat --v3 --no-interactive`, no `--trust-tools` and no `--trust-all-tools`. Credits are the figures the CLI reports in its stream-json output (`_meta.kiro.credits`).
+All four runs used `kiro-cli 3.8.1` (`kiro-cli --version`, checked before and after the runs), `chat --v3 --no-interactive --trust-workspace`, and no `--trust-tools` or `--trust-all-tools`. `--trust-workspace` only skips the workspace-trust prompt and grants no tool permission; it has since been dropped from `scripts/raise.mjs`. Credits are the figures the CLI reports in its stream-json output (`_meta.kiro.credits`).
 
 | Target            | Agent           | Wall time |   Credits | Exit | W0 in the workspace               |
 | :---------------- | :-------------- | --------: | --------: | :--: | :-------------------------------- |
