@@ -11,7 +11,8 @@ export interface StuckRow {
   firstError: string | null;
   weeklyDownloads: number;
   verdict: string;
-  necronomicon: { pass: number; round: number };
+  /** null when no rewrite exists for the package (every N row in the census). */
+  necronomicon: { pass: number; round: number } | null;
   predictionHeld?: boolean;
   rerun: string;
   /** "local" or "ci:<run-id>". */
@@ -35,7 +36,8 @@ export function parseRow(value: unknown): StuckRow | undefined {
   if (!isRecord(value)) return undefined;
   const dependent = value["dependent"];
   const necro = value["necronomicon"];
-  if (!isRecord(dependent) || !isRecord(necro)) return undefined;
+  if (!isRecord(dependent)) return undefined;
+  if (necro !== null && !isRecord(necro)) return undefined;
   const id = str(value["id"]);
   const pkg = str(value["package"]);
   const legacy = str(value["legacy"]);
@@ -48,8 +50,8 @@ export function parseRow(value: unknown): StuckRow | undefined {
   const officialFail = num(value["officialFail"]);
   const weeklyDownloads = num(value["weeklyDownloads"]);
   const verdict = str(value["verdict"]);
-  const necroPass = num(necro["pass"]);
-  const necroRound = num(necro["round"]);
+  const necroPass = necro === null ? null : num(necro["pass"]);
+  const necroRound = necro === null ? null : num(necro["round"]);
   const rerun = str(value["rerun"]);
   const source = str(value["source"]);
   if (
@@ -85,7 +87,8 @@ export function parseRow(value: unknown): StuckRow | undefined {
     firstError,
     weeklyDownloads,
     verdict,
-    necronomicon: { pass: necroPass, round: necroRound },
+    necronomicon:
+      necroPass === null || necroRound === null ? null : { pass: necroPass, round: necroRound },
     ...(typeof held === "boolean" ? { predictionHeld: held } : {}),
     rerun,
     source,
@@ -105,6 +108,11 @@ export function parseStuckList(json: unknown): ParsedList {
     rows.push(row);
   }
   return { rows };
+}
+
+/** Dependent tests that did not pass under the official fix, including tests that never ran. */
+export function officialRed(row: StuckRow): number {
+  return Math.max(row.officialFail, row.dependent.tests - row.officialPass);
 }
 
 /** A "Use the official fix" row: the official fix passes every dependent test. */

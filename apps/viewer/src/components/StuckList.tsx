@@ -5,7 +5,7 @@ import { GHOST_LINES } from "./ghost-lines";
 import { useGhostLine } from "./GhostGuide";
 import { GrimoirePanel } from "./GrimoirePanel";
 import { loadStuckList, type StuckLoad } from "../stuck/load";
-import { isUseOfficial, type StuckRow } from "../stuck/types";
+import { isUseOfficial, officialRed, type StuckRow } from "../stuck/types";
 
 function CopyRerun({ command }: { command: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
@@ -32,9 +32,30 @@ function sourceLabel(source: string): string {
   return `source: ${source}`;
 }
 
+function NecroCount({ row }: { row: StuckRow }) {
+  if (!row.necronomicon) {
+    return (
+      <div className="stuck-count" data-testid={`stuck-necro-${row.id}`}>
+        <span className="stat-label">Necronomicon rewrite</span>
+        <span className="stuck-number mono num-neutral">none yet</span>
+      </div>
+    );
+  }
+  return (
+    <div className="stuck-count" data-testid={`stuck-necro-${row.id}`}>
+      <span className="stat-label">Necronomicon rewrite (round {row.necronomicon.round})</span>
+      <span className="stuck-number mono num-green">
+        {row.necronomicon.pass.toLocaleString("en-US")} green
+      </span>
+      <span className="muted">of {row.dependent.tests.toLocaleString("en-US")}</span>
+    </div>
+  );
+}
+
 function Row({ row, onHover }: { row: StuckRow; onHover: (line: string | null) => void }) {
   const official = isUseOfficial(row);
   const line = official ? GHOST_LINES.useOfficial : null;
+  const red = officialRed(row);
   return (
     <article
       className={`stuck-row ${official ? "stuck-neutral" : "stuck-stuck"}`}
@@ -67,22 +88,16 @@ function Row({ row, onHover }: { row: StuckRow; onHover: (line: string | null) =
       <div className="stuck-versus">
         <div className="stuck-count" data-testid={`stuck-official-${row.id}`}>
           <span className="stat-label">Official fix {row.officialFix}</span>
-          <span className={`stuck-number mono ${row.officialFail > 0 ? "num-red" : "num-neutral"}`}>
-            {row.officialFail > 0
-              ? `${row.officialFail} red`
+          <span className={`stuck-number mono ${red > 0 ? "num-red" : "num-neutral"}`}>
+            {red > 0
+              ? `${red.toLocaleString("en-US")} red`
               : `${row.officialPass.toLocaleString("en-US")} green`}
           </span>
           <span className="muted">
             {row.officialPass.toLocaleString("en-US")} pass, {row.officialFail} fail
           </span>
         </div>
-        <div className="stuck-count" data-testid={`stuck-necro-${row.id}`}>
-          <span className="stat-label">Necronomicon rewrite (round {row.necronomicon.round})</span>
-          <span className="stuck-number mono num-green">
-            {row.necronomicon.pass.toLocaleString("en-US")} green
-          </span>
-          <span className="muted">of {row.dependent.tests.toLocaleString("en-US")}</span>
-        </div>
+        <NecroCount row={row} />
       </div>
       {official ? (
         <p className="stuck-plain">
