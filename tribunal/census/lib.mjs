@@ -327,15 +327,19 @@ export function classify(pair, phases) {
   };
 }
 
-/** Copy-paste rerun command for a pair (design: every row carries one). */
+/**
+ * Copy-paste rerun command for a pair (design: every row carries one). The census command is the
+ * exact procedure (it pins every nested copy through `overrides` and checks each installed copy);
+ * the ad hoc form needs no preregister.json and prints one JSON line for the official fix.
+ */
 export function rerunCommand(pair) {
   const d = pair.dependent;
   const t = pair.test.argv.join(" ");
   return [
-    `git clone https://github.com/${d.repo}.git && cd ${d.repo.split("/")[1]} && git checkout ${d.sha}  # ${d.tag}`,
-    `npm install --ignore-scripts --legacy-peer-deps`,
-    `npm install --no-save ${pair.package}@${pair.legacy} && ${t}   # legacy`,
-    `npm install --no-save ${pair.package}@${pair.officialFix} && ${t}   # official fix`,
+    `git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon`,
+    `node tribunal/census/run-pair.mjs --pair ${pair.id} --out /tmp/${pair.id}.json`,
+    `# same pair without preregister.json (dependent ${d.repo} at ${d.tag} = ${d.sha}):`,
+    `node tribunal/census/run-pair.mjs --package ${pair.package} --legacy ${pair.legacy} --fix ${pair.officialFix} --dependent ${d.repo}@${d.tag} --sha ${d.sha} --test "${t}" --json`,
   ].join("\n");
 }
 

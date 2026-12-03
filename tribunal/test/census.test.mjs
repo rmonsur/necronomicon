@@ -232,9 +232,10 @@ test("classify excludes with a reason from the closed list", () => {
 
 test("rerunCommand pins the commit and both versions", () => {
   const cmd = rerunCommand(pair);
-  assert.match(cmd, /git checkout a{40}/);
-  assert.match(cmd, /p@1\.0\.0/);
-  assert.match(cmd, /p@2\.0\.0/);
+  assert.match(cmd, /--sha a{40}/);
+  assert.match(cmd, /--legacy 1\.0\.0/);
+  assert.match(cmd, /--fix 2\.0\.0/);
+  assert.match(cmd, new RegExp(`--pair ${pair.id} `));
 });
 
 test("buildRows keeps pre-registered order and tally counts held, missed, excluded", () => {

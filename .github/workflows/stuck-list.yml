@@ -35,7 +35,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.11.0
       - name: Pre-registration is committed, hashes match, rows 1 to 3 are M1 to M3
         run: |
           git ls-files --error-unmatch tribunal/census/preregister.json
@@ -89,7 +89,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.11.0
       - uses: sigstore/cosign-installer@v3
       # Refuse to run a pair unless the signed bundle exists on tribunal-log and verifies.
       - name: Refuse to start without the signed pre-registration
@@ -130,7 +130,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.11.0
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
