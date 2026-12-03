@@ -26,11 +26,11 @@ Status: `[x]` done with proof named, `[ ]` open, `[user]` needs the account owne
 
 ## Lane A, copy and evidence (R15.2, R15.3)
 
-- [ ] A1 Cut-list sweep done. Proof: `git grep -inE` for each register section 5 phrase returns nothing outside `docs/evidence-register.md`, `.kiro/steering/final-push.md` and `docs/code-review-*`.
-- [ ] A2 Header line, lights-out sentence and pitch in README and ABOUT.
-- [ ] A3 Express and word-wrap described as "use the official fix" rows.
-- [ ] A4 Viewer opens on the Round 3 tab; Devpost testing steps match.
-- [ ] A5 `docs/devpost.md` credits wording: 1.154 for the repair, 0.163 to 3.372 per run, 10.49 total.
+- [x] A1 Cut-list sweep done. Proof: `git grep -inE` for each register section 5 phrase returns nothing outside `docs/evidence-register.md`, `.kiro/steering/final-push.md` and `docs/code-review-*`. Commits `6578c58` (devpost), `dd6d641` (ABOUT), `13a1106` (README). Open: `apps/viewer/src/app/drift/page.tsx` line 172 still says Crew workers are "refereed" (Lane C scope).
+- [x] A2 Header line, lights-out sentence and pitch in README and ABOUT. Commits `13a1106`, `dd6d641`. The pitch text was written from register rows because `necronomicon-final-tasks.md` is not in the repository; the owner should compare it with section 2.2.
+- [x] A3 Express and word-wrap described as "use the official fix" rows. Commits `13a1106`, `dd6d641`, `6578c58`.
+- [x] A4 Viewer opens on the Round 3 tab; Devpost testing steps match. Commits `5eddda1`, `6578c58`. Playwright 16 of 16 on a rebuilt `out/`.
+- [x] A5 `docs/devpost.md` credits wording: 1.154 for the repair, 0.163 to 3.372 per run, 10.49 total. Commit `6578c58` (README and ABOUT also, `13a1106`, `dd6d641`).
 - [ ] A6 PR opened and merged.
 
 ## Lane B, the Stuck List census (R15.4 to R15.8)
