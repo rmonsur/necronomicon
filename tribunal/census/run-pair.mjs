@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Census runner: one (dependent, advisory) pair per run. Zero AI, no Kiro credits.
 //   node tribunal/census/run-pair.mjs --pair M1 [--out result.json] [--source local]
+//   node tribunal/census/run-pair.mjs --package P --legacy V --fix V --dependent owner/repo@tag --json
+//       [--test "cmd args"] [--sha <40-hex>]   ad hoc pair (stuck-intake); prints one JSON line:
+//       {"total":N,"passed":N,"failed":N,"firstError":"..."|null}  (the official-fix run)
 // Steps, as in W3 (tribunal/witnesses/w3-strangers.mjs) with subject = the official fix:
 //   1 check out the dependent at its pinned commit (the release tag is recorded for humans)
 //   2 install its dependencies, pin the package to the legacy version, run the suite: baseline
@@ -170,7 +173,79 @@ export async function runPair(pair, source) {
   return out;
 }
 
+const SAFE = {
+  package: /^(@[a-z0-9._-]+\/)?[a-z0-9._-]+$/,
+  version: /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/,
+  dependent: /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+@[A-Za-z0-9._/-]+$/,
+  sha: /^[0-9a-f]{40}$/,
+};
+
+function resolveSha(repo, tag) {
+  const r = sh(
+    "git",
+    ["ls-remote", `https://github.com/${repo}.git`, `refs/tags/${tag}^{}`, `refs/tags/${tag}`],
+    {
+      timeoutMs: 60_000,
+    },
+  );
+  const lines = r.stdout.trim().split("\n").filter(Boolean);
+  const peeled = lines.find((l) => l.endsWith("^{}")) ?? lines[0];
+  const sha = peeled?.split(/\s+/)[0];
+  if (!SAFE.sha.test(sha ?? "")) throw new Error(`cannot resolve tag ${tag} of ${repo}`);
+  return sha;
+}
+
+/** Ad hoc pair from flags. Every value is validated; none is interpolated into a shell. */
+function adhocPair() {
+  const pkg = arg("package");
+  const legacy = arg("legacy");
+  const fix = arg("fix");
+  const dep = arg("dependent");
+  if (
+    !SAFE.package.test(pkg ?? "") ||
+    !SAFE.version.test(legacy ?? "") ||
+    !SAFE.version.test(fix ?? "") ||
+    !SAFE.dependent.test(dep ?? "")
+  )
+    throw new Error(
+      "usage: --package P --legacy X.Y.Z --fix X.Y.Z --dependent owner/repo@tag [--test cmd] --json",
+    );
+  const at = dep.lastIndexOf("@");
+  const repo = dep.slice(0, at);
+  const tag = dep.slice(at + 1);
+  const sha = arg("sha") ?? resolveSha(repo, tag);
+  if (!SAFE.sha.test(sha)) throw new Error("bad --sha");
+  const test = arg("test");
+  const argv = test ? test.split(/\s+/).filter(Boolean) : ["npm", "test", "--silent"];
+  return {
+    id: "ADHOC",
+    package: pkg,
+    legacy,
+    officialFix: fix,
+    expected: "official-fix-passes",
+    dependent: { name: repo.split("/")[1], repo, tag, sha },
+    test: { argv, parser: "auto" },
+  };
+}
+
 async function main() {
+  if (process.argv.includes("--json") || arg("package") !== undefined) {
+    const pair = adhocPair();
+    const result = await runPair(pair, arg("source", "intake"));
+    const failed = result.officialFail ?? null;
+    const passed = result.officialPass ?? null;
+    console.log(
+      JSON.stringify({
+        total: passed === null ? null : passed + (failed ?? 0),
+        passed,
+        failed,
+        firstError: result.firstError ?? null,
+        verdict: result.verdict,
+        legacyPass: result.legacyPass ?? null,
+      }),
+    );
+    return;
+  }
   const id = arg("pair");
   const pre = readJson(arg("preregister", join(here, "preregister.json")));
   const pair = pre.pairs.find((p) => p.id === id);
