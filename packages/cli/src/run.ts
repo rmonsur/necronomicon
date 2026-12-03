@@ -29,7 +29,7 @@ const HELP = `necro <command>
   receipt <cap>                    write CONTRACT_DIFF.md for a verified result
   summon [--limit n] [--out f] [--include name@ver]... [--snapshot-at date]
                                    rank resurrection targets from public advisories (network)
-  haunt <github-url> [--target pkg] [--raise] [--yes] [--dry-run] [--no-banner] [--keep-tmp]
+  haunt <github-url> [--target pkg] [--raise] [--yes] [--dry-run] [--json] [--no-banner] [--keep-tmp]
                                    try the official fix, then a judged drop-in (network, runs the target's scripts)
   tribunal-gate                    exit 2 if the active Tribunal round is not pre-registered
 

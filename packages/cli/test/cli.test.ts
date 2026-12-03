@@ -122,7 +122,11 @@ describe("necro CLI (spec 05)", () => {
 
   it("prints help and fails on unknown commands", async () => {
     const root = await project();
-    expect(necro(root, ["help"]).code).toBe(0);
+    const help = necro(root, ["help"]);
+    expect(help.code).toBe(0);
+    expect(help.out).toContain(
+      "haunt <github-url> [--target pkg] [--raise] [--yes] [--dry-run] [--json] [--no-banner] [--keep-tmp]",
+    );
     expect(necro(root, ["bogus"]).code).toBe(1);
   });
 });
