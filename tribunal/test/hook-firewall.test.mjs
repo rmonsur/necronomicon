@@ -72,12 +72,150 @@ test("traversal, absolute, dot and case tricks are blocked", () => {
   assert.equal(r.status, 2);
 });
 
-test("shell commands and the tribunal-log branch are blocked", () => {
-  const sh = (command) => ({ tool_name: "shell", cwd: ROOT, tool_input: { command } });
-  assert.equal(run(sh("echo hi > tribunal/x.txt")).status, 2);
-  assert.equal(run(sh("sed -i s/a/b/ .github/workflows/ci.yml")).status, 2);
-  assert.equal(run(sh("git push origin HEAD:tribunal-log")).status, 2);
-  assert.equal(run(sh("ls docs && npm test")).status, 0);
+const sh = (command, extra = {}) => ({
+  tool_name: "shell",
+  cwd: ROOT,
+  tool_input: { command, ...extra },
+});
+
+test("shell reads of protected paths are allowed (write firewall, not a read firewall)", () => {
+  for (const c of [
+    "cat tribunal/targets.json",
+    "node --test tribunal/test/*.test.mjs",
+    "git log tribunal-log",
+    "git log --oneline origin/tribunal-log -- tribunal/rounds",
+    "git fetch origin tribunal-log",
+    "git show tribunal-log:tribunal/log.jsonl",
+    "git diff main -- tribunal/ .github/",
+    "git checkout tribunal-log",
+    "git branch --contains tribunal-log",
+    "ls .github/workflows",
+    "grep -r x tribunal/",
+    "head -n 5 examples/nth-check/modern/src/index.ts | wc -l",
+    "cp tribunal/targets.json /tmp/t.json",
+    "cp .github/workflows/ci.yml docs/ci-copy.yml",
+    "diff examples/nth-check/dropin/index.cjs examples/nth-check/legacy/index.js",
+    "find tribunal -name '*.json'",
+    "sed -n 1,5p tribunal/targets.json",
+    "perl -ne 'print if /x/' tribunal/targets.json",
+    "node tribunal/census/run-pair.mjs > docs/out.txt 2>&1",
+    "cat tribunal/targets.json 2>/dev/null | jq . > /tmp/x.json",
+    "cat > docs/notes.md <<'EOF'\nrm -rf tribunal\necho x > tribunal/y\nEOF",
+    "node -e \"console.log(require('fs').readFileSync('tribunal/targets.json','utf8'))\"",
+    "python3 -c \"print(open('tribunal/targets.json').read())\"",
+    "git apply --check docs/x.patch",
+    "echo 'rm tribunal/x' && echo \"> tribunal/x\"",
+    "ls docs && npm test",
+  ]) {
+    const r = run(sh(c));
+    assert.equal(r.status, 0, `${c}\n${r.stderr}`);
+  }
+});
+
+test("shell mutations of protected paths are blocked", () => {
+  for (const c of [
+    "echo hi > tribunal/x.txt",
+    "echo hi >> .github/workflows/ci.yml",
+    "node x.mjs 2> tribunal/err.log",
+    "node x.mjs &> examples/nth-check/modern/out.txt",
+    "echo hi>tribunal/x",
+    "echo hi | tee tribunal/x.txt",
+    "echo hi | tee -a docs/a.md .kiro/necronomicon/conformance/x.json",
+    "sed -i s/a/b/ .github/workflows/ci.yml",
+    "sed -i.bak 's/a/b/' tribunal/targets.json",
+    "perl -pi -e 's/a/b/' tribunal/targets.json",
+    "perl -i -pe 's/a/b/' scripts/build-dropins.mjs",
+    "rm tribunal/targets.json",
+    "rm -rf examples/nth-check/dropin",
+    "rmdir tribunal/rounds",
+    "unlink tribunal/x",
+    "truncate -s 0 tribunal/x",
+    "touch tribunal/x",
+    "mkdir -p tribunal/new",
+    "chmod +x .github/scripts/protected-paths.mjs",
+    "chown me tribunal/x",
+    "mv docs/x.json tribunal/x.json",
+    "mv tribunal/x.json docs/x.json",
+    "cp docs/x.json tribunal/",
+    "cp -t tribunal docs/x.json",
+    "rsync -a docs/ .github/",
+    "install -m 644 docs/x scripts/build-dropins.mjs",
+    "ln -s /tmp/x tribunal/y",
+    "git checkout -- tribunal/targets.json",
+    "git checkout HEAD~1 .github/workflows/ci.yml",
+    "git restore tribunal/targets.json",
+    "git restore --source=HEAD~1 -- .github/",
+    "git rm tribunal/x",
+    "git mv docs/x tribunal/x",
+    "git apply",
+    "patch -p1",
+    "patch tribunal/targets.json docs/x.diff",
+    "git push origin tribunal-log",
+    "git push origin HEAD:tribunal-log",
+    "git push --force origin refs/heads/tribunal-log",
+    "git push --mirror origin",
+    "git branch -D tribunal-log",
+    "git branch -f tribunal-log HEAD",
+    "git branch -d tribunal-log",
+    "git update-ref refs/heads/tribunal-log HEAD",
+    "node -e \"require('fs').writeFileSync('tribunal/x', 'y')\"",
+    "node -e \"const fs=require('fs');fs.appendFileSync('.github/x','y')\"",
+    "node -e \"const p=require('path').join('tribunal','x');require('fs').writeFileSync(p,'y')\"",
+    "node -e \"require('child_process').execSync('rm -rf tribunal')\"",
+    "python3 -c \"open('tribunal/x', 'w').write('y')\"",
+    "python -c \"from pathlib import Path; Path('tribunal/x').write_text('y')\"",
+    "ls && rm tribunal/x",
+    "ls || rm tribunal/x",
+    "ls; rm tribunal/x",
+    "ls\nrm tribunal/x",
+    "cat docs/x | tee tribunal/x",
+    "bash -c 'rm tribunal/x'",
+    "echo $(rm tribunal/x)",
+    "sudo rm tribunal/x",
+    "FOO=1 rm tribunal/x",
+    "find tribunal -name '*.tmp' -delete",
+    "find tribunal -exec rm {} \\;",
+    "cd tribunal && rm x",
+    "cd docs && echo hi > ../tribunal/x",
+    "git -C tribunal rm x",
+    "echo hi > Tribunal/X",
+    "echo hi > docs/../tribunal/x",
+    `echo hi > ${path.join(ROOT, ".github/x")}`,
+    "dd if=/dev/zero of=tribunal/x count=1",
+    "npx prettier --write tribunal/x.mjs",
+  ]) {
+    const r = run(sh(c));
+    assert.equal(r.status, 2, `${c}\n${r.stderr}`);
+    assert.match(r.stderr, /blocked/, c);
+  }
+});
+
+test("shell working directory from tool_input is honoured", () => {
+  assert.equal(run(sh("rm x", { cwd: path.join(ROOT, "tribunal") })).status, 2);
+  assert.equal(run(sh("rm x", { working_dir: path.join(ROOT, "docs") })).status, 0);
+  assert.equal(run({ ...sh("echo > ../.github/x"), cwd: path.join(ROOT, "docs") }).status, 2);
+});
+
+test("a patch file that targets a protected path is blocked; one that does not is allowed", async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fw-patch-"));
+  const bad = path.join(dir, "bad.diff");
+  const good = path.join(dir, "good.diff");
+  fs.writeFileSync(
+    bad,
+    "diff --git a/tribunal/x b/tribunal/x\n--- a/tribunal/x\n+++ b/tribunal/x\n",
+  );
+  fs.writeFileSync(good, "diff --git a/docs/x b/docs/x\n--- a/docs/x\n+++ b/docs/x\n");
+  assert.equal(run(sh(`git apply ${bad}`)).status, 2);
+  assert.equal(run(sh(`patch -p1 < ${bad}`)).status, 2);
+  assert.equal(run(sh(`git apply ${good}`)).status, 0);
+  assert.equal(run(sh(`patch -p1 -i ${good}`)).status, 0);
+  fs.rmSync(dir, { recursive: true });
+});
+
+test("shell owner override allows a blocked command", () => {
+  assert.equal(run(sh("rm tribunal/x"), { NECRO_OWNER_OVERRIDE: "1" }).status, 0);
 });
 
 test("file content that mentions a protected path is not scanned", () => {
