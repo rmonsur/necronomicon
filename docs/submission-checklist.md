@@ -14,9 +14,9 @@ Status: `[x]` done and verified, `[ ]` open, `[user]` needs the account owner, `
 
 ### Repo
 
-- [ ] A4 Public repo, license visible in the About section. `LICENSE` is MIT; confirm GitHub detects it.
+- [user] A4 Public repo, license visible in the About section. `LICENSE` is MIT; confirm GitHub detects it. GitHub detects MIT (API, Dec 3). The About section has no description, website or topics yet; set them in the repo page gear icon.
 - [x] A5 `/.kiro` at the root and not in `.gitignore`. Check with `git check-ignore .kiro`. `git check-ignore .kiro` exits 1, so the folder is tracked.
-- [ ] A6 Source, assets and setup instructions. README quick start works from a fresh clone.
+- [x] A6 Source, assets and setup instructions. README quick start works from a fresh clone. Fresh clone of bfa8dad on Dec 3: npm ci, lint, typecheck, all tests (cli 15, core 60, mcp 6, viewer 14, tribunal 8) and demo 16/16 pass.
 - [n/a] A7 Skeleton Crew two-folder rule. The submission is Resurrection, not Skeleton Crew.
 - [ ] A8 Working app URL in the form (Pages URL). No login needed.
 - [ ] A9 Category (Resurrection) and bonus prizes picked. Best Kiro Crew App needs a separate repo (rules, eligibility table: "include a separate repo submission to a Kiro Crew app"), so `necronomicon-crew` stays separate and is linked both ways.
