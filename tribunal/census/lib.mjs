@@ -239,8 +239,8 @@ export function parseTapSummary(text) {
     return m ? Number(m[1]) : 0;
   };
   return {
-    pass: grab(/^(?:#|ℹ) pass (\d+)/m),
-    fail: grab(/^(?:#|ℹ) fail (\d+)/m),
+    pass: grab(/^(?:#|ℹ) pass\s+(\d+)/m),
+    fail: grab(/^(?:#|ℹ) fail\s+(\d+)/m),
     pending: 0,
   };
 }
