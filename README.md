@@ -165,6 +165,14 @@ git clone https://github.com/rmonsur/necronomicon && cd necronomicon
 npm install && npm run demo          # 16 local checks, no network, about 30 s
 ```
 
+Check a real project. This clones it, runs its own tests, tries the official fix first, and swaps in a judged drop-in only if the official fix breaks those tests (spec 14). It asks before running the project's install and test scripts:
+
+```bash
+npm run build && npm run haunt -- https://github.com/fb55/css-select/tree/v2.1.0 --target nth-check
+```
+
+The recorded runs are in `docs/haunt-runs/`: css-select 2.1.0 fails 20 of 155 tests on `nth-check@2.0.1` and passes 155 of 155 on the drop-in. Express 4.19.2 passes 1,286 of 1,286 on `path-to-regexp@0.1.13`, so haunt recommends the official fix.
+
 Run one witness yourself. This needs network access to fetch the pinned upstream repositories:
 
 ```bash

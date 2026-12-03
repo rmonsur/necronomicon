@@ -91,7 +91,7 @@ Kiro wrote the code. These are the Kiro features we used and what each one did.
 
 ## What's next
 
-- Take the packages that official fixes leave stuck, starting with `nth-check`, from a one-off run to a repeatable check. `npm run haunt -- <url>` is in progress (spec 14).
+- Take the packages that official fixes leave stuck, starting with `nth-check`, from a one-off run to a repeatable check. `npm run haunt -- <github-url>` (spec 14) already does this for one project at a time, from the clone.
 - Offer `tribunal/action.yml` as a reusable GitHub Action, so anyone can judge their own rewrite with the same witnesses.
 
 ## Built with
@@ -102,9 +102,10 @@ Kiro, Kiro CLI, TypeScript, Node.js, Next.js, React, fast-check, Sigstore cosign
 
 The live app needs no login and no API key: <https://rmonsur.github.io/necronomicon/>
 
-1. Open **The Tribunal**. It opens on **Round 3**, badged "the css-select catch". Press **Open nth-check · W3 The Strangers** to see the css-select finding, its pre-registered expectation and the public Actions log.
-2. Open **Exploit Replay**, choose `nth-check@1.0.2` and press **Fire the PoC**. The legacy parser stalls on the advisory's input. In the Tribunal's run, the same PoC took 2,172 ms on legacy and 2.2 ms on the rewrite. Browser timings will differ.
-3. Open **Try Any npm Package** and enter `minimist@1.2.5`. The page fetches the package, its advisories and its main file, then runs the AST hasher and purity check in your browser.
+1. The site opens on **The Stuck List**: each row runs a dependent's own tests on the legacy version and on the official fix. Rows marked `local` were measured on one laptop and are not yet reproduced in CI.
+2. Open **The Tribunal**. It opens on **Round 3**, badged "the css-select catch". Press **Open nth-check · W3 The Strangers** to see the css-select finding, its pre-registered expectation and the public Actions log.
+3. Open **Exploit Replay**, choose `nth-check@1.0.2` and press **Fire the PoC**. The legacy parser stalls on the advisory's input. In the Tribunal's run, the same PoC took 2,172 ms on legacy and 2.2 ms on the rewrite. Browser timings will differ.
+4. Open **Try Any npm Package** and enter `minimist@1.2.5`. The page fetches the package, its advisories and its main file, then runs the AST hasher and purity check in your browser.
 
 To run it locally: `git clone https://github.com/rmonsur/necronomicon && cd necronomicon && npm install && npm run demo` (16 checks, no network).
 

@@ -104,7 +104,7 @@ Witness runs also fetch, at pinned commits, the test suites of those packages an
 - **Bounded proof.** W0's 2,000 trials found no difference, and the witnesses still found three bugs (two in round 1, one in round 3). Neither is a formal proof.
 - **Credits are measured for the six Kiro CLI runs only.** They cost 0.163 to 3.372 credits each and 10.49 in total (round 3's four runs 9.335, round 4's two repair runs 1.154). The IDE sessions that built everything else did not report per-task figures, so none are given.
 - **Not run:** Kiro Web, Kiro Bots, and `necronomicon-crew` inside a live Kiro Crew (it is tested against real git worktrees).
-- **Not done here:** publishing any package to npm, the demo video, the blog post and the social post. `npm run haunt -- <url>`, a command that checks one package, is in progress (spec 14).
+- **Not done here:** publishing any package to npm, the demo video, the blog post and the social post. `npm run haunt -- <github-url>` (spec 14) runs from the clone: it tests a project with the official fix first, and swaps in a judged drop-in only when the official fix breaks the project's own tests.
 
 ## How Kiro was used
 
