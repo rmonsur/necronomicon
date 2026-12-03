@@ -26,7 +26,7 @@ Status: `[x]` done with proof named, `[ ]` open, `[user]` needs the account owne
 
 ## Lane A, copy and evidence (R15.2, R15.3)
 
-- [x] A1 Cut-list sweep done. Proof: `git grep -inE` for each register section 5 phrase returns nothing outside `docs/evidence-register.md`, `.kiro/steering/final-push.md` and `docs/code-review-*`. Commits `6578c58` (devpost), `dd6d641` (ABOUT), `13a1106` (README). Open: `apps/viewer/src/app/drift/page.tsx` line 172 still says Crew workers are "refereed" (Lane C scope).
+- [x] A1 Cut-list sweep done. Proof: `git grep -inE` for each register section 5 phrase returns nothing outside `docs/evidence-register.md`, `.kiro/steering/final-push.md` and `docs/code-review-*`. Commits `6578c58` (devpost), `dd6d641` (ABOUT), `13a1106` (README). The drift page line was fixed in Lane C (`82ceb48`).
 - [x] A2 Header line, lights-out sentence and pitch in README and ABOUT. Commits `13a1106`, `dd6d641`. The pitch text was written from register rows because `necronomicon-final-tasks.md` is not in the repository; the owner should compare it with section 2.2.
 - [x] A3 Express and word-wrap described as "use the official fix" rows. Commits `13a1106`, `dd6d641`, `6578c58`.
 - [x] A4 Viewer opens on the Round 3 tab; Devpost testing steps match. Commits `5eddda1`, `6578c58`. Playwright 16 of 16 on a rebuilt `out/`.
