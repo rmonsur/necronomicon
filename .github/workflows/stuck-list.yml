@@ -13,6 +13,8 @@ on:
     branches: [main]
     paths: ["tribunal/census/preregister.json"]
 
+# Node is pinned to the exact version the pre-registration names (preregister.json "node"):
+# whether require() can load an ES-module-only fix (N2, N3) depends on the Node minor.
 permissions:
   contents: read
 
