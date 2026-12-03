@@ -70,6 +70,8 @@ Status: `[x]` done and verified, `[ ]` open, `[user]` needs the account owner, `
 - [x] D6 Telemetry: wall time, attempts, exit codes, credits only if the CLI prints them. `docs/raise/telemetry.json`: 845 s, 9.335 credits.
 - [x] D7 Tribunal judges round 3; results read from `tribunal-log`; docs report measured numbers. Run 47014469602, 61 of 63 held. See `docs/tribunal-round-3.md`.
 
+- [x] D8 Round 4 (repair, labelled): css-select scar fixed headless by necro-raiser (55 s, 0.991 credits), harness defect fixed by necro-adversary (15 s, 0.163 credits), W3 installs drop-ins from a tarball. Run 47051958050: 63 of 63 held, nth-check VERIFIED. See `docs/tribunal-round-4.md`.
+
 ## E. Housekeeping
 
 - [x] E1 GitHub Pages source set to GitHub Actions (user, Dec 2).

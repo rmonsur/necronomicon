@@ -44,11 +44,12 @@ Necronomicon rewrites such a package as clean-room TypeScript that closes the CV
 
 The One Rule: Necronomicon writes the rewrite. It may not write, choose or tune anything that decides whether the rewrite passes. Every round commits its expected verdicts first, and a public GitHub Actions job logs them in Rekor before any witness runs.
 
-Three public rounds have run:
+Four public rounds have run:
 
 - **Round 1 (blind):** 47 of 49 predictions held. The two misses were real bugs that our own 2,000 fast-check trials had missed, and the original authors' tests caught both.
 - **Round 2 (repair):** the round 1 bugs were fixed. We say plainly that three of the cells that turned green were fixed by conforming to witnesses we had already seen.
-- **Round 3 (blind and headless):** the verdicts for `word-wrap` and `nth-check` were logged in Rekor before either rewrite existed. Kiro CLI then wrote both rewrites, unattended, in workspaces that could not read the judges. 61 of 63 predictions held. The Tribunal found something no self-check could: css-select compares nth-check's result by identity with boolbase's shared `falseFunc`, and the rewrite returns its own. Two of css-select's 155 tests fail, and the cell stays red.
+- **Round 3 (blind and headless):** the verdicts for `word-wrap` and `nth-check` were logged in Rekor before either rewrite existed. Kiro CLI then wrote both rewrites, unattended, in workspaces that could not read the judges. 61 of 63 predictions held. The Tribunal found something no self-check could: css-select compares nth-check's result by identity with boolbase's shared `falseFunc`, and the rewrite returns its own. Two of css-select's 155 tests failed, and the cell stayed red.
+- **Round 4 (repair):** the css-select finding became a locked scar, and Kiro CLI fixed it headless in 55 s for 0.991 credits. 63 of 63 predictions held, css-select passed 155 of 155, and `nth-check@1.0.2` is VERIFIED. We label it a repair round, because the fix was written knowing the witness.
 
 ## How we built it with Kiro
 
@@ -58,7 +59,7 @@ Kiro wrote the code. These are the Kiro features we used and what each one did.
 - **Steering (`.kiro/steering/`):** `tribunal-firewall.md` holds The One Rule and loads whenever a judge file is open (`fileMatch`). `code-hygiene.md` and `obsidian-grimoire.md` (the UI rules) load only for the files they govern.
 - **Hooks (`.kiro/hooks/`):** a `PreTaskExec` hook runs `necro tribunal-gate`, which blocks a task while the active round is not pre-registered. `PostFileSave` records AST hashes of guarded symbols. Another hook runs `necro gate`, which exits 2 on a locked-scar breach.
 - **Custom agents (`.kiro/agents/`):** `necro-adversary` writes self-check harnesses and can never read rewrite code. `necro-raiser` writes rewrites and can never read the judges. Both use Kiro CLI V3 `permissions.rules` allow-lists.
-- **Kiro CLI, headless (`scripts/raise.mjs`):** round 3's harnesses and rewrites came from `kiro-cli chat --v3 --no-interactive`, with the local command sandbox blocking files outside the workspace and all network access. The four runs took 845 s and 9.335 credits, as reported by the CLI. Full stream-json logs are in `docs/raise/logs/`.
+- **Kiro CLI, headless (`scripts/raise.mjs`):** round 3's harnesses and rewrites came from `kiro-cli chat --v3 --no-interactive`, with the local command sandbox blocking files outside the workspace and all network access. Round 3's four runs took 845 s and 9.335 credits, and round 4's two repair runs took 70 s and 1.154 credits, as reported by the CLI. Full stream-json logs are in `docs/raise/logs/`.
 - **MCP (`packages/mcp-server`):** seven deterministic tools: `exhume_repo`, `mine_scars`, `check_drift`, `check_swarm`, `verify_transmutation`, `supersede_req`, `generate_receipt`.
 - **Power (`power/`):** `/exhume`, `/haunt`, `/transmute` and `/tribunal` skills with the MCP server.
 - **Skills (`.kiro/skills/`):** vendored writing skills (`unslop`, `technical-writing`), design skills (`impeccable`, Emil Kowalski's animation skills) and engineering skills (Matt Pocock's `code-review`). We applied them to the README, the viewer and a two-axis code review.
@@ -72,7 +73,8 @@ Kiro wrote the code. These are the Kiro features we used and what each one did.
 
 ## Accomplishments
 
-- Two packages VERIFIED by every applicable external witness: `minimist@1.2.5` and `ini@1.3.5`.
+- Three packages VERIFIED by every applicable external witness: `minimist@1.2.5`, `ini@1.3.5` and `nth-check@1.0.2`.
+- The full loop, unattended: a stranger's test suite found a bug, the bug became a locked scar, and Kiro CLI fixed it for 1.154 credits (harness and rewrite together).
 - A blind round where the verdicts were logged in Rekor 7.5 hours before the rewrites were committed, and the rewrites came from an agent that could not see the judges.
 - Each red cell explained in public, with the evidence. One example is path-to-regexp W2: the CVE test compares the whole regex string, and the rewrite produces an equivalent regex in 0.1.7's layout.
 
@@ -83,7 +85,6 @@ Kiro wrote the code. These are the Kiro features we used and what each one did.
 
 ## What's next
 
-- Fix the css-select finding as a locked scar and run round 4, labelled as a repair round.
 - Publish the drop-ins with npm `--provenance`.
 - Offer `tribunal/action.yml` as a reusable GitHub Action, so anyone can judge their own rewrite with the same witnesses.
 

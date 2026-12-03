@@ -20,6 +20,10 @@ const ROUND_KIND: Record<number, { name: string; text: string }> = {
     name: "Blind and headless",
     text: "The verdicts were logged in Rekor before word-wrap and nth-check had rewrites. Kiro CLI then wrote both, unattended, in workspaces that could not read the judges.",
   },
+  4: {
+    name: "Repair round",
+    text: "Kiro CLI fixed what round 3 found: the css-select identity check and a bug in its own harness. The nth-check fix conforms to a witness that already failed it, and W3 now installs drop-ins from a packed tarball, so this round is not blind.",
+  },
 };
 
 function headline(round: TribunalRound): { label: string; value: string }[] {

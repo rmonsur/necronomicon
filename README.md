@@ -13,11 +13,12 @@ It is for maintainers who are stuck on an old, vulnerable version because the fi
 
 Each round commits its expected verdicts (`preregister.json`) before any witness runs, and a public GitHub Actions job logs that file in Sigstore's Rekor transparency log. Results go to the append-only [`tribunal-log`](https://github.com/rmonsur/necronomicon/tree/tribunal-log) branch.
 
-| Round                                                                 | What it tests                                                                   | Predictions held | External cells | Rekor (pre-registration, matrix)                                                                                               |
-| :-------------------------------------------------------------------- | :------------------------------------------------------------------------------ | :--------------- | :------------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| [1](https://github.com/rmonsur/necronomicon/actions/runs/46723708133) | **Blind test.** No witness W1 to W6 had seen the rewrites.                      | 47 of 49         | 12 PASS, 7 RED | [4203912743](https://search.sigstore.dev/?logIndex=4203912743), [4203917522](https://search.sigstore.dev/?logIndex=4203917522) |
-| [2](https://github.com/rmonsur/necronomicon/actions/runs/46727270133) | **Repair round.** Same witnesses, rewrites fixed after round 1.                 | 49 of 49         | 17 PASS, 2 RED | [4203945940](https://search.sigstore.dev/?logIndex=4203945940), [4203948736](https://search.sigstore.dev/?logIndex=4203948736) |
-| [3](https://github.com/rmonsur/necronomicon/actions/runs/47014469602) | **Blind and headless.** Verdicts logged before Kiro CLI wrote two new rewrites. | 61 of 63         | 21 PASS, 4 RED | [4219452524](https://search.sigstore.dev/?logIndex=4219452524), [4224080607](https://search.sigstore.dev/?logIndex=4224080607) |
+| Round                                                                 | What it tests                                                                             | Predictions held | External cells | Rekor (pre-registration, matrix)                                                                                               |
+| :-------------------------------------------------------------------- | :---------------------------------------------------------------------------------------- | :--------------- | :------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| [1](https://github.com/rmonsur/necronomicon/actions/runs/46723708133) | **Blind test.** No witness W1 to W6 had seen the rewrites.                                | 47 of 49         | 12 PASS, 7 RED | [4203912743](https://search.sigstore.dev/?logIndex=4203912743), [4203917522](https://search.sigstore.dev/?logIndex=4203917522) |
+| [2](https://github.com/rmonsur/necronomicon/actions/runs/46727270133) | **Repair round.** Same witnesses, rewrites fixed after round 1.                           | 49 of 49         | 17 PASS, 2 RED | [4203945940](https://search.sigstore.dev/?logIndex=4203945940), [4203948736](https://search.sigstore.dev/?logIndex=4203948736) |
+| [3](https://github.com/rmonsur/necronomicon/actions/runs/47014469602) | **Blind and headless.** Verdicts logged before Kiro CLI wrote two new rewrites.           | 61 of 63         | 21 PASS, 4 RED | [4219452524](https://search.sigstore.dev/?logIndex=4219452524), [4224080607](https://search.sigstore.dev/?logIndex=4224080607) |
+| [4](https://github.com/rmonsur/necronomicon/actions/runs/47051958050) | **Repair round.** Kiro CLI fixed what round 3 found; W3 installs drop-ins from a tarball. | 63 of 63         | 22 PASS, 3 RED | [4226119886](https://search.sigstore.dev/?logIndex=4226119886), [4226157913](https://search.sigstore.dev/?logIndex=4226157913) |
 
 ### Round 1 was the blind test
 
@@ -55,21 +56,28 @@ Round 3 held 61 of 63 predictions. Both misses were nth-check, and both are wort
 
 Round 3 also strengthens W3 for every package. A drop-in reports the legacy version on purpose, so a version string cannot prove that a dependent's suite loaded the rewrite. W3 now checks that every installed copy resolves to the drop-in's directory, and runs a poison control: a package with the legacy name and version that throws on load. In the round 3 run the poison broke 1,286 of 1,286 Express tests, 126 of 126 send tests, 3 of 3 rc tests (ini), 2 of 3 rc tests (minimist), 147 of 147 optionator tests and 155 of 155 css-select tests, and every installed copy resolved to the drop-in. All six swaps are proven.
 
-## Round 3 matrix
+### Round 4 closed the loop
 
-| Package                   | W0 self | W1 Author | W2 Healer |     W3 Strangers      |     W4 World      | W5 Attacker | W6 Typesmith | W7 Notary | Verdict                              |
-| :------------------------ | :-----: | :-------: | :-------: | :-------------------: | :---------------: | :---------: | :----------: | :-------: | :----------------------------------- |
-| `word-wrap@1.2.3` (blind) |  PASS   |   PASS    |  **RED**  |   PASS (optionator)   |        N/A        |     N/A     |     N/A      |   PASS    | RED (W2)                             |
-| `nth-check@1.0.2` (blind) | **RED** |   PASS    |    N/A    | **RED** (css-select)  |        N/A        |    PASS     |     N/A      |   PASS    | RED (W3)                             |
-| `path-to-regexp@0.1.7`    |  PASS   |   PASS    |  **RED**  | PASS (Express 4.19.2) | PASS (267 routes) |    PASS     |     N/A      |   PASS    | RED (W2)                             |
-| `minimist@1.2.5`          |  PASS   |   PASS    |   PASS    |       PASS (rc)       |        N/A        |    PASS     |     PASS     |   PASS    | **VERIFIED**                         |
-| `ini@1.3.5`               |  PASS   |   PASS    |   PASS    |       PASS (rc)       |        N/A        |    PASS     |     PASS     |   PASS    | **VERIFIED**                         |
-| `ms@0.7.1`                |  PASS   |   PASS    |    N/A    |      PASS (send)      |        N/A        |    PASS     |   **RED**    |   PASS    | RED (W6)                             |
-| `JSONSelect@0.4.0`        |  PASS   |    N/A    |    N/A    |          N/A          |        N/A        |     N/A     |     N/A      |   PASS    | no external witness yet              |
-| `node-uuid@1.4.7`         | REFUSED |           |           |                       |                   |             |              |   PASS    | **REFUSED (impure)**                 |
-| `semver@5.7.1`            | REFUSED |           |           |                       |                   |             |              |   PASS    | **REFUSED (not raised: budget cut)** |
+Round 3's css-select finding became a locked scar (`scripts/raise/scars/R3-W3-NTH-BOOLBASE-IDENTITY.md`). Kiro CLI fixed it headless in 55 s for 0.991 credits: `compile` now returns boolbase's own `falseFunc` and `trueFunc`. The adversary fixed its harness bug in a separate 15 s run. W3 changed too, in a judge-only commit validated on legacy and control. It now installs drop-ins from a packed tarball, as a publish would, because a symlinked `file:` package loads its own copy of boolbase and could never pass css-select's identity check.
 
-Matrix: `rounds/round-3/matrix.json` on `tribunal-log`. The two blind rows are new in round 3. The other rows are the round 2 rewrites, unchanged, judged again with the stronger W3.
+Round 4 held 63 of 63 predictions, css-select passed 155 of 155, and `nth-check@1.0.2` is VERIFIED. It is a repair round: the fix was written knowing the witness. Details: [the round 4 write-up](docs/tribunal-round-4.md).
+
+## Round 4 matrix
+
+| Package                | W0 self | W1 Author | W2 Healer |     W3 Strangers      |     W4 World      | W5 Attacker | W6 Typesmith | W7 Notary | Verdict                              |
+| :--------------------- | :-----: | :-------: | :-------: | :-------------------: | :---------------: | :---------: | :----------: | :-------: | :----------------------------------- |
+| `word-wrap@1.2.3`      |  PASS   |   PASS    |  **RED**  |   PASS (optionator)   |        N/A        |     N/A     |     N/A      |   PASS    | RED (W2)                             |
+| `nth-check@1.0.2`      |  PASS   |   PASS    |    N/A    |   PASS (css-select)   |        N/A        |    PASS     |     N/A      |   PASS    | **VERIFIED**                         |
+| `path-to-regexp@0.1.7` |  PASS   |   PASS    |  **RED**  | PASS (Express 4.19.2) | PASS (267 routes) |    PASS     |     N/A      |   PASS    | RED (W2)                             |
+| `minimist@1.2.5`       |  PASS   |   PASS    |   PASS    |       PASS (rc)       |        N/A        |    PASS     |     PASS     |   PASS    | **VERIFIED**                         |
+| `ini@1.3.5`            |  PASS   |   PASS    |   PASS    |       PASS (rc)       |        N/A        |    PASS     |     PASS     |   PASS    | **VERIFIED**                         |
+| `ms@0.7.1`             |  PASS   |   PASS    |    N/A    |      PASS (send)      |        N/A        |    PASS     |   **RED**    |   PASS    | RED (W6)                             |
+| `JSONSelect@0.4.0`     |  PASS   |    N/A    |    N/A    |          N/A          |        N/A        |     N/A     |     N/A      |   PASS    | no external witness yet              |
+| `node-uuid@1.4.7`      | REFUSED |           |           |                       |                   |             |              |   PASS    | **REFUSED (impure)**                 |
+| `semver@5.7.1`         | REFUSED |           |           |                       |                   |             |              |   PASS    | **REFUSED (not raised: budget cut)** |
+
+Matrix: `rounds/round-4/matrix.json` on `tribunal-log`. The round 3 matrix, with nth-check's two missed predictions, is in [the round 3 write-up](docs/tribunal-round-3.md).
+
 The four round 1 and 2 versions had 14,309,759 npm downloads in the week of Dec 1, and `word-wrap@1.2.3` and `nth-check@1.0.2` had 5,119,145 and 5,682,233 in the week of Dec 2 (`api.npmjs.org`). W3 runs one dependent project per package: Express 4.19.2 (1,286 tests), send 0.13.2 (126 tests), rc 1.2.8 (3 test scripts, used for both minimist and ini), optionator 0.8.3 (147 tests) and css-select 2.1.0 (155 tests).
 
 ### The red cells we predicted
