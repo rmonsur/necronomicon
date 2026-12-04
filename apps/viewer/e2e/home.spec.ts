@@ -32,8 +32,10 @@ test("home is Try Any npm Package; /exhume/ still renders it; nav order", async 
     // The stub intro has no body, so nothing renders and no placeholder text shows.
     await expect(page.getByText("Intro pending")).toHaveCount(0);
   }
-  await expect(page.locator(".exhume-lede")).toHaveText(
-    "Exhume a published package in your browser. The page fetches the manifest from registry.npmjs.org, advisories from api.osv.dev and the main file from cdn.jsdelivr.net, then runs Necronomicon's AST hasher and purity detector locally. No login, no API key, no backend.",
+  await expect(page.locator(".exhume-lede")).toHaveCount(0);
+  await expect(page.locator(".exhume-hero .tab-intro-headline")).toHaveCount(0);
+  await expect(page.getByTestId("tab-intro-exhume")).toContainText(
+    "An npm package is a bundle of JavaScript",
   );
   // Fonts are self-hosted: loading the page asks no other origin for anything.
   expect(external).toEqual([]);
@@ -100,3 +102,17 @@ for (const width of [390, 1440]) {
     }
   });
 }
+
+test("each feature page opens with a tarot-framed header: name, subheading, then the body", async ({
+  page,
+}) => {
+  await page.goto(`${BASE}/tribunal/`);
+  const header = page.getByTestId("tab-intro-tribunal");
+  await expect(header).toHaveClass(/tarot-frame/);
+  await expect(header.locator("h2")).toHaveText("The Tribunal");
+  await expect(header.locator(".tab-intro-headline")).toHaveText(
+    "Predictions sealed before the trial begins",
+  );
+  // The original description stays below the card, on top of the round chips.
+  await expect(page.locator(".lede").first()).toContainText("Necronomicon rewrites abandoned npm");
+});
