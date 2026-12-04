@@ -2,8 +2,9 @@ name: "Necronomicon Tribunal witness"
 description: >
   Run one external witness (W1 author tests, W2 CVE fix tests, W3 dependents, W4 real-world
   corpus, W5 published PoCs, W6 DefinitelyTyped) against a dependency rewrite. No LLM, no keys.
-  The calling repository provides tribunal/targets.json, examples/<cap>/modern and a committed
-  tribunal/rounds/round-N/preregister.json.
+  The caller's checkout provides tribunal/targets.json and examples/<cap>/{legacy,modern};
+  subject "rewrite" also needs a committed tribunal/rounds/round-N/preregister.json and a full
+  git history (fetch-depth: 0). See docs/github-action.md.
 branding:
   icon: "shield"
   color: "red"
@@ -23,9 +24,17 @@ inputs:
     required: false
     default: "rewrite"
   out:
-    description: "Output path for the cell JSON"
+    description: "Output path for the cell JSON, relative to the job's working directory"
     required: false
     default: "tribunal-cell.json"
+  root:
+    description: "The caller's checkout (holds tribunal/targets.json and examples/). Default: github.workspace"
+    required: false
+    default: ""
+  node-version:
+    description: "Node.js version to set up. Empty to use the Node.js already on the runner"
+    required: false
+    default: "22"
 outputs:
   observed:
     description: "PASS, RED, N/A, REFUSED or ERROR"
@@ -33,17 +42,92 @@ outputs:
 runs:
   using: composite
   steps:
-    - name: Build drop-in packages
+    # Inputs reach the shell only through env, and each one must match a strict pattern.
+    - id: inputs
+      name: Validate inputs
       shell: bash
       env:
-        TRIBUNAL_ROOT: ${{ github.workspace }}
-      run: node "${{ github.action_path }}/../scripts/build-dropins.mjs"
+        WITNESS: ${{ inputs.witness }}
+        TARGET: ${{ inputs.target }}
+        ROUND: ${{ inputs.round }}
+        SUBJECT: ${{ inputs.subject }}
+        OUT: ${{ inputs.out }}
+        ROOT_INPUT: ${{ inputs.root }}
+        NODE_VERSION: ${{ inputs.node-version }}
+      run: |
+        fail() { echo "::error::$1" >&2; exit 1; }
+        [[ "$WITNESS" =~ ^W[0-6]$ ]] || fail "witness must be W0 to W6"
+        [[ "$TARGET" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$ ]] || fail "target must be a plain id"
+        [[ "$ROUND" =~ ^[0-9]{1,4}$ ]] || fail "round must be an integer"
+        [[ "$SUBJECT" =~ ^(rewrite|legacy|control)$ ]] || fail "subject must be rewrite, legacy or control"
+        plain_path() { [[ ${#1} -le 255 && "$1" =~ ^[A-Za-z0-9._/-]+$ && ! "$1" =~ (^|/)\.\.(/|$) ]]; }
+        plain_path "$OUT" || fail "out must be a plain path without .."
+        [[ "$NODE_VERSION" =~ ^[A-Za-z0-9.*/-]{0,20}$ ]] || fail "node-version has unexpected characters"
+        root="${ROOT_INPUT:-$GITHUB_WORKSPACE}"
+        plain_path "$root" || fail "root must be a plain path without .."
+        [[ "$root" = /* ]] || root="$GITHUB_WORKSPACE/$root"
+        [[ -f "$root/tribunal/targets.json" ]] || fail "$root/tribunal/targets.json not found; check out the repository that holds it"
+        echo "root=$root" >> "$GITHUB_OUTPUT"
+
+    - name: Set up Node.js
+      if: inputs.node-version != ''
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    # The action's own checkout (github.action_path/..) holds the judge code. Install its root
+    # dependencies only (typescript for build-dropins.mjs), from its package-lock.json.
+    - name: Install the action's dependencies
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: |
+        if node -e 'require.resolve("typescript")' 2>/dev/null; then
+          echo "typescript already resolves in $PWD; skipping npm ci"
+        else
+          npm ci --ignore-scripts --workspaces=false --no-audit --no-fund
+        fi
+
+    - name: Build the rewrite's drop-in package
+      if: inputs.subject == 'rewrite'
+      shell: bash
+      env:
+        TRIBUNAL_ROOT: ${{ steps.inputs.outputs.root }}
+        BUILD_DROPINS: ${{ github.action_path }}/../scripts/build-dropins.mjs
+        TARGET: ${{ inputs.target }}
+      run: |
+        [[ -f "$BUILD_DROPINS" ]] || { echo "::error::$BUILD_DROPINS not found" >&2; exit 1; }
+        cap=$(node -e '
+          const t = require(process.env.TRIBUNAL_ROOT + "/tribunal/targets.json").targets
+            .find((x) => x.id === process.env.TARGET);
+          if (!t || !t.example) { console.error("no example for target " + process.env.TARGET); process.exit(1); }
+          process.stdout.write(t.example);
+        ')
+        [[ "$cap" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "::error::bad example name for $TARGET" >&2; exit 1; }
+        node "$BUILD_DROPINS" "$cap"
+
     - id: run
       name: Run witness
       shell: bash
       env:
-        TRIBUNAL_ROOT: ${{ github.workspace }}
+        TRIBUNAL_ROOT: ${{ steps.inputs.outputs.root }}
+        RUN_MJS: ${{ github.action_path }}/run.mjs
+        WITNESS: ${{ inputs.witness }}
+        TARGET: ${{ inputs.target }}
+        ROUND: ${{ inputs.round }}
+        SUBJECT: ${{ inputs.subject }}
+        OUT: ${{ inputs.out }}
       run: |
-        node "${{ github.action_path }}/run.mjs" --witness "${{ inputs.witness }}" --target "${{ inputs.target }}" \
-          --round "${{ inputs.round }}" --subject "${{ inputs.subject }}" --out "${{ inputs.out }}"
-        echo "observed=$(node -e 'console.log(require(process.argv[1]).observed)' "$(realpath "${{ inputs.out }}")")" >> "$GITHUB_OUTPUT"
+        node "$RUN_MJS" --witness "$WITNESS" --target "$TARGET" --round "$ROUND" \
+          --subject "$SUBJECT" --out "$OUT"
+        observed=$(node -e '
+          const fs = require("fs");
+          const file = process.env.OUT;
+          if (!fs.existsSync(file)) { console.error("no cell written to " + file); process.exit(1); }
+          const v = JSON.parse(fs.readFileSync(file, "utf8")).observed;
+          if (!["PASS", "RED", "N/A", "REFUSED", "ERROR"].includes(v)) {
+            console.error("unexpected verdict " + JSON.stringify(v)); process.exit(1);
+          }
+          process.stdout.write(v);
+        ')
+        echo "observed=$observed" >> "$GITHUB_OUTPUT"
+        echo "Tribunal $TARGET $WITNESS ($SUBJECT): $observed"

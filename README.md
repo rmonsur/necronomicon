@@ -188,6 +188,24 @@ node tribunal/run.mjs --witness W3 --target path-to-regexp --subject control   #
 
 To rank resurrection candidates from public advisories, run `node packages/cli/dist/bin.js summon --limit 30`. The [committed slate](tribunal/summon-slate.json) scores 384 packages from 517 advisories.
 
+## Use the Tribunal in your own repo
+
+`tribunal/` is a reusable GitHub Action. Each call runs one witness on one target, with no AI model and no keys. Your repository provides `tribunal/targets.json`, the rewrite under `examples/`, and a committed pre-registration for `subject: rewrite`. Setup, inputs, verdicts and security notes: [docs/github-action.md](docs/github-action.md).
+
+```yaml
+steps:
+  - uses: actions/checkout@v4
+    with:
+      fetch-depth: 0
+  - id: judge
+    uses: rmonsur/necronomicon/tribunal@v1
+    with:
+      witness: W1
+      target: my-package
+      subject: rewrite
+  - run: echo "W1 says ${{ steps.judge.outputs.observed }}"
+```
+
 ## Repository
 
 | Path                  | What                                                                                                                |

@@ -1,6 +1,6 @@
 # Final push checklist
 
-Deadline: Fri Dec 4 2026, 2:00 PM PST = Sat Dec 5 04:00 (UTC+6). Freeze Fri 19:00 (moved from 14:00 by the owner). Submit by Fri 22:00 (UTC+6). Plan: `.kiro/specs/15-final-push/`. Facts: `docs/evidence-register.md`. This file supplements `docs/submission-checklist.md` (the Devpost prep email items); it does not replace it.
+Deadline: Fri Dec 4 2026, 2:00 PM PST = Sat Dec 5 04:00 (UTC+6). Freeze Fri 20:00 (moved from 19:00 by the owner; earlier from 14:00). Submit by Fri 22:00 (UTC+6). Plan: `.kiro/specs/15-final-push/`. Facts: `docs/evidence-register.md`. This file supplements `docs/submission-checklist.md` (the Devpost prep email items); it does not replace it.
 
 Status: `[x]` done with proof named, `[ ]` open, `[user]` needs the account owner, `[n/a]` does not apply. Write the commit, run or URL that proves each item.
 
@@ -80,7 +80,7 @@ Status: `[x]` done with proof named, `[ ]` open, `[user]` needs the account owne
 
 ## Close
 
-- [ ] Z1 Freeze at Fri 19:00 observed. Commit at freeze: ______
+- [ ] Z1 Freeze at Fri 20:00 observed (moved from 19:00 by the owner). Commit at freeze: ______
 - [ ] Z2 Evidence register matches every number in README, ABOUT, `docs/devpost.md`, the viewer and the script.
 - [ ] Z3 Fresh clone of the submission commit: `npm ci`, lint, typecheck, tests, `npm run demo`, Playwright, all green. Dirty tree after `npm run demo` is empty.
 - [ ] Z4 CI green on the submission commit; Pages deployed from it; the live site opens on the Stuck List.

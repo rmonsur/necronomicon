@@ -54,6 +54,6 @@ Each task names its lane and the evidence that closes it. Statuses live in `docs
 
 ## Close
 
-- [ ] Z1 Freeze at Fri 19:00 (moved from 14:00 by the owner). Only copy sync and checklist from here (R15.15).
+- [ ] Z1 Freeze at Fri 20:00 (moved from 19:00 by the owner; earlier from 14:00). Only copy sync and checklist from here (R15.15).
 - [ ] Z2 Final sync of README, ABOUT, `docs/devpost.md`, `docs/stuck-list.md` with the register. Cut-list grep returns nothing.
 - [ ] Z3 Fresh-clone gate: `npm ci`, lint, typecheck, tests, `npm run demo`, Playwright, on the commit that will be submitted.
