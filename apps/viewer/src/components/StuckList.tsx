@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { GHOST_LINES } from "./ghost-lines";
 import { useGhostLine } from "./GhostGuide";
 import { GrimoirePanel } from "./GrimoirePanel";
+import { Coffin } from "./icons";
+import { TabIntro } from "./TabIntro";
 import { loadStuckList, type StuckLoad } from "../stuck/load";
 import { isUseOfficial, officialRed, type StuckRow } from "../stuck/types";
 
@@ -46,14 +48,14 @@ function NecroCount({ row }: { row: StuckRow }) {
     return (
       <div className="stuck-count" data-testid={`stuck-necro-${row.id}`}>
         <span className="stat-label">Necronomicon rewrite</span>
-        <span className="stuck-number mono num-neutral">none yet</span>
+        <span className="stuck-number num-neutral">none yet</span>
       </div>
     );
   }
   return (
     <div className="stuck-count" data-testid={`stuck-necro-${row.id}`}>
       <span className="stat-label">Necronomicon rewrite (round {row.necronomicon.round})</span>
-      <span className="stuck-number mono num-green">
+      <span className="stuck-number num-green">
         {row.necronomicon.pass.toLocaleString("en-US")} green
       </span>
       <span className="muted">of {row.dependent.tests.toLocaleString("en-US")}</span>
@@ -98,7 +100,7 @@ function Row({ row, onHover }: { row: StuckRow; onHover: (line: string | null) =
       <div className="stuck-versus">
         <div className="stuck-count" data-testid={`stuck-official-${row.id}`}>
           <span className="stat-label">Official fix {row.officialFix}</span>
-          <span className={`stuck-number mono ${red > 0 ? "num-red" : "num-neutral"}`}>
+          <span className={`stuck-number ${red > 0 ? "num-red" : "num-neutral"}`}>
             {red > 0
               ? `${red.toLocaleString("en-US")} red`
               : `${row.officialPass.toLocaleString("en-US")} green`}
@@ -157,7 +159,8 @@ export function StuckList() {
 
   return (
     <>
-      <GrimoirePanel title="The Stuck List">
+      <TabIntro tab="stuck" />
+      <GrimoirePanel title="The Stuck List" icon={<Coffin size={22} />}>
         <p className="lede">
           Some security fixes break the code that depends on them. Each row below runs a
           dependent&rsquo;s own tests against the official fix, then against the Necronomicon

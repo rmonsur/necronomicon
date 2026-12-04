@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { WITNESSES, type TribunalRound } from "../tribunal/types";
+import { Skull } from "./icons";
 import { REFUSED_REASON, SealIcon, TribunalCard, verdictClass, view } from "./TribunalCard";
 
 export { REFUSED_REASON } from "./TribunalCard";
@@ -94,6 +95,9 @@ function MatrixRow({
             : {})}
         >
           {row?.verdict.startsWith("VERIFIED") ? <SealIcon /> : null}
+          {row?.verdict.startsWith("REFUSED") ? (
+            <Skull className="verdict-skull" size={16} />
+          ) : null}
           {row?.verdict ?? "not yet run"}
         </span>
         {REFUSED_REASON[target] && row?.verdict.startsWith("REFUSED") ? (
