@@ -1,0 +1,33 @@
+{
+  "scars": [
+    {
+      "id": "REDOS-D3-COLOR",
+      "title": "Regex backtracking on long digit or whitespace runs in the colour parser (GHSA-36jr-mh4h-2g58; affects d3-color 1.0.2 up to 3.1.0)",
+      "kind": "cve",
+      "source": "https://github.com/advisories/GHSA-36jr-mh4h-2g58",
+      "regressionVector": {
+        "value": "rgba(0,0,0,<50000 digits>!",
+        "long": true
+      },
+      "requirementIds": []
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-D3-COLOR-PARSE",
+      "text": "WHEN a colour string of any length is parsed THE SYSTEM SHALL return the same colour as the legacy parser for strings it can handle, or null for invalid ones, in linear time.",
+      "locked": true,
+      "scarId": "REDOS-D3-COLOR",
+      "anchors": [
+        {
+          "file": "examples/d3-color-resurrected/modern/src/d3-color.ts",
+          "symbol": "color"
+        },
+        {
+          "file": "examples/d3-color-resurrected/modern/src/d3-color.ts",
+          "symbol": "functionArguments"
+        }
+      ]
+    }
+  ]
+}

@@ -838,6 +838,121 @@
       ],
       "log": "docs/raise/logs/d3-color-adversary-attempt1.jsonl",
       "workspace": "~/.necronomicon-raise/d3-color-adversary-2026-12-04T11-29-11-965Z"
+    },
+    {
+      "target": "d3-color@1.4.1",
+      "phase": "raiser",
+      "attempt": 1,
+      "exportedFrom": "35964439b6f32a69cf8fe4aa81ed3edb8b514665",
+      "cliVersion": "kiro-cli 3.8.2",
+      "startedAt": "2026-12-04T11:34:38.515Z",
+      "wallSeconds": 170,
+      "exitCode": 0,
+      "w0": "VERIFIED_EQUIVALENT",
+      "filesCopiedBack": [
+        "examples/d3-color-resurrected/modern",
+        "examples/d3-color-resurrected/package.json",
+        "examples/d3-color-resurrected/tsconfig.json",
+        "examples/d3-color-resurrected/seed.json"
+      ],
+      "streamEvents": 1054,
+      "creditsReported": 3.746,
+      "usageReported": [
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.6.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.7.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.8.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.9.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.10.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.11.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.12.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.contextFiles.items.13.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.tokens",
+          "value": 8412
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.mcp.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.tools.builtin.tokens",
+          "value": 8412
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.memory.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.kiroResponses.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.yourPrompts.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.breakdown.sessionFiles.tokens",
+          "value": 0
+        },
+        {
+          "path": "$.data.update._meta.kiro.usagePercentage",
+          "value": 5.9564004
+        },
+        {
+          "path": "$.data.update._meta.kiro.promptTurnSummaries.0.usage",
+          "value": 3.745594989386402
+        },
+        {
+          "path": "$.data.meteringUsage",
+          "value": [
+            {
+              "value": 3.745594989386402,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        },
+        {
+          "path": "$.data.contextUsagePercentage",
+          "value": 5.9564004
+        },
+        {
+          "path": "$.data.update._meta.kiro.credits",
+          "value": [
+            {
+              "usage": 3.745594989386402,
+              "unit": "credit",
+              "unitPlural": "credits"
+            }
+          ]
+        }
+      ],
+      "log": "docs/raise/logs/d3-color-raiser-attempt1.jsonl",
+      "workspace": "~/.necronomicon-raise/d3-color-raiser-2026-12-04T11-34-25-385Z"
     }
   ]
 }
