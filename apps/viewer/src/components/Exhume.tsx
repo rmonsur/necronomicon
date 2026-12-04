@@ -69,13 +69,7 @@ export function Exhume() {
           <Tombstone className="heading-icon" size={40} />
           Try any npm package
         </h2>
-        <TabIntro tab="exhume" level={3} />
-        <p className="exhume-lede">
-          Exhume a published package in your browser. The page fetches the manifest from
-          registry.npmjs.org, advisories from api.osv.dev and the main file from cdn.jsdelivr.net,
-          then runs Necronomicon's AST hasher and purity detector locally. No login, no API key, no
-          backend.
-        </p>
+        <TabIntro tab="exhume" />
         <form className="exhume-form" onSubmit={submit} data-testid="exhume-form">
           <input
             className="exhume-input mono"
@@ -88,8 +82,8 @@ export function Exhume() {
             spellCheck={false}
           />
           <button className="btn exhume-run" disabled={busy} type="submit" data-testid="exhume-run">
-            <Shovel className="exhume-run-icon" size={30} />
             <span>{busy ? "Exhuming…" : "Exhume"}</span>
+            <Shovel className="exhume-run-icon" size={38} />
           </button>
         </form>
         <div className="exhume-examples" role="group" aria-label="Example packages">

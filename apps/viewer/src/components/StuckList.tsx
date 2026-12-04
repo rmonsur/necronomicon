@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { GHOST_LINES } from "./ghost-lines";
 import { useGhostLine } from "./GhostGuide";
 import { GrimoirePanel } from "./GrimoirePanel";
-import { Coffin } from "./icons";
 import { TabIntro } from "./TabIntro";
 import { loadStuckList, type StuckLoad } from "../stuck/load";
 import { judgedRows, necroResult } from "../stuck/judged";
@@ -171,7 +170,7 @@ export function StuckList() {
   return (
     <>
       <TabIntro tab="stuck" />
-      <GrimoirePanel title="The Stuck List" icon={<Coffin size={22} />}>
+      <GrimoirePanel>
         <p className="lede">
           Some security fixes break the code that depends on them. Each row below runs a
           dependent&rsquo;s own tests against the official fix, then against the Necronomicon

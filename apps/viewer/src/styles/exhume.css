@@ -80,23 +80,23 @@
   outline-offset: 3px;
 }
 
-/* Twice the size of .btn. Light emerald with black text is 13:1 (WCAG AAA). */
+/* 2.5 times the size of .btn. Light lime with black text is above 15:1 (WCAG AAA). */
 .btn.exhume-run {
-  --exhume-run-bg: color-mix(in srgb, var(--accent-emerald) 45%, #fff);
+  --exhume-run-bg: #d9f99d;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   flex: none;
-  height: 60px;
-  padding: 0 30px;
+  height: 75px;
+  padding: 0 38px;
   font-family: var(--font-horror);
-  font-size: 28px;
+  font-size: 31px;
   line-height: 1;
   letter-spacing: 0.03em;
   color: #000;
   background: var(--exhume-run-bg);
-  border: 1px solid color-mix(in srgb, var(--accent-emerald) 70%, #fff);
+  border: 1px solid #a3e635;
   border-radius: 999px;
   box-shadow: 0 3px 20px rgb(253 230 138 / 0.28);
 }
@@ -110,14 +110,16 @@
   opacity: 0.7;
 }
 
+/* The shovel is solid black: no colours, no glow. */
 .exhume-run-icon {
   flex: none;
+  color: #000;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn.exhume-run:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--accent-emerald) 35%, #fff);
-    border-color: color-mix(in srgb, var(--accent-emerald) 60%, #fff);
+    background: #ecfccb;
+    border-color: #84cc16;
     box-shadow: 0 3px 26px rgb(253 230 138 / 0.42);
   }
 }
@@ -159,6 +161,73 @@
 .tab-intro {
   max-width: 65ch;
   margin: 4px 0 20px;
+}
+
+/* Tarot-card frame for each feature page's header: a double antique-brass border, an inner
+   hairline and a diamond pip at the top and bottom centre. Decoration only (pointer-events none). */
+.tarot-frame {
+  position: relative;
+  max-width: none;
+  padding: 30px clamp(20px, 4vw, 44px) 28px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      color-mix(in srgb, var(--border-brass-bright) 9%, transparent),
+      transparent 60%
+    ),
+    var(--bg-slate);
+  border: 3px double var(--border-brass-bright);
+  border-radius: 10px;
+}
+
+.tarot-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--border-brass) 80%, transparent);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.tarot-frame::after {
+  content: "\25C6";
+  position: absolute;
+  top: -0.72em;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 8px;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--border-brass-bright);
+  background: var(--bg-obsidian);
+  pointer-events: none;
+}
+
+.tab-intro-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--ink-bone);
+}
+
+.tab-intro-title .heading-icon {
+  margin-right: 0;
+}
+
+.tarot-frame .tab-intro-headline {
+  font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+  color: var(--border-brass-bright);
+  margin-bottom: 14px;
+}
+
+.tarot-frame .tab-intro-body {
+  max-width: 70ch;
 }
 
 .exhume-hero .tab-intro {

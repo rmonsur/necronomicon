@@ -4,7 +4,6 @@ import { useState } from "react";
 import { GHOST_LINES } from "../../components/ghost-lines";
 import { useGhostLine } from "../../components/GhostGuide";
 import { GrimoirePanel } from "../../components/GrimoirePanel";
-import { Gavel } from "../../components/icons";
 import { TabIntro } from "../../components/TabIntro";
 import { RoundCandle } from "../../components/RoundCandle";
 import {
@@ -134,7 +133,7 @@ export default function TribunalPage() {
   return (
     <>
       <TabIntro tab="tribunal" />
-      <GrimoirePanel title="The Tribunal" icon={<Gavel size={22} />}>
+      <GrimoirePanel>
         <p className="lede">
           Necronomicon rewrites abandoned npm packages that have a known CVE. It may not write,
           choose or tune anything that decides whether a rewrite passes. Seven witnesses it did not
