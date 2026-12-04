@@ -34,6 +34,10 @@ const ROUND_KIND: Record<number, { name: string; text: string }> = {
     name: "Repair round",
     text: "Kiro CLI fixed what round 3 found: the css-select identity check and a bug in its own harness. The nth-check fix conforms to a witness that already failed it, and W3 now installs drop-ins from a packed tarball, so this round is not blind.",
   },
+  5: {
+    name: "Blind and headless",
+    text: "The verdicts were logged in Rekor before d3-color had a rewrite. Kiro CLI then wrote it, unattended. d3-hcg's 24 tests pass on it; d3-color's own suite caught one miss (hex and formatHex must be the same function).",
+  },
 };
 
 const DEFAULT_ROUND = 3;

@@ -52,12 +52,13 @@ One exception to "closes the CVE": the `word-wrap@1.2.3` row is behavioural evid
 
 The One Rule: Necronomicon writes the rewrite. It may not write, choose or tune anything that decides whether the rewrite passes. Every round commits its expected verdicts first, and a public GitHub Actions job logs them in Rekor before any witness runs.
 
-Four public rounds have run. The blind rounds are 1 and 3: 47 of 49 and 61 of 63, 108 of 112 together. Rounds 2 and 4 are repair rounds.
+Five public rounds have run. The blind rounds are 1, 3 and 5: 47 of 49, 61 of 63 and 69 of 70, 177 of 182 together. Rounds 2 and 4 are repair rounds.
 
 - **Round 1 (blind):** 47 of 49 predictions held. The two misses were real bugs that our own 2,000 fast-check trials had missed, and the original authors' tests caught both.
 - **Round 2 (repair, not blind):** the round 1 bugs were fixed. We say plainly that three of the cells that turned green were fixed by conforming to witnesses we had already seen.
 - **Round 3 (blind and headless):** the verdicts for `word-wrap` and `nth-check` were logged in Rekor before either rewrite existed. Kiro CLI then wrote both rewrites, unattended, in workspaces that could not read the judges. 61 of 63 predictions held. The Tribunal found something no self-check could: css-select compares nth-check's result by identity with boolbase's shared `falseFunc`, and the rewrite returns its own. Two of css-select's 155 tests failed, and the cell stayed red.
 - **Round 4 (repair, not blind):** the css-select finding became a locked scar, and Kiro CLI fixed it headless: 15 s and 0.163 credits for the adversary's harness, 55 s and 0.991 credits for the rewrite, 1.154 credits together. 63 of 63 predictions held, css-select passed 155 of 155, and `nth-check@1.0.2` is VERIFIED. We label it a repair round, because the fix was written knowing the witness.
+- **Round 5 (blind and headless):** the target came from the Stuck List: `d3-color@1.4.1`, stuck on Node 22.11 because its only fix is ESM only. The agent wrote the judge-only commit and the pre-registration with the owner's written permission, outside the firewall hook that blocks its writes to the judges. The verdicts were logged in Rekor (index 4251676236, 11:22:15 UTC on Dec 4) before the rewrite existed. Kiro CLI 3.8.2 wrote the harness and the rewrite headless in 399 s for 7.796 credits. 69 of 70 predictions held. `d3-hcg`'s 24 tests pass on the rewrite, and the advisory's PoC takes 8.2 ms instead of 2,106 ms. The miss: d3-color's own suite checks that `hex` and `formatHex` are the same function, and the rewrite defines two, so 165 of 166 pass. W6 is red as predicted. The verdict is RED, and it stays on the board.
 
 ## How we built it with Kiro
 
@@ -68,7 +69,7 @@ Kiro wrote the code. These are the Kiro features we used and what each one did.
 - **Hooks (`.kiro/hooks/`):** a `PreTaskExec` hook runs `necro tribunal-gate`, which blocks a task while the active round is not pre-registered. `PostFileSave` records AST hashes of guarded symbols. Another hook runs `necro gate`, which exits 2 on a locked-scar breach.
 - **Custom agents (`.kiro/agents/`):** `necro-adversary` writes self-check harnesses and can never read rewrite code. `necro-raiser` writes rewrites and can never read the judges. Both use Kiro CLI V3 `permissions.rules` allow-lists.
 - **Issue to verdict to Kiro (`.github/ISSUE_TEMPLATE/stuck.yml`):** a "Stuck package" issue runs the census check with no AI and comments the verdict. On issue #18 it posted "STUCK: official fix breaks 20 of 155 dependent tests" 29 s after the issue opened. On `/kiro`, Kiro's agent read our steering, saw the pair was already covered (M1), and declined to touch rewrites or judges.
-- **Kiro CLI, headless (`scripts/raise.mjs`):** round 3's harnesses and rewrites came from `kiro-cli chat --v3 --no-interactive`, with the local command sandbox blocking files outside the workspace and all network access. Round 3's four runs took 845 s and 9.335 credits, and round 4's two repair runs took 70 s and 1.154 credits, as reported by the CLI. Across the six runs the cost was 0.163 to 3.372 credits each and 10.49 in total. Full stream-json logs are in `docs/raise/logs/`.
+- **Kiro CLI, headless (`scripts/raise.mjs`):** round 3's harnesses and rewrites came from `kiro-cli chat --v3 --no-interactive`, with the local command sandbox blocking files outside the workspace and all network access. Round 3's four runs took 845 s and 9.335 credits, round 4's two repair runs took 70 s and 1.154 credits, and round 5's two runs (Kiro CLI 3.8.2) took 399 s and 7.796 credits, as reported by the CLI. Across the eight runs the cost was 0.163 to 4.05 credits each and 18.285 in total. Full stream-json logs are in `docs/raise/logs/`.
 - **MCP (`packages/mcp-server`):** seven deterministic tools: `exhume_repo`, `mine_scars`, `check_drift`, `check_swarm`, `verify_transmutation`, `supersede_req`, `generate_receipt`.
 - **Power (`power/`):** `/exhume`, `/haunt`, `/transmute` and `/tribunal` skills with the MCP server.
 - **Skills (`.kiro/skills/`):** vendored writing skills (`unslop`, `technical-writing`), design skills (`impeccable`, Emil Kowalski's animation skills) and engineering skills (Matt Pocock's `code-review`). We applied them to the README, the viewer and a two-axis code review.
@@ -85,11 +86,12 @@ Kiro wrote the code. These are the Kiro features we used and what each one did.
 - Three packages VERIFIED by every applicable external witness: `minimist@1.2.5`, `ini@1.3.5` and `nth-check@1.0.2`.
 - The full loop, unattended: a stranger's test suite found a bug, the bug became a locked scar, and Kiro CLI fixed it for 1.154 credits (harness and rewrite together). Round 4 is a repair round, not a blind one.
 - A blind round where the verdicts were logged in Rekor at 18:17:42 UTC on Dec 2 (index 4219452524), before the rewrites existed, and the rewrites came from an agent that could not see the judges.
+- A second blind headless round on a package from our own census: `d3-color@1.4.1`, pre-registered in Rekor before the rewrite existed, 69 of 70 predictions held, and d3-hcg's 24 tests green on the rewrite. Its one miss is public too.
 - Each red cell explained in public, with the evidence. One example is path-to-regexp W2: the CVE test compares the whole regex string, and the rewrite produces an equivalent regex in 0.1.7's layout.
 
 ## What we learned
 
-- A self-written test harness agrees with a self-written rewrite. Every bug that mattered was found by someone else's tests: two by the original authors (round 1) and one by css-select's authors (round 3).
+- A self-written test harness agrees with a self-written rewrite. Every bug that mattered was found by someone else's tests: two by the original authors (round 1), one by css-select's authors (round 3) and one by d3-color's author (round 5).
 - Pre-registering failures is useful. Round 3 predicted word-wrap's W2 cell would be red before the rewrite existed, because the fix's only test depends on a default that upstream later reverted.
 
 ## What's next
@@ -106,7 +108,7 @@ Kiro, Kiro CLI, TypeScript, Node.js, Next.js, React, fast-check, Sigstore cosign
 The live app needs no login and no API key: <https://rmonsur.github.io/necronomicon/>
 
 1. The site opens on **Try Any npm Package** (Exhume). Enter `minimist@1.2.5` and press **Exhume**. The page fetches the package, its advisories and its main file, then runs the AST hasher and purity check in your browser.
-2. Open **The Stuck List** (`/stuck/`): each row runs a dependent's own tests on the legacy version and on the official fix. Every row comes from the public CI run and has a rerun command.
+2. Open **The Stuck List** (`/stuck/`): each row runs a dependent's own tests on the legacy version, on the official fix and on Necronomicon's rewrite. The page lists the 4 pairs where a rewrite was judged; the full census of 10 pairs is in `docs/stuck-list.md`. Every row comes from a public CI run and has a rerun command.
 3. Open **The Tribunal**. It opens on **Round 3**, badged "the css-select catch". Press **Open nth-check · W3 The Strangers** to see the css-select finding, its pre-registered expectation and the public Actions log.
 4. Open **Exploit Replay**, choose `nth-check@1.0.2` and press **Fire the PoC**. The legacy parser stalls on the advisory's input. In the Tribunal's run, the same PoC took 2,172 ms on legacy and 2.2 ms on the rewrite. Browser timings will differ.
 
@@ -114,7 +116,7 @@ To run it locally: `git clone https://github.com/rmonsur/necronomicon && cd necr
 
 ## Pre-existing code disclosure
 
-- `examples/*/legacy/src/` holds unmodified third-party packages, used only as reference oracles: path-to-regexp 0.1.7, minimist 1.2.5, ini 1.3.5, ms 0.7.1, JSONSelect 0.4.0, optimist 0.3.7, node-uuid 1.4.7, word-wrap 1.2.3 and nth-check 1.0.2. Their licenses (MIT, ISC, BSD-2-Clause) are kept beside each copy. No rewrite imports them.
+- `examples/*/legacy/src/` holds unmodified third-party packages, used only as reference oracles: path-to-regexp 0.1.7, minimist 1.2.5, ini 1.3.5, ms 0.7.1, JSONSelect 0.4.0, optimist 0.3.7, node-uuid 1.4.7, word-wrap 1.2.3, nth-check 1.0.2 and d3-color 1.4.1. Their licenses (MIT, ISC, BSD-2-Clause, BSD-3-Clause) are kept beside each copy. No rewrite imports them.
 - The Tribunal downloads upstream test suites, dependents' suites and DefinitelyTyped files at pinned commits when it runs. It executes them and does not copy them into the repository.
 - `.kiro/skills/` holds third-party Kiro skills, copied verbatim with their licenses (MIT, and Apache-2.0 for impeccable). Their sources are listed in `.kiro/skills/VENDORED.md`.
 - Everything else was written during the submission period, starting with commit `7a7e67a` on Nov 29 2026.

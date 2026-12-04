@@ -7,7 +7,10 @@ import { GrimoirePanel } from "./GrimoirePanel";
 import { Coffin } from "./icons";
 import { TabIntro } from "./TabIntro";
 import { loadStuckList, type StuckLoad } from "../stuck/load";
+import { judgedRows, necroResult } from "../stuck/judged";
 import { isUseOfficial, officialRed, type StuckRow } from "../stuck/types";
+
+const CENSUS_URL = "https://github.com/rmonsur/necronomicon/blob/main/docs/stuck-list.md";
 
 function CopyRerun({ command }: { command: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
@@ -44,22 +47,35 @@ function sourceLabel(source: string): string {
 }
 
 function NecroCount({ row }: { row: StuckRow }) {
-  if (!row.necronomicon) {
-    return (
-      <div className="stuck-count" data-testid={`stuck-necro-${row.id}`}>
-        <span className="stat-label">Necronomicon rewrite</span>
-        <span className="stuck-number num-neutral">none yet</span>
-      </div>
-    );
-  }
+  const result = necroResult(row);
+  // Only judged rows reach the page (judgedRows), so a row without a result shows nothing here.
+  if (!result) return null;
   return (
     <div className="stuck-count" data-testid={`stuck-necro-${row.id}`}>
-      <span className="stat-label">Necronomicon rewrite (round {row.necronomicon.round})</span>
-      <span className="stuck-number num-green">
-        {row.necronomicon.pass.toLocaleString("en-US")} green
-      </span>
-      <span className="muted">of {row.dependent.tests.toLocaleString("en-US")}</span>
+      <span className="stat-label">Necronomicon rewrite (round {result.round})</span>
+      <span className="stuck-number num-green">{result.pass.toLocaleString("en-US")} green</span>
+      <span className="muted">of {result.of.toLocaleString("en-US")}</span>
     </div>
+  );
+}
+
+/** The census caveat and the Tribunal note a generated row cannot carry. */
+function RowNotes({ row }: { row: StuckRow }) {
+  const caveat = ROW_CAVEATS[`${row.package}@${row.legacy}`];
+  const judgedNote = necroResult(row)?.note;
+  return (
+    <>
+      {caveat ? (
+        <p className="stuck-plain" data-testid={`stuck-caveat-${row.id}`}>
+          Caveat: {caveat}
+        </p>
+      ) : null}
+      {judgedNote ? (
+        <p className="stuck-plain" data-testid={`stuck-judged-${row.id}`}>
+          {judgedNote}
+        </p>
+      ) : null}
+    </>
   );
 }
 
@@ -67,7 +83,6 @@ function Row({ row, onHover }: { row: StuckRow; onHover: (line: string | null) =
   const official = isUseOfficial(row);
   const line = official ? GHOST_LINES.useOfficial : null;
   const red = officialRed(row);
-  const caveat = ROW_CAVEATS[`${row.package}@${row.legacy}`];
   return (
     <article
       className={`stuck-row ${official ? "stuck-neutral" : "stuck-stuck"}`}
@@ -124,11 +139,7 @@ function Row({ row, onHover }: { row: StuckRow; onHover: (line: string | null) =
           First error: <code className="mono">{row.firstError}</code>
         </p>
       ) : null}
-      {caveat ? (
-        <p className="stuck-plain" data-testid={`stuck-caveat-${row.id}`}>
-          Caveat: {caveat}
-        </p>
-      ) : null}
+      <RowNotes row={row} />
       <details className="stuck-rerun">
         <summary>Rerun it yourself</summary>
         <pre className="json mono" data-testid={`stuck-rerun-${row.id}`}>
@@ -166,6 +177,11 @@ export function StuckList() {
           dependent&rsquo;s own tests against the official fix, then against the Necronomicon
           rewrite. Where the official fix passes, the row says so: use it.
         </p>
+        <p className="muted" data-testid="stuck-scope">
+          This page shows the pairs where a Necronomicon rewrite was judged on the same
+          dependent&rsquo;s tests; the full census (10 pairs, every row, misses and exclusions) is
+          in <a href={CENSUS_URL}>docs/stuck-list.md</a>.
+        </p>
         {load === undefined ? (
           <p className="muted" role="status">
             Reading the list…
@@ -183,8 +199,14 @@ export function StuckList() {
           </p>
         ) : null}
       </GrimoirePanel>
+      {load && judgedRows(load.rows).length === 0 ? (
+        <p className="muted" data-testid="stuck-empty">
+          No pair has a judged Necronomicon rewrite yet. See the full census in{" "}
+          <a href={CENSUS_URL}>docs/stuck-list.md</a>.
+        </p>
+      ) : null}
       <div className="stuck-rows">
-        {load?.rows.map((row) => (
+        {judgedRows(load?.rows ?? []).map((row) => (
           <Row key={row.id} row={row} onHover={setHover} />
         ))}
       </div>

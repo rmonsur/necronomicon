@@ -186,6 +186,18 @@ test("Tribunal guide opens the first missed external prediction; blind rows are 
   await expect(page.getByTestId("cell-nth-check-W3")).toHaveAttribute("aria-pressed", "true");
 });
 
+test("Round 5 is blind and headless, and its guide opens the d3-color W1 miss", async ({
+  page,
+}) => {
+  await page.goto(`${BASE}/tribunal/`);
+  await page.getByTestId("round-5").click();
+  await expect(page.getByTestId("round-kind")).toContainText("Blind and headless");
+  await expect(page.getByTestId("headline")).toContainText("69 / 70");
+  await page.getByTestId("guide-open").click();
+  await expect(page.getByTestId("cell-detail")).toContainText("d3-color · W1");
+  await expect(page.getByTestId("cell-detail")).toContainText("prediction missed");
+});
+
 test("the demo-package switcher only appears on the screens that use it", async ({ page }) => {
   await page.goto(`${BASE}/stuck/`);
   await expect(page.getByTestId("target-optimist")).toHaveCount(0);
@@ -216,8 +228,9 @@ test("Stuck List lives at /stuck/ and labels every census row with its source", 
     "aria-current",
     "page",
   );
-  // public/stuck-list.json is Lane B's generated file: M1 to M3 known, N1 to N7 blind.
-  const ids = ["M1", "M2", "M3", "N1", "N2", "N3", "N4", "N5", "N6", "N7"];
+  // public/stuck-list.json is Lane B's generated file (M1 to M3 known, N1 to N7 blind). The page
+  // shows only pairs with a judged rewrite: M1 to M3 (round 4) and N2 (d3-color, round 5).
+  const ids = ["M1", "M2", "M3", "N2"];
   await expect(page.locator('[data-testid^="stuck-row-"]')).toHaveCount(ids.length);
   await expect(page.getByTestId("stuck-problem")).toHaveCount(0);
   await expect(page.getByTestId("stuck-fixture-note")).toHaveCount(0);
@@ -236,8 +249,18 @@ test("Stuck List lives at /stuck/ and labels every census row with its source", 
   // No census totals exist yet, so none may be shown.
   await expect(page.locator("main, body")).not.toContainText(/\b\d+ (packages )?checked\b/i);
   await expect(page.getByTestId("stuck-official-N2")).toContainText("79 red");
-  await expect(page.getByTestId("stuck-necro-N2")).toContainText("none yet");
+  await expect(page.getByTestId("stuck-necro-N2")).toContainText("24 green");
+  await expect(page.getByTestId("stuck-necro-N2")).toContainText("round 5");
   await expect(page.getByTestId("stuck-caveat-N2")).toContainText("only on Node 22.11");
+  await expect(page.getByTestId("stuck-judged-N2")).toContainText("79 assertions");
+  await expect(page.getByTestId("stuck-judged-N2")).toContainText("RED");
+  for (const id of ["N1", "N3", "N4", "N5", "N6", "N7"])
+    await expect(page.getByTestId(`stuck-row-${id}`)).toHaveCount(0);
+  await expect(page.locator("main, body")).not.toContainText("none yet");
+  await expect(page.getByTestId("stuck-scope").getByRole("link")).toHaveAttribute(
+    "href",
+    "https://github.com/rmonsur/necronomicon/blob/main/docs/stuck-list.md",
+  );
   // The rerun command is present and runs the pre-registered pair.
   await expect(page.getByTestId("stuck-rerun-M1")).toContainText(
     "node tribunal/census/run-pair.mjs --pair M1",

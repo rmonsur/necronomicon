@@ -92,7 +92,7 @@ Baseline: the count in `apps/viewer/e2e/viewer.spec.ts` at branch start (10 `tes
 | :------------- | :------- | :---- |
 | Thu 22:00 to Fri 00:00 | Lane A; Lane B candidate filter and M1 to M3 pre-registration | D1, H2, H3 |
 | Fri 00:00 to 08:00 | Lane B overnight expansion; Lanes C, D, E | Merge A, then C, D, E as they land |
-| Fri 08:00 to 20:00 | Lane E issue run; copy sync (Lane F dropped: round 5 not run) | E4 issue run, Crew screenshot, shot list, script dry run, record clips |
+| Fri 08:00 to 20:00 | Lane E issue run; copy sync (Lane F: round 5 ran on d3-color, see `docs/tribunal-round-5.md`) | E4 issue run, Crew screenshot, shot list, script dry run, record clips |
 | Fri 20:00 | **Freeze** (moved from 19:00 by the owner; earlier from 14:00) | Finish recording |
 | Fri 20:00 to 21:00 | Sync `docs/stuck-list.md`, `docs/tribunal-round-5.md`, README, ABOUT; Playwright green | Edit video, upload, write Devpost, blog, post |
 | Fri 20:00 to 22:00 | none | Incognito link audit, submit |

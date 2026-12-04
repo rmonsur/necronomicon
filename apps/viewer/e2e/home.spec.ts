@@ -64,6 +64,9 @@ test("the logo and Exhume heading use Butcherman; Stuck List counts use Creepste
   expect(await loadedFace(page, "Butcherman")).toBe(true);
   await page.goto(`${BASE}/stuck/`);
   await expect(page.locator(".stuck-number").first()).toBeVisible();
+  // Only judged pairs are listed (M1 to M3 and N2), so every row has a green rewrite count.
+  await expect(page.locator(".stuck-row")).toHaveCount(4);
+  await expect(page.locator(".stuck-number.num-green")).toHaveCount(4);
   expect(await family(".stuck-number")).toMatch(/^"?Creepster"?/);
   expect(await loadedFace(page, "Creepster")).toBe(true);
 });
