@@ -1,6 +1,6 @@
 # Stuck intake runbook (task E4, owner-run)
 
-Status: **run once, Dec 4** (issue #18, register R18). The intake verdict is proven. Kiro's pull request from `/kiro` is recorded in R18 when it exists.
+Status: **run once, Dec 4** (issue #18, register R18). The intake posted its verdict 29 s after the issue opened. On `/kiro`, Kiro's agent followed the repository's steering: it recognised a duplicate of M1, refused to touch rewrites or judges, and made only a local docs note. It opened no pull request because its session had no push tool.
 
 Files: `.github/ISSUE_TEMPLATE/stuck.yml`, `.github/workflows/stuck-intake.yml`, `scripts/stuck-intake.mjs`.
 
