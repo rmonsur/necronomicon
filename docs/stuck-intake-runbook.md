@@ -1,6 +1,6 @@
 # Stuck intake runbook (task E4, owner-run)
 
-Status: **built, not yet run.** Until the steps below are done, say "built, not yet run" wherever the issue flow is mentioned (R15.14).
+Status: **run once, Dec 4** (issue #18, register R18). The intake verdict is proven. Kiro's pull request from `/kiro` is recorded in R18 when it exists.
 
 Files: `.github/ISSUE_TEMPLATE/stuck.yml`, `.github/workflows/stuck-intake.yml`, `scripts/stuck-intake.mjs`.
 
@@ -12,11 +12,10 @@ Files: `.github/ISSUE_TEMPLATE/stuck.yml`, `.github/workflows/stuck-intake.yml`,
 
 ## Run
 
-1. Open a new issue from the "Stuck package" form on GitHub, signed in as the owner (the job only runs for OWNER, MEMBER or COLLABORATOR). Fill the fields in lower case.
+1. Open a new issue from the "Stuck package" form on GitHub, signed in as the owner (the job only runs for OWNER, MEMBER or COLLABORATOR). Fill the fields in lower case. The Package field is the bare name (`nth-check`), with the version in its own field.
 2. Wait for the `stuck-intake` workflow run, then read the comment. Expected: `STUCK: official fix breaks K of M dependent tests` plus the first error.
 3. Comment `/kiro` on the issue. This is the proven R13 and R14 flow. Wait for Kiro to open a pull request.
-4. When the pull request exists, let `protected-paths` and the Tribunal run. Do not merge anything you have not read.
-5. Find the Tribunal comment and the Rekor entry it links.
+4. When the pull request exists, read it and let `protected-paths` and `test` run. Close it unmerged if it touches `tribunal/` or `.github/`. Do not merge a bot's rewrite: a Tribunal round judges rewrites, and the Tribunal does not comment on pull requests.
 
 ## Capture
 
@@ -26,11 +25,10 @@ Add one row to `docs/evidence-register.md` first, then tick E4 in `docs/final-pu
 | :------------------- | :---------------------------------------------- |
 | Issue URL            | the issue you opened                            |
 | Intake comment       | permalink of the workflow comment, plus run URL |
-| Rekor link           | `logIndex` and URL from the Tribunal comment    |
 | `/kiro` pull request | PR URL, author, branch, head SHA                |
-| Tribunal comment     | permalink                                       |
+| `protected-paths`    | the check result on the pull request            |
 
-Screenshot the intake comment and the Tribunal comment into `docs/evidence/`.
+Screenshot the intake comment and the pull request into `docs/evidence/`.
 
 ## If it fails
 
