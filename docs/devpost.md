@@ -95,7 +95,7 @@ Kiro wrote the code. These are the Kiro features we used and what each one did.
 ## What's next
 
 - Take the packages that official fixes leave stuck, starting with `nth-check`, from a one-off run to a repeatable check. `npm run haunt -- <github-url>` (spec 14) already does this for one project at a time, from the clone.
-- Offer `tribunal/action.yml` as a reusable GitHub Action, so anyone can judge their own rewrite with the same witnesses.
+- The Tribunal is now a reusable GitHub Action: `uses: rmonsur/necronomicon/tribunal@v1` runs one witness per call against your own rewrite ([docs/github-action.md](https://github.com/rmonsur/necronomicon/blob/main/docs/github-action.md)). A GitHub Marketplace listing is not done: it needs an `action.yml` at the repository root, and the owner must accept the Marketplace Developer Agreement and tick "Publish this Action to the GitHub Marketplace" on a release.
 
 ## Built with
 
