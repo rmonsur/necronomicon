@@ -5,7 +5,6 @@ name: stuck-intake
 # stuck-intake. This workflow reads the form fields as DATA, validates them, runs the census
 # check for that one pair and comments the verdict.
 #
-# Built, not yet run end to end (task E4 is owner-run).
 #
 # Kiro handoff (existing proven flow, R13 and R14, docs/kiro-github-integration.md): when the
 # verdict is STUCK, a maintainer comments `/kiro` on the issue. Kiro opens a pull request, and
@@ -49,10 +48,13 @@ jobs:
           COMMENT_FILE: ${{ runner.temp }}/stuck-intake-comment.md
         run: node scripts/stuck-intake.mjs
       - name: Comment the verdict
-        if: always() && hashFiles(format('{0}/stuck-intake-comment.md', runner.temp)) != ''
+        # hashFiles() only sees the workspace, so test for the file in the shell instead.
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           COMMENT_FILE: ${{ runner.temp }}/stuck-intake-comment.md
-        run: gh issue comment "$ISSUE_NUMBER" --body-file "$COMMENT_FILE"
+        run: |
+          if [ ! -s "$COMMENT_FILE" ]; then echo "no comment file, nothing to post"; exit 0; fi
+          gh issue comment "$ISSUE_NUMBER" --body-file "$COMMENT_FILE"
