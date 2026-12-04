@@ -2,7 +2,7 @@
 
 Source: `necronomicon-final-tasks.md`, with `necronomicon-winning-patterns.md` for the reasoning. Those two files live outside this repository and are read-only. Everything an agent needs is copied into this spec, `docs/evidence-register.md` and `.kiro/steering/final-push.md`.
 
-Clock (UTC+6): baseline Thu Dec 3 22:00 (T-30 h). Code freeze and numbers cutoff Fri Dec 4 14:00 (T-14 h). Target submission Fri Dec 4 22:00 (T-6 h). Devpost deadline Fri Dec 4 2:00 PM PST = Sat Dec 5 04:00.
+Clock (UTC+6): baseline Thu Dec 3 22:00 (T-30 h). Code freeze and numbers cutoff Fri Dec 4 19:00 (T-9 h; moved from 14:00 by the owner on Dec 4). Target submission Fri Dec 4 22:00 (T-6 h). Devpost deadline Fri Dec 4 2:00 PM PST = Sat Dec 5 04:00.
 
 ## Why
 
@@ -24,7 +24,7 @@ Every result so far grades our own rewrites. Winners of past hackathons pointed 
 | R15.12 | (Lane D) THE SYSTEM SHALL implement spec 14 (`npm run haunt -- <github-url>`).                                                                                                                                                                                                                            |
 | R15.13 | (Lane E) A Kiro hook SHALL block writes to `tribunal/**`, `.github/**` and frozen files with exit 2, with an automated test showing a blocked write fails cleanly. Before building it, THE SYSTEM SHALL confirm in Kiro's hook documentation or by a probe that the trigger exists and passes the target path. |
 | R15.14 | (Lane E) THE SYSTEM SHALL ship an issue form `stuck.yml` and an intake workflow that, with no AI, runs the census check on one pair and comments either "Official fix works, use overrides (N of N tests pass)" or "STUCK: official fix breaks K of M dependent tests" with the error. It SHALL run once end to end on a real stuck row, or be labelled "built, not yet run". |
-| R15.15 | Code freeze at T-14 h: after it only copy and README sync, checklist updates and evidence fixes are allowed. Anything still running is labelled "in progress" with its Rekor pre-registration link.                                                                                                      |
+| R15.15 | Code freeze at T-9 h (Fri 19:00 UTC+6): after it only copy and README sync, checklist updates and evidence fixes are allowed. Anything still running is labelled "in progress" with its Rekor pre-registration link.                                                                                                      |
 | R15.16 | Lanes SHALL use separate git worktrees and non-overlapping write scopes. One pull request per lane. Lanes B and E touch `tribunal/` and `.github/`, so their commits carry the repository owner's identity. Only a human merges.                                                                          |
 
 ## Out of scope (cut)
