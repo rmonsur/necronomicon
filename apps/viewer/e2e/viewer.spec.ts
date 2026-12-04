@@ -237,6 +237,7 @@ test("Stuck List is the landing tab and shows the census rows as local rows", as
   await expect(page.locator("main, body")).not.toContainText(/\b\d+ (packages )?checked\b/i);
   await expect(page.getByTestId("stuck-official-N2")).toContainText("79 red");
   await expect(page.getByTestId("stuck-necro-N2")).toContainText("none yet");
+  await expect(page.getByTestId("stuck-caveat-N2")).toContainText("only on Node 22.11");
   // The rerun command is present and runs the pre-registered pair.
   await expect(page.getByTestId("stuck-rerun-M1")).toContainText(
     "node tribunal/census/run-pair.mjs --pair M1",

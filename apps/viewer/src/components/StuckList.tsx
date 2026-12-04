@@ -25,6 +25,15 @@ function CopyRerun({ command }: { command: string }) {
   );
 }
 
+/**
+ * Caveats a generated row cannot carry, keyed by package@legacy. The census scripts are hashed
+ * in tribunal/census/preregister.json, so these live here and in docs/evidence-register.md (C1).
+ */
+const ROW_CAVEATS: Readonly<Record<string, string>> = {
+  "d3-color@1.4.1":
+    "Stuck only on Node 22.11, the version the census pins. On Node 24 the official fix passes all 79 of d3-hcg's tests, because newer Node can require() ES modules.",
+};
+
 function sourceLabel(source: string): string {
   if (source === "local")
     return "source: local (measured on one machine, not yet reproduced by CI)";
@@ -56,6 +65,7 @@ function Row({ row, onHover }: { row: StuckRow; onHover: (line: string | null) =
   const official = isUseOfficial(row);
   const line = official ? GHOST_LINES.useOfficial : null;
   const red = officialRed(row);
+  const caveat = ROW_CAVEATS[`${row.package}@${row.legacy}`];
   return (
     <article
       className={`stuck-row ${official ? "stuck-neutral" : "stuck-stuck"}`}
@@ -110,6 +120,11 @@ function Row({ row, onHover }: { row: StuckRow; onHover: (line: string | null) =
       ) : row.firstError ? (
         <p className="stuck-plain">
           First error: <code className="mono">{row.firstError}</code>
+        </p>
+      ) : null}
+      {caveat ? (
+        <p className="stuck-plain" data-testid={`stuck-caveat-${row.id}`}>
+          Caveat: {caveat}
         </p>
       ) : null}
       <details className="stuck-rerun">
