@@ -106,6 +106,8 @@ for (const t of tribunalTargets) {
   const poc = t.w5?.pocs?.[0];
   if (!poc || !t.example) continue;
   const dir = `examples/${t.example}`;
+  // A blind target has a PoC from its judge commit on, but no rewrite until it is raised.
+  if (!existsSync(join(REPO, dir, "modern", "dropin.cjs"))) continue;
   const config = JSON.parse(read(`${dir}/necro.config.json`));
   replay.push({
     id: t.id,
