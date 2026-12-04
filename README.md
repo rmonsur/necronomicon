@@ -1,19 +1,23 @@
 # Necronomicon: The Tribunal
 
-**Live viewer:** <https://rmonsur.github.io/necronomicon/> (static site, no login, no API keys)
+**Live viewer:** <https://rmonsur.github.io/necronomicon/>
 · Category: Resurrection · MIT
 
 Built from an empty repository during Kiroween 2026. Every number below is backed by a public GitHub Actions log, a Sigstore Rekor timestamp, or a copy-paste rerun command.
 
-Necronomicon finds the npm security fixes that break the code depending on them, the reason millions of installs stay vulnerable, and uses Kiro to rebuild those packages so the fix lands without breaking anything, judged by the dependents' own tests.
+**The Elevator Pitch**
 
-**The 29-second pitch**
+Necronomicon finds the npm security fixes that break the code depending on them, the reason millions of installs stay vulnerable, and uses Kiro to rebuild those packages so the fix lands without breaking anything, judged by the dependents' OWN TESTS so AI doesn't judge AI code.
 
-Millions of installs stay vulnerable because the security fix is a breaking major version. `css-select@2.1.0`'s own 155 tests pass on `nth-check@1.0.2` and 20 fail on the official fix, 2.0.1. CI run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051) reproduced it; the rerun commands are in `docs/evidence-register.md` (M1).
+**The Longer Version**
 
-The Stuck List ran 10 such pairs in public CI (run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051)), with its predictions sealed in Rekor ([4243605708](https://search.sigstore.dev/?logIndex=4243605708)) before any pair ran. The official fix broke the dependent's own tests in 4 pairs, one of them only on Node 22.11, and passed them in 6. All 7 blind predictions held.
+Millions of installs stay vulnerable because the security fix is a breaking major version.
 
-Necronomicon uses Kiro to rewrite the old package so the fix lands without that break. Every prediction is sealed in Sigstore Rekor before the rewrite is judged by the dependent's tests, the original author's tests and the attacker's own exploit. In round 3, css-select's suite caught our rewrite (153 of 155). Kiro CLI repaired it headless for 1.154 credits, and 155 of 155 now pass. That was a repair round.
+Necronomicon uses Kiro to rewrite the old package so the fix lands without that break. Every prediction is sealed in Sigstore Rekor before the rewrite is judged by the dependent's tests, the original author's tests and the attacker's own exploit across five rounds. In round 3, css-select's suite caught our rewrite (153 of 155). Kiro CLI repaired it headless for 1.154 credits only, and 155 of 155 now pass. That was a repair round.
+
+`css-select@2.1.0`'s own 155 tests pass on `nth-check@1.0.2` and 20 fail on the official fix, 2.0.1. CI run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051) reproduced it; the rerun commands are in `docs/evidence-register.md` (M1).
+
+The Stuck List feature ran 10 such pairs in public CI (run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051)), with its predictions sealed in Rekor ([4243605708](https://search.sigstore.dev/?logIndex=4243605708)) before any pair ran. The official fix broke the dependent's own tests in 4 pairs, one of them only on Node 22.11, and passed them in 6. All 7 blind predictions held.
 
 Not every vulnerable package is stuck. Express 4.19.2 passes 1,286 of 1,286 tests on `path-to-regexp@0.1.13`, and optionator 0.8.3 passes 147 of 147 on `word-wrap@1.2.5`. For those, use the official fix. Across the three blind rounds, 177 of 182 predictions held. Five cells stay red in public, and each one is explained below.
 
