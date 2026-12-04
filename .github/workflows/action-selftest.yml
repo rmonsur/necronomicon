@@ -1,0 +1,121 @@
+name: action-selftest
+
+# Exercises the reusable action tribunal/action.yml (docs/github-action.md) with one cheap
+# witness: W1 for ms, subject control (vercel/ms 0.7.1's own 30 tests on ms 0.7.1 and on
+# 2.0.0). Subject control needs no pre-registration. Each job checks that the action's verdict
+# is a known value and equals a direct run of tribunal/run.mjs in the same job, and that both
+# are PASS, the verdict a local run gave on Dec 4.
+#   local:      `uses: ./tribunal`, on changes to the action or this workflow.
+#   remote-v1:  `uses: rmonsur/necronomicon/tribunal@v1`, resolved by the runner (dispatch, ref v1).
+#   remote-ref: the action checked out at the dispatch ref into its own directory, judging a
+#               separate checkout of this repository passed as `root`.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tribunal/action.yml"
+      - ".github/workflows/action-selftest.yml"
+      - ".github/scripts/assert-verdict.sh"
+  pull_request:
+    paths:
+      - "tribunal/action.yml"
+      - ".github/workflows/action-selftest.yml"
+      - ".github/scripts/assert-verdict.sh"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Tag, branch or SHA of rmonsur/necronomicon to use as the action"
+        required: true
+        default: "v1"
+
+permissions:
+  contents: read
+
+env:
+  WITNESS: W1
+  TARGET: ms
+  SUBJECT: control
+  EXPECTED: PASS
+
+jobs:
+  local:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: judge
+        uses: ./tribunal
+        with:
+          witness: W1
+          target: ms
+          subject: control
+          out: cells/action.json
+      - name: Direct run for comparison
+        run: |
+          TRIBUNAL_WORK="$RUNNER_TEMP/direct" node tribunal/run.mjs --witness "$WITNESS" \
+            --target "$TARGET" --subject "$SUBJECT" --out cells/direct.json
+      - name: The action's verdict is known and matches the direct run
+        env:
+          OBSERVED: ${{ steps.judge.outputs.observed }}
+        run: .github/scripts/assert-verdict.sh "$OBSERVED" cells/direct.json
+
+  remote-v1:
+    if: github.event_name == 'workflow_dispatch' && inputs.ref == 'v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: judge
+        uses: rmonsur/necronomicon/tribunal@v1
+        with:
+          witness: W1
+          target: ms
+          subject: control
+          out: cells/action.json
+      - name: Direct run for comparison
+        run: |
+          TRIBUNAL_WORK="$RUNNER_TEMP/direct" node tribunal/run.mjs --witness "$WITNESS" \
+            --target "$TARGET" --subject "$SUBJECT" --out cells/direct.json
+      - name: The action's verdict is known and matches the direct run
+        env:
+          OBSERVED: ${{ steps.judge.outputs.observed }}
+        run: .github/scripts/assert-verdict.sh "$OBSERVED" cells/direct.json
+
+  remote-ref:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the caller (this repository)
+        uses: actions/checkout@v4
+        with:
+          path: caller
+          persist-credentials: false
+      - name: Check out the action at the requested ref, as the runner would
+        uses: actions/checkout@v4
+        with:
+          repository: rmonsur/necronomicon
+          ref: ${{ inputs.ref }}
+          path: action
+          persist-credentials: false
+      - id: judge
+        uses: ./action/tribunal
+        with:
+          witness: W1
+          target: ms
+          subject: control
+          root: caller
+          out: cells/action.json
+      - name: Direct run for comparison
+        run: |
+          TRIBUNAL_WORK="$RUNNER_TEMP/direct" node caller/tribunal/run.mjs --witness "$WITNESS" \
+            --target "$TARGET" --subject "$SUBJECT" --out cells/direct.json
+      - name: The action's verdict is known and matches the direct run
+        env:
+          OBSERVED: ${{ steps.judge.outputs.observed }}
+        run: caller/.github/scripts/assert-verdict.sh "$OBSERVED" cells/direct.json
