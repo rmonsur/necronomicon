@@ -14,7 +14,7 @@ Necronomicon uses Kiro to rewrite the old package so the fix lands without that 
 
 Not every vulnerable package is stuck. Express 4.19.2 passes 1,286 of 1,286 tests on `path-to-regexp@0.1.13`, and optionator 0.8.3 passes 147 of 147 on `word-wrap@1.2.5`. For those, use the official fix. Across the three blind rounds, 177 of 182 predictions held. Five cells stay red in public, and each one is explained below.
 
-> [Origin hook: one or two sentences in your own words about why this matters to you. Left blank on purpose; it should not be written by an AI.]
+> I participated in a past hackathon with two friends and we revived an old project for the hackathon submission. React projects often pull in hundreds of dependencies, maintained by many contributors, with breaking changes between versions. There isn't an easy security fix for these breaking changes. When combined working on old project with deprecated code and libraries, we found ourselves spending more time diagnosing fixes than working on actual project.
 
 ## The idea
 
