@@ -1,0 +1,36 @@
+{
+  "target": "ini",
+  "witness": "W5",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "PASS",
+  "detail": {
+    "pocs": [
+      {
+        "advisory": "GHSA-qqgx-2p2h-9c37 (CVE-2020-7788)",
+        "source": "https://github.com/advisories/GHSA-qqgx-2p2h-9c37 (payload.ini and poc.js; the file read is replaced by the payload string)",
+        "kind": "pollution",
+        "legacy": {
+          "ms": 0.438225,
+          "polluted": true,
+          "timedOut": false
+        },
+        "rewrite": {
+          "ms": 0.601542,
+          "polluted": false,
+          "timedOut": false
+        },
+        "legacyExploited": true,
+        "subjectSafe": true
+      }
+    ],
+    "recheck": []
+  },
+  "startedAt": "2026-12-04T11:51:25.533Z",
+  "finishedAt": "2026-12-04T11:51:25.963Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}

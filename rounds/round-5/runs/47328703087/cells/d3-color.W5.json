@@ -1,0 +1,36 @@
+{
+  "target": "d3-color",
+  "witness": "W5",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "PASS",
+  "detail": {
+    "pocs": [
+      {
+        "advisory": "GHSA-36jr-mh4h-2g58",
+        "source": "https://security.snyk.io/vuln/SNYK-JS-D3COLOR-1076592 (PoC by Yeting Li, referenced by the GHSA; the GHSA text has none). Its `var d3Color = require(\"d3-color\")` line is replaced by the binding. The loop over i = 1..5,000,000 (one attack every 1000) is cut to its i = 50000 iteration (50,005 characters), which took 1.65 s on legacy 1.4.1 and 2 ms on 3.1.0 (Node 22.11, Apple silicon); the full loop cannot finish on legacy.",
+        "kind": "redos",
+        "legacy": {
+          "ms": 2106.222603,
+          "polluted": false,
+          "timedOut": false
+        },
+        "rewrite": {
+          "ms": 8.233635,
+          "polluted": false,
+          "timedOut": false
+        },
+        "legacyExploited": true,
+        "subjectSafe": true
+      }
+    ],
+    "recheck": []
+  },
+  "startedAt": "2026-12-04T11:51:16.241Z",
+  "finishedAt": "2026-12-04T11:51:18.780Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}

@@ -1,0 +1,36 @@
+{
+  "target": "nth-check",
+  "witness": "W5",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "PASS",
+  "detail": {
+    "pocs": [
+      {
+        "advisory": "GHSA-rp65-9cf3-cjxr (CVE-2021-3803)",
+        "source": "https://github.com/advisories/GHSA-rp65-9cf3-cjxr (Proof of Concept in the advisory text). The loop of 50,000 growing inputs is cut to its 5th iteration (i = 5, 50,003 characters), for which the advisory reports 7,473 ms; the full loop cannot finish on any implementation.",
+        "kind": "redos",
+        "legacy": {
+          "ms": 2339.81474,
+          "polluted": false,
+          "timedOut": false
+        },
+        "rewrite": {
+          "ms": 2.33812,
+          "polluted": false,
+          "timedOut": false
+        },
+        "legacyExploited": true,
+        "subjectSafe": true
+      }
+    ],
+    "recheck": []
+  },
+  "startedAt": "2026-12-04T11:50:42.828Z",
+  "finishedAt": "2026-12-04T11:50:45.974Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}

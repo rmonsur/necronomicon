@@ -1,0 +1,107 @@
+{
+  "target": "d3-color",
+  "witness": "W3",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "PASS",
+  "detail": {
+    "dependents": [
+      {
+        "dependent": "d3-hcg@0.0.7",
+        "installed": {
+          "legacy": "1.4.1",
+          "rewrite": "1.4.1"
+        },
+        "location": {
+          "legacy": {
+            "copies": [
+              {
+                "at": "node_modules/d3-color"
+              }
+            ],
+            "ok": true
+          },
+          "poison": {
+            "expected": {
+              "source": "tribunal/.work/packages/d3-color@1.4.1-poison",
+              "treeSha256": "d937e135a8dbd5c13c248ad8bdfdb821ab02ab94b8c3f8b7d27301ad6f9c5326"
+            },
+            "copies": [
+              {
+                "at": "node_modules/d3-color",
+                "treeSha256": "d937e135a8dbd5c13c248ad8bdfdb821ab02ab94b8c3f8b7d27301ad6f9c5326"
+              }
+            ],
+            "ok": true
+          },
+          "rewrite": {
+            "expected": {
+              "source": "examples/d3-color-resurrected/dropin",
+              "treeSha256": "b0d93f2f4a7e84e6d4f6008d77cbbde2da0ad7b4074298c57187df9c03bcb07f"
+            },
+            "copies": [
+              {
+                "at": "node_modules/d3-color",
+                "treeSha256": "b0d93f2f4a7e84e6d4f6008d77cbbde2da0ad7b4074298c57187df9c03bcb07f"
+              }
+            ],
+            "ok": true
+          }
+        },
+        "poisonControl": {
+          "greenOnLegacyNotGreenOnPoison": 24,
+          "of": 24,
+          "poison": {
+            "pass": 0,
+            "fail": 1,
+            "pending": 0,
+            "total": 1
+          },
+          "error": null
+        },
+        "swapProven": true,
+        "legacy": {
+          "pass": 24,
+          "fail": 0,
+          "pending": 0,
+          "total": 24
+        },
+        "rewrite": {
+          "pass": 24,
+          "fail": 0,
+          "pending": 0,
+          "total": 24
+        },
+        "greenOnLegacyNotGreenOnSubject": [],
+        "audit": {
+          "legacy": {
+            "total": 1,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-36jr-mh4h-2g58"
+            ],
+            "severity": "high"
+          },
+          "rewrite": {
+            "total": 1,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-36jr-mh4h-2g58"
+            ],
+            "severity": "high"
+          },
+          "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+        }
+      }
+    ],
+    "discarded": 0,
+    "judged": 1,
+    "regressions": 0,
+    "swapUnproven": 0
+  },
+  "startedAt": "2026-12-04T11:51:33.691Z",
+  "finishedAt": "2026-12-04T11:51:49.120Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}

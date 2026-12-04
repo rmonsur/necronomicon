@@ -1,0 +1,164 @@
+{
+  "target": "path-to-regexp",
+  "witness": "W4",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "PASS",
+  "detail": {
+    "corpus": "tribunal/corpora/path-to-regexp.json",
+    "n": 267,
+    "inSupersededRegion": 2,
+    "divergences": 0,
+    "divergentInputs": [],
+    "supersededDifferences": 2,
+    "supersededExamples": [
+      {
+        "input": "/report/:a-:b-:c-:d-:e-:f-:g-:h/export",
+        "source": "@fastify/express@4.0.14/test/middleware.test.js",
+        "legacy": {
+          "ok": {
+            "source": "^\\/report\\/(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))\\/export\\/?$",
+            "flags": "i",
+            "keys": [
+              [
+                "a",
+                false,
+                9
+              ],
+              [
+                "b",
+                false,
+                25
+              ],
+              [
+                "c",
+                false,
+                39
+              ],
+              [
+                "d",
+                false,
+                53
+              ],
+              [
+                "e",
+                false,
+                67
+              ],
+              [
+                "f",
+                false,
+                81
+              ],
+              [
+                "g",
+                false,
+                95
+              ],
+              [
+                "h",
+                false,
+                109
+              ]
+            ]
+          }
+        },
+        "rewrite": {
+          "ok": {
+            "source": "^\\/report\\/(?:([^\\/]+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))\\/export\\/?$",
+            "flags": "i",
+            "keys": [
+              [
+                "a",
+                false,
+                9
+              ],
+              [
+                "b",
+                false,
+                25
+              ],
+              [
+                "c",
+                false,
+                47
+              ],
+              [
+                "d",
+                false,
+                69
+              ],
+              [
+                "e",
+                false,
+                91
+              ],
+              [
+                "f",
+                false,
+                113
+              ],
+              [
+                "g",
+                false,
+                135
+              ],
+              [
+                "h",
+                false,
+                157
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "input": "/reports/:year-:month",
+        "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js",
+        "legacy": {
+          "ok": {
+            "source": "^\\/reports\\/(?:([^\\/]+?))-(?:([^\\/]+?))\\/?$",
+            "flags": "i",
+            "keys": [
+              [
+                "year",
+                false,
+                10
+              ],
+              [
+                "month",
+                false,
+                26
+              ]
+            ]
+          }
+        },
+        "rewrite": {
+          "ok": {
+            "source": "^\\/reports\\/(?:([^\\/]+?))-(?:((?:(?!\\/|-).)+?))\\/?$",
+            "flags": "i",
+            "keys": [
+              [
+                "year",
+                false,
+                10
+              ],
+              [
+                "month",
+                false,
+                26
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "startedAt": "2026-12-04T11:50:39.649Z",
+  "finishedAt": "2026-12-04T11:50:40.064Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}

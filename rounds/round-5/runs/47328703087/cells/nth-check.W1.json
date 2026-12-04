@@ -1,0 +1,30 @@
+{
+  "target": "nth-check",
+  "witness": "W1",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "PASS",
+  "detail": {
+    "suite": "https://github.com/fb55/nth-check.git@v1.0.2 (03a02587bbd1)",
+    "legacy": {
+      "pass": 1,
+      "fail": 0,
+      "pending": 0,
+      "total": 1
+    },
+    "rewrite": {
+      "pass": 1,
+      "fail": 0,
+      "pending": 0,
+      "total": 1
+    },
+    "diff": []
+  },
+  "startedAt": "2026-12-04T11:50:40.577Z",
+  "finishedAt": "2026-12-04T11:50:42.161Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}

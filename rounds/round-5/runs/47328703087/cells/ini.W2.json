@@ -1,0 +1,28 @@
+{
+  "target": "ini",
+  "witness": "W2",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "PASS",
+  "detail": {
+    "healerTests": 1,
+    "failOnLegacy": 1,
+    "passOnRewrite": 1,
+    "tests": [
+      {
+        "advisory": "GHSA-qqgx-2p2h-9c37 (CVE-2020-7788)",
+        "fix": "56d2805e07cc",
+        "title": "file:test/proto.js",
+        "legacy": "fail",
+        "rewrite": "pass"
+      }
+    ]
+  },
+  "startedAt": "2026-12-04T11:51:07.430Z",
+  "finishedAt": "2026-12-04T11:51:20.904Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}

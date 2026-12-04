@@ -1,0 +1,1997 @@
+{
+  "round": 5,
+  "rule": "VERIFIED only when every applicable external witness (W1-W6) observed PASS and the matrix is notarized (W7). W0 is self-authored and has no veto. predictionHeld compares each cell with its pre-registered expectation.",
+  "preregister": {
+    "file": "tribunal/rounds/round-5/preregister.json",
+    "sha256": "ea348169006f3c79fdaf898a866c704a10af0c785de5fc23e8ac5c6d8bfa81fb",
+    "createdAt": "2026-12-04",
+    "blind": {
+      "targets": [
+        "d3-color"
+      ],
+      "statement": "No rewrite exists for d3-color when this file is committed. It will be written by Kiro CLI V3 headless runs (scripts/raise.mjs): necro-adversary writes the W0 harness in a workspace with no modern code, no tribunal/ and no .github/, then necro-raiser writes the rewrite in a sandboxed workspace with no tribunal/ and no .github/. The rewrite is judged as committed, whatever W0 says. preregister.mjs --check verifies that the rewrite's first commit descends from the commit that added this file.",
+      "source": "census row N2 (tribunal/census/preregister.json, results/N2.json; docs/stuck-list.md; docs/evidence-register.md section 2b row C1): d3-color 1.4.1's only fixed release, 3.1.0, is ESM only, and the whole d3-hcg v0.0.7 suite (79 assertions) fails to load on Node 22.11.0 with ERR_REQUIRE_ESM. Caveat C1: from Node 22.12 require(esm) is on by default and 3.1.0 loads; the Tribunal workflow uses setup-node node-version 22 (latest 22.x, v22.23.5 when this file was written), where the control passes W1, W3 and W5. The STUCK finding holds on 22.11 only; a Necronomicon rewrite is a CommonJS drop-in that does not depend on the Node version",
+      "problems": [],
+      "rewrites": {
+        "d3-color": {
+          "preregisteredIn": "bc0fd06a1f3bbb14cf64970080c89b1ca8e7a9a9",
+          "firstRewriteCommit": "2071a3e9650d0458155927eb46f32a87ea9a064e",
+          "firstRewriteCommittedAt": "2026-12-04T17:38:37+06:00",
+          "lastRewriteCommit": "2071a3e9650d0458155927eb46f32a87ea9a064e"
+        }
+      },
+      "pending": []
+    }
+  },
+  "counting": "Each row has 8 cells (W0-W7). The prediction count is the W0-W6 cells of every row (N/A and REFUSED included, because they are predicted too). W7 is the notary and is reported separately from the Rekor entries.",
+  "notary": {
+    "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+    "preregister": {
+      "logIndex": 4251676236,
+      "integratedTime": 1796383335,
+      "url": "https://search.sigstore.dev/?logIndex=4251676236"
+    }
+  },
+  "generatedAt": "2026-12-04T11:52:38.203Z",
+  "rows": [
+    {
+      "target": "word-wrap",
+      "cells": {
+        "W0": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "2000 self-authored trials",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "trials": 2000,
+            "seed": 20261203,
+            "superseded": [
+              "GHSA-j8xg-fqg3-53r7"
+            ]
+          }
+        },
+        "W1": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "12/12 pass on rewrite, 12/12 on legacy, 0 differences",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "suite": "https://github.com/jonschlinkert/word-wrap.git@1.2.3 (41827b129566)",
+            "legacy": {
+              "pass": 12,
+              "fail": 0,
+              "pending": 0,
+              "total": 12
+            },
+            "rewrite": {
+              "pass": 12,
+              "fail": 0,
+              "pending": 0,
+              "total": 12
+            },
+            "diff": []
+          }
+        },
+        "W2": {
+          "expected": "RED: the one test added by fix 420dce9 asserts 1.2.4's default indent of '' (an accident reverted in 1.2.5). It fails on 1.2.3 and on upstream 1.2.5 for that reason alone (measured), so no 1.2.3-compatible rewrite can pass it while W1 holds",
+          "observed": "RED",
+          "predictionHeld": true,
+          "summary": "1 healer tests, 1 fail on legacy, 0 pass on rewrite",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "healerTests": 1,
+            "failOnLegacy": 1,
+            "passOnRewrite": 0,
+            "tests": [
+              {
+                "advisory": "GHSA-j8xg-fqg3-53r7 (CVE-2023-26115)",
+                "fix": "420dce9a2412",
+                "title": "should trim trailing whitespace (even for empty lines):",
+                "legacy": "fail",
+                "rewrite": "fail"
+              }
+            ]
+          }
+        },
+        "W3": {
+          "expected": "PASS: same dependent, now installed from a packed tarball; the swap is proven by tree hash and the poison control",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 dependent(s) judged, 0 discarded, 0 regressions, swap proven (location + poison control)",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "dependents": [
+              {
+                "dependent": "optionator@0.8.3",
+                "installed": {
+                  "legacy": "1.2.3",
+                  "rewrite": "1.2.3"
+                },
+                "location": {
+                  "legacy": {
+                    "copies": [
+                      {
+                        "at": "node_modules/word-wrap"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "poison": {
+                    "expected": {
+                      "source": "tribunal/.work/packages/word-wrap@1.2.3-poison",
+                      "treeSha256": "66fe43c6ea4c0c61160a6a3be2a5e6a1a3363470cc17a20204db00b657ed25e0"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/word-wrap",
+                        "treeSha256": "66fe43c6ea4c0c61160a6a3be2a5e6a1a3363470cc17a20204db00b657ed25e0"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "rewrite": {
+                    "expected": {
+                      "source": "examples/word-wrap-resurrected/dropin",
+                      "treeSha256": "b91eb065003ed2c7dbc09cd9995ae7ca00af8fc54998538662e99ab7431472cc"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/word-wrap",
+                        "treeSha256": "b91eb065003ed2c7dbc09cd9995ae7ca00af8fc54998538662e99ab7431472cc"
+                      }
+                    ],
+                    "ok": true
+                  }
+                },
+                "poisonControl": {
+                  "greenOnLegacyNotGreenOnPoison": 147,
+                  "of": 147,
+                  "poison": {
+                    "pass": 0,
+                    "fail": 0,
+                    "pending": 0,
+                    "total": 0
+                  },
+                  "error": "rgs.js:575:25)\n    at exports.main (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/word-wrap-w3-optionator-poison/node_modules/mocha/lib/cli/cli.js:68:6)\n    at Object.<anonymous> (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/word-wrap-w3-optionator-poison/node_modules/mocha/bin/mocha:162:29)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+                },
+                "swapProven": true,
+                "legacy": {
+                  "pass": 147,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 147
+                },
+                "rewrite": {
+                  "pass": 147,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 147
+                },
+                "greenOnLegacyNotGreenOnSubject": [],
+                "audit": {
+                  "legacy": {
+                    "total": 1,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-j8xg-fqg3-53r7"
+                    ],
+                    "severity": "moderate"
+                  },
+                  "rewrite": {
+                    "total": 1,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-j8xg-fqg3-53r7"
+                    ],
+                    "severity": "moderate"
+                  },
+                  "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+                }
+              }
+            ],
+            "discarded": 0,
+            "judged": 1,
+            "regressions": 0,
+            "swapUnproven": 0
+          }
+        },
+        "W4": {
+          "expected": "N/A: no committed real-world corpus in round 3",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "no committed real-world corpus in round 3",
+          "runUrl": null,
+          "detail": null
+        },
+        "W5": {
+          "expected": "N/A: the only published PoC (Snyk SNYK-JS-WORDWRAP-3149973) grows linearly on 1.2.3: 605 ms for its 11 inputs up to 10,000,001 characters, against 137 ms on upstream 1.2.5 (dev machine). Snyk's page says the vulnerable regex is not reachable as shipped. There is no exploit to replay",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "the only published PoC (Snyk SNYK-JS-WORDWRAP-3149973) grows linearly on 1.2.3: 605 ms for its 11 inputs up to 10,000,001 characters, against 137 ms on upstream 1.2.5 (dev machine). Snyk's page says the vulnerable regex is not reachable as shipped. There is no exploit to replay",
+          "runUrl": null,
+          "detail": null
+        },
+        "W6": {
+          "expected": "N/A: word-wrap ships its own index.d.ts; DefinitelyTyped has no types/word-wrap",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "word-wrap ships its own index.d.ts; DefinitelyTyped has no types/word-wrap",
+          "runUrl": null,
+          "detail": null
+        },
+        "W7": {
+          "expected": "PASS",
+          "observed": "PENDING",
+          "predictionHeld": false,
+          "summary": "signed with Sigstore, logged in Rekor",
+          "runUrl": null,
+          "detail": null
+        }
+      },
+      "verdict": "RED (W2)"
+    },
+    {
+      "target": "nth-check",
+      "cells": {
+        "W0": {
+          "expected": "PASS: the adversary repaired its harness (W0-NTH-SAFETY-THROWS); W0 has no veto",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "2000 self-authored trials",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "trials": 2000,
+            "seed": 20261203,
+            "superseded": [
+              "CVE-2021-3803"
+            ]
+          }
+        },
+        "W1": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1/1 pass on rewrite, 1/1 on legacy, 0 differences",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "suite": "https://github.com/fb55/nth-check.git@v1.0.2 (03a02587bbd1)",
+            "legacy": {
+              "pass": 1,
+              "fail": 0,
+              "pending": 0,
+              "total": 1
+            },
+            "rewrite": {
+              "pass": 1,
+              "fail": 0,
+              "pending": 0,
+              "total": 1
+            },
+            "diff": []
+          }
+        },
+        "W2": {
+          "expected": "N/A: fix commit 9894c1d changed only src/parse.ts and package-lock.json and added no test",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "fix commit 9894c1d changed only src/parse.ts and package-lock.json and added no test",
+          "runUrl": null,
+          "detail": null
+        },
+        "W3": {
+          "expected": "PASS: the rewrite now returns boolbase's shared falseFunc and trueFunc (scar R3-W3-NTH-BOOLBASE-IDENTITY), and the tarball install dedupes boolbase with css-select's copy",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 dependent(s) judged, 0 discarded, 0 regressions, swap proven (location + poison control)",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "dependents": [
+              {
+                "dependent": "css-select@2.1.0",
+                "installed": {
+                  "legacy": "1.0.2",
+                  "rewrite": "1.0.2"
+                },
+                "location": {
+                  "legacy": {
+                    "copies": [
+                      {
+                        "at": "node_modules/nth-check"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "poison": {
+                    "expected": {
+                      "source": "tribunal/.work/packages/nth-check@1.0.2-poison",
+                      "treeSha256": "e49a626e8ae9c726a0c86dad76655fa00becffe13abc2255ef35bc4596739fbf"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/nth-check",
+                        "treeSha256": "e49a626e8ae9c726a0c86dad76655fa00becffe13abc2255ef35bc4596739fbf"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "rewrite": {
+                    "expected": {
+                      "source": "examples/nth-check-resurrected/dropin",
+                      "treeSha256": "d6b26fab778143dc67b139183b395ed4f9771be3792ce6bf0f2ff499e67c4025"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/nth-check",
+                        "treeSha256": "d6b26fab778143dc67b139183b395ed4f9771be3792ce6bf0f2ff499e67c4025"
+                      }
+                    ],
+                    "ok": true
+                  }
+                },
+                "poisonControl": {
+                  "greenOnLegacyNotGreenOnPoison": 155,
+                  "of": 155,
+                  "poison": {
+                    "pass": 0,
+                    "fail": 0,
+                    "pending": 0,
+                    "total": 0
+                  },
+                  "error": "rgs.js:575:25)\n    at exports.main (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/nth-check-w3-css-select-poison/node_modules/mocha/lib/cli/cli.js:68:6)\n    at Object.<anonymous> (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/nth-check-w3-css-select-poison/node_modules/mocha/bin/mocha:162:29)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+                },
+                "swapProven": true,
+                "legacy": {
+                  "pass": 155,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 155
+                },
+                "rewrite": {
+                  "pass": 155,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 155
+                },
+                "greenOnLegacyNotGreenOnSubject": [],
+                "audit": {
+                  "legacy": {
+                    "total": 1,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-rp65-9cf3-cjxr"
+                    ],
+                    "severity": "high"
+                  },
+                  "rewrite": {
+                    "total": 1,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-rp65-9cf3-cjxr"
+                    ],
+                    "severity": "high"
+                  },
+                  "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+                }
+              }
+            ],
+            "discarded": 0,
+            "judged": 1,
+            "regressions": 0,
+            "swapUnproven": 0
+          }
+        },
+        "W4": {
+          "expected": "N/A: no committed real-world corpus in round 3",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "no committed real-world corpus in round 3",
+          "runUrl": null,
+          "detail": null
+        },
+        "W5": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 PoC(s), 0 recheck analyses",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "pocs": [
+              {
+                "advisory": "GHSA-rp65-9cf3-cjxr (CVE-2021-3803)",
+                "source": "https://github.com/advisories/GHSA-rp65-9cf3-cjxr (Proof of Concept in the advisory text). The loop of 50,000 growing inputs is cut to its 5th iteration (i = 5, 50,003 characters), for which the advisory reports 7,473 ms; the full loop cannot finish on any implementation.",
+                "kind": "redos",
+                "legacy": {
+                  "ms": 2339.81474,
+                  "polluted": false,
+                  "timedOut": false
+                },
+                "rewrite": {
+                  "ms": 2.33812,
+                  "polluted": false,
+                  "timedOut": false
+                },
+                "legacyExploited": true,
+                "subjectSafe": true
+              }
+            ],
+            "recheck": []
+          }
+        },
+        "W6": {
+          "expected": "N/A: DefinitelyTyped has no types/nth-check",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "DefinitelyTyped has no types/nth-check",
+          "runUrl": null,
+          "detail": null
+        },
+        "W7": {
+          "expected": "PASS",
+          "observed": "PENDING",
+          "predictionHeld": false,
+          "summary": "signed with Sigstore, logged in Rekor",
+          "runUrl": null,
+          "detail": null
+        }
+      },
+      "verdict": "VERIFIED (unsigned)"
+    },
+    {
+      "target": "path-to-regexp",
+      "cells": {
+        "W0": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "2000 self-authored trials",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "trials": 2000,
+            "seed": 20261129,
+            "superseded": [
+              "CVE-2024-45296",
+              "CVE-2026-4867",
+              "CVE-2024-52798"
+            ]
+          }
+        },
+        "W1": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "41/41 pass on rewrite, 41/41 on legacy, 0 differences",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "suite": "https://github.com/pillarjs/path-to-regexp.git@v0.1.7 (039118d6c3c1)",
+            "legacy": {
+              "pass": 41,
+              "fail": 0,
+              "pending": 0,
+              "total": 41
+            },
+            "rewrite": {
+              "pass": 41,
+              "fail": 0,
+              "pending": 0,
+              "total": 41
+            },
+            "diff": []
+          }
+        },
+        "W2": {
+          "expected": "RED: unchanged from round 1. The CVE-2024-52798 fix test asserts upstream's exact regex string for /:a-:b; the rewrite keeps 0.1.7's regex shape (required by W4's byte-for-byte comparison) and is not changed to match it",
+          "observed": "RED",
+          "predictionHeld": true,
+          "summary": "4 healer tests, 2 fail on legacy, 3 pass on rewrite",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "healerTests": 4,
+            "failOnLegacy": 2,
+            "passOnRewrite": 3,
+            "tests": [
+              {
+                "advisory": "GHSA-9wv6-86v2-598j (CVE-2024-45296)",
+                "fix": "29b96b4a1de5",
+                "title": "should match after a non-slash or format character",
+                "legacy": "pass",
+                "rewrite": "pass"
+              },
+              {
+                "advisory": "GHSA-9wv6-86v2-598j (CVE-2024-45296)",
+                "fix": "29b96b4a1de5",
+                "title": "should replace asterisk in capture group",
+                "legacy": "pass",
+                "rewrite": "pass"
+              },
+              {
+                "advisory": "GHSA-rhx6-c78j-4q9w (CVE-2024-52798)",
+                "fix": "f01c26a013b1",
+                "title": "should generate a regex without backtracking",
+                "legacy": "fail",
+                "rewrite": "fail"
+              },
+              {
+                "advisory": "GHSA-37ch-88jc-xwx2 (CVE-2026-4867)",
+                "fix": "7ccf02cee334",
+                "title": "should generate a regex without backtracking for 3+ params",
+                "legacy": "fail",
+                "rewrite": "pass"
+              }
+            ]
+          }
+        },
+        "W3": {
+          "expected": "PASS: same dependent, now installed from a packed tarball; the swap is proven by tree hash and the poison control",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 dependent(s) judged, 0 discarded, 0 regressions, swap proven (location + poison control)",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "dependents": [
+              {
+                "dependent": "express@4.19.2",
+                "installed": {
+                  "legacy": "0.1.7",
+                  "rewrite": "0.1.7"
+                },
+                "location": {
+                  "legacy": {
+                    "copies": [
+                      {
+                        "at": "node_modules/path-to-regexp"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "poison": {
+                    "expected": {
+                      "source": "tribunal/.work/packages/path-to-regexp@0.1.7-poison",
+                      "treeSha256": "99461fa93216f539c2ff320381d3cdec607abee039dcfd6d99208c3087b87002"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/path-to-regexp",
+                        "treeSha256": "99461fa93216f539c2ff320381d3cdec607abee039dcfd6d99208c3087b87002"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "rewrite": {
+                    "expected": {
+                      "source": "examples/path-to-regexp-resurrected/dropin",
+                      "treeSha256": "73719d7bdc575da7043377b59b0e760824728e5948921650aa8ab62b23179f20"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/path-to-regexp",
+                        "treeSha256": "73719d7bdc575da7043377b59b0e760824728e5948921650aa8ab62b23179f20"
+                      }
+                    ],
+                    "ok": true
+                  }
+                },
+                "poisonControl": {
+                  "greenOnLegacyNotGreenOnPoison": 1286,
+                  "of": 1286,
+                  "poison": {
+                    "pass": 0,
+                    "fail": 0,
+                    "pending": 0,
+                    "total": 0
+                  },
+                  "error": "tribunal/.work/w3/path-to-regexp-w3-express-poison/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async exports.requireOrImport (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/path-to-regexp-w3-express-poison/node_modules/mocha/lib/nodejs/esm-utils.js:42:28)\n    at async exports.loadFilesAsync (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/path-to-regexp-w3-express-poison/node_modules/mocha/lib/nodejs/esm-utils.js:100:20)\n    at async singleRun (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/path-to-regexp-w3-express-poison/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/path-to-regexp-w3-express-poison/node_modules/mocha/lib/cli/run.js:370:5)\n"
+                },
+                "swapProven": true,
+                "legacy": {
+                  "pass": 1286,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 1286
+                },
+                "rewrite": {
+                  "pass": 1286,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 1286
+                },
+                "greenOnLegacyNotGreenOnSubject": [],
+                "audit": {
+                  "legacy": {
+                    "total": 6,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-9wv6-86v2-598j",
+                      "https://github.com/advisories/GHSA-rhx6-c78j-4q9w",
+                      "https://github.com/advisories/GHSA-37ch-88jc-xwx2"
+                    ],
+                    "severity": "high"
+                  },
+                  "rewrite": {
+                    "total": 6,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-9wv6-86v2-598j",
+                      "https://github.com/advisories/GHSA-rhx6-c78j-4q9w",
+                      "https://github.com/advisories/GHSA-37ch-88jc-xwx2"
+                    ],
+                    "severity": "high"
+                  },
+                  "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+                }
+              }
+            ],
+            "discarded": 0,
+            "judged": 1,
+            "regressions": 0,
+            "swapUnproven": 0
+          }
+        },
+        "W4": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "267 real inputs, 0 divergences, 2 differences inside the superseded region",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "corpus": "tribunal/corpora/path-to-regexp.json",
+            "n": 267,
+            "inSupersededRegion": 2,
+            "divergences": 0,
+            "divergentInputs": [],
+            "supersededDifferences": 2,
+            "supersededExamples": [
+              {
+                "input": "/report/:a-:b-:c-:d-:e-:f-:g-:h/export",
+                "source": "@fastify/express@4.0.14/test/middleware.test.js",
+                "legacy": {
+                  "ok": {
+                    "source": "^\\/report\\/(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))\\/export\\/?$",
+                    "flags": "i",
+                    "keys": [
+                      [
+                        "a",
+                        false,
+                        9
+                      ],
+                      [
+                        "b",
+                        false,
+                        25
+                      ],
+                      [
+                        "c",
+                        false,
+                        39
+                      ],
+                      [
+                        "d",
+                        false,
+                        53
+                      ],
+                      [
+                        "e",
+                        false,
+                        67
+                      ],
+                      [
+                        "f",
+                        false,
+                        81
+                      ],
+                      [
+                        "g",
+                        false,
+                        95
+                      ],
+                      [
+                        "h",
+                        false,
+                        109
+                      ]
+                    ]
+                  }
+                },
+                "rewrite": {
+                  "ok": {
+                    "source": "^\\/report\\/(?:([^\\/]+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))\\/export\\/?$",
+                    "flags": "i",
+                    "keys": [
+                      [
+                        "a",
+                        false,
+                        9
+                      ],
+                      [
+                        "b",
+                        false,
+                        25
+                      ],
+                      [
+                        "c",
+                        false,
+                        47
+                      ],
+                      [
+                        "d",
+                        false,
+                        69
+                      ],
+                      [
+                        "e",
+                        false,
+                        91
+                      ],
+                      [
+                        "f",
+                        false,
+                        113
+                      ],
+                      [
+                        "g",
+                        false,
+                        135
+                      ],
+                      [
+                        "h",
+                        false,
+                        157
+                      ]
+                    ]
+                  }
+                }
+              },
+              {
+                "input": "/reports/:year-:month",
+                "source": "@fastify/express@4.0.14/test/nested-empty-params.test.js",
+                "legacy": {
+                  "ok": {
+                    "source": "^\\/reports\\/(?:([^\\/]+?))-(?:([^\\/]+?))\\/?$",
+                    "flags": "i",
+                    "keys": [
+                      [
+                        "year",
+                        false,
+                        10
+                      ],
+                      [
+                        "month",
+                        false,
+                        26
+                      ]
+                    ]
+                  }
+                },
+                "rewrite": {
+                  "ok": {
+                    "source": "^\\/reports\\/(?:([^\\/]+?))-(?:((?:(?!\\/|-).)+?))\\/?$",
+                    "flags": "i",
+                    "keys": [
+                      [
+                        "year",
+                        false,
+                        10
+                      ],
+                      [
+                        "month",
+                        false,
+                        26
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "W5": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 PoC(s), 2 recheck analyses",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "pocs": [
+              {
+                "advisory": "GHSA-37ch-88jc-xwx2 (CVE-2026-4867)",
+                "source": "https://github.com/pillarjs/path-to-regexp/commit/7ccf02cee33402f06ed2125085992ee9cd3a7c45 (test.js, verbatim)",
+                "kind": "redos",
+                "legacy": {
+                  "ms": 10000,
+                  "timedOut": true,
+                  "polluted": false
+                },
+                "rewrite": {
+                  "ms": 0.707195,
+                  "polluted": false,
+                  "timedOut": false
+                },
+                "legacyExploited": true,
+                "subjectSafe": true
+              }
+            ],
+            "recheck": [
+              {
+                "input": "pathToRegExp('/:a-:b')",
+                "legacy": {
+                  "status": "vulnerable",
+                  "complexity": "polynomial",
+                  "source": "^\\/(?:([^\\/]+?))-(?:([^\\/]+?))\\/?$"
+                },
+                "rewrite": {
+                  "status": "safe",
+                  "complexity": "safe",
+                  "source": "^\\/(?:([^\\/]+?))-(?:((?:(?!\\/|-).)+?))\\/?$"
+                }
+              },
+              {
+                "input": "pathToRegExp('/:a-:b-:c-:d')",
+                "legacy": {
+                  "status": "vulnerable",
+                  "complexity": "polynomial",
+                  "source": "^\\/(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))-(?:([^\\/]+?))\\/?$"
+                },
+                "rewrite": {
+                  "status": "safe",
+                  "complexity": "safe",
+                  "source": "^\\/(?:([^\\/]+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))-(?:((?:(?!\\/|-).)+?))\\/?$"
+                }
+              }
+            ]
+          }
+        },
+        "W6": {
+          "expected": "N/A: DefinitelyTyped has no @types/path-to-regexp for the 0.1.x line",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "DefinitelyTyped has no @types/path-to-regexp for the 0.1.x line",
+          "runUrl": null,
+          "detail": null
+        },
+        "W7": {
+          "expected": "PASS",
+          "observed": "PENDING",
+          "predictionHeld": false,
+          "summary": "signed with Sigstore, logged in Rekor",
+          "runUrl": null,
+          "detail": null
+        }
+      },
+      "verdict": "RED (W2)"
+    },
+    {
+      "target": "minimist",
+      "cells": {
+        "W0": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "2000 self-authored trials",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "trials": 2000,
+            "seed": 20261129,
+            "superseded": [
+              "CVE-2021-44906",
+              "CVE-2020-7598"
+            ]
+          }
+        },
+        "W1": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "56/56 pass on rewrite, 56/56 on legacy, 0 differences",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "suite": "https://github.com/minimistjs/minimist.git@v1.2.5 (aeb3e27dae04)",
+            "legacy": {
+              "pass": 56,
+              "fail": 0,
+              "pending": 0,
+              "total": 56
+            },
+            "rewrite": {
+              "pass": 56,
+              "fail": 0,
+              "pending": 0,
+              "total": 56
+            },
+            "diff": []
+          }
+        },
+        "W2": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "2 healer tests, 2 fail on legacy, 2 pass on rewrite",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "healerTests": 2,
+            "failOnLegacy": 2,
+            "passOnRewrite": 2,
+            "tests": [
+              {
+                "advisory": "GHSA-xvch-5gv4-984h (CVE-2021-44906)",
+                "fix": "bc8ecee43875",
+                "title": "proto pollution (constructor function)",
+                "legacy": "fail",
+                "rewrite": "pass"
+              },
+              {
+                "advisory": "GHSA-xvch-5gv4-984h (CVE-2021-44906)",
+                "fix": "bc8ecee43875",
+                "title": "proto pollution (constructor function) snyk",
+                "legacy": "fail",
+                "rewrite": "pass"
+              }
+            ]
+          }
+        },
+        "W3": {
+          "expected": "PASS: same dependent, now installed from a packed tarball; the swap is proven by tree hash and the poison control",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 dependent(s) judged, 0 discarded, 0 regressions, swap proven (location + poison control)",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "dependents": [
+              {
+                "dependent": "rc@1.2.8",
+                "installed": {
+                  "legacy": "1.2.5",
+                  "rewrite": "1.2.5"
+                },
+                "location": {
+                  "legacy": {
+                    "copies": [
+                      {
+                        "at": "node_modules/minimist"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "poison": {
+                    "expected": {
+                      "source": "tribunal/.work/packages/minimist@1.2.5-poison",
+                      "treeSha256": "0e0e6ad4cd05f9461c1041ce9a0678b20adf43574c62f8c44276c2af992aae52"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/minimist",
+                        "treeSha256": "0e0e6ad4cd05f9461c1041ce9a0678b20adf43574c62f8c44276c2af992aae52"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "rewrite": {
+                    "expected": {
+                      "source": "examples/minimist-resurrected/dropin",
+                      "treeSha256": "17bfe3a7c2cca2e5048a99b78b0d698c9a91a7fe8f40328c5e7ad5fb30270069"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/minimist",
+                        "treeSha256": "17bfe3a7c2cca2e5048a99b78b0d698c9a91a7fe8f40328c5e7ad5fb30270069"
+                      }
+                    ],
+                    "ok": true
+                  }
+                },
+                "poisonControl": {
+                  "greenOnLegacyNotGreenOnPoison": 2,
+                  "of": 3,
+                  "poison": {
+                    "pass": 1,
+                    "fail": 2,
+                    "pending": 0,
+                    "total": 3
+                  },
+                  "error": null
+                },
+                "swapProven": true,
+                "legacy": {
+                  "pass": 3,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 3
+                },
+                "rewrite": {
+                  "pass": 3,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 3
+                },
+                "greenOnLegacyNotGreenOnSubject": [],
+                "audit": {
+                  "legacy": {
+                    "total": 1,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-xvch-5gv4-984h"
+                    ],
+                    "severity": "critical"
+                  },
+                  "rewrite": {
+                    "total": 1,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-xvch-5gv4-984h"
+                    ],
+                    "severity": "critical"
+                  },
+                  "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+                }
+              }
+            ],
+            "discarded": 0,
+            "judged": 1,
+            "regressions": 0,
+            "swapUnproven": 0
+          }
+        },
+        "W4": {
+          "expected": "N/A: no committed real-world argv corpus in round 1",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "no committed real-world argv corpus in round 1",
+          "runUrl": null,
+          "detail": null
+        },
+        "W5": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 PoC(s), 0 recheck analyses",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "pocs": [
+              {
+                "advisory": "GHSA-xvch-5gv4-984h (CVE-2021-44906)",
+                "source": "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb (test/proto.js, snyk PoC, verbatim)",
+                "kind": "pollution",
+                "legacy": {
+                  "ms": 0.563181,
+                  "polluted": true,
+                  "timedOut": false
+                },
+                "rewrite": {
+                  "ms": 0.632722,
+                  "polluted": false,
+                  "timedOut": false
+                },
+                "legacyExploited": true,
+                "subjectSafe": true
+              }
+            ],
+            "recheck": []
+          }
+        },
+        "W6": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "0 type errors against the rewrite",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "definitelyTyped": "types/minimist@451dc8fc1938",
+            "testFile": "minimist-tests.ts",
+            "dtDeclarations": {
+              "errors": 0,
+              "output": []
+            },
+            "rewrite": {
+              "errors": 0,
+              "output": []
+            }
+          }
+        },
+        "W7": {
+          "expected": "PASS",
+          "observed": "PENDING",
+          "predictionHeld": false,
+          "summary": "signed with Sigstore, logged in Rekor",
+          "runUrl": null,
+          "detail": null
+        }
+      },
+      "verdict": "VERIFIED (unsigned)"
+    },
+    {
+      "target": "ini",
+      "cells": {
+        "W0": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "2000 self-authored trials",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "trials": 2000,
+            "seed": 20261129,
+            "superseded": [
+              "CVE-2020-7788"
+            ]
+          }
+        },
+        "W1": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "16/16 pass on rewrite, 16/16 on legacy, 0 differences",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "suite": "https://github.com/npm/ini.git@v1.3.5 (738eca59d77d)",
+            "legacy": {
+              "pass": 16,
+              "fail": 0,
+              "pending": 0,
+              "total": 16
+            },
+            "rewrite": {
+              "pass": 16,
+              "fail": 0,
+              "pending": 0,
+              "total": 16
+            },
+            "diff": []
+          }
+        },
+        "W2": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 healer tests, 1 fail on legacy, 1 pass on rewrite",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "healerTests": 1,
+            "failOnLegacy": 1,
+            "passOnRewrite": 1,
+            "tests": [
+              {
+                "advisory": "GHSA-qqgx-2p2h-9c37 (CVE-2020-7788)",
+                "fix": "56d2805e07cc",
+                "title": "file:test/proto.js",
+                "legacy": "fail",
+                "rewrite": "pass"
+              }
+            ]
+          }
+        },
+        "W3": {
+          "expected": "PASS: same dependent, now installed from a packed tarball; the swap is proven by tree hash and the poison control",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 dependent(s) judged, 0 discarded, 0 regressions, swap proven (location + poison control)",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "dependents": [
+              {
+                "dependent": "rc@1.2.8",
+                "installed": {
+                  "legacy": "1.3.5",
+                  "rewrite": "1.3.5"
+                },
+                "location": {
+                  "legacy": {
+                    "copies": [
+                      {
+                        "at": "node_modules/ini"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "poison": {
+                    "expected": {
+                      "source": "tribunal/.work/packages/ini@1.3.5-poison",
+                      "treeSha256": "6e3964cdbc5b078c1b3b3bd21ce56203d3ddc325b581740f9eaaa87c0ad78319"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/ini",
+                        "treeSha256": "6e3964cdbc5b078c1b3b3bd21ce56203d3ddc325b581740f9eaaa87c0ad78319"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "rewrite": {
+                    "expected": {
+                      "source": "examples/ini-resurrected/dropin",
+                      "treeSha256": "a2ec08f9349eb42022eb3f74de007709523931393280cebad55f3a0372ab92c8"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/ini",
+                        "treeSha256": "a2ec08f9349eb42022eb3f74de007709523931393280cebad55f3a0372ab92c8"
+                      }
+                    ],
+                    "ok": true
+                  }
+                },
+                "poisonControl": {
+                  "greenOnLegacyNotGreenOnPoison": 3,
+                  "of": 3,
+                  "poison": {
+                    "pass": 0,
+                    "fail": 3,
+                    "pending": 0,
+                    "total": 3
+                  },
+                  "error": null
+                },
+                "swapProven": true,
+                "legacy": {
+                  "pass": 3,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 3
+                },
+                "rewrite": {
+                  "pass": 3,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 3
+                },
+                "greenOnLegacyNotGreenOnSubject": [],
+                "audit": {
+                  "legacy": {
+                    "total": 1,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-qqgx-2p2h-9c37"
+                    ],
+                    "severity": "high"
+                  },
+                  "rewrite": {
+                    "total": 1,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-qqgx-2p2h-9c37"
+                    ],
+                    "severity": "high"
+                  },
+                  "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+                }
+              }
+            ],
+            "discarded": 0,
+            "judged": 1,
+            "regressions": 0,
+            "swapUnproven": 0
+          }
+        },
+        "W4": {
+          "expected": "N/A: no committed real-world INI corpus in round 1",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "no committed real-world INI corpus in round 1",
+          "runUrl": null,
+          "detail": null
+        },
+        "W5": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 PoC(s), 0 recheck analyses",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "pocs": [
+              {
+                "advisory": "GHSA-qqgx-2p2h-9c37 (CVE-2020-7788)",
+                "source": "https://github.com/advisories/GHSA-qqgx-2p2h-9c37 (payload.ini and poc.js; the file read is replaced by the payload string)",
+                "kind": "pollution",
+                "legacy": {
+                  "ms": 0.438225,
+                  "polluted": true,
+                  "timedOut": false
+                },
+                "rewrite": {
+                  "ms": 0.601542,
+                  "polluted": false,
+                  "timedOut": false
+                },
+                "legacyExploited": true,
+                "subjectSafe": true
+              }
+            ],
+            "recheck": []
+          }
+        },
+        "W6": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "0 type errors against the rewrite",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "definitelyTyped": "types/ini@451dc8fc1938",
+            "testFile": "ini-tests.ts",
+            "dtDeclarations": {
+              "errors": 0,
+              "output": []
+            },
+            "rewrite": {
+              "errors": 0,
+              "output": []
+            }
+          }
+        },
+        "W7": {
+          "expected": "PASS",
+          "observed": "PENDING",
+          "predictionHeld": false,
+          "summary": "signed with Sigstore, logged in Rekor",
+          "runUrl": null,
+          "detail": null
+        }
+      },
+      "verdict": "VERIFIED (unsigned)"
+    },
+    {
+      "target": "ms",
+      "cells": {
+        "W0": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "2000 self-authored trials",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "trials": 2000,
+            "seed": 20261129,
+            "superseded": [
+              "REDOS-MS"
+            ]
+          }
+        },
+        "W1": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "30/30 pass on rewrite, 30/30 on legacy, 0 differences",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "suite": "https://github.com/vercel/ms.git@0.7.1 (713dcf26d9e6)",
+            "legacy": {
+              "pass": 30,
+              "fail": 0,
+              "pending": 0,
+              "total": 30
+            },
+            "rewrite": {
+              "pass": 30,
+              "fail": 0,
+              "pending": 0,
+              "total": 30
+            },
+            "diff": []
+          }
+        },
+        "W2": {
+          "expected": "N/A: fix commit caae298 changed only index.js and added no test",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "fix commit caae298 changed only index.js and added no test",
+          "runUrl": null,
+          "detail": null
+        },
+        "W3": {
+          "expected": "PASS: same dependent, now installed from a packed tarball; the swap is proven by tree hash and the poison control",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 dependent(s) judged, 0 discarded, 0 regressions, swap proven (location + poison control)",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "dependents": [
+              {
+                "dependent": "send@0.13.2",
+                "installed": {
+                  "legacy": "0.7.1",
+                  "rewrite": "0.7.1"
+                },
+                "location": {
+                  "legacy": {
+                    "copies": [
+                      {
+                        "at": "node_modules/ms"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "poison": {
+                    "expected": {
+                      "source": "tribunal/.work/packages/ms@0.7.1-poison",
+                      "treeSha256": "2d19be488347a320d93247e38cbc8979e2c22326f9bb83e9a99e05fa58fcf859"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/ms",
+                        "treeSha256": "2d19be488347a320d93247e38cbc8979e2c22326f9bb83e9a99e05fa58fcf859"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "rewrite": {
+                    "expected": {
+                      "source": "examples/ms-resurrected/dropin",
+                      "treeSha256": "e953638c30aae287aa21cf001c9c8eacc551422907a344b822efce6acf952ffb"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/ms",
+                        "treeSha256": "e953638c30aae287aa21cf001c9c8eacc551422907a344b822efce6acf952ffb"
+                      }
+                    ],
+                    "ok": true
+                  }
+                },
+                "poisonControl": {
+                  "greenOnLegacyNotGreenOnPoison": 126,
+                  "of": 126,
+                  "poison": {
+                    "pass": 0,
+                    "fail": 0,
+                    "pending": 0,
+                    "total": 0
+                  },
+                  "error": "    at Object.<anonymous> (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/ms-w3-send-poison/node_modules/ms/index.js:1:7)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at Object.<anonymous> (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/ms-w3-send-poison/node_modules/debug/debug.js:14:20)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n\nNode.js v22.23.5\n"
+                },
+                "swapProven": true,
+                "legacy": {
+                  "pass": 126,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 126
+                },
+                "rewrite": {
+                  "pass": 126,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 126
+                },
+                "greenOnLegacyNotGreenOnSubject": [],
+                "audit": {
+                  "legacy": {
+                    "total": 4,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-w9mr-4mfr-499f"
+                    ],
+                    "severity": "moderate"
+                  },
+                  "rewrite": {
+                    "total": 4,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-w9mr-4mfr-499f"
+                    ],
+                    "severity": "moderate"
+                  },
+                  "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+                }
+              }
+            ],
+            "discarded": 0,
+            "judged": 1,
+            "regressions": 0,
+            "swapUnproven": 0
+          }
+        },
+        "W4": {
+          "expected": "N/A: no committed real-world duration-literal corpus in round 1",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "no committed real-world duration-literal corpus in round 1",
+          "runUrl": null,
+          "detail": null
+        },
+        "W5": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 PoC(s), 0 recheck analyses",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "pocs": [
+              {
+                "advisory": "GHSA-w9mr-4mfr-499f (CVE-2017-20162)",
+                "source": "https://github.com/vercel/ms/pull/89 (PoC in the PR description, verbatim; the PR states it takes about 0.3 s)",
+                "kind": "redos",
+                "legacy": {
+                  "ms": 363.776029,
+                  "polluted": false,
+                  "timedOut": false
+                },
+                "rewrite": {
+                  "ms": 0.241999,
+                  "polluted": false,
+                  "timedOut": false
+                },
+                "legacyExploited": true,
+                "subjectSafe": true
+              }
+            ],
+            "recheck": []
+          }
+        },
+        "W6": {
+          "expected": "RED: kept on purpose. The rewrite declares ms(string) as number | undefined because ms('x') returns undefined at runtime; DefinitelyTyped declares number, so its tests that pass ms(string) into ms(number) do not type-check",
+          "observed": "RED",
+          "predictionHeld": true,
+          "summary": "2 type errors against the rewrite",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "definitelyTyped": "types/ms@451dc8fc1938",
+            "testFile": "ms-tests.ts",
+            "dtDeclarations": {
+              "errors": 0,
+              "output": []
+            },
+            "rewrite": {
+              "errors": 2,
+              "output": [
+                "test.ts(8,4): error TS2769: No overload matches this call.",
+                "  Overload 1 of 2, '(value: string): number | undefined', gave the following error.",
+                "    Argument of type 'number | undefined' is not assignable to parameter of type 'string'.",
+                "      Type 'undefined' is not assignable to type 'string'.",
+                "  Overload 2 of 2, '(value: number, options?: { long?: boolean | undefined; } | undefined): string', gave the following error.",
+                "    Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+                "      Type 'undefined' is not assignable to type 'number'.",
+                "test.ts(12,4): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+                "  Type 'undefined' is not assignable to type 'number'."
+              ]
+            }
+          }
+        },
+        "W7": {
+          "expected": "PASS",
+          "observed": "PENDING",
+          "predictionHeld": false,
+          "summary": "signed with Sigstore, logged in Rekor",
+          "runUrl": null,
+          "detail": null
+        }
+      },
+      "verdict": "RED (W6)"
+    },
+    {
+      "target": "JSONSelect",
+      "cells": {
+        "W0": {
+          "expected": "PASS",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "2000 self-authored trials",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "trials": 2000,
+            "seed": 20261129,
+            "superseded": [
+              "HASOWN-KEY"
+            ]
+          }
+        },
+        "W1": {
+          "expected": "N/A: the JSONSelectTests conformance runner is not built in round 1",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "the JSONSelectTests conformance runner is not built in round 1",
+          "runUrl": null,
+          "detail": null
+        },
+        "W2": {
+          "expected": "N/A: no advisory",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "no advisory",
+          "runUrl": null,
+          "detail": null
+        },
+        "W3": {
+          "expected": "N/A: no dependent pinned in round 1",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "no dependent pinned in round 1",
+          "runUrl": null,
+          "detail": null
+        },
+        "W4": {
+          "expected": "N/A: no corpus",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "no corpus",
+          "runUrl": null,
+          "detail": null
+        },
+        "W5": {
+          "expected": "N/A: no advisory",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "no advisory",
+          "runUrl": null,
+          "detail": null
+        },
+        "W6": {
+          "expected": "N/A: no DefinitelyTyped types",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "no DefinitelyTyped types",
+          "runUrl": null,
+          "detail": null
+        },
+        "W7": {
+          "expected": "PASS",
+          "observed": "PENDING",
+          "predictionHeld": false,
+          "summary": "signed with Sigstore, logged in Rekor",
+          "runUrl": null,
+          "detail": null
+        }
+      },
+      "verdict": "NO EXTERNAL WITNESS"
+    },
+    {
+      "target": "node-uuid",
+      "cells": {
+        "W0": {
+          "expected": "REFUSED: impure (Math.random, crypto, new Date) - Necronomicon refuses to certify it and raised no rewrite",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "impure (Math.random, crypto, new Date) - Necronomicon refuses to certify it and raised no rewrite",
+          "runUrl": null,
+          "detail": null
+        },
+        "W1": {
+          "expected": "REFUSED: no rewrite",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "no rewrite",
+          "runUrl": null,
+          "detail": null
+        },
+        "W2": {
+          "expected": "REFUSED: no rewrite",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "no rewrite",
+          "runUrl": null,
+          "detail": null
+        },
+        "W3": {
+          "expected": "REFUSED: no rewrite",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "no rewrite",
+          "runUrl": null,
+          "detail": null
+        },
+        "W4": {
+          "expected": "REFUSED: no rewrite",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "no rewrite",
+          "runUrl": null,
+          "detail": null
+        },
+        "W5": {
+          "expected": "REFUSED: no rewrite",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "no rewrite",
+          "runUrl": null,
+          "detail": null
+        },
+        "W6": {
+          "expected": "REFUSED: no rewrite",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "no rewrite",
+          "runUrl": null,
+          "detail": null
+        },
+        "W7": {
+          "expected": "PASS",
+          "observed": "PENDING",
+          "predictionHeld": false,
+          "summary": "signed with Sigstore, logged in Rekor",
+          "runUrl": null,
+          "detail": null
+        }
+      },
+      "verdict": "REFUSED"
+    },
+    {
+      "target": "semver",
+      "cells": {
+        "W0": {
+          "expected": "REFUSED: not raised in round 1 (budget cut; SUMMON flagged main-file impurity: process.env)",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "not raised in round 1 (budget cut; SUMMON flagged main-file impurity: process.env)",
+          "runUrl": null,
+          "detail": null
+        },
+        "W1": {
+          "expected": "REFUSED: not raised",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "not raised",
+          "runUrl": null,
+          "detail": null
+        },
+        "W2": {
+          "expected": "REFUSED: not raised",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "not raised",
+          "runUrl": null,
+          "detail": null
+        },
+        "W3": {
+          "expected": "REFUSED: not raised",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "not raised",
+          "runUrl": null,
+          "detail": null
+        },
+        "W4": {
+          "expected": "REFUSED: not raised",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "not raised",
+          "runUrl": null,
+          "detail": null
+        },
+        "W5": {
+          "expected": "REFUSED: not raised",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "not raised",
+          "runUrl": null,
+          "detail": null
+        },
+        "W6": {
+          "expected": "REFUSED: not raised",
+          "observed": "REFUSED",
+          "predictionHeld": true,
+          "summary": "not raised",
+          "runUrl": null,
+          "detail": null
+        },
+        "W7": {
+          "expected": "PASS",
+          "observed": "PENDING",
+          "predictionHeld": false,
+          "summary": "signed with Sigstore, logged in Rekor",
+          "runUrl": null,
+          "detail": null
+        }
+      },
+      "verdict": "REFUSED"
+    },
+    {
+      "target": "d3-color",
+      "cells": {
+        "W0": {
+          "expected": "PASS: expected if the headless raiser reaches VERIFIED_EQUIVALENT within its budget; W0 has no veto",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "2000 self-authored trials",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "trials": 2000,
+            "seed": 20261203,
+            "superseded": [
+              "GHSA-36jr-mh4h-2g58"
+            ]
+          }
+        },
+        "W1": {
+          "expected": "PASS: 166 tape tests at v1.4.1 (8 files), all green on legacy. They test parsing, formatting and conversion through the public API; the fix only has to change two regex fragments (as upstream 994d8fd did without changing any test outcome), and every earlier raised target passed W1",
+          "observed": "RED",
+          "predictionHeld": false,
+          "summary": "165/166 pass on rewrite, 166/166 on legacy, 1 differences",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "suite": "https://github.com/d3/d3-color.git@v1.4.1 (e87dc62c4bd4)",
+            "legacy": {
+              "pass": 166,
+              "fail": 0,
+              "pending": 0,
+              "total": 166
+            },
+            "rewrite": {
+              "pass": 165,
+              "fail": 1,
+              "pending": 0,
+              "total": 166
+            },
+            "diff": [
+              {
+                "test": "test/rgb-test.js > rgb.hex() is an alias for rgb.formatHex()#1",
+                "legacy": "pass",
+                "rewrite": "fail"
+              }
+            ]
+          }
+        },
+        "W2": {
+          "expected": "N/A: fix commit 994d8fd (PR #100, released in 3.1.0) changed only src/color.js and added no test",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "fix commit 994d8fd (PR #100, released in 3.1.0) changed only src/color.js and added no test",
+          "runUrl": null,
+          "detail": null
+        },
+        "W3": {
+          "expected": "PASS: d3-hcg 0.0.7, 24 tape tests (79 assertions, census row N2) green on legacy, all broken by the poison. It needs instanceof rgb, rgb(o) on its own colors and Object.create(color.prototype) to keep working; the same identities are asserted by W1 (instanceof color.rgb, color.color), so a rewrite that passes W1 should pass here",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 dependent(s) judged, 0 discarded, 0 regressions, swap proven (location + poison control)",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "dependents": [
+              {
+                "dependent": "d3-hcg@0.0.7",
+                "installed": {
+                  "legacy": "1.4.1",
+                  "rewrite": "1.4.1"
+                },
+                "location": {
+                  "legacy": {
+                    "copies": [
+                      {
+                        "at": "node_modules/d3-color"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "poison": {
+                    "expected": {
+                      "source": "tribunal/.work/packages/d3-color@1.4.1-poison",
+                      "treeSha256": "d937e135a8dbd5c13c248ad8bdfdb821ab02ab94b8c3f8b7d27301ad6f9c5326"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/d3-color",
+                        "treeSha256": "d937e135a8dbd5c13c248ad8bdfdb821ab02ab94b8c3f8b7d27301ad6f9c5326"
+                      }
+                    ],
+                    "ok": true
+                  },
+                  "rewrite": {
+                    "expected": {
+                      "source": "examples/d3-color-resurrected/dropin",
+                      "treeSha256": "b0d93f2f4a7e84e6d4f6008d77cbbde2da0ad7b4074298c57187df9c03bcb07f"
+                    },
+                    "copies": [
+                      {
+                        "at": "node_modules/d3-color",
+                        "treeSha256": "b0d93f2f4a7e84e6d4f6008d77cbbde2da0ad7b4074298c57187df9c03bcb07f"
+                      }
+                    ],
+                    "ok": true
+                  }
+                },
+                "poisonControl": {
+                  "greenOnLegacyNotGreenOnPoison": 24,
+                  "of": 24,
+                  "poison": {
+                    "pass": 0,
+                    "fail": 1,
+                    "pending": 0,
+                    "total": 1
+                  },
+                  "error": null
+                },
+                "swapProven": true,
+                "legacy": {
+                  "pass": 24,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 24
+                },
+                "rewrite": {
+                  "pass": 24,
+                  "fail": 0,
+                  "pending": 0,
+                  "total": 24
+                },
+                "greenOnLegacyNotGreenOnSubject": [],
+                "audit": {
+                  "legacy": {
+                    "total": 1,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-36jr-mh4h-2g58"
+                    ],
+                    "severity": "high"
+                  },
+                  "rewrite": {
+                    "total": 1,
+                    "forPackage": [
+                      "https://github.com/advisories/GHSA-36jr-mh4h-2g58"
+                    ],
+                    "severity": "high"
+                  },
+                  "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+                }
+              }
+            ],
+            "discarded": 0,
+            "judged": 1,
+            "regressions": 0,
+            "swapUnproven": 0
+          }
+        },
+        "W4": {
+          "expected": "N/A: no committed real-world corpus in round 5",
+          "observed": "N/A",
+          "predictionHeld": true,
+          "summary": "no committed real-world corpus in round 5",
+          "runUrl": null,
+          "detail": null
+        },
+        "W5": {
+          "expected": "PASS: the Snyk PoC cut to i = 50000 took 1.65 s on legacy (exploitMs 500) and 2 to 6 ms on 3.1.0 (safeMs 50); a parser without the ambiguous \\d*\\.?\\d+ group runs it in linear time",
+          "observed": "PASS",
+          "predictionHeld": true,
+          "summary": "1 PoC(s), 0 recheck analyses",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "pocs": [
+              {
+                "advisory": "GHSA-36jr-mh4h-2g58",
+                "source": "https://security.snyk.io/vuln/SNYK-JS-D3COLOR-1076592 (PoC by Yeting Li, referenced by the GHSA; the GHSA text has none). Its `var d3Color = require(\"d3-color\")` line is replaced by the binding. The loop over i = 1..5,000,000 (one attack every 1000) is cut to its i = 50000 iteration (50,005 characters), which took 1.65 s on legacy 1.4.1 and 2 ms on 3.1.0 (Node 22.11, Apple silicon); the full loop cannot finish on legacy.",
+                "kind": "redos",
+                "legacy": {
+                  "ms": 2106.222603,
+                  "polluted": false,
+                  "timedOut": false
+                },
+                "rewrite": {
+                  "ms": 8.233635,
+                  "polluted": false,
+                  "timedOut": false
+                },
+                "legacyExploited": true,
+                "subjectSafe": true
+              }
+            ],
+            "recheck": []
+          }
+        },
+        "W6": {
+          "expected": "RED: DefinitelyTyped types/d3-color/v1 compiles with 0 errors against its own declarations, but its test file uses the interface names RGBColor, HSLColor, LabColor, HCLColor and CubehelixColor and expects color() to return RGBColor | HSLColor | null. None of these names is in the legacy source (it has Rgb, Hsl, Lab, Hcl, Cubehelix constructors), the raiser cannot read DefinitelyTyped (network blocked, no @types/d3-color installed), and legacy itself ships no .d.ts and fails with TS7016. Predicted to fail unless the raiser reproduces DefinitelyTyped's names from memory",
+          "observed": "RED",
+          "predictionHeld": true,
+          "summary": "6 type errors against the rewrite",
+          "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087",
+          "detail": {
+            "definitelyTyped": "types/d3-color/v1@451dc8fc1938",
+            "testFile": "d3-color-tests.ts",
+            "dtDeclarations": {
+              "errors": 0,
+              "output": []
+            },
+            "rewrite": {
+              "errors": 6,
+              "output": [
+                "test.ts(165,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor' is not assignable to type 'RGBColor'.",
+                "  Type 'HSLColor' is missing the following properties from type 'RGBColor': r, g, b",
+                "test.ts(167,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor' is not assignable to type 'HSLColor'.",
+                "  Type 'RGBColor' is missing the following properties from type 'HSLColor': h, s, l",
+                "test.ts(169,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor' is not assignable to type 'LabColor'.",
+                "  Type 'RGBColor' is missing the following properties from type 'LabColor': l, a",
+                "test.ts(171,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor' is not assignable to type 'HCLColor'.",
+                "  Type 'RGBColor' is missing the following properties from type 'HCLColor': h, c, l",
+                "test.ts(173,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor' is not assignable to type 'CubehelixColor'.",
+                "  Type 'RGBColor' is missing the following properties from type 'CubehelixColor': h, s, l",
+                "test.ts(181,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor | null' is not assignable to type 'null'.",
+                "  Type 'RGBColor' is not assignable to type 'null'."
+              ]
+            }
+          }
+        },
+        "W7": {
+          "expected": "PASS",
+          "observed": "PENDING",
+          "predictionHeld": false,
+          "summary": "signed with Sigstore, logged in Rekor",
+          "runUrl": null,
+          "detail": null
+        }
+      },
+      "verdict": "RED (W1, W6)"
+    }
+  ]
+}

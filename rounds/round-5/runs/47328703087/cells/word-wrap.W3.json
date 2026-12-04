@@ -1,0 +1,107 @@
+{
+  "target": "word-wrap",
+  "witness": "W3",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "PASS",
+  "detail": {
+    "dependents": [
+      {
+        "dependent": "optionator@0.8.3",
+        "installed": {
+          "legacy": "1.2.3",
+          "rewrite": "1.2.3"
+        },
+        "location": {
+          "legacy": {
+            "copies": [
+              {
+                "at": "node_modules/word-wrap"
+              }
+            ],
+            "ok": true
+          },
+          "poison": {
+            "expected": {
+              "source": "tribunal/.work/packages/word-wrap@1.2.3-poison",
+              "treeSha256": "66fe43c6ea4c0c61160a6a3be2a5e6a1a3363470cc17a20204db00b657ed25e0"
+            },
+            "copies": [
+              {
+                "at": "node_modules/word-wrap",
+                "treeSha256": "66fe43c6ea4c0c61160a6a3be2a5e6a1a3363470cc17a20204db00b657ed25e0"
+              }
+            ],
+            "ok": true
+          },
+          "rewrite": {
+            "expected": {
+              "source": "examples/word-wrap-resurrected/dropin",
+              "treeSha256": "b91eb065003ed2c7dbc09cd9995ae7ca00af8fc54998538662e99ab7431472cc"
+            },
+            "copies": [
+              {
+                "at": "node_modules/word-wrap",
+                "treeSha256": "b91eb065003ed2c7dbc09cd9995ae7ca00af8fc54998538662e99ab7431472cc"
+              }
+            ],
+            "ok": true
+          }
+        },
+        "poisonControl": {
+          "greenOnLegacyNotGreenOnPoison": 147,
+          "of": 147,
+          "poison": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "total": 0
+          },
+          "error": "rgs.js:575:25)\n    at exports.main (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/word-wrap-w3-optionator-poison/node_modules/mocha/lib/cli/cli.js:68:6)\n    at Object.<anonymous> (/home/runner/work/necronomicon/necronomicon/tribunal/.work/w3/word-wrap-w3-optionator-poison/node_modules/mocha/bin/mocha:162:29)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+        },
+        "swapProven": true,
+        "legacy": {
+          "pass": 147,
+          "fail": 0,
+          "pending": 0,
+          "total": 147
+        },
+        "rewrite": {
+          "pass": 147,
+          "fail": 0,
+          "pending": 0,
+          "total": 147
+        },
+        "greenOnLegacyNotGreenOnSubject": [],
+        "audit": {
+          "legacy": {
+            "total": 1,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-j8xg-fqg3-53r7"
+            ],
+            "severity": "moderate"
+          },
+          "rewrite": {
+            "total": 1,
+            "forPackage": [
+              "https://github.com/advisories/GHSA-j8xg-fqg3-53r7"
+            ],
+            "severity": "moderate"
+          },
+          "note": "npm audit does not evaluate file: dependencies, so the rewrite's advisory count is cleared by the swap itself, not by an audit of its code. W2 and W5 are the security evidence."
+        }
+      }
+    ],
+    "discarded": 0,
+    "judged": 1,
+    "regressions": 0,
+    "swapUnproven": 0
+  },
+  "startedAt": "2026-12-04T11:50:32.853Z",
+  "finishedAt": "2026-12-04T11:50:43.524Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}

@@ -1,0 +1,36 @@
+{
+  "target": "d3-color",
+  "witness": "W1",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "RED",
+  "detail": {
+    "suite": "https://github.com/d3/d3-color.git@v1.4.1 (e87dc62c4bd4)",
+    "legacy": {
+      "pass": 166,
+      "fail": 0,
+      "pending": 0,
+      "total": 166
+    },
+    "rewrite": {
+      "pass": 165,
+      "fail": 1,
+      "pending": 0,
+      "total": 166
+    },
+    "diff": [
+      {
+        "test": "test/rgb-test.js > rgb.hex() is an alias for rgb.formatHex()#1",
+        "legacy": "pass",
+        "rewrite": "fail"
+      }
+    ]
+  },
+  "startedAt": "2026-12-04T11:50:46.855Z",
+  "finishedAt": "2026-12-04T11:50:59.894Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}

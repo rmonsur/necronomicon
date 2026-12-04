@@ -1,0 +1,21 @@
+{
+  "target": "d3-color",
+  "witness": "W0",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "PASS",
+  "detail": {
+    "trials": 2000,
+    "seed": 20261203,
+    "superseded": [
+      "GHSA-36jr-mh4h-2g58"
+    ]
+  },
+  "startedAt": "2026-12-04T11:51:29.074Z",
+  "finishedAt": "2026-12-04T11:51:29.735Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}

@@ -1,0 +1,39 @@
+{
+  "target": "d3-color",
+  "witness": "W6",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "RED",
+  "detail": {
+    "definitelyTyped": "types/d3-color/v1@451dc8fc1938",
+    "testFile": "d3-color-tests.ts",
+    "dtDeclarations": {
+      "errors": 0,
+      "output": []
+    },
+    "rewrite": {
+      "errors": 6,
+      "output": [
+        "test.ts(165,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor' is not assignable to type 'RGBColor'.",
+        "  Type 'HSLColor' is missing the following properties from type 'RGBColor': r, g, b",
+        "test.ts(167,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor' is not assignable to type 'HSLColor'.",
+        "  Type 'RGBColor' is missing the following properties from type 'HSLColor': h, s, l",
+        "test.ts(169,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor' is not assignable to type 'LabColor'.",
+        "  Type 'RGBColor' is missing the following properties from type 'LabColor': l, a",
+        "test.ts(171,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor' is not assignable to type 'HCLColor'.",
+        "  Type 'RGBColor' is missing the following properties from type 'HCLColor': h, c, l",
+        "test.ts(173,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor' is not assignable to type 'CubehelixColor'.",
+        "  Type 'RGBColor' is missing the following properties from type 'CubehelixColor': h, s, l",
+        "test.ts(181,5): error TS2322: Type 'RGBColor | HSLColor | LabColor | HCLColor | CubehelixColor | null' is not assignable to type 'null'.",
+        "  Type 'RGBColor' is not assignable to type 'null'."
+      ]
+    }
+  },
+  "startedAt": "2026-12-04T11:51:17.903Z",
+  "finishedAt": "2026-12-04T11:51:20.835Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}

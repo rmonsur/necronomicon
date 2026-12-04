@@ -1,0 +1,21 @@
+{
+  "target": "ms",
+  "witness": "W0",
+  "subject": "rewrite",
+  "round": 5,
+  "observed": "PASS",
+  "detail": {
+    "trials": 2000,
+    "seed": 20261129,
+    "superseded": [
+      "REDOS-MS"
+    ]
+  },
+  "startedAt": "2026-12-04T11:50:28.631Z",
+  "finishedAt": "2026-12-04T11:50:29.112Z",
+  "runner": {
+    "node": "v22.23.5",
+    "platform": "linux/x64"
+  },
+  "runUrl": "https://github.com/rmonsur/necronomicon/actions/runs/47328703087"
+}
