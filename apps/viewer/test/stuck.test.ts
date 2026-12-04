@@ -70,6 +70,7 @@ describe("stuck-list.json parsing", () => {
   it("keeps every fixture row, since each has a judged rewrite", () => {
     expect(judgedRows(FIXTURE_ROWS).map((r) => r.id)).toEqual(["M1", "M2", "M3"]);
     const [first] = FIXTURE_ROWS;
+    expect(first).toBeDefined();
     if (!first) return;
     expect(judgedRows([{ ...first, necronomicon: null }])).toEqual([]);
   });

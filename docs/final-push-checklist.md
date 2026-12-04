@@ -73,9 +73,9 @@ Status: `[x]` done with proof named, `[ ]` open, `[user]` needs the account owne
 
 - [x] Round 5 ran on `d3-color@1.4.1` (N2) instead of the earlier `loader-utils@0.2.17` (N6) plan. The owner gave written permission for the agent to write the judge-only commit and the pre-registration outside the firewall hook.
 - [x] F1 Target chosen from a stuck, pure row with external witnesses: `d3-color@1.4.1` (census N2, stuck only on Node 22.11, caveat C1). Witnesses: W1 d3-color v1.4.1 suite, W3 d3-hcg 0.0.7, W5 Snyk PoC, W6 DefinitelyTyped `types/d3-color/v1`.
-- [x] F2 Judges committed first (`4be447b`, 11:09:04 UTC); pre-registration (`bc0fd06`) Rekor `logIndex` 4251676236, time (UTC) 2026-12-04 11:22:19 (run 47324521194); no `modern/` existed (`preregister.mjs --check`: first rewrite commit `2071a3e` descends from `bc0fd06`).
+- [x] F2 Judges committed first (`4be447b`, 11:09:04 UTC); pre-registration (`bc0fd06`) Rekor `logIndex` 4251676236, time (UTC) 2026-12-04 11:22:15 (run 47324521194); no `modern/` existed (`preregister.mjs --check`: first rewrite commit `2071a3e` descends from `bc0fd06`).
 - [x] F3 Headless runs (Kiro CLI 3.8.2): adversary 4.05 credits (229 s), raiser 3.746 credits (170 s), total 7.796 (cap 5 per run and 50 total held).
-- [x] F4 Judged in run 47328703087; matrix Rekor 4252107682 (11:52:41 UTC). Predictions held: 69 of 70. Miss: d3-color W1, 165 of 166 (`hex` and `formatHex` are two functions in the rewrite). d3-color verdict RED (W1, W6).
+- [x] F4 Judged in run 47328703087; matrix Rekor 4252107682 (11:52:40 UTC). Predictions held: 69 of 70. Miss: d3-color W1, 165 of 166 (`hex` and `formatHex` are two functions in the rewrite). d3-color verdict RED (W1, W6).
 - [x] F5 `docs/tribunal-round-5.md` published.
 
 ## Close

@@ -93,7 +93,7 @@ Round 4 held 63 of 63 predictions, css-select passed 155 of 155, and `nth-check@
 
 ### Round 5 is blind and headless, on a census row
 
-Round 5 takes its target from the Stuck List: `d3-color@1.4.1` (N2), whose only fix, 3.1.0, is ESM only and cannot load under `d3-hcg`'s tests on Node 22.11. The judge-only commit (`4be447b`) and the pre-registration (`bc0fd06`) were written by the agent with the owner's written permission, outside the firewall hook that blocks its writes to `tribunal/**`. The pre-registration was signed in Rekor at 11:22:19 UTC on Dec 4, before the rewrite existed. Kiro CLI 3.8.2 then wrote the harness (229 s, 4.05 credits) and the rewrite (170 s, 3.746 credits) headless: 399 s and 7.796 credits together.
+Round 5 takes its target from the Stuck List: `d3-color@1.4.1` (N2), whose only fix, 3.1.0, is ESM only and cannot load under `d3-hcg`'s tests on Node 22.11. The judge-only commit (`4be447b`) and the pre-registration (`bc0fd06`) were written by the agent with the owner's written permission, outside the firewall hook that blocks its writes to `tribunal/**`. The pre-registration was signed in Rekor at 11:22:15 UTC on Dec 4, before the rewrite existed. Kiro CLI 3.8.2 then wrote the harness (229 s, 4.05 credits) and the rewrite (170 s, 3.746 credits) headless: 399 s and 7.796 credits together.
 
 Round 5 held 69 of 70 predictions. The miss is d3-color's W1:
 

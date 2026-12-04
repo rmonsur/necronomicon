@@ -2,7 +2,7 @@
 
 Round 5 judged one rewrite, `d3-color@1.4.1`, that did not exist when its expected verdicts were logged in Rekor. Kiro CLI wrote the harness and the rewrite unattended, in workspaces that could not read the judges. 69 of 70 predictions held. The one miss is real: d3-color's own test suite caught a difference that our 2,000 self-check trials could not see.
 
-Run: [47328703087](https://github.com/rmonsur/necronomicon/actions/runs/47328703087). Pre-registration in Rekor: [4251676236](https://search.sigstore.dev/?logIndex=4251676236) (Dec 4, 11:22:19 UTC, run [47324521194](https://github.com/rmonsur/necronomicon/actions/runs/47324521194)). Matrix in Rekor: [4252107682](https://search.sigstore.dev/?logIndex=4252107682) (11:52:41 UTC). Results: `rounds/round-5/` on [`tribunal-log`](https://github.com/rmonsur/necronomicon/tree/tribunal-log/rounds/round-5).
+Run: [47328703087](https://github.com/rmonsur/necronomicon/actions/runs/47328703087). Pre-registration in Rekor: [4251676236](https://search.sigstore.dev/?logIndex=4251676236) (Dec 4, 11:22:15 UTC, run [47324521194](https://github.com/rmonsur/necronomicon/actions/runs/47324521194)). Matrix in Rekor: [4252107682](https://search.sigstore.dev/?logIndex=4252107682) (11:52:40 UTC). Times are Rekor's integrated times; cosign printed "tlog entry created" in the job logs at 11:22:19 and 11:52:41. Results: `rounds/round-5/` on [`tribunal-log`](https://github.com/rmonsur/necronomicon/tree/tribunal-log/rounds/round-5).
 
 ## Why d3-color
 
@@ -12,7 +12,7 @@ That finding has a caveat, C1 in `docs/evidence-register.md`. From Node 22.12, `
 
 ## Who changed the judges
 
-The judge-only commit and the pre-registration were written by the agent, with the owner's written permission. A `PreToolUse` firewall hook blocks this agent's sessions from writing `tribunal/**` and `.github/**` in the main checkout. These two commits were made outside that hook, in a separate worktree, because the owner allowed it in writing. Both landed before any rewrite existed, and both are hashed into the pre-registration.
+The judge-only commit and the pre-registration were written by the agent, with the owner's written permission. A `PreToolUse` firewall hook blocks this agent's sessions from writing `tribunal/**` and `.github/**` in the main checkout. These two commits were made outside that hook, in a separate worktree, because the owner allowed it in writing. Both landed before any rewrite existed. The pre-registration records the SHA-256 of every judge file, and Rekor logged the pre-registration itself.
 
 | Change                                                                                                                  | Commit    |
 | :---------------------------------------------------------------------------------------------------------------------- | :-------- |
@@ -22,7 +22,7 @@ The judge-only commit and the pre-registration were written by the agent, with t
 | W6 lets a target set `lib` (d3-color: `es6` and `dom`, as DefinitelyTyped's `types/d3-color/v1/tsconfig.json` does)     | `4be447b` |
 | `tribunal/rounds/round-5/preregister.json` and `tribunal/ACTIVE_ROUND`                                                  | `bc0fd06` |
 
-The W1, W3 and W6 changes are no-ops for the nine earlier targets. The controls were measured before the pre-registration, on legacy and on the official fix only. On Node 22.11.0, legacy passed W1 166 of 166 and W3 24 of 24, and the poison broke 24 of 24. 3.1.0 loaded none of W1's 8 files and none of d3-hcg's 24 tests. On Node 22.23.5, 3.1.0 passed W1 166 of 166, W3 24 of 24 and the PoC in 6 ms.
+The W1, W3 and W6 changes are no-ops for the nine earlier targets. The controls were measured before the pre-registration, on legacy and on the official fix only. On Node 22.11.0, legacy passed W1 166 of 166 and W3 24 of 24, and the poison broke 24 of 24. 3.1.0 loaded none of W1's 8 files and none of d3-hcg's 24 tests. On Node 22.23.5, 3.1.0 passed W1 166 of 166, W3 24 of 24 and the PoC in 6 ms (`controlsMeasuredBeforeThisFile` in the pre-registration).
 
 ## Order of events
 
@@ -33,14 +33,14 @@ All times are UTC on Dec 4.
 | 11:08:56          | Unmodified legacy oracle for d3-color 1.4.1 (npm tarball) committed.                   | commit `3643aaf`                                                                      |
 | 11:09:04          | Judge-only commit.                                                                     | commit `4be447b`                                                                      |
 | 11:18:38          | `preregister.json` for round 5 committed. No rewrite exists.                           | commit `bc0fd06`, merged in PR #24                                                    |
-| 11:22:19          | Pre-registration signed and logged.                                                    | Rekor [4251676236](https://search.sigstore.dev/?logIndex=4251676236), run 47324521194 |
+| 11:22:15          | Pre-registration signed and logged.                                                    | Rekor [4251676236](https://search.sigstore.dev/?logIndex=4251676236), run 47324521194 |
 | 11:29:12, 229 s   | `necro-adversary` writes the W0 harness (Kiro CLI, headless).                          | commit `3596443` at 11:34:23                                                          |
 | 11:34:38, 170 s   | `necro-raiser` writes the rewrite (Kiro CLI, headless, sandboxed).                     | commit `2071a3e` at 11:38:37                                                          |
 | 11:41:49 to 11:43 | Lockfile entry and a lint rule for drop-in `.d.ts` files. Neither touches the rewrite. | commits `c2b7ce2`, `fcf3f5b`, merged in PR #25                                        |
 | 11:47:02          | Judge request committed.                                                               | commit `6761f9b`, merged in PR #26 at 11:49:47                                        |
 | 11:49:52          | Tribunal run queued. Its notary job reuses the round 5 pre-registration entry.         | run 47328703087                                                                       |
 | 11:50:05          | First d3-color witness job (W1) starts.                                                | job log                                                                               |
-| 11:52:41          | Matrix signed and logged.                                                              | Rekor [4252107682](https://search.sigstore.dev/?logIndex=4252107682)                  |
+| 11:52:40          | Matrix signed and logged.                                                              | Rekor [4252107682](https://search.sigstore.dev/?logIndex=4252107682)                  |
 
 `tribunal/preregister.mjs --check` verified the order in the run. The rewrite's first commit, `2071a3e`, descends from `bc0fd06`, the commit that added the pre-registration. Both values are in `matrix.json` under `preregister.blind.rewrites`.
 
