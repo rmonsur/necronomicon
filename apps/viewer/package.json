@@ -15,10 +15,13 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource/butcherman": "5.3.0",
     "@fontsource/cinzel": "^5.1.0",
+    "@fontsource/doto": "5.3.0",
     "@fontsource/inter": "^5.1.0",
     "@fontsource/jetbrains-mono": "^5.1.0",
     "@necro/core": "*",
+    "@withicons/react": "0.6.0",
     "fast-check": "^3.23.1",
     "next": "^15.1.0",
     "react": "^19.0.0",
