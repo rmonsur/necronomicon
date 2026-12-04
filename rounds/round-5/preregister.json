@@ -1,0 +1,208 @@
+{
+  "round": 5,
+  "createdAt": "2026-12-04",
+  "kind": "blind",
+  "follows": {
+    "round": 4,
+    "run": "https://github.com/rmonsur/necronomicon/actions/runs/47051958050",
+    "findings": "docs/tribunal-round-4.md"
+  },
+  "rule": "Necronomicon writes the rewrite. It may not write, choose or tune anything that decides whether the rewrite passes. Every cell below was predicted before any witness W1-W6 ran against a rewrite. RED predictions are honest predictions of failure, not exemptions: a target is VERIFIED only if every applicable external witness observes PASS.",
+  "blind": {
+    "targets": [
+      "d3-color"
+    ],
+    "statement": "No rewrite exists for d3-color when this file is committed. It will be written by Kiro CLI V3 headless runs (scripts/raise.mjs): necro-adversary writes the W0 harness in a workspace with no modern code, no tribunal/ and no .github/, then necro-raiser writes the rewrite in a sandboxed workspace with no tribunal/ and no .github/. The rewrite is judged as committed, whatever W0 says. preregister.mjs --check verifies that the rewrite's first commit descends from the commit that added this file.",
+    "source": "census row N2 (tribunal/census/preregister.json, results/N2.json; docs/stuck-list.md; docs/evidence-register.md section 2b row C1): d3-color 1.4.1's only fixed release, 3.1.0, is ESM only, and the whole d3-hcg v0.0.7 suite (79 assertions) fails to load on Node 22.11.0 with ERR_REQUIRE_ESM. Caveat C1: from Node 22.12 require(esm) is on by default and 3.1.0 loads; the Tribunal workflow uses setup-node node-version 22 (latest 22.x, v22.23.5 when this file was written), where the control passes W1, W3 and W5. The STUCK finding holds on 22.11 only; a Necronomicon rewrite is a CommonJS drop-in that does not depend on the Node version"
+  },
+  "witnessesChangedSinceRound4": [
+    "W1 (lib/suite.mjs): the entry file's directory is created, because d3-color's main is dist/d3-color.js, which the tag does not commit. No-op for every earlier target (their entries are at the checkout root).",
+    "W3: a dependent may list `prepare` commands, run after install (d3-hcg builds build/d3-hcg.js with its own `npm run pretest`). No earlier target sets it.",
+    "W6: a target may set `lib` (d3-color: es6 and dom, as DefinitelyTyped's types/d3-color/v1/tsconfig.json does). Every earlier target keeps es6.",
+    "Not a witness: the viewer's Exploit Replay skips a target until its rewrite exists (5e926b5)."
+  ],
+  "controlsMeasuredBeforeThisFile": {
+    "d3-color": "Legacy 1.4.1 (Node 22.11.0): W1 166/166, W3 d3-hcg 24/24 with the poison breaking 24 of 24, W5 PoC 1,656 ms, W6 DefinitelyTyped declarations 0 errors, legacy 1 error (TS7016, no bundled types). Control 3.1.0 on Node 22.11.0: W1 0/8 files load, W3 0/24 (ERR_REQUIRE_ESM), W5 PoC errors with ERR_REQUIRE_ESM. Control 3.1.0 on Node 22.23.5: W1 166/166 PASS, W3 24/24 PASS, W5 6 ms PASS. W6 on 3.1.0: TS7016 (no bundled types)."
+  },
+  "subjectsRunBeforeThisFile": "None for d3-color (no rewrite exists). For the nine earlier targets, nothing changed since round 4; the W1, W3 and W6 changes are no-ops for them.",
+  "expectations": {
+    "word-wrap": {
+      "W0": "PASS",
+      "W1": "PASS",
+      "W2": "RED: the one test added by fix 420dce9 asserts 1.2.4's default indent of '' (an accident reverted in 1.2.5). It fails on 1.2.3 and on upstream 1.2.5 for that reason alone (measured), so no 1.2.3-compatible rewrite can pass it while W1 holds",
+      "W3": "PASS: same dependent, now installed from a packed tarball; the swap is proven by tree hash and the poison control",
+      "W4": "N/A: no committed real-world corpus in round 3",
+      "W5": "N/A: the only published PoC (Snyk SNYK-JS-WORDWRAP-3149973) grows linearly on 1.2.3: 605 ms for its 11 inputs up to 10,000,001 characters, against 137 ms on upstream 1.2.5 (dev machine). Snyk's page says the vulnerable regex is not reachable as shipped. There is no exploit to replay",
+      "W6": "N/A: word-wrap ships its own index.d.ts; DefinitelyTyped has no types/word-wrap",
+      "W7": "PASS"
+    },
+    "nth-check": {
+      "W0": "PASS: the adversary repaired its harness (W0-NTH-SAFETY-THROWS); W0 has no veto",
+      "W1": "PASS",
+      "W2": "N/A: fix commit 9894c1d changed only src/parse.ts and package-lock.json and added no test",
+      "W3": "PASS: the rewrite now returns boolbase's shared falseFunc and trueFunc (scar R3-W3-NTH-BOOLBASE-IDENTITY), and the tarball install dedupes boolbase with css-select's copy",
+      "W4": "N/A: no committed real-world corpus in round 3",
+      "W5": "PASS",
+      "W6": "N/A: DefinitelyTyped has no types/nth-check",
+      "W7": "PASS"
+    },
+    "path-to-regexp": {
+      "W0": "PASS",
+      "W1": "PASS",
+      "W2": "RED: unchanged from round 1. The CVE-2024-52798 fix test asserts upstream's exact regex string for /:a-:b; the rewrite keeps 0.1.7's regex shape (required by W4's byte-for-byte comparison) and is not changed to match it",
+      "W3": "PASS: same dependent, now installed from a packed tarball; the swap is proven by tree hash and the poison control",
+      "W4": "PASS",
+      "W5": "PASS",
+      "W6": "N/A: DefinitelyTyped has no @types/path-to-regexp for the 0.1.x line",
+      "W7": "PASS"
+    },
+    "minimist": {
+      "W0": "PASS",
+      "W1": "PASS",
+      "W2": "PASS",
+      "W3": "PASS: same dependent, now installed from a packed tarball; the swap is proven by tree hash and the poison control",
+      "W4": "N/A: no committed real-world argv corpus in round 1",
+      "W5": "PASS",
+      "W6": "PASS",
+      "W7": "PASS"
+    },
+    "ini": {
+      "W0": "PASS",
+      "W1": "PASS",
+      "W2": "PASS",
+      "W3": "PASS: same dependent, now installed from a packed tarball; the swap is proven by tree hash and the poison control",
+      "W4": "N/A: no committed real-world INI corpus in round 1",
+      "W5": "PASS",
+      "W6": "PASS",
+      "W7": "PASS"
+    },
+    "ms": {
+      "W0": "PASS",
+      "W1": "PASS",
+      "W2": "N/A: fix commit caae298 changed only index.js and added no test",
+      "W3": "PASS: same dependent, now installed from a packed tarball; the swap is proven by tree hash and the poison control",
+      "W4": "N/A: no committed real-world duration-literal corpus in round 1",
+      "W5": "PASS",
+      "W6": "RED: kept on purpose. The rewrite declares ms(string) as number | undefined because ms('x') returns undefined at runtime; DefinitelyTyped declares number, so its tests that pass ms(string) into ms(number) do not type-check",
+      "W7": "PASS"
+    },
+    "JSONSelect": {
+      "W0": "PASS",
+      "W1": "N/A: the JSONSelectTests conformance runner is not built in round 1",
+      "W2": "N/A: no advisory",
+      "W3": "N/A: no dependent pinned in round 1",
+      "W4": "N/A: no corpus",
+      "W5": "N/A: no advisory",
+      "W6": "N/A: no DefinitelyTyped types",
+      "W7": "PASS"
+    },
+    "node-uuid": {
+      "W0": "REFUSED: impure (Math.random, crypto, new Date) - Necronomicon refuses to certify it and raised no rewrite",
+      "W1": "REFUSED: no rewrite",
+      "W2": "REFUSED: no rewrite",
+      "W3": "REFUSED: no rewrite",
+      "W4": "REFUSED: no rewrite",
+      "W5": "REFUSED: no rewrite",
+      "W6": "REFUSED: no rewrite",
+      "W7": "PASS"
+    },
+    "semver": {
+      "W0": "REFUSED: not raised in round 1 (budget cut; SUMMON flagged main-file impurity: process.env)",
+      "W1": "REFUSED: not raised",
+      "W2": "REFUSED: not raised",
+      "W3": "REFUSED: not raised",
+      "W4": "REFUSED: not raised",
+      "W5": "REFUSED: not raised",
+      "W6": "REFUSED: not raised",
+      "W7": "PASS"
+    },
+    "d3-color": {
+      "W0": "PASS: expected if the headless raiser reaches VERIFIED_EQUIVALENT within its budget; W0 has no veto",
+      "W1": "PASS: 166 tape tests at v1.4.1 (8 files), all green on legacy. They test parsing, formatting and conversion through the public API; the fix only has to change two regex fragments (as upstream 994d8fd did without changing any test outcome), and every earlier raised target passed W1",
+      "W2": "N/A: fix commit 994d8fd (PR #100, released in 3.1.0) changed only src/color.js and added no test",
+      "W3": "PASS: d3-hcg 0.0.7, 24 tape tests (79 assertions, census row N2) green on legacy, all broken by the poison. It needs instanceof rgb, rgb(o) on its own colors and Object.create(color.prototype) to keep working; the same identities are asserted by W1 (instanceof color.rgb, color.color), so a rewrite that passes W1 should pass here",
+      "W4": "N/A: no committed real-world corpus in round 5",
+      "W5": "PASS: the Snyk PoC cut to i = 50000 took 1.65 s on legacy (exploitMs 500) and 2 to 6 ms on 3.1.0 (safeMs 50); a parser without the ambiguous \\d*\\.?\\d+ group runs it in linear time",
+      "W6": "RED: DefinitelyTyped types/d3-color/v1 compiles with 0 errors against its own declarations, but its test file uses the interface names RGBColor, HSLColor, LabColor, HCLColor and CubehelixColor and expects color() to return RGBColor | HSLColor | null. None of these names is in the legacy source (it has Rgb, Hsl, Lab, Hcl, Cubehelix constructors), the raiser cannot read DefinitelyTyped (network blocked, no @types/d3-color installed), and legacy itself ships no .d.ts and fails with TS7016. Predicted to fail unless the raiser reproduces DefinitelyTyped's names from memory",
+      "W7": "PASS"
+    }
+  },
+  "frozen": {
+    "judges": {
+      "scripts/build-dropins.mjs": "d58d8dee4165a1c4ec706628e3080fa44d9524804b20def13167274758a7b29f",
+      "tribunal/build-matrix.mjs": "c186651781d88a8488221327524451493e0442d5e68bdb61b2b3fcfb4334e250",
+      "tribunal/corpora/collect-routes.mjs": "f1c1c883404bd90a12200447507716aebab220f8663ccfd9517ca4fbf4c80ef5",
+      "tribunal/corpora/path-to-regexp.json": "a66875dac45c06619e6d4d4a9472d1781eae2c4c0c983140b0e14e6c314c9069",
+      "tribunal/lib/common.mjs": "a4ca3d283081d067697c504ed8923897ce99b87348bf4a555853b1b5f4ffd1b9",
+      "tribunal/lib/drivers.mjs": "6fce435f0e48df8e8b53c79fad40dc02a0af742ebf0641ad9e0a926e3720498a",
+      "tribunal/lib/rekor.mjs": "040d5837ff35c519c22c710cf0d79c2cc5baa92ffc5a18d0a1df3a80e0e7a53a",
+      "tribunal/lib/suite.mjs": "80f275b2f73b99bd3109551027877d2cd897a2ca00c9b52e35fc9986e2ec2bef",
+      "tribunal/plan.mjs": "8f05cde884ef2ad68c9af6114d9a24335d50a67dff7dfae1238c73224fd31418",
+      "tribunal/run.mjs": "ad26622b05f9473c9f4a1ebac8808cd4f317067e50325e98d04d8d4008b76347",
+      "tribunal/targets.json": "b3767ba5fa1b0f3b29fbbd844f6a72a735e304fc58dd2744dda7776af192cb1b",
+      "tribunal/witnesses/w0-self.mjs": "c6a09263d7c630d5186bc1cac66987f9dca581548674dd093318bbbac4d7753a",
+      "tribunal/witnesses/w1-author.mjs": "5fffa41677bd36119e96b586b67d9795747a0051dcc36d05d3297038705df82a",
+      "tribunal/witnesses/w2-healer.mjs": "3a3cf2da121a381a72a660063c2223c3f1a3e39c6d767a2f962616b6cf48fd48",
+      "tribunal/witnesses/w3-strangers.mjs": "14dc68418b59b83d451d8c3071c6f697c818b8462404454258f43711b9db4fb0",
+      "tribunal/witnesses/w4-world.mjs": "7074138bf5b876d62bf0e61dc7eebe7b1ec703208df156cd363e121a963d395e",
+      "tribunal/witnesses/w5-attacker.mjs": "93b63c5b3ed5ea61e9a62bd5325292a2e544c0be8e2fa673ee2e119ba6dda4cf",
+      "tribunal/witnesses/w6-typesmith.mjs": "57666757e4f6995d9459f28f1c300a2b2c3584d3e5535f6b7920bb411f9a6bb1"
+    },
+    "rewrites": {
+      "path-to-regexp": {
+        "commit": "aa86a4517c5d9d12943f0ab70fda39f9e7ec1daa",
+        "files": {
+          "examples/path-to-regexp-resurrected/modern/dropin.cjs": "d12b1177eccf278661a07db3700080fbf2c35bbc2bb8026931b6a30140a2cd79",
+          "examples/path-to-regexp-resurrected/modern/dropin.d.ts": "fad333befadd29adb061287c08aee0b4d03ab7315f3914ccc57e3e9861292003",
+          "examples/path-to-regexp-resurrected/modern/src/path-to-regexp.ts": "26cc65906aec5ff8ce92cb3d3ca47e97b9ca856f976e29891625d83c6029737f"
+        }
+      },
+      "minimist": {
+        "commit": "aa86a4517c5d9d12943f0ab70fda39f9e7ec1daa",
+        "files": {
+          "examples/minimist-resurrected/modern/dropin.cjs": "7e0cdfcfd1a51e3d140f2e8c32ebab5c2a443dbe54c16f63154bec472bcb313f",
+          "examples/minimist-resurrected/modern/dropin.d.ts": "579e84013b95196acb7992ffa2f386544f03e28a5d94233695aac955d50b4dad",
+          "examples/minimist-resurrected/modern/src/minimist.ts": "d2c4b8d50a97d627d065cd06e3478a83d9980635f64b31e6146c50ce1f5c7866"
+        }
+      },
+      "ini": {
+        "commit": "aa86a4517c5d9d12943f0ab70fda39f9e7ec1daa",
+        "files": {
+          "examples/ini-resurrected/modern/dropin.cjs": "293794aff91871846ac6c160b6488764cbca2ebd93b6fd0d292f60545326ebb7",
+          "examples/ini-resurrected/modern/dropin.d.ts": "37275cf7f75016b19a9aad1e240004fff58c991502d64c0c791357b447dff3ad",
+          "examples/ini-resurrected/modern/src/ini.ts": "1f1829983d659df6486d001789b17947b468e51590c23cc09084c2ab49f79a47"
+        }
+      },
+      "ms": {
+        "commit": "ace0a15bed3c8a716cdd5e5ec221c3ea5674134f",
+        "files": {
+          "examples/ms-resurrected/modern/dropin.cjs": "5755d1b50e10c20db2063e9a7e897b1f060dd2dcb3383a0a8b43330d44e474a6",
+          "examples/ms-resurrected/modern/dropin.d.ts": "cc516890ecbffb7af64ff77f02ea83d31ac2df08bc004506e8be56dcb230ba89",
+          "examples/ms-resurrected/modern/src/ms.ts": "4441821dbbaa4c336d1dfc450f814cc35f2213b36a07c52503d23c711590062b"
+        }
+      },
+      "word-wrap": {
+        "commit": "a90fb17b1d866fc00c5da0ba6d19bd676f9c9e83",
+        "files": {
+          "examples/word-wrap-resurrected/modern/dropin.cjs": "daa3b8b93ba26280341acdb20a6fe9c9e097dea3a912e3dfdd2d15a7b44e7eac",
+          "examples/word-wrap-resurrected/modern/dropin.d.ts": "8b16cd32a495a8c6544d05118088a0f460bf19e8d7da57ab2b3da42ac93494a2",
+          "examples/word-wrap-resurrected/modern/src/word-wrap.ts": "d0314af3422d51d22d271a80ced00fb1e38032d9b6a1068d252c7f371e094884"
+        }
+      },
+      "nth-check": {
+        "commit": "ce484f72d14501d96f91a5a0109c38486dce89f7",
+        "files": {
+          "examples/nth-check-resurrected/modern/dropin.cjs": "f675570641ed92174cdd2bb3175598af82283ac15bfe3deff3ca822bd549e726",
+          "examples/nth-check-resurrected/modern/dropin.d.ts": "95e7c6dffdeb723fdf932a93412a8ca597ab18a8515e63e449b28ba523a74e51",
+          "examples/nth-check-resurrected/modern/src/nth-check.ts": "787d676d6aa60d75fd78fc6bdbd30e81c0bbca1ce06292a573fa60ca056b8ab8"
+        }
+      },
+      "JSONSelect": {
+        "commit": "816a13e46c3697d8fff1e004d6f3a43ef7793423",
+        "files": {
+          "examples/jsonselect-resurrected/modern/src/jsonselect.ts": "2228c028bd6b75d166f381e827ae8cfec4e5a52d082b95a459619b1b44f42156"
+        }
+      }
+    }
+  }
+}
