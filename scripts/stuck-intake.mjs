@@ -7,7 +7,7 @@
 // Census runner (Lane B, may not exist yet):
 //   node tribunal/census/run-pair.mjs --package P --legacy V --fix F --dependent owner/repo@tag --json
 // Stdout: one JSON line { total, passed, failed, firstError, verdict, legacyPass }. The runner's
-// verdict ("STUCK" or "USE OFFICIAL FIX") decides the comment; counts only describe it.
+// verdict ("STUCK", "USE OFFICIAL FIX" or "EXCLUDED") decides the comment; counts only describe it.
 import { spawnSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -23,7 +23,7 @@ const DEPENDENT = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+@[A-Za-z0-9._/-]+$/;
 
 /** Reads the `### Label` sections an issue form renders. Returns { label: value }. */
 export function parseForm(body) {
-  const out = {};
+  const out = Object.create(null);
   const parts = String(body ?? "")
     .split(/^### +/m)
     .slice(1);
@@ -31,6 +31,9 @@ export function parseForm(body) {
     const nl = part.indexOf("\n");
     const label = (nl < 0 ? part : part.slice(0, nl)).trim().toLowerCase();
     const value = (nl < 0 ? "" : part.slice(nl + 1)).trim();
+    // The first section wins: a "### package" line typed inside a later free-text answer
+    // must not replace the real field.
+    if (Object.hasOwn(out, label)) continue;
     out[label] = value === "_No response_" ? "" : value;
   }
   return out;
@@ -82,6 +85,13 @@ export function comment(pair, r) {
     return `${head}\n\nCensus returned no dependent tests, so no verdict.`;
   }
   const verdict = r.verdict ?? (failed === 0 ? "USE OFFICIAL FIX" : "STUCK");
+  if (verdict === "EXCLUDED") {
+    return (
+      `${head}\n\nNo verdict: the census excluded this pair. Its rules exclude a pair when the ` +
+      "dependent's tests are red, flaky or over 3 minutes on the vulnerable version, or when " +
+      "the run cannot prove the dependent loaded the swapped copy. See R15.5."
+    );
+  }
   if (verdict === "USE OFFICIAL FIX" && failed === 0) {
     return `${head}\n\nOfficial fix works, use overrides (${passed} of ${total} tests pass)`;
   }

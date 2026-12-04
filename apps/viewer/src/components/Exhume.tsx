@@ -23,7 +23,11 @@ export function Exhume() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
   const [result, setResult] = useState<Analysis | undefined>();
-  useGhostLine(error?.startsWith("registry") ? GHOST_LINES.registryError : null);
+  useGhostLine(
+    error?.startsWith("registry") && !error.includes("npm has no package named")
+      ? GHOST_LINES.registryError
+      : null,
+  );
 
   const run = async (value: string): Promise<void> => {
     setBusy(true);

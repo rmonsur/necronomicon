@@ -249,3 +249,20 @@ test("owner override allows, and is off unless explicitly 1", () => {
   assert.equal(run(write("tribunal/x"), { NECRO_OWNER_OVERRIDE: "0" }).status, 2);
   assert.equal(run(write("tribunal/x"), { NECRO_OWNER_OVERRIDE: "true" }).status, 2);
 });
+
+test("a file-write call whose tool_input has an edit-mode command still has its path checked", () => {
+  for (const mode of ["create", "str_replace", "strReplace", "insert", "append"]) {
+    for (const p of ["tribunal/targets.json", ".github/workflows/ci.yml"]) {
+      const r = run(write(p, { command: mode, file_text: "x" }));
+      assert.equal(r.status, 2, `${mode} ${p}`);
+    }
+    assert.equal(run(write("docs/notes.md", { command: mode, file_text: "x" })).status, 0, mode);
+  }
+  // A shell tool named like a write tool is still path-checked, not shell-parsed.
+  const r = run({
+    ...sh("cat docs/x"),
+    tool_name: "fs_write",
+    tool_input: { command: "x", path: "tribunal/x" },
+  });
+  assert.equal(r.status, 2);
+});
