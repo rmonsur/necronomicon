@@ -1,16 +1,13 @@
 "use client";
 
-import {
-  detectImpurity,
-  extractSymbols,
-  type ImpurityFinding,
-  type SymbolRecord,
-} from "@necro/core";
+import type { ImpurityFinding, SymbolRecord } from "@necro/core";
 import { useState, type FormEvent } from "react";
-import { GHOST_LINES } from "../../components/ghost-lines";
-import { useGhostLine } from "../../components/GhostGuide";
-import { GrimoirePanel } from "../../components/GrimoirePanel";
-import { exhumePackage, FetchStepError, type ExhumedPackage } from "../../exhume/fetch";
+import { GHOST_LINES } from "./ghost-lines";
+import { useGhostLine } from "./GhostGuide";
+import { GrimoirePanel } from "./GrimoirePanel";
+import { Shovel, Tombstone } from "./icons";
+import { TabIntro } from "./TabIntro";
+import { exhumePackage, FetchStepError, type ExhumedPackage } from "../exhume/fetch";
 
 interface Analysis {
   pkg: ExhumedPackage;
@@ -21,7 +18,7 @@ interface Analysis {
 
 const EXAMPLES = ["minimist@1.2.5", "path-to-regexp@0.1.7", "qs@6.5.2", "node-uuid@1.4.8"];
 
-export default function ExhumePage() {
+export function Exhume() {
   const [spec, setSpec] = useState("minimist@1.2.5");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -33,7 +30,12 @@ export default function ExhumePage() {
     setError(undefined);
     setResult(undefined);
     try {
-      const pkg = await exhumePackage(value);
+      // @necro/core carries the TypeScript compiler (about 1 MB). Load it on the first run, not
+      // with the home page.
+      const [pkg, { detectImpurity, extractSymbols }] = await Promise.all([
+        exhumePackage(value),
+        import("@necro/core"),
+      ]);
       const started = performance.now();
       const symbols = extractSymbols(pkg.mainFile, pkg.source);
       const impurity = detectImpurity(pkg.source, pkg.mainFile);
@@ -58,37 +60,39 @@ export default function ExhumePage() {
 
   return (
     <>
-      <GrimoirePanel title="Try any npm package">
-        <p>
+      <GrimoirePanel className="exhume-hero">
+        <h2 className="exhume-title" data-testid="exhume-title">
+          <Tombstone className="heading-icon" size={40} />
+          Try any npm package
+        </h2>
+        <TabIntro tab="exhume" level={3} />
+        <p className="exhume-lede">
           Exhume a published package in your browser. The page fetches the manifest from
           registry.npmjs.org, advisories from api.osv.dev and the main file from cdn.jsdelivr.net,
           then runs Necronomicon's AST hasher and purity detector locally. No login, no API key, no
           backend.
         </p>
-        <form className="row" onSubmit={submit}>
+        <form className="exhume-form" onSubmit={submit} data-testid="exhume-form">
           <input
-            className="editor mono"
-            style={{ minHeight: 0, maxWidth: 360 }}
+            className="exhume-input mono"
             aria-label="npm package spec"
             data-testid="exhume-input"
             value={spec}
             onChange={(e) => setSpec(e.target.value)}
             placeholder="name@version"
+            autoComplete="off"
+            spellCheck={false}
           />
-          <button
-            className="btn btn-primary"
-            disabled={busy}
-            type="submit"
-            data-testid="exhume-run"
-          >
-            {busy ? "Exhuming…" : "Exhume"}
+          <button className="btn exhume-run" disabled={busy} type="submit" data-testid="exhume-run">
+            <Shovel className="exhume-run-icon" size={30} />
+            <span>{busy ? "Exhuming…" : "Exhume"}</span>
           </button>
         </form>
-        <div className="row" style={{ marginTop: 8 }}>
+        <div className="exhume-examples" role="group" aria-label="Example packages">
           {EXAMPLES.map((e) => (
             <button
               key={e}
-              className="chip"
+              className="chip mono"
               onClick={() => {
                 setSpec(e);
                 void run(e);

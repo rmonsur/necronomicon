@@ -15,6 +15,9 @@
   --font-display: "Cinzel", "Cormorant Garamond", serif;
   --font-ui: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Butcherman: the NECRONOMICON wordmark and the Exhume hero only. Doto: Stuck List counts. */
+  --font-horror: "Butcherman", "Cinzel", serif;
+  --font-dots: "Doto", "JetBrains Mono", ui-monospace, monospace;
   /* Motion (Emil Kowalski's curves). UI motion stays under 300 ms; the one exception is the
      700 ms proven-sigil light-up, a rare success moment. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
