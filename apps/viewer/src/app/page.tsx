@@ -1,5 +1,5 @@
-import { StuckList } from "../components/StuckList";
+import { Exhume } from "../components/Exhume";
 
-export default function StuckListPage() {
-  return <StuckList />;
+export default function HomePage() {
+  return <Exhume />;
 }

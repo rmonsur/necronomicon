@@ -21,10 +21,10 @@ export function useTarget(): TargetState {
 }
 
 const TABS = [
-  { href: "/", label: "Stuck List" },
+  { href: "/", label: "Try Any npm Package" },
+  { href: "/stuck/", label: "Stuck List" },
   { href: "/tribunal/", label: "The Tribunal" },
   { href: "/replay/", label: "Exploit Replay" },
-  { href: "/exhume/", label: "Try Any npm Package" },
   { href: "/prover/", label: "Clean-Room Prover" },
   { href: "/specs/", label: "Specs & Code Anchors" },
   { href: "/drift/", label: "Live Drift Gate" },
@@ -46,7 +46,9 @@ function Shell({ children }: { children: ReactNode }) {
   const [target, setTarget] = useState<TargetKey>("optimist");
   const pathname = usePathname();
   const value = useMemo(() => ({ target, setTarget }), [target]);
-  const current = pathname === "/" ? "/" : `${pathname.replace(/\/$/, "")}/`;
+  const normalised = pathname === "/" ? "/" : `${pathname.replace(/\/$/, "")}/`;
+  // /exhume/ is the old address of the home page and renders the same screen.
+  const current = normalised === "/exhume/" ? "/" : normalised;
 
   return (
     <TargetContext.Provider value={value}>

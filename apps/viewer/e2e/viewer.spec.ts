@@ -157,7 +157,7 @@ test("R12.8 Exploit Replay: the PoC lands on legacy and bounces off the rewrite"
 
 test("R12.6 Try Any npm Package exhumes a real package (needs network)", async ({ page }) => {
   test.skip(process.env.OFFLINE === "1", "offline run");
-  await page.goto(`${BASE}/exhume/`);
+  await page.goto(`${BASE}/`);
   await page.getByTestId("exhume-input").fill("minimist@1.2.5");
   await page.getByTestId("exhume-run").click();
   await expect(page.getByTestId("exhume-result")).toBeVisible({ timeout: 30_000 });
@@ -187,7 +187,7 @@ test("Tribunal guide opens the first missed external prediction; blind rows are 
 });
 
 test("the demo-package switcher only appears on the screens that use it", async ({ page }) => {
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/stuck/`);
   await expect(page.getByTestId("target-optimist")).toHaveCount(0);
   await page.goto(`${BASE}/prover/`);
   await expect(page.getByTestId("target-optimist")).toBeVisible();
@@ -204,20 +204,18 @@ test("Exploit Replay loads a legacy package split across files (nth-check + bool
   await expect(page.getByTestId("replay-legacy")).toContainText(/ms/);
 });
 
-test("Stuck List is the landing tab and labels every census row with its source", async ({
+test("Stuck List lives at /stuck/ and labels every census row with its source", async ({
   page,
 }) => {
   test.skip(
     !existsSync(new URL("../public/stuck-list.json", import.meta.url)),
     "public/stuck-list.json comes from the census branch",
   );
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/stuck/`);
   await expect(page.getByRole("link", { name: "Stuck List" })).toHaveAttribute(
     "aria-current",
     "page",
   );
-  const tabs = await page.locator("nav.tabs a").allTextContents();
-  expect(tabs[0]).toBe("Stuck List");
   // public/stuck-list.json is Lane B's generated file: M1 to M3 known, N1 to N7 blind.
   const ids = ["M1", "M2", "M3", "N1", "N2", "N3", "N4", "N5", "N6", "N7"];
   await expect(page.locator('[data-testid^="stuck-row-"]')).toHaveCount(ids.length);
@@ -225,7 +223,7 @@ test("Stuck List is the landing tab and labels every census row with its source"
   await expect(page.getByTestId("stuck-fixture-note")).toHaveCount(0);
   for (const id of ids) {
     await expect(page.getByTestId(`stuck-row-${id}`)).toBeVisible();
-    await expect(page.getByTestId(`stuck-source-${id}`)).toContainText(/local|CI run \d+/);
+    await expect(page.getByTestId(`stuck-source-${id}`)).toContainText(/CI run \d+/);
   }
   await expect(page.getByTestId("stuck-verdict-M1")).toContainText("STUCK");
   await expect(page.getByTestId("stuck-official-M1")).toContainText("20 red");
@@ -305,7 +303,7 @@ for (const width of [390, 1440]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: width < 640 ? 844 : 900 });
-    for (const path of ["/", "/tribunal/", "/replay/"]) {
+    for (const path of ["/stuck/", "/tribunal/", "/replay/"]) {
       await page.goto(`${BASE}${path}`);
       const ghost = page.getByTestId("ghost");
       await expect(ghost).toBeVisible();
@@ -332,7 +330,7 @@ for (const width of [390, 1440]) {
         expect(overlaps, `${path} at scroll ${scroll}`).toEqual([]);
       }
     }
-    await page.goto(`${BASE}/`);
+    await page.goto(`${BASE}/stuck/`);
     await expect(page.getByTestId("ghost-line")).toHaveText(
       "The cure that kills: nth-check's fix breaks 20 of css-select's tests.",
     );
@@ -348,7 +346,7 @@ test("Stuck List says so plainly when stuck-list.json is broken", async ({ page 
   await page.route("**/stuck-list.json", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: '[{"id":"X"}]' }),
   );
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/stuck/`);
   await expect(page.getByTestId("stuck-problem")).toContainText("was rejected");
   await expect(page.getByTestId("stuck-row-M1")).toBeVisible();
 });

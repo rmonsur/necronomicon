@@ -3,6 +3,7 @@
 import { useRef, useState, type ReactNode, type RefObject } from "react";
 import { GHOST_LINES } from "./ghost-lines";
 import { rekorUrl, WITNESSES, type Cell, type TribunalRound } from "../tribunal/types";
+import { Skull } from "./icons";
 
 const CLASS: Record<string, string> = {
   PASS: "cell-pass",
@@ -55,7 +56,7 @@ export const REFUSED_REASON: Record<string, string> = {
 function VerdictMark({ label }: { label: string }) {
   if (label === "PASS") return <SealIcon />;
   if (label === "RED") return <span aria-hidden="true">✕</span>;
-  if (label === "REFUSED") return <span aria-hidden="true">⊘</span>;
+  if (label === "REFUSED") return <Skull className="verdict-skull" size={18} />;
   return null;
 }
 

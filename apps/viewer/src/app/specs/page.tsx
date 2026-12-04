@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTarget } from "../../components/AppShell";
 import { CodeView } from "../../components/CodeView";
 import { GrimoirePanel } from "../../components/GrimoirePanel";
+import { TabIntro } from "../../components/TabIntro";
 import { SoulThread } from "../../components/SoulThread";
 import { MAP_DATA, TARGET_DATA } from "../../generated/data";
 
@@ -46,63 +47,66 @@ export default function SpecsPage() {
   }, [selectedId, firstLine]);
 
   return (
-    <div className="grid-2">
-      <GrimoirePanel title="Exhumed EARS specs (.kiro/necronomicon/map.json)">
-        {requirements.map((req) => {
-          const b = badge(req);
-          return (
-            <button
-              key={req.id}
-              id={`spec-${req.id}`}
-              data-testid={`spec-${req.id}`}
-              className={`spec-card${req.status === "superseded" ? " superseded" : ""}`}
-              aria-pressed={req.id === selectedId}
-              onClick={() => setSelectedId(req.id)}
-            >
-              <div className="row">
-                <strong className="mono">{req.id}</strong>
-                <span className={`label ${b.cls}`}>{b.text}</span>
-                {req.scarId ? <span className="label label-crimson">{req.scarId}</span> : null}
-              </div>
-              <div>{req.text}</div>
-            </button>
-          );
-        })}
-
-        {selected && scar ? (
-          <div className="json crimson" data-testid="scar-card">
-            <strong>Scar provenance: {scar.id}</strong> ({scar.kind})<div>{scar.title}</div>
-            <div className="muted">source: {scar.source}</div>
-            <div className="muted">regression vector:</div>
-            <pre className="mono" style={{ margin: 0 }}>
-              {JSON.stringify(scar.regressionVector)}
-            </pre>
-          </div>
-        ) : null}
-      </GrimoirePanel>
-
-      <GrimoirePanel title={`modern/src/${data.modernFile}`}>
-        <div data-testid="symbol-inspector">
-          {anchoredSymbols.map(({ anchor, live }) => {
-            const bound = live?.hash === anchor.hash;
+    <>
+      <TabIntro tab="specs" />
+      <div className="grid-2">
+        <GrimoirePanel title="Exhumed EARS specs (.kiro/necronomicon/map.json)">
+          {requirements.map((req) => {
+            const b = badge(req);
             return (
-              <div key={anchor.symbol} className="row">
-                <strong className="mono">{anchor.symbol}</strong>
-                <span className={`label ${bound ? "label-emerald" : "label-crimson"}`}>
-                  {bound ? "BOUND" : "DRIFT"}
-                </span>
-                <span className="hash" data-testid={`hash-${anchor.symbol}`}>
-                  sha256 {live ? live.hash.slice(0, 16) : "missing"}…
-                </span>
-              </div>
+              <button
+                key={req.id}
+                id={`spec-${req.id}`}
+                data-testid={`spec-${req.id}`}
+                className={`spec-card${req.status === "superseded" ? " superseded" : ""}`}
+                aria-pressed={req.id === selectedId}
+                onClick={() => setSelectedId(req.id)}
+              >
+                <div className="row">
+                  <strong className="mono">{req.id}</strong>
+                  <span className={`label ${b.cls}`}>{b.text}</span>
+                  {req.scarId ? <span className="label label-crimson">{req.scarId}</span> : null}
+                </div>
+                <div>{req.text}</div>
+              </button>
             );
           })}
-        </div>
-        <CodeView source={data.modernSource} anchored={ranges} testId="code-pane" />
-        {selected?.locked && firstLine ? (
-          <SoulThread fromId={`spec-${selected.id}`} toLine={firstLine} />
-        ) : null}
-      </GrimoirePanel>
-    </div>
+
+          {selected && scar ? (
+            <div className="json crimson" data-testid="scar-card">
+              <strong>Scar provenance: {scar.id}</strong> ({scar.kind})<div>{scar.title}</div>
+              <div className="muted">source: {scar.source}</div>
+              <div className="muted">regression vector:</div>
+              <pre className="mono" style={{ margin: 0 }}>
+                {JSON.stringify(scar.regressionVector)}
+              </pre>
+            </div>
+          ) : null}
+        </GrimoirePanel>
+
+        <GrimoirePanel title={`modern/src/${data.modernFile}`}>
+          <div data-testid="symbol-inspector">
+            {anchoredSymbols.map(({ anchor, live }) => {
+              const bound = live?.hash === anchor.hash;
+              return (
+                <div key={anchor.symbol} className="row">
+                  <strong className="mono">{anchor.symbol}</strong>
+                  <span className={`label ${bound ? "label-emerald" : "label-crimson"}`}>
+                    {bound ? "BOUND" : "DRIFT"}
+                  </span>
+                  <span className="hash" data-testid={`hash-${anchor.symbol}`}>
+                    sha256 {live ? live.hash.slice(0, 16) : "missing"}…
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          <CodeView source={data.modernSource} anchored={ranges} testId="code-pane" />
+          {selected?.locked && firstLine ? (
+            <SoulThread fromId={`spec-${selected.id}`} toLine={firstLine} />
+          ) : null}
+        </GrimoirePanel>
+      </div>
+    </>
   );
 }

@@ -57,10 +57,13 @@
   background: var(--bg-obsidian);
 }
 
+/* Doto, a dot-matrix face with fixed-width figures, for the red and green counts. */
 .stuck-number {
+  font-family: var(--font-dots);
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 900;
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .num-green {

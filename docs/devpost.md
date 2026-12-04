@@ -105,10 +105,10 @@ Kiro, Kiro CLI, TypeScript, Node.js, Next.js, React, fast-check, Sigstore cosign
 
 The live app needs no login and no API key: <https://rmonsur.github.io/necronomicon/>
 
-1. The site opens on **The Stuck List**: each row runs a dependent's own tests on the legacy version and on the official fix. Every row comes from the public CI run and has a rerun command.
-2. Open **The Tribunal**. It opens on **Round 3**, badged "the css-select catch". Press **Open nth-check · W3 The Strangers** to see the css-select finding, its pre-registered expectation and the public Actions log.
-3. Open **Exploit Replay**, choose `nth-check@1.0.2` and press **Fire the PoC**. The legacy parser stalls on the advisory's input. In the Tribunal's run, the same PoC took 2,172 ms on legacy and 2.2 ms on the rewrite. Browser timings will differ.
-4. Open **Try Any npm Package** and enter `minimist@1.2.5`. The page fetches the package, its advisories and its main file, then runs the AST hasher and purity check in your browser.
+1. The site opens on **Try Any npm Package** (Exhume). Enter `minimist@1.2.5` and press **Exhume**. The page fetches the package, its advisories and its main file, then runs the AST hasher and purity check in your browser.
+2. Open **The Stuck List** (`/stuck/`): each row runs a dependent's own tests on the legacy version and on the official fix. Every row comes from the public CI run and has a rerun command.
+3. Open **The Tribunal**. It opens on **Round 3**, badged "the css-select catch". Press **Open nth-check · W3 The Strangers** to see the css-select finding, its pre-registered expectation and the public Actions log.
+4. Open **Exploit Replay**, choose `nth-check@1.0.2` and press **Fire the PoC**. The legacy parser stalls on the advisory's input. In the Tribunal's run, the same PoC took 2,172 ms on legacy and 2.2 ms on the rewrite. Browser timings will differ.
 
 To run it locally: `git clone https://github.com/rmonsur/necronomicon && cd necronomicon && npm install && npm run demo` (16 checks, no network).
 

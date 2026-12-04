@@ -3,6 +3,7 @@
 @import "./stuck.css";
 @import "./replay.css";
 @import "./cards.css";
+@import "./exhume.css";
 
 * {
   box-sizing: border-box;
@@ -99,10 +100,11 @@ a:hover {
 }
 
 .wordmark {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  font-size: 20px;
+  font-family: var(--font-horror);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-size: 22px;
+  line-height: 1.2;
   margin: 0;
 }
 

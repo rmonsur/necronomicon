@@ -11,6 +11,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { useTarget } from "../../components/AppShell";
 import { GrimoirePanel } from "../../components/GrimoirePanel";
+import { TabIntro } from "../../components/TabIntro";
 import { MAP_DATA, TARGET_DATA } from "../../generated/data";
 import type { TargetKey } from "../../sandbox/types";
 
@@ -74,6 +75,7 @@ export default function DriftPage() {
 
   return (
     <>
+      <TabIntro tab="drift" />
       <GrimoirePanel title="Quick simulate">
         <div className="controls">
           <button

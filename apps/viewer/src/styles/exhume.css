@@ -1,0 +1,208 @@
+/* ---- Home: Try Any npm Package (Exhume) ----
+   Rules that meet a globals.css rule (.grimoire-panel, .btn) use two classes, because globals.css
+   declares those after this file is imported. */
+
+.grimoire-panel.exhume-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(56px, 9vh, 96px) 24px clamp(44px, 8vh, 84px);
+}
+
+.exhume-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 20px;
+  font-family: var(--font-horror);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 6.4vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  color: var(--ink-bone);
+}
+
+.exhume-lede {
+  max-width: 65ch;
+  margin: 0 auto 28px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--ink-bone);
+  text-wrap: balance;
+}
+
+.exhume-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.exhume-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 60px;
+  padding: 0 26px;
+  font-size: 17px;
+  color: var(--ink-bone);
+  background: var(--bg-obsidian);
+  border: 1px solid color-mix(in srgb, var(--accent-emerald) 55%, var(--border-brass));
+  border-radius: 999px;
+  box-shadow:
+    0 2px 14px color-mix(in srgb, var(--accent-emerald) 22%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--accent-emerald) 10%, transparent);
+  transition-property: box-shadow, border-color;
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-out);
+}
+
+.exhume-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.exhume-input:focus {
+  border-color: var(--accent-emerald);
+  box-shadow:
+    0 2px 24px color-mix(in srgb, var(--accent-emerald) 45%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--accent-emerald) 16%, transparent);
+}
+
+/* The glow is not the focus indicator: the ring stays for keyboard users. */
+.exhume-input:focus-visible {
+  outline: 2px solid var(--accent-emerald);
+  outline-offset: 3px;
+}
+
+/* Twice the size of .btn. Light emerald with black text is 13:1 (WCAG AAA). */
+.btn.exhume-run {
+  --exhume-run-bg: color-mix(in srgb, var(--accent-emerald) 45%, #fff);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: none;
+  height: 60px;
+  padding: 0 30px;
+  font-family: var(--font-horror);
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #000;
+  background: var(--exhume-run-bg);
+  border: 1px solid color-mix(in srgb, var(--accent-emerald) 70%, #fff);
+  border-radius: 999px;
+  box-shadow: 0 3px 20px rgb(253 230 138 / 0.28);
+}
+
+.btn.exhume-run:focus-visible {
+  outline: 2px solid #fde68a;
+  outline-offset: 3px;
+}
+
+.btn.exhume-run:disabled {
+  opacity: 0.7;
+}
+
+.exhume-run-icon {
+  flex: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn.exhume-run:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent-emerald) 35%, #fff);
+    border-color: color-mix(in srgb, var(--accent-emerald) 60%, #fff);
+    box-shadow: 0 3px 26px rgb(253 230 138 / 0.42);
+  }
+}
+
+.exhume-examples {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.exhume-hero .hard-gate {
+  margin-top: 20px;
+  max-width: 65ch;
+  text-align: left;
+}
+
+@media (max-width: 560px) {
+  .grimoire-panel.exhume-hero {
+    padding: 36px 14px 28px;
+  }
+  .exhume-form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .exhume-input {
+    flex: none;
+    width: 100%;
+  }
+  .btn.exhume-run {
+    width: 100%;
+  }
+}
+
+/* ---- Tab intros (src/content/tab-intros.ts) ---- */
+
+.tab-intro {
+  max-width: 65ch;
+  margin: 4px 0 20px;
+}
+
+.exhume-hero .tab-intro {
+  margin: 0 auto 16px;
+}
+
+.tab-intro-headline {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  color: var(--ink-bone);
+}
+
+.tab-intro-body {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--ink-bone);
+  text-wrap: pretty;
+}
+
+.tab-intro-body:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Decorative heading icons (withicons, halloween style) ---- */
+
+.heading-icon {
+  display: inline-flex;
+  flex: none;
+  vertical-align: -0.3em;
+  margin-right: 8px;
+}
+
+.exhume-title .heading-icon {
+  margin-right: 0;
+}
+
+.verdict-skull {
+  flex: none;
+  vertical-align: -0.25em;
+  margin-right: 4px;
+}
