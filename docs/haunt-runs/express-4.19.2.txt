@@ -1,0 +1,35 @@
+# npm run haunt -- https://github.com/expressjs/express/tree/4.19.2 --target path-to-regexp --yes
+# date 2026-12-03T18:41:52Z  node v22.11.0  npm 10.9.2  Darwin arm64
+# git f8b58ea  banner not printed (stdout is not a TTY)
+# exit code 0  wall time 59s
+# scope: the register M2 claim (path-to-regexp only). The unscoped scan is docs/haunt-runs/express-4.19.2-full-scan.txt (exploratory, not a register claim).
+
+## stdout
+HAUNT LEDGER  expressjs/express @ 4.19.2
+  date 2026-12-03  node v22.11.0
+  baseline npm test: 1286 pass, 0 fail
+  scope: production dependencies in the lockfile
+
+path-to-regexp@0.1.7  RECOMMEND_OFFICIAL
+  advisory GHSA-37ch-88jc-xwx2: path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters
+  advisory GHSA-9wv6-86v2-598j: path-to-regexp outputs backtracking regular expressions
+  advisory GHSA-rhx6-c78j-4q9w: path-to-regexp contains a ReDoS
+  chain: express@4.19.2 -> path-to-regexp@0.1.7
+  tests before: 1286 pass, 0 fail
+  official fix 0.1.13: 1286 pass, 0 fail
+  add to package.json:
+    {
+      "overrides": {
+        "path-to-regexp": "0.1.13"
+      }
+    }
+
+note: baseline: 1 earlier npm test run(s) were red (353 pass, 1 fail (partial: suite stops at first failure, not totals)); run 2 was green (1286 pass, 0 fail)
+credits spent: 0
+exit 0
+
+## stderr (progress)
+haunt: cloning expressjs/express at 4.19.2
+haunt: baseline: install and test
+haunt: scanning the lockfile through OSV
+haunt: trying the official fix path-to-regexp@0.1.13

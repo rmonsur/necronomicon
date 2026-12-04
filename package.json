@@ -21,7 +21,8 @@
     "format:check": "prettier --check .",
     "test": "npm run build && npm test --workspaces --if-present && node --test tribunal/test/*.test.mjs",
     "demo": "npm run build && node scripts/demo.mjs",
-    "bench": "node scripts/bench.mjs"
+    "bench": "node scripts/bench.mjs",
+    "haunt": "node packages/cli/dist/bin.js haunt"
   },
   "devDependencies": {
     "@eslint/js": "^9.15.0",

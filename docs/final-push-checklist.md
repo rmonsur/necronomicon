@@ -57,10 +57,10 @@ Status: `[x]` done with proof named, `[ ]` open, `[user]` needs the account owne
 
 ## Lane D, haunt CLI (spec 14)
 
-- [ ] D1 Stuck-case gate run: `docs/haunt-runs/css-select-2.1.0.txt`.
-- [ ] D2 Not-stuck gate run: `docs/haunt-runs/express-4.19.2.txt`.
-- [ ] D3 Banner suppressed on non-TTY, `--json`, `--no-banner`, `CI`, `NO_COLOR`; `record` and `gate` still under 500 ms.
-- [ ] D4 Tests, lint, typecheck green; PR merged.
+- [x] D1 Stuck-case gate run: `docs/haunt-runs/css-select-2.1.0.txt` (commit 922b70a; 155, 135/20 getNCheck, 155, exit 0, 22 s). Still valid after the exit-code rule in f5f7432: the finding is SWAPPED, which exits 0, and css-select's `mocha && npm run lint` does not bail, so the output format is unchanged.
+- [x] D2 Not-stuck gate run, scoped to M2 with `--target path-to-regexp`: `docs/haunt-runs/express-4.19.2.txt` (commit 24b77fc, code f8b58ea; baseline 1286 of 1286, path-to-regexp 0.1.13 1286 of 1286, overrides recommended, no swap, exit 0, 59 s; one red baseline run under `mocha --bail` turned green on rerun and is printed as a note). The unscoped scan is `docs/haunt-runs/express-4.19.2-full-scan.txt`, exploratory and not a register claim: its bailed counts are marked partial and it exits 1.
+- [x] D3 Banner suppressed on non-TTY, `--json`, `--no-banner`, `CI`, `NO_COLOR`; `record` and `gate` still under 500 ms (commit 47a755c tests; core drift test 8 of 8 green, MCP 500 ms test unchanged). Rendered at 80 and 50 columns on a pty.
+- [ ] D4 Tests, lint, typecheck green (commit 1aa73d7, local; CLI 86 tests); PR not opened, merge pending a human.
 
 ## Lane E, hook and issue flow (R15.13, R15.14)
 

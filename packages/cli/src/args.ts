@@ -21,6 +21,7 @@ const VALUE_FLAGS = new Set([
   "pages",
   "concurrency",
   "round",
+  "target",
 ]);
 
 /** Flags that may repeat; values are joined with commas under `<name>-list`. */
