@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTarget } from "../../components/AppShell";
 import { CodeView } from "../../components/CodeView";
 import { GrimoirePanel } from "../../components/GrimoirePanel";
+import { TabIntro } from "../../components/TabIntro";
 import { SigilBadge } from "../../components/SigilBadge";
 import { TARGET_DATA } from "../../generated/data";
 import { runInWorker } from "../../sandbox/client";
@@ -83,6 +84,7 @@ export default function ProverPage() {
 
   return (
     <>
+      <TabIntro tab="prover" />
       <GrimoirePanel title="Break the rewrite: you vs. necro-adversary" className="controls-panel">
         <div className="controls">
           <button

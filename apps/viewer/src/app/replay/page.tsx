@@ -4,6 +4,7 @@ import { useState } from "react";
 import { GHOST_LINES } from "../../components/ghost-lines";
 import { useGhostLine } from "../../components/GhostGuide";
 import { GrimoirePanel } from "../../components/GrimoirePanel";
+import { TabIntro } from "../../components/TabIntro";
 import { Hourglass, UnlitCandle, WaxSeal } from "../../components/ReplayArt";
 import { REPLAY_DATA } from "../../generated/data";
 import type { ReplayRequest, ReplayResponse } from "../../sandbox/replay-worker";
@@ -216,6 +217,7 @@ export default function ReplayPage() {
 
   return (
     <>
+      <TabIntro tab="replay" />
       <GrimoirePanel title="Exploit Replay: the curse fires, the curse is broken">
         <p>
           The published proof of concept, run verbatim in your browser against the unmodified legacy
