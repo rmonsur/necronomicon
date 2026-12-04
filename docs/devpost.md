@@ -73,7 +73,7 @@ Kiro wrote the code. These are the Kiro features we used and what each one did.
 - **MCP (`packages/mcp-server`):** seven deterministic tools: `exhume_repo`, `mine_scars`, `check_drift`, `check_swarm`, `verify_transmutation`, `supersede_req`, `generate_receipt`.
 - **Power (`power/`):** `/exhume`, `/haunt`, `/transmute` and `/tribunal` skills with the MCP server.
 - **Skills (`.kiro/skills/`):** vendored writing skills (`unslop`, `technical-writing`), design skills (`impeccable`, Emil Kowalski's animation skills) and engineering skills (Matt Pocock's `code-review`). We applied them to the README, the viewer and a two-axis code review.
-- **Kiro Crew (`necronomicon-crew`):** a separate repository, as the Best Kiro Crew App rules require. We installed it in a live Kiro Crew, where it runs as "Necronomicon Referee": 7 bound contracts, 0 quarantined, 0 locked breaches, 0 cross-worker collisions. We did not stage a live collision there; that path is tested against real git worktrees.
+- **Kiro Crew (`necronomicon-crew`):** a separate repository, as the Best Kiro Crew App rules require. We installed it in a live Kiro Crew, where it runs as "Necronomicon Referee". On this repository it shows 13 bound contracts, 0 quarantined, 0 locked breaches, 0 cross-worker collisions, and four transmutation receipts (ini, jsonselect, ms, optimist), each VERIFIED_EQUIVALENT and VALID. On a separate project it shows 7 bound contracts. We did not stage a live collision there; that path is tested against real git worktrees.
 
 ## Challenges
 
