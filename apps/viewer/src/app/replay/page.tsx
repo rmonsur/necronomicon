@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { GHOST_LINES } from "../../components/ghost-lines";
+import { useGhostLine } from "../../components/GhostGuide";
 import { GrimoirePanel } from "../../components/GrimoirePanel";
+import { Hourglass, UnlitCandle, WaxSeal } from "../../components/ReplayArt";
 import { REPLAY_DATA } from "../../generated/data";
 import type { ReplayRequest, ReplayResponse } from "../../sandbox/replay-worker";
 
@@ -59,6 +62,12 @@ function verdictLine(side: "legacy" | "rewrite", cls: string): string | null {
   return null;
 }
 
+/** The measured time, as the PoC reported it. A timed-out run only has the cut-off. */
+function measured(o: NonNullable<Outcome>): string {
+  if (o.timedOut) return `over ${TIMEOUT_MS.toLocaleString("en-US")} ms`;
+  return o.ms > 100 ? `${o.ms.toFixed(0)} ms` : `${o.ms.toFixed(2)} ms`;
+}
+
 function describe(
   kind: string,
   o: Outcome,
@@ -86,15 +95,84 @@ function describe(
     : { text: `${o.ms.toFixed(2)} ms`, cls: "label-emerald" };
 }
 
+type PanelState = "unlit" | "waiting" | "running" | "landed" | "clear" | "other";
+
+function panelState(
+  text: { cls: string },
+  o: Outcome,
+  pending: boolean,
+  waiting: boolean,
+): PanelState {
+  if (!o && pending) return waiting ? "waiting" : "running";
+  if (!o) return "unlit";
+  if (text.cls === "label-crimson") return "landed";
+  if (text.cls === "label-emerald") return "clear";
+  return "other";
+}
+
+function Panel({
+  side,
+  state,
+  headline,
+  detail,
+  line,
+  testId,
+}: {
+  side: "legacy" | "rewrite";
+  state: PanelState;
+  headline: string | null;
+  detail: { text: string; cls: string };
+  line: string | null;
+  testId: string;
+}) {
+  return (
+    <div className={`replay-state replay-${state}`} data-state={state}>
+      {state === "unlit" ? (
+        <div className="replay-empty">
+          <UnlitCandle />
+          <span className="muted">
+            {side === "legacy"
+              ? "The candle is unlit. Fire the PoC to light it."
+              : "Nothing to judge until the legacy run finishes."}
+          </span>
+        </div>
+      ) : null}
+      {state === "running" || state === "waiting" ? (
+        <div className="replay-empty">
+          {state === "running" ? <Hourglass /> : <UnlitCandle />}
+          <span className="muted">
+            {state === "running"
+              ? "The hourglass is running. The page may freeze."
+              : "Waiting for legacy."}
+          </span>
+        </div>
+      ) : null}
+      {headline ? (
+        <p className={`curse-title ${state === "landed" ? "curse-landed" : "curse-broken"}`}>
+          {state === "clear" && side === "rewrite" ? <WaxSeal /> : null}
+          <span data-testid={`${testId}-title`}>{headline}</span>
+        </p>
+      ) : null}
+      <span className={`label ${detail.cls}`} data-testid={testId}>
+        {detail.text}
+      </span>
+      {line ? <p className="verdict-line reveal">{line}</p> : null}
+    </div>
+  );
+}
+
 export default function ReplayPage() {
   const [id, setId] = useState(REPLAY_DATA[0]?.id ?? "");
   const [results, setResults] = useState<Record<string, { legacy: Outcome; rewrite: Outcome }>>({});
   const [busy, setBusy] = useState(false);
+  const [shake, setShake] = useState(false);
   const target = REPLAY_DATA.find((t) => t.id === id);
+  useGhostLine(GHOST_LINES.replay);
   if (!target) return <GrimoirePanel title="Exploit Replay">No PoCs configured.</GrimoirePanel>;
 
   const fire = async (): Promise<void> => {
     setBusy(true);
+    setResults((r) => Object.fromEntries(Object.entries(r).filter(([key]) => key !== id)));
     const base = {
       binding: target.binding,
       code: target.code,
@@ -106,6 +184,10 @@ export default function ReplayPage() {
       modules: target.legacyModules,
     });
     setResults((r) => ({ ...r, [id]: { legacy, rewrite: undefined } }));
+    if (describe(target.kind, legacy, false).cls === "label-crimson") {
+      setShake(true);
+      window.setTimeout(() => setShake(false), 320);
+    }
     const rewrite = await runOnce({
       ...base,
       index: target.rewriteIndex,
@@ -121,6 +203,16 @@ export default function ReplayPage() {
   const rewrite = describe(target.kind, r?.rewrite, busy, !r?.legacy);
   const legacyLine = verdictLine("legacy", legacy.cls);
   const rewriteLine = verdictLine("rewrite", rewrite.cls);
+  const legacyState = panelState(legacy, r?.legacy, busy, false);
+  const rewriteState = panelState(rewrite, r?.rewrite, busy, !r?.legacy);
+  const legacyHeadline =
+    legacyState === "landed" && r?.legacy ? `THE CURSE LANDED (${measured(r.legacy)})` : null;
+  const rewriteHeadline =
+    rewriteState === "clear" && r?.rewrite
+      ? `CURSE BROKEN (${measured(r.rewrite)})`
+      : rewriteState === "landed" && r?.rewrite
+        ? `STILL CURSED (${measured(r.rewrite)})`
+        : null;
 
   return (
     <>
@@ -160,19 +252,33 @@ export default function ReplayPage() {
         </div>
       </GrimoirePanel>
       <div className="grid-2 panel-gap" aria-live="polite">
-        <GrimoirePanel title={`legacy ${target.package}`}>
-          <span className={`label ${legacy.cls}`} data-testid="replay-legacy">
-            {legacy.text}
-          </span>
-          {legacyLine ? <p className="verdict-line reveal">{legacyLine}</p> : null}
+        <GrimoirePanel title={`legacy ${target.package}`} className={shake ? "curse-shake" : ""}>
+          <Panel
+            side="legacy"
+            state={legacyState}
+            headline={legacyHeadline}
+            detail={legacy}
+            line={legacyLine}
+            testId="replay-legacy"
+          />
         </GrimoirePanel>
         <GrimoirePanel title="resurrected rewrite">
-          <span className={`label ${rewrite.cls}`} data-testid="replay-rewrite">
-            {rewrite.text}
-          </span>
-          {rewriteLine ? <p className="verdict-line reveal">{rewriteLine}</p> : null}
+          <Panel
+            side="rewrite"
+            state={rewriteState}
+            headline={rewriteHeadline}
+            detail={rewrite}
+            line={rewriteLine}
+            testId="replay-rewrite"
+          />
         </GrimoirePanel>
       </div>
+      {target.id === "nth-check" ? (
+        <p className="muted panel-gap" data-testid="replay-recorded">
+          Recorded in the Tribunal&rsquo;s round 4 run: legacy 2,054 ms, rewrite 1.8 ms. Browser
+          timings differ from that run; the numbers above are measured live in your browser.
+        </p>
+      ) : null}
     </>
   );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { TARGET_DATA } from "../generated/data";
+import { GhostGuide, GhostProvider, useGhostVisible } from "./GhostGuide";
 import type { TargetKey } from "../sandbox/types";
 
 interface TargetState {
@@ -20,7 +21,8 @@ export function useTarget(): TargetState {
 }
 
 const TABS = [
-  { href: "/", label: "The Tribunal" },
+  { href: "/", label: "Stuck List" },
+  { href: "/tribunal/", label: "The Tribunal" },
   { href: "/replay/", label: "Exploit Replay" },
   { href: "/exhume/", label: "Try Any npm Package" },
   { href: "/prover/", label: "Clean-Room Prover" },
@@ -32,6 +34,15 @@ const TABS = [
 const TARGETED = new Set(["/prover/", "/specs/", "/drift/"]);
 
 export function AppShell({ children }: { children: ReactNode }) {
+  return (
+    <GhostProvider>
+      <Shell>{children}</Shell>
+    </GhostProvider>
+  );
+}
+
+function Shell({ children }: { children: ReactNode }) {
+  const ghostVisible = useGhostVisible();
   const [target, setTarget] = useState<TargetKey>("optimist");
   const pathname = usePathname();
   const value = useMemo(() => ({ target, setTarget }), [target]);
@@ -39,7 +50,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <TargetContext.Provider value={value}>
-      <div className="shell">
+      <div className={`shell${ghostVisible ? " has-ghost" : ""}`}>
         <header className="topbar">
           <h1 className="wordmark">
             <Link href="/">NECRONOMICON</Link>
@@ -74,6 +85,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
           </div>
         ) : null}
+        <GhostGuide />
         {children}
       </div>
     </TargetContext.Provider>

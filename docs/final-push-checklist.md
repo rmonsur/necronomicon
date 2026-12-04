@@ -45,14 +45,14 @@ Status: `[x]` done with proof named, `[ ]` open, `[user]` needs the account owne
 
 ## Lane C, viewer (R15.11)
 
-- [ ] C1 Stuck List is the landing tab with M1 to M3 (fixture labelled "local" until B6).
-- [ ] C2 Exploit Replay curse and seal, live timings.
-- [ ] C3 Tribunal card flip, round switcher, default Round 3.
-- [ ] C4 Ghost Guide: dismisses, no overlap at 390 px and 1440 px.
-- [ ] C5 Notary panel.
-- [ ] C6 Reduced motion respected; contrast AA on data text.
-- [ ] C7 Playwright: baseline ___ tests, plus at least 4 new, all green.
-- [ ] C8 Adapted CodePens credited in ABOUT, or none adapted.
+- [x] C1 Stuck List is the landing tab with M1 to M3 (fixture labelled "local" until B6). Proof: `e1f5e02`, `b165ae8`; e2e "Stuck List is the landing tab". Tribunal moved to `/tribunal/`.
+- [x] C2 Exploit Replay curse and seal, live timings. Proof: `0c8a707`, `078dbca`; the 2,054 and 1.8 ms figures appear only as "Recorded in the Tribunal's round 4 run" (R11).
+- [x] C3 Tribunal card flip, round switcher, default Round 3. Proof: `1830f4d`, `ccf2234` (default Round 3 is Lane A's `5eddda1`, carried into `src/app/tribunal/page.tsx`).
+- [x] C4 Ghost Guide: dismisses, no overlap at 390 px and 1440 px. Proof: `e1f5e02`, `4c87ad3`; two e2e tests check bounding boxes on `/`, `/tribunal/`, `/replay/`.
+- [x] C5 Notary panel. Proof: `1830f4d`; "Sealed 18:17:42 UTC, before the rewrite existed" + Rekor 4219452524, read from the committed bundle, not typed in.
+- [x] C6 Reduced motion respected; contrast AA on data text. Proof: `4474f86` (new `--accent-crimson-text` #ff5c7a, 6.3:1 on slate; token crimson is 3.99:1), `12ab198` (reduced-motion e2e).
+- [x] C7 Playwright: baseline 16 tests (13 `test(` blocks, 3 run twice), plus 8 new = 24, all green, also under `NEXT_PUBLIC_BASE_PATH=/necronomicon`. Proof: `12ab198`.
+- [x] C8 None adapted; stated in `apps/viewer/CREDITS.md` (`12ab198`).
 - [ ] C9 Fixture replaced by `stuck-list.json`.
 
 ## Lane D, haunt CLI (spec 14)

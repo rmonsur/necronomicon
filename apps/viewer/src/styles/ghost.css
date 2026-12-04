@@ -1,0 +1,111 @@
+/* Clerk of the Tribunal. Desktop: fixed in a gutter the shell reserves. Narrower: an in-flow bar
+   under the header, so it can never cover a control. */
+.ghost {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-brass);
+  background: var(--bg-slate);
+}
+
+.ghost-art {
+  flex: none;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ink-bone) 25%, transparent));
+}
+
+.ghost-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ghost-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.ghost-line {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.ghost-dismiss {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-brass);
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ghost-dismiss:hover {
+  border-color: var(--border-brass-bright);
+  background: var(--bg-slate-hover);
+}
+
+.ghost-restore {
+  display: block;
+  margin: 0 0 12px auto;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: var(--border-brass-bright);
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 1200px) {
+  .shell.has-ghost {
+    padding-right: 252px;
+  }
+  .ghost {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 220px;
+    margin: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    z-index: 5;
+  }
+  .ghost-dismiss {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+  }
+  .ghost-art {
+    animation: ghost-float 5s ease-in-out infinite;
+  }
+}
+
+@keyframes ghost-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 639px) {
+  .ghost {
+    gap: 8px;
+    padding: 6px 8px;
+  }
+  .ghost-art {
+    width: 28px;
+    height: 32px;
+  }
+  .ghost-name {
+    display: none;
+  }
+  .ghost-line {
+    margin: 0;
+    font-size: 12.5px;
+  }
+}

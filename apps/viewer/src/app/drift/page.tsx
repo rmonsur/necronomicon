@@ -169,8 +169,8 @@ export default function DriftPage() {
             {quarantine}
           </pre>
           <p className="muted">
-            necronomicon-crew dock: collisions 0. Parallel workers are refereed in the companion
-            Kiro Crew app.
+            necronomicon-crew dock: collisions 0. The companion necronomicon-crew repo checks
+            parallel git worktrees for collisions.
           </p>
         </GrimoirePanel>
       </div>

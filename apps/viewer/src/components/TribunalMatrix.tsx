@@ -1,98 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { rekorUrl, WITNESSES, type Cell, type TribunalRound } from "../tribunal/types";
+import { WITNESSES, type TribunalRound } from "../tribunal/types";
+import { REFUSED_REASON, SealIcon, TribunalCard, verdictClass, view } from "./TribunalCard";
 
-const CLASS: Record<string, string> = {
-  PASS: "cell-pass",
-  RED: "cell-red",
-  "N/A": "cell-na",
-  REFUSED: "cell-refused",
-  PENDING: "cell-pending",
-  MISSING: "cell-red",
-  ERROR: "cell-red",
-};
-
-function verdictClass(verdict: string): string {
-  if (verdict.startsWith("VERIFIED")) return "label-emerald";
-  if (verdict.startsWith("RED")) return "label-crimson";
-  if (verdict.startsWith("REFUSED")) return "label-amber";
-  return "label-muted";
-}
-
-interface CellView {
-  label: string;
-  className: string;
-  cell: Cell | undefined;
-  expected: string;
-}
-
-function view(round: TribunalRound, target: string, witness: string): CellView {
-  const expected = round.preregister.expectations[target]?.[witness] ?? "N/A";
-  const cell = round.matrix?.rows.find((r) => r.target === target)?.cells[witness];
-  if (!cell) {
-    return {
-      label: expected.split(":")[0] ?? expected,
-      className: "cell-prereg",
-      cell: undefined,
-      expected,
-    };
-  }
-  let observed: string = cell.observed;
-  // Round 1's verdict job could not read cosign 2.x bundles; the Rekor entry exists (see notary panel).
-  if (witness === "W7" && observed === "PENDING" && round.notary?.matrix.logIndex)
-    observed = "PASS";
-  return { label: observed, className: CLASS[observed] ?? "cell-na", cell, expected };
-}
-
-function Detail({
-  round,
-  target,
-  witness,
-}: {
-  round: TribunalRound;
-  target: string;
-  witness: string;
-}) {
-  const v = view(round, target, witness);
-  const meta = WITNESSES.find((w) => w.id === witness);
-  const logIndex = witness === "W7" ? (round.notary?.matrix.logIndex ?? null) : null;
-  return (
-    <div className="grimoire-panel cell-detail reveal" data-testid="cell-detail">
-      <h3 className="panel-title">
-        {target} · {witness} {meta?.name} <span className="muted">({meta?.who})</span>
-      </h3>
-      <p>
-        <span className={`label ${v.className}`}>{v.label}</span>{" "}
-        {v.cell
-          ? v.cell.predictionHeld || witness === "W7"
-            ? "prediction held"
-            : "prediction missed"
-          : "pre-registered, not yet run"}
-      </p>
-      <p className="muted">Pre-registered: {v.expected}</p>
-      {v.cell?.summary ? <p>{v.cell.summary}</p> : null}
-      <div className="row">
-        {v.cell?.runUrl ? (
-          <a className="btn" href={v.cell.runUrl} target="_blank" rel="noreferrer">
-            Public Actions log
-          </a>
-        ) : null}
-        {rekorUrl(logIndex) ? (
-          <a className="btn" href={rekorUrl(logIndex) ?? "#"} target="_blank" rel="noreferrer">
-            Rekor entry {logIndex}
-          </a>
-        ) : null}
-      </div>
-      {v.cell?.detail ? (
-        <details>
-          <summary>Raw cell result</summary>
-          <pre className="json mono">{JSON.stringify(v.cell.detail, null, 2).slice(0, 6000)}</pre>
-        </details>
-      ) : null}
-    </div>
-  );
-}
+export { REFUSED_REASON } from "./TribunalCard";
 
 export interface Selection {
   target: string;
@@ -177,9 +89,16 @@ function MatrixRow({
         <span
           className={`label ${verdictClass(row?.verdict ?? "")}`}
           data-testid={`verdict-${target}`}
+          {...(REFUSED_REASON[target] && row?.verdict.startsWith("REFUSED")
+            ? { title: REFUSED_REASON[target] }
+            : {})}
         >
+          {row?.verdict.startsWith("VERIFIED") ? <SealIcon /> : null}
           {row?.verdict ?? "not yet run"}
         </span>
+        {REFUSED_REASON[target] && row?.verdict.startsWith("REFUSED") ? (
+          <span className="refused-why">{REFUSED_REASON[target]}</span>
+        ) : null}
       </td>
     </tr>
   );
@@ -235,13 +154,14 @@ export function TribunalMatrix({
         </table>
       </div>
       <p className="muted matrix-legend">
-        Open a cell for its pre-registered expectation, the measured result, the public Actions log
-        and the Rekor entry. A cell marked <span className="miss-tag inline">missed</span> is one
-        where the Tribunal disagreed with our prediction.
+        Open a cell to deal its card face up: the verdict and our pre-registered expectation. Turn
+        the card over for the public Actions log and the Rekor entry. A cell marked{" "}
+        <span className="miss-tag inline">missed</span> is one where the Tribunal disagreed with our
+        prediction.
       </p>
       <div ref={detailRef}>
         {selected ? (
-          <Detail
+          <TribunalCard
             key={`${round.round}:${selected.target}:${selected.witness}`}
             round={round}
             target={selected.target}

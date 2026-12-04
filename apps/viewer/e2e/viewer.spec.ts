@@ -1,15 +1,17 @@
+import { existsSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 type Target = "optimist" | "jsonselect";
 
 // Set when testing the GitHub Pages build (served under /necronomicon).
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const ORIGIN = `http://localhost:${process.env.PORT ?? "3100"}`;
 
 async function open(page: Page, target: Target, path = "/prover/"): Promise<void> {
   const requests: string[] = [];
   page.on("request", (r) => {
     if (
-      !r.url().startsWith("http://localhost:3100") &&
+      !r.url().startsWith(ORIGIN) &&
       !r.url().startsWith("blob:") &&
       !r.url().startsWith("data:")
     ) {
@@ -116,14 +118,14 @@ test("R12.2-R12.5 Tribunal matrix renders every witness with text labels and cel
   const external: string[] = [];
   page.on("request", (r) => {
     if (
-      !r.url().startsWith("http://localhost:3100") &&
+      !r.url().startsWith(ORIGIN) &&
       !r.url().startsWith("blob:") &&
       !r.url().startsWith("data:")
     ) {
       external.push(r.url());
     }
   });
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/tribunal/`);
   await expect(page.getByTestId("tribunal-matrix")).toBeVisible();
   for (const w of ["W0", "W1", "W2", "W3", "W4", "W5", "W6", "W7"]) {
     await expect(page.getByTestId(`cell-path-to-regexp-${w}`)).toHaveText(
@@ -165,7 +167,7 @@ test("R12.6 Try Any npm Package exhumes a real package (needs network)", async (
 
 test("R12.10 Tribunal page is usable at 375 px", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/tribunal/`);
   await expect(page.getByTestId("headline")).toBeVisible();
   await page.getByTestId("cell-minimist-W5").click();
   await expect(page.getByTestId("cell-detail")).toBeVisible();
@@ -174,7 +176,7 @@ test("R12.10 Tribunal page is usable at 375 px", async ({ page }) => {
 test("Tribunal guide opens the first missed external prediction; blind rows are labelled", async ({
   page,
 }) => {
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/tribunal/`);
   await page.getByTestId("round-3").click();
   await expect(page.getByTestId("round-kind")).toContainText("Blind and headless");
   await expect(page.getByTestId("tribunal-matrix")).toContainText("blind");
@@ -200,4 +202,166 @@ test("Exploit Replay loads a legacy package split across files (nth-check + bool
   await expect(page.getByTestId("replay-rewrite")).toContainText(" ms", { timeout: 20_000 });
   await expect(page.getByTestId("replay-legacy")).not.toContainText("error");
   await expect(page.getByTestId("replay-legacy")).toContainText(/ms/);
+});
+
+test("Stuck List is the landing tab and shows the census rows as local rows", async ({ page }) => {
+  test.skip(
+    !existsSync(new URL("../public/stuck-list.json", import.meta.url)),
+    "public/stuck-list.json comes from the census branch",
+  );
+  await page.goto(`${BASE}/`);
+  await expect(page.getByRole("link", { name: "Stuck List" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  const tabs = await page.locator("nav.tabs a").allTextContents();
+  expect(tabs[0]).toBe("Stuck List");
+  // public/stuck-list.json is Lane B's generated file: M1 to M3 known, N1 to N7 blind.
+  const ids = ["M1", "M2", "M3", "N1", "N2", "N3", "N4", "N5", "N6", "N7"];
+  await expect(page.locator('[data-testid^="stuck-row-"]')).toHaveCount(ids.length);
+  await expect(page.getByTestId("stuck-problem")).toHaveCount(0);
+  await expect(page.getByTestId("stuck-fixture-note")).toHaveCount(0);
+  for (const id of ids) {
+    await expect(page.getByTestId(`stuck-row-${id}`)).toBeVisible();
+    await expect(page.getByTestId(`stuck-source-${id}`)).toContainText("local");
+  }
+  await expect(page.getByTestId("stuck-verdict-M1")).toContainText("STUCK");
+  await expect(page.getByTestId("stuck-official-M1")).toContainText("20 red");
+  await expect(page.getByTestId("stuck-necro-M1")).toContainText("155 green");
+  await expect(page.getByTestId("stuck-row-M1")).toContainText("getNCheck is not a function");
+  await expect(page.getByTestId("stuck-row-M1")).toContainText("5,720,000");
+  await expect(page.getByTestId("stuck-verdict-M2")).toContainText("USE OFFICIAL FIX");
+  await expect(page.getByTestId("stuck-verdict-M3")).toContainText("USE OFFICIAL FIX");
+  await expect(page.getByTestId("stuck-row-M2")).toContainText("1,286");
+  // No census totals exist yet, so none may be shown.
+  await expect(page.locator("main, body")).not.toContainText(/\b\d+ (packages )?checked\b/i);
+  await expect(page.getByTestId("stuck-official-N2")).toContainText("79 red");
+  await expect(page.getByTestId("stuck-necro-N2")).toContainText("none yet");
+  await expect(page.getByTestId("stuck-caveat-N2")).toContainText("only on Node 22.11");
+  // The rerun command is present and runs the pre-registered pair.
+  await expect(page.getByTestId("stuck-rerun-M1")).toContainText(
+    "node tribunal/census/run-pair.mjs --pair M1",
+  );
+});
+
+test("Exploit Replay: unlit candle, then live curse and seal timings", async ({ page }) => {
+  await page.goto(`${BASE}/replay/`);
+  await page.getByTestId("replay-nth-check").click();
+  await expect(page.locator('[data-state="unlit"]').first()).toContainText("candle is unlit");
+  await expect(page.getByTestId("replay-recorded")).toContainText("round 4 run");
+  await expect(page.getByTestId("replay-recorded")).toContainText("2,054 ms");
+  await page.getByTestId("fire").click();
+  await expect(page.getByTestId("replay-legacy-title")).toHaveText(
+    /^THE CURSE LANDED \((over 3,000|\d+(\.\d+)?) ms\)$/,
+    { timeout: 20_000 },
+  );
+  await expect(page.getByTestId("replay-rewrite-title")).toHaveText(
+    /^CURSE BROKEN \(\d+(\.\d+)? ms\)$/,
+    { timeout: 20_000 },
+  );
+});
+
+test("Tribunal defaults to Round 3, badged, with the sealed notary line", async ({ page }) => {
+  await page.goto(`${BASE}/tribunal/`);
+  await expect(page.getByTestId("round-3")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("round-3")).toContainText("the css-select catch");
+  await expect(page.getByTestId("round-kind")).toContainText("Blind and headless");
+  await expect(page.getByTestId("notary-sealed")).toContainText(
+    "Sealed 18:17:42 UTC, before the rewrite existed",
+  );
+  await expect(page.getByTestId("notary-sealed").getByRole("link")).toHaveAttribute(
+    "href",
+    "https://search.sigstore.dev/?logIndex=4219452524",
+  );
+});
+
+test("Tribunal card deals face up and turns over to evidence from the keyboard", async ({
+  page,
+}) => {
+  await page.goto(`${BASE}/tribunal/`);
+  await page.getByTestId("cell-nth-check-W3").click();
+  const card = page.getByTestId("cell-detail");
+  await expect(card.getByTestId("card-verdict")).toBeVisible();
+  await expect(card.getByTestId("card-verdict")).toContainText("RED");
+  await expect(card).toHaveAttribute("data-flipped", "false");
+  await card.getByTestId("card-flip").focus();
+  await page.keyboard.press("Enter");
+  await expect(card).toHaveAttribute("data-flipped", "true");
+  await expect(card.getByRole("link", { name: "Public Actions log" })).toBeVisible();
+  await expect(card.getByTestId("card-unflip")).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(card).toHaveAttribute("data-flipped", "false");
+  await expect(page.getByTestId("ghost-line")).toHaveText(
+    "Our 2,000 trials missed this. A stranger's tests didn't.",
+  );
+});
+
+const INTERACTIVE = "a[href], button, input, select, textarea, summary, [tabindex]";
+
+for (const width of [390, 1440]) {
+  test(`Ghost Guide renders, never overlaps a control, and dismisses at ${width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: width < 640 ? 844 : 900 });
+    for (const path of ["/", "/tribunal/", "/replay/"]) {
+      await page.goto(`${BASE}${path}`);
+      const ghost = page.getByTestId("ghost");
+      await expect(ghost).toBeVisible();
+      await expect(page.getByTestId("ghost-line")).not.toBeEmpty();
+      // Check at the top and the bottom of the page: the desktop ghost is fixed.
+      for (const scroll of [0, 1e6]) {
+        await page.evaluate((y) => window.scrollTo(0, y), scroll);
+        const overlaps = await page.evaluate((selector) => {
+          const ghostEl = document.querySelector('[data-testid="ghost"]');
+          if (!ghostEl) return ["no ghost"];
+          const g = ghostEl.getBoundingClientRect();
+          const hits: string[] = [];
+          for (const el of document.querySelectorAll<HTMLElement>(selector)) {
+            if (ghostEl.contains(el)) continue;
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) continue;
+            const style = getComputedStyle(el);
+            if (style.visibility === "hidden" || el.closest("[inert]")) continue;
+            if (r.left < g.right && r.right > g.left && r.top < g.bottom && r.bottom > g.top)
+              hits.push(el.outerHTML.slice(0, 80));
+          }
+          return hits;
+        }, INTERACTIVE);
+        expect(overlaps, `${path} at scroll ${scroll}`).toEqual([]);
+      }
+    }
+    await page.goto(`${BASE}/`);
+    await expect(page.getByTestId("ghost-line")).toHaveText(
+      "The cure that kills: nth-check's fix breaks 20 of css-select's tests.",
+    );
+    await page.getByTestId("ghost-dismiss").click();
+    await expect(page.getByTestId("ghost")).toHaveCount(0);
+    await expect(page.getByTestId("ghost-restore")).toBeVisible();
+    await page.goto(`${BASE}/tribunal/`);
+    await expect(page.getByTestId("ghost")).toHaveCount(0);
+  });
+}
+
+test("Stuck List says so plainly when stuck-list.json is broken", async ({ page }) => {
+  await page.route("**/stuck-list.json", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: '[{"id":"X"}]' }),
+  );
+  await page.goto(`${BASE}/`);
+  await expect(page.getByTestId("stuck-problem")).toContainText("was rejected");
+  await expect(page.getByTestId("stuck-row-M1")).toBeVisible();
+});
+
+test("reduced motion: no flip transform, no shake, faces still swap", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${BASE}/tribunal/`);
+  await page.getByTestId("cell-nth-check-W3").click();
+  await page.getByTestId("card-flip").click();
+  const inner = page.locator(".flip-inner");
+  expect(await inner.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+  await expect(page.getByRole("link", { name: "Public Actions log" })).toBeVisible();
+  const anim = await page
+    .locator(".candle-flicker .candle-flame")
+    .first()
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(anim).toBe("none");
 });

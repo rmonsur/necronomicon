@@ -9,6 +9,8 @@
   --accent-emerald: #10b981;
   --accent-crimson: #e11d48;
   --accent-amber: #f59e0b;
+  /* Crimson for small text: --accent-crimson is 3.99:1 on slate, this is 6.3:1 (WCAG AA needs 4.5). */
+  --accent-crimson-text: #ff5c7a;
 
   --font-display: "Cinzel", "Cormorant Garamond", serif;
   --font-ui: "Inter", system-ui, sans-serif;
