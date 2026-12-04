@@ -14,6 +14,8 @@ import { fileURLToPath } from "node:url";
 
 export const RUNNER = "tribunal/census/run-pair.mjs";
 const NAME = /^[a-z0-9@/._-]+$/;
+// Same pattern tribunal/census/run-pair.mjs accepts: a bare npm name, optionally @scope/name.
+const PACKAGE = /^(@[a-z0-9._-]+\/)?[a-z0-9._-]+$/;
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9a-z.-]+)?$/;
 const GHSA = /^ghsa(-[2-9cfghjmpqrvwx]{4}){3}$/;
 // Same shape run-pair.mjs accepts. Case is kept: git tags and repo names can contain capitals.
@@ -51,6 +53,8 @@ export function validate(form) {
     bad("package", "must match ^[a-z0-9@/._-]+$ (max 214 characters)");
   } else if (pair.package.includes("..") || pair.package.startsWith("-")) {
     bad("package", "not a valid npm name");
+  } else if (!PACKAGE.test(pair.package)) {
+    bad("package", "the bare npm name only, such as nth-check (the version goes in its own field)");
   }
   if (!SEMVER.test(pair.legacy)) bad("version", "must be an exact semver such as 1.0.2");
   if (!SEMVER.test(pair.fix)) bad("fixed version", "must be an exact semver such as 2.0.1");
