@@ -1,0 +1,56 @@
+{
+  "id": "N4",
+  "source": "ci:47264220051",
+  "ranAt": "2026-12-04T04:08:04.735Z",
+  "node": "v22.11.0",
+  "baselineTail": "\nPASS __tests__/index.spec.tsx\n  Ansi\n    ✓ hello world (19 ms)\n    ✓ can color (10 ms)\n    ✓ can have className (3 ms)\n    ✓ can nest (4 ms)\n    ✓ can handle carriage symbol (2 ms)\n    ✓ can handle backspace symbol (1 ms)\n    ✓ handles backspace symbol in same funny way as Jupyter Classic -- 1/2 (2 ms)\n    ✓ handles backspace symbol in same funny way as Jupyter Classic -- 2/2 (1 ms)\n    ✓ can linkify (4 ms)\n    ✓ can linkify links starting with www. (1 ms)\n    ✓ doesn't linkify partial matches (2 ms)\n    ✓ can distinguish URL-ish text (1 ms)\n    ✓ can distinguish URL-ish text (1 ms)\n    ✓ can linkify multiple links (2 ms)\n    ✓ creates a minimal number of nodes when using linkify (2 ms)\n    ✓ can linkify multiple links one after another (1 ms)\n    ✓ can handle URLs inside query parameters (4 ms)\n    ✓ can linkify fuzzy links (6 ms)\n    useClasses options\n      ✓ can add the font color class (3 ms)\n      ✓ can add the background color class (2 ms)\n      ✓ can add font and background color classes (1 ms)\n      ✓ can add text decoration classes (3 ms)\n      ✓ can use useClasses with linkify (2 ms)\n      ✓ can add text decoration styles (14 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       24 passed, 24 total\nSnapshots:   0 total\nTime:        1.778 s\nRan all test suites.\n",
+  "officialTail": "\nPASS __tests__/index.spec.tsx\n  Ansi\n    ✓ hello world (18 ms)\n    ✓ can color (9 ms)\n    ✓ can have className (3 ms)\n    ✓ can nest (4 ms)\n    ✓ can handle carriage symbol (2 ms)\n    ✓ can handle backspace symbol (1 ms)\n    ✓ handles backspace symbol in same funny way as Jupyter Classic -- 1/2 (1 ms)\n    ✓ handles backspace symbol in same funny way as Jupyter Classic -- 2/2 (1 ms)\n    ✓ can linkify (4 ms)\n    ✓ can linkify links starting with www. (2 ms)\n    ✓ doesn't linkify partial matches (2 ms)\n    ✓ can distinguish URL-ish text (1 ms)\n    ✓ can distinguish URL-ish text (1 ms)\n    ✓ can linkify multiple links (4 ms)\n    ✓ creates a minimal number of nodes when using linkify (2 ms)\n    ✓ can linkify multiple links one after another (1 ms)\n    ✓ can handle URLs inside query parameters (1 ms)\n    ✓ can linkify fuzzy links (6 ms)\n    useClasses options\n      ✓ can add the font color class (3 ms)\n      ✓ can add the background color class (2 ms)\n      ✓ can add font and background color classes (2 ms)\n      ✓ can add text decoration classes (3 ms)\n      ✓ can use useClasses with linkify (2 ms)\n      ✓ can add text decoration styles (14 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       24 passed, 24 total\nSnapshots:   0 total\nTime:        1.309 s, estimated 2 s\nRan all test suites.\n",
+  "legacyPass": 24,
+  "legacyFail": 0,
+  "baseline": {
+    "ms": 2056,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/linkify-it",
+        "version": "3.0.3"
+      }
+    ],
+    "attempts": [
+      {
+        "pass": 24,
+        "fail": 0,
+        "exit": 0,
+        "ms": 2056
+      }
+    ]
+  },
+  "officialPass": 24,
+  "officialFail": 0,
+  "officialPending": 0,
+  "official": {
+    "ms": 1579,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/linkify-it",
+        "version": "5.0.1"
+      }
+    ],
+    "exit": 0,
+    "timedOut": false,
+    "attempts": [
+      {
+        "pass": 24,
+        "fail": 0,
+        "exit": 0,
+        "ms": 1579
+      }
+    ]
+  },
+  "firstError": null,
+  "outcome": "official-fix-passes",
+  "verdict": "USE OFFICIAL FIX",
+  "predictionHeld": true,
+  "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N4 --out /tmp/N4.json\n# same pair without preregister.json (dependent nteract/ansi-to-react at v6.2.6 = 145140971e9d83ccac32265f24b1c55dea437896):\nnode tribunal/census/run-pair.mjs --package linkify-it --legacy 3.0.3 --fix 5.0.1 --dependent nteract/ansi-to-react@v6.2.6 --sha 145140971e9d83ccac32265f24b1c55dea437896 --test \"npm test --silent\" --json"
+}

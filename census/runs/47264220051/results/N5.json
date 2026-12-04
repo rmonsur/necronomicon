@@ -1,0 +1,56 @@
+{
+  "id": "N5",
+  "source": "ci:47264220051",
+  "ranAt": "2026-12-04T04:08:05.725Z",
+  "node": "v22.11.0",
+  "baselineTail": "\n(node:2534) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n\u001b[0m\u001b[7m\u001b[1m\u001b[32m PASS \u001b[39m\u001b[22m\u001b[27m\u001b[0m \u001b[2msrc/__tests__/\u001b[22m\u001b[1mLinkify-test.js\u001b[22m\n  Linkify\n    #parseString\n      \u001b[32m✓\u001b[39m \u001b[2mshould not modify the string (7ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse http url (5ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse https url (1ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse no protocol url (7ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse url in beginning of text\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse url in middle of text (1ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse url in end of text\u001b[22m\n    #parse\n      \u001b[32m✓\u001b[39m \u001b[2mshould not parse <a> elements\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould not parse <button> elements (1ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse email (9ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse email in sentence (4ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse complex urls\u001b[22m\n    #render\n      \u001b[32m✓\u001b[39m \u001b[2mshould render with default className of Linkify if one is not provided\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould render with a custom className if one is provided (2ms)\u001b[22m\n\n\u001b[1mTest Suites: \u001b[22m\u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m, 1 total\n\u001b[1mTests:       \u001b[22m\u001b[1m\u001b[32m14 passed\u001b[39m\u001b[22m, 14 total\n\u001b[1mSnapshots:   \u001b[22m0 total\n\u001b[1mTime:\u001b[22m        0.81s\n\u001b[2mRan all test suites\u001b[22m\u001b[2m.\u001b[22m\n",
+  "officialTail": "\n(node:2598) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n\u001b[0m\u001b[7m\u001b[1m\u001b[32m PASS \u001b[39m\u001b[22m\u001b[27m\u001b[0m \u001b[2msrc/__tests__/\u001b[22m\u001b[1mLinkify-test.js\u001b[22m\n  Linkify\n    #parseString\n      \u001b[32m✓\u001b[39m \u001b[2mshould not modify the string (15ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse http url (10ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse https url (1ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse no protocol url\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse url in beginning of text\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse url in middle of text\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse url in end of text\u001b[22m\n    #parse\n      \u001b[32m✓\u001b[39m \u001b[2mshould not parse <a> elements (1ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould not parse <button> elements\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse email\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse email in sentence (1ms)\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould parse complex urls\u001b[22m\n    #render\n      \u001b[32m✓\u001b[39m \u001b[2mshould render with default className of Linkify if one is not provided\u001b[22m\n      \u001b[32m✓\u001b[39m \u001b[2mshould render with a custom className if one is provided (1ms)\u001b[22m\n\n\u001b[1mTest Suites: \u001b[22m\u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m, 1 total\n\u001b[1mTests:       \u001b[22m\u001b[1m\u001b[32m14 passed\u001b[39m\u001b[22m, 14 total\n\u001b[1mSnapshots:   \u001b[22m0 total\n\u001b[1mTime:\u001b[22m        0.492s, estimated 1s\n\u001b[2mRan all test suites\u001b[22m\u001b[2m.\u001b[22m\n",
+  "legacyPass": 14,
+  "legacyFail": 0,
+  "baseline": {
+    "ms": 1252,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/linkify-it",
+        "version": "2.2.0"
+      }
+    ],
+    "attempts": [
+      {
+        "pass": 14,
+        "fail": 0,
+        "exit": 0,
+        "ms": 1252
+      }
+    ]
+  },
+  "officialPass": 14,
+  "officialFail": 0,
+  "officialPending": 0,
+  "official": {
+    "ms": 945,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/linkify-it",
+        "version": "5.0.1"
+      }
+    ],
+    "exit": 0,
+    "timedOut": false,
+    "attempts": [
+      {
+        "pass": 14,
+        "fail": 0,
+        "exit": 0,
+        "ms": 945
+      }
+    ]
+  },
+  "firstError": null,
+  "outcome": "official-fix-passes",
+  "verdict": "USE OFFICIAL FIX",
+  "predictionHeld": true,
+  "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N5 --out /tmp/N5.json\n# same pair without preregister.json (dependent tasti/react-linkify at v0.2.2 = e751f7377bc30cfa1515f6ccea37f9f6f7da3f6e):\nnode tribunal/census/run-pair.mjs --package linkify-it --legacy 2.2.0 --fix 5.0.1 --dependent tasti/react-linkify@v0.2.2 --sha e751f7377bc30cfa1515f6ccea37f9f6f7da3f6e --test \"npm test --silent\" --json"
+}

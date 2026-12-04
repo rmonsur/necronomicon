@@ -1,0 +1,56 @@
+{
+  "id": "N7",
+  "source": "ci:47264220051",
+  "ranAt": "2026-12-04T04:08:08.380Z",
+  "node": "v22.11.0",
+  "baselineTail": "\n(node:2517) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n(node:2519) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n(node:2518) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nPASS test/utils.js\nPASS test/modules/state.handler.js\nPASS test/modules/router.js\nPASS test/modules/view.dom.js\nPASS test/kits/standard.js\nPASS test/modules/view.build.js\nPASS test/modules/view.js\nPASS test/core.js\nPASS test/modules/state.handler.history.js\nPASS test/modules/router.register-lite.js\nPASS test/modules/state.js\nPASS test/kits/server.js\nPASS test/modules/router.register.js\nPASS test/modules/router.fetch.js\nPASS test/modules/primary.router.builder.js\nPASS test/kits/lite.js\nPASS test/h.js\nPASS test/modules/view.string.js\n\nTest Suites: 18 passed, 18 total\nTests:       2 skipped, 366 passed, 368 total\nSnapshots:   11 passed, 11 total\nTime:        1.591s\nRan all test suites.\n",
+  "officialTail": "\n(node:2565) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nPASS test/modules/view.dom.js\nPASS test/modules/state.handler.js\nPASS test/utils.js\nPASS test/kits/standard.js\nPASS test/modules/router.js\nPASS test/kits/server.js\nPASS test/modules/view.js\nPASS test/modules/view.build.js\nPASS test/kits/lite.js\nPASS test/modules/state.js\nPASS test/modules/state.handler.history.js\nPASS test/core.js\nPASS test/modules/router.register-lite.js\nPASS test/modules/router.fetch.js\nPASS test/modules/view.string.js\nPASS test/modules/primary.router.builder.js\nPASS test/h.js\nPASS test/modules/router.register.js\n\nTest Suites: 18 passed, 18 total\nTests:       2 skipped, 366 passed, 368 total\nSnapshots:   11 passed, 11 total\nTime:        1.005s, estimated 2s\nRan all test suites.\n",
+  "legacyPass": 366,
+  "legacyFail": 0,
+  "baseline": {
+    "ms": 2176,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/path-to-regexp",
+        "version": "2.4.0"
+      }
+    ],
+    "attempts": [
+      {
+        "pass": 366,
+        "fail": 0,
+        "exit": 0,
+        "ms": 2176
+      }
+    ]
+  },
+  "officialPass": 366,
+  "officialFail": 0,
+  "officialPending": 2,
+  "official": {
+    "ms": 1536,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/path-to-regexp",
+        "version": "3.3.0"
+      }
+    ],
+    "exit": 0,
+    "timedOut": false,
+    "attempts": [
+      {
+        "pass": 366,
+        "fail": 0,
+        "exit": 0,
+        "ms": 1536
+      }
+    ]
+  },
+  "firstError": null,
+  "outcome": "official-fix-passes",
+  "verdict": "USE OFFICIAL FIX",
+  "predictionHeld": true,
+  "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N7 --out /tmp/N7.json\n# same pair without preregister.json (dependent okwolo/okwolo at v3.4.5 = 9b3f724eddb73a4482b98d07185a7b1df9439a9a):\nnode tribunal/census/run-pair.mjs --package path-to-regexp --legacy 2.4.0 --fix 3.3.0 --dependent okwolo/okwolo@v3.4.5 --sha 9b3f724eddb73a4482b98d07185a7b1df9439a9a --test \"npx --no-install jest\" --json"
+}

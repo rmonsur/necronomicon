@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T04:09:28.887Z",
+  "preregisteredAt": "5e529be14dd86339ca02ea66f20ac537415ff547",
+  "predictions": {
+    "total": 7,
+    "judged": 7,
+    "held": 7,
+    "missed": [],
+    "known": {
+      "judged": 3,
+      "held": 3,
+      "blind": false
+    }
+  },
+  "funnel": [
+    {
+      "step": 0,
+      "label": "pool (SUMMON queries, all pages)",
+      "counts": "advisories 796, vulnerabilities 1092, packages 599"
+    },
+    {
+      "step": 1,
+      "label": "high or critical, not withdrawn, has a fix",
+      "counts": "advisories 415, vulnerabilities 604, packages 328"
+    },
+    {
+      "step": 2,
+      "label": "fix is a higher major than a vulnerable line",
+      "counts": "advisories 261, vulnerabilities 977, packages 209, package@legacy 791, unparsed 1"
+    },
+    {
+      "step": 3,
+      "label": "weekly downloads of legacy version > 100000",
+      "counts": "package@legacy 92, packages 54, advisories 70, download-stats-unavailable 4"
+    },
+    {
+      "step": 4,
+      "label": "a dependent pins the vulnerable range at its newest release tag",
+      "counts": "package@legacy 30 of 49 searched, dependents 89 (GitHub code search over the 24 most-downloaded candidate packages, at most 6 dependents kept per package)"
+    }
+  ],
+  "rows": [
+    {
+      "id": "M1",
+      "package": "nth-check",
+      "legacy": "1.0.2",
+      "officialFix": "2.0.1",
+      "dependent": {
+        "name": "css-select",
+        "tag": "v2.1.0",
+        "tests": 155
+      },
+      "expected": "official-fix-breaks",
+      "weeklyDownloads": 5720000,
+      "necronomicon": {
+        "pass": 155,
+        "round": 4
+      },
+      "blind": false,
+      "status": "measured",
+      "legacyPass": 155,
+      "officialPass": 135,
+      "officialFail": 20,
+      "firstError": "TypeError: getNCheck is not a function",
+      "verdict": "STUCK",
+      "predictionHeld": true,
+      "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair M1 --out /tmp/M1.json\n# same pair without preregister.json (dependent fb55/css-select at v2.1.0 = 9c6c239bfd821556f85dba6cbb27c5cfd1b0a4c2):\nnode tribunal/census/run-pair.mjs --package nth-check --legacy 1.0.2 --fix 2.0.1 --dependent fb55/css-select@v2.1.0 --sha 9c6c239bfd821556f85dba6cbb27c5cfd1b0a4c2 --test \"npx mocha --reporter dot\" --json",
+      "source": "ci:47264220051"
+    },
+    {
+      "id": "M2",
+      "package": "path-to-regexp",
+      "legacy": "0.1.7",
+      "officialFix": "0.1.13",
+      "dependent": {
+        "name": "express",
+        "tag": "4.19.2",
+        "tests": 1286
+      },
+      "expected": "official-fix-passes",
+      "weeklyDownloads": 8520000,
+      "necronomicon": {
+        "pass": 1286,
+        "round": 4
+      },
+      "blind": false,
+      "status": "measured",
+      "legacyPass": 1286,
+      "officialPass": 1286,
+      "officialFail": 0,
+      "firstError": null,
+      "verdict": "USE OFFICIAL FIX",
+      "predictionHeld": true,
+      "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair M2 --out /tmp/M2.json\n# same pair without preregister.json (dependent expressjs/express at 4.19.2 = 04bc62787be974874bc1467b23606c36bc9779ba):\nnode tribunal/census/run-pair.mjs --package path-to-regexp --legacy 0.1.7 --fix 0.1.13 --dependent expressjs/express@4.19.2 --sha 04bc62787be974874bc1467b23606c36bc9779ba --test \"npx mocha --require test/support/env --reporter dot --check-leaks test/ test/acceptance/\" --json",
+      "source": "ci:47264220051"
+    },
+    {
+      "id": "M3",
+      "package": "word-wrap",
+      "legacy": "1.2.3",
+      "officialFix": "1.2.5",
+      "dependent": {
+        "name": "optionator",
+        "tag": "0.8.3",
+        "tests": 147
+      },
+      "expected": "official-fix-passes",
+      "weeklyDownloads": 5080000,
+      "necronomicon": {
+        "pass": 147,
+        "round": 4
+      },
+      "blind": false,
+      "status": "measured",
+      "legacyPass": 147,
+      "officialPass": 147,
+      "officialFail": 0,
+      "firstError": null,
+      "verdict": "USE OFFICIAL FIX",
+      "predictionHeld": true,
+      "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair M3 --out /tmp/M3.json\n# same pair without preregister.json (dependent gkz/optionator at 0.8.3 = 80318611b86ad28a38671f811d6c80bf564cdbda):\nnode tribunal/census/run-pair.mjs --package word-wrap --legacy 1.2.3 --fix 1.2.5 --dependent gkz/optionator@0.8.3 --sha 80318611b86ad28a38671f811d6c80bf564cdbda --test \"./node_modules/.bin/mocha --reporter dot --ui tdd --require livescript test/*.ls\" --json",
+      "source": "ci:47264220051"
+    },
+    {
+      "id": "N1",
+      "package": "basic-ftp",
+      "legacy": "5.3.1",
+      "officialFix": "6.2.1",
+      "dependent": {
+        "name": "ftp-deploy",
+        "tag": "v1.2.5",
+        "tests": 31
+      },
+      "expected": "official-fix-passes",
+      "weeklyDownloads": 17554682,
+      "necronomicon": null,
+      "blind": true,
+      "status": "measured",
+      "legacyPass": 31,
+      "officialPass": 31,
+      "officialFail": 0,
+      "firstError": null,
+      "verdict": "USE OFFICIAL FIX",
+      "predictionHeld": true,
+      "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N1 --out /tmp/N1.json\n# same pair without preregister.json (dependent SamKirkland/ftp-deploy at v1.2.5 = 7b6446d1e7d5f815973bca53814e4d4338018d5e):\nnode tribunal/census/run-pair.mjs --package basic-ftp --legacy 5.3.1 --fix 6.2.1 --dependent SamKirkland/ftp-deploy@v1.2.5 --sha 7b6446d1e7d5f815973bca53814e4d4338018d5e --test \"npm test --silent\" --json",
+      "source": "ci:47264220051"
+    },
+    {
+      "id": "N2",
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "officialFix": "3.1.0",
+      "dependent": {
+        "name": "d3-hcg",
+        "tag": "v0.0.7",
+        "tests": 79
+      },
+      "expected": "official-fix-breaks",
+      "weeklyDownloads": 1496470,
+      "necronomicon": null,
+      "blind": true,
+      "status": "measured",
+      "legacyPass": 79,
+      "officialPass": 0,
+      "officialFail": 0,
+      "firstError": "Error [ERR_REQUIRE_ESM]: require() of ES Module ./node_modules/d3-color/src/index.js from ./test/hcg-test.js not supported.",
+      "verdict": "STUCK",
+      "predictionHeld": true,
+      "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N2 --out /tmp/N2.json\n# same pair without preregister.json (dependent d3/d3-hcg at v0.0.7 = e302a7c3954797588d1ac7c9526f9a56c8c2fb06):\nnode tribunal/census/run-pair.mjs --package d3-color --legacy 1.4.1 --fix 3.1.0 --dependent d3/d3-hcg@v0.0.7 --sha e302a7c3954797588d1ac7c9526f9a56c8c2fb06 --test \"npm test --silent\" --json",
+      "source": "ci:47264220051"
+    },
+    {
+      "id": "N3",
+      "package": "html-minifier",
+      "legacy": "3.5.21",
+      "officialFix": "5.0.1",
+      "dependent": {
+        "name": "node-rename-css-selectors",
+        "tag": "v4.1.0",
+        "tests": 58
+      },
+      "expected": "official-fix-breaks",
+      "weeklyDownloads": 1154186,
+      "necronomicon": null,
+      "blind": true,
+      "status": "measured",
+      "legacyPass": 58,
+      "officialPass": 37,
+      "officialFail": 0,
+      "firstError": "Cannot find module 'html-minifier' from 'integration.ts'",
+      "verdict": "STUCK",
+      "predictionHeld": true,
+      "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N3 --out /tmp/N3.json\n# same pair without preregister.json (dependent JPeer264/node-rename-css-selectors at v4.1.0 = 89f0c2a3aab597ff8174b49112c263f0d3d4a17a):\nnode tribunal/census/run-pair.mjs --package html-minifier --legacy 3.5.21 --fix 5.0.1 --dependent JPeer264/node-rename-css-selectors@v4.1.0 --sha 89f0c2a3aab597ff8174b49112c263f0d3d4a17a --test \"npm test --silent\" --json",
+      "source": "ci:47264220051"
+    },
+    {
+      "id": "N4",
+      "package": "linkify-it",
+      "legacy": "3.0.3",
+      "officialFix": "5.0.1",
+      "dependent": {
+        "name": "ansi-to-react",
+        "tag": "v6.2.6",
+        "tests": 24
+      },
+      "expected": "official-fix-passes",
+      "weeklyDownloads": 2233071,
+      "necronomicon": null,
+      "blind": true,
+      "status": "measured",
+      "legacyPass": 24,
+      "officialPass": 24,
+      "officialFail": 0,
+      "firstError": null,
+      "verdict": "USE OFFICIAL FIX",
+      "predictionHeld": true,
+      "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N4 --out /tmp/N4.json\n# same pair without preregister.json (dependent nteract/ansi-to-react at v6.2.6 = 145140971e9d83ccac32265f24b1c55dea437896):\nnode tribunal/census/run-pair.mjs --package linkify-it --legacy 3.0.3 --fix 5.0.1 --dependent nteract/ansi-to-react@v6.2.6 --sha 145140971e9d83ccac32265f24b1c55dea437896 --test \"npm test --silent\" --json",
+      "source": "ci:47264220051"
+    },
+    {
+      "id": "N5",
+      "package": "linkify-it",
+      "legacy": "2.2.0",
+      "officialFix": "5.0.1",
+      "dependent": {
+        "name": "react-linkify",
+        "tag": "v0.2.2",
+        "tests": 14
+      },
+      "expected": "official-fix-passes",
+      "weeklyDownloads": 2028270,
+      "necronomicon": null,
+      "blind": true,
+      "status": "measured",
+      "legacyPass": 14,
+      "officialPass": 14,
+      "officialFail": 0,
+      "firstError": null,
+      "verdict": "USE OFFICIAL FIX",
+      "predictionHeld": true,
+      "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N5 --out /tmp/N5.json\n# same pair without preregister.json (dependent tasti/react-linkify at v0.2.2 = e751f7377bc30cfa1515f6ccea37f9f6f7da3f6e):\nnode tribunal/census/run-pair.mjs --package linkify-it --legacy 2.2.0 --fix 5.0.1 --dependent tasti/react-linkify@v0.2.2 --sha e751f7377bc30cfa1515f6ccea37f9f6f7da3f6e --test \"npm test --silent\" --json",
+      "source": "ci:47264220051"
+    },
+    {
+      "id": "N6",
+      "package": "loader-utils",
+      "legacy": "0.2.17",
+      "officialFix": "1.4.1",
+      "dependent": {
+        "name": "cssnext-loader",
+        "tag": "1.0.1",
+        "tests": 5
+      },
+      "expected": "official-fix-breaks",
+      "weeklyDownloads": 1827639,
+      "necronomicon": null,
+      "blind": true,
+      "status": "measured",
+      "legacyPass": 5,
+      "officialPass": 3,
+      "officialFail": 2,
+      "firstError": "not ok 1 css transformed",
+      "verdict": "STUCK",
+      "predictionHeld": true,
+      "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N6 --out /tmp/N6.json\n# same pair without preregister.json (dependent MoOx/cssnext-loader at 1.0.1 = 477f12ead06f8fbc2d13b0504b4b415a953f6050):\nnode tribunal/census/run-pair.mjs --package loader-utils --legacy 0.2.17 --fix 1.4.1 --dependent MoOx/cssnext-loader@1.0.1 --sha 477f12ead06f8fbc2d13b0504b4b415a953f6050 --test \"npm test --silent\" --json",
+      "source": "ci:47264220051"
+    },
+    {
+      "id": "N7",
+      "package": "path-to-regexp",
+      "legacy": "2.4.0",
+      "officialFix": "3.3.0",
+      "dependent": {
+        "name": "okwolo",
+        "tag": "v3.4.5",
+        "tests": 366
+      },
+      "expected": "official-fix-passes",
+      "weeklyDownloads": 911671,
+      "necronomicon": null,
+      "blind": true,
+      "status": "measured",
+      "legacyPass": 366,
+      "officialPass": 366,
+      "officialFail": 0,
+      "firstError": null,
+      "verdict": "USE OFFICIAL FIX",
+      "predictionHeld": true,
+      "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N7 --out /tmp/N7.json\n# same pair without preregister.json (dependent okwolo/okwolo at v3.4.5 = 9b3f724eddb73a4482b98d07185a7b1df9439a9a):\nnode tribunal/census/run-pair.mjs --package path-to-regexp --legacy 2.4.0 --fix 3.3.0 --dependent okwolo/okwolo@v3.4.5 --sha 9b3f724eddb73a4482b98d07185a7b1df9439a9a --test \"npx --no-install jest\" --json",
+      "source": "ci:47264220051"
+    }
+  ],
+  "excluded": [
+    {
+      "package": "cross-spawn",
+      "legacy": "5.1.0",
+      "repo": "reptar/reptar",
+      "tag": "v3.3.1",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 1:  (node:internal/modules/cjs/loader:218:24) at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5) at node:internal/main/run_main_module:36:49 Node.js v22.11.0 "
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "repo": "clinicjs/node-clinic-bubbleprof",
+      "tag": "v10.0.0",
+      "reason": "over-3-min",
+      "detail": "180012 ms"
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "repo": "nextstrain/auspice",
+      "tag": "v3.2.0",
+      "reason": "baseline-red",
+      "detail": "175 pass, 0 fail, exit 1"
+    },
+    {
+      "package": "graphql-scalars",
+      "legacy": "1.26.0",
+      "repo": "anvilco/spectaql",
+      "tag": "v1.1.0",
+      "reason": "missing-build-tool",
+      "detail": "no parsable result, exit 1: at Object.exports.handler .work/census-probe/anvilco__spectaql-v1.1.0/node_modules/mocha/lib/cli/run.js:374:5) "
+    },
+    {
+      "package": "node-forge",
+      "legacy": "0.10.0",
+      "repo": "apHarmony/jsharmony-cms",
+      "tag": "v1.8.2",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 8: .work/census-probe/apHarmony__jsharmony-cms-v1.8.2/data/ not found. Please create this folder or change the config to use a different path. "
+    },
+    {
+      "package": "node-forge",
+      "legacy": "0.10.0",
+      "repo": "storycraft/node-kakao",
+      "tag": "v4.5.0",
+      "reason": "baseline-red",
+      "detail": "1 pass, 1 fail, exit 1"
+    },
+    {
+      "package": "pacote",
+      "legacy": "13.6.2",
+      "repo": "ember-cli/ember-cli-update",
+      "tag": "v2.0.1",
+      "reason": "over-3-min",
+      "detail": "180028 ms"
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "repo": "peerlinks/peerlinks",
+      "tag": "v7.4.8",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 134: .work/census-probe/peerlinks__peerlinks-v7.4.8/node_modules/esm/esm.js:1:262740) sh: line 1: 25886 Abort trap: 6 npm run mocha "
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "repo": "SilentNotaryEcosystem/Cil-core",
+      "tag": "v0.1.0",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 1: nsus-probe/SilentNotaryEcosystem__Cil-core-v0.1.0/node_modules/leveldown/build/default/leveldown.node', '~/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.wo"
+    },
+    {
+      "package": "semver-regex",
+      "legacy": "1.0.0",
+      "repo": "YMFE/ykit",
+      "tag": "2.3.2",
+      "reason": "missing-build-tool",
+      "detail": "install failed: "
+    }
+  ],
+  "corrections": []
+}

@@ -1,0 +1,68 @@
+{
+  "id": "M1",
+  "source": "ci:47264220051",
+  "ranAt": "2026-12-04T04:08:07.503Z",
+  "node": "v22.11.0",
+  "baselineTail": "\n\n  ․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․\n  ․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․\n  ․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․․\n\n  155 passing (165ms)\n\n\n",
+  "officialTail": "      at /home/runner/work/necronomicon/necronomicon/tribunal/.work/census/M1/lib/compile.js:126:32\n      at Array.reduce (<anonymous>)\n      at compileRules (lib/compile.js:119:18)\n      at /home/runner/work/necronomicon/necronomicon/tribunal/.work/census/M1/lib/compile.js:105:20\n      at Array.map (<anonymous>)\n      at compileToken (lib/compile.js:96:10)\n      at compileUnsafe (lib/compile.js:33:12)\n      at addAdapter (index.js:14:16)\n      at select (index.js:27:21)\n      at CSSselect (index.js:76:12)\n      at :nth-of-type(expr) (test/qwery/index.js:401:20)\n      at process.processImmediate (node:internal/timers:491:21)\n\n  20) qwery\n       pseudo-selectors\n         :nth-last-of-type(expr):\n     TypeError: getNCheck is not a function\n      at nth-last-of-type (lib/pseudos.js:120:20)\n      at Object.compile [as pseudo] (lib/pseudos.js:428:33)\n      at /home/runner/work/necronomicon/necronomicon/tribunal/.work/census/M1/lib/compile.js:126:32\n      at Array.reduce (<anonymous>)\n      at compileRules (lib/compile.js:119:18)\n      at /home/runner/work/necronomicon/necronomicon/tribunal/.work/census/M1/lib/compile.js:105:20\n      at Array.map (<anonymous>)\n      at compileToken (lib/compile.js:96:10)\n      at compileUnsafe (lib/compile.js:33:12)\n      at addAdapter (index.js:14:16)\n      at select (index.js:27:21)\n      at CSSselect (index.js:76:12)\n      at :nth-last-of-type(expr) (test/qwery/index.js:412:20)\n      at process.processImmediate (node:internal/timers:491:21)\n\n\n\n\n",
+  "legacyPass": 155,
+  "legacyFail": 0,
+  "baseline": {
+    "ms": 572,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/nth-check",
+        "version": "1.0.2"
+      }
+    ],
+    "attempts": [
+      {
+        "pass": 155,
+        "fail": 0,
+        "exit": 0,
+        "ms": 572
+      }
+    ]
+  },
+  "officialPass": 135,
+  "officialFail": 20,
+  "officialPending": 0,
+  "official": {
+    "ms": 566,
+    "swapProven": true,
+    "copies": [
+      {
+        "at": "node_modules/nth-check",
+        "version": "2.0.1"
+      }
+    ],
+    "exit": 20,
+    "timedOut": false,
+    "attempts": [
+      {
+        "pass": 135,
+        "fail": 20,
+        "exit": 20,
+        "ms": 566
+      },
+      {
+        "pass": 135,
+        "fail": 20,
+        "exit": 20,
+        "ms": 558
+      },
+      {
+        "pass": 135,
+        "fail": 20,
+        "exit": 20,
+        "ms": 580
+      }
+    ]
+  },
+  "firstError": "TypeError: getNCheck is not a function",
+  "outcome": "official-fix-breaks",
+  "verdict": "STUCK",
+  "predictionHeld": true,
+  "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair M1 --out /tmp/M1.json\n# same pair without preregister.json (dependent fb55/css-select at v2.1.0 = 9c6c239bfd821556f85dba6cbb27c5cfd1b0a4c2):\nnode tribunal/census/run-pair.mjs --package nth-check --legacy 1.0.2 --fix 2.0.1 --dependent fb55/css-select@v2.1.0 --sha 9c6c239bfd821556f85dba6cbb27c5cfd1b0a4c2 --test \"npx mocha --reporter dot\" --json"
+}
