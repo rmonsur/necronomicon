@@ -1,0 +1,1165 @@
+{
+  "searchedAt": "2026-12-03T17:57:57.469Z",
+  "packagesSearched": 24,
+  "maxDependentsPerPackage": 6,
+  "linesSearched": 49,
+  "found": [
+    {
+      "package": "toml",
+      "legacy": "2.3.6",
+      "dependent": "discord_bot",
+      "repo": "Nabrok/gw2-discord-bot",
+      "tag": "v2.2.6",
+      "sha": "5b94a7b07e05f6093ab1ad908edce0d103185f5f",
+      "range": "^2.3.0",
+      "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "toml",
+      "legacy": "3.0.0",
+      "dependent": "@yaegassy/coc-ruff",
+      "repo": "yaegassy/coc-ruff",
+      "tag": "v0.8.1",
+      "sha": "ff88e28da2d9be68a2864a00c09909130a676a85",
+      "range": "^3.0.0",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "toml",
+      "legacy": "3.0.0",
+      "dependent": "tex2typst",
+      "repo": "qwinsi/tex2typst",
+      "tag": "v0.6.2",
+      "sha": "7aa08a8d250f90ce6ec315843cb0307de8f79ffb",
+      "range": "^3.0.0",
+      "scripts": {
+        "test": "vitest run"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "toml",
+      "legacy": "3.0.0",
+      "dependent": "easybe",
+      "repo": "wangyang0210/EasyBe",
+      "tag": "v2.1.14",
+      "sha": "cd9f4b0c47ad478aab03913a301a64f3d4919b63",
+      "range": "^3.0.0",
+      "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "toml",
+      "legacy": "3.0.0",
+      "dependent": "portfolio",
+      "repo": "kuhlekt1v/portfolio",
+      "tag": "v2026.02.14",
+      "sha": "1130f287f38f4e0912dec6cf3e4ec5e6414d1e44",
+      "range": "^3.0.0",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "basic-ftp",
+      "legacy": "5.3.1",
+      "dependent": "print-farm-manager",
+      "repo": "joeltelling/print-farm-manager",
+      "tag": "v1.0.0",
+      "sha": "1d0a84c92a9783896d81589b6ffda39b7b8e8e8e",
+      "range": "^5.2.1",
+      "scripts": {
+        "test": "jest --testPathPatterns=server/tests"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "basic-ftp",
+      "legacy": "5.3.1",
+      "dependent": "@samkirkland/ftp-deploy",
+      "repo": "SamKirkland/ftp-deploy",
+      "tag": "v1.2.5",
+      "sha": "7b6446d1e7d5f815973bca53814e4d4338018d5e",
+      "range": "^5.0.5",
+      "scripts": {
+        "test": "jest"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "basic-ftp",
+      "legacy": "5.3.1",
+      "dependent": "tinfoil-hat",
+      "repo": "vinicioslc/tinfoil-hat",
+      "tag": "1.1.7",
+      "sha": "1ffb114ae47e2d233fd66c4ce52b3331e9b9c12b",
+      "range": "^5.0.3",
+      "scripts": {
+        "test": "npx playwright test"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "basic-ftp",
+      "legacy": "5.3.1",
+      "dependent": "bambu-js",
+      "repo": "AndrewLemons/bambu-js",
+      "tag": "v3.0.1",
+      "sha": "66185056f1695c501740d63003caf97746e01420",
+      "range": "^5.0.5",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "basic-ftp",
+      "legacy": "5.3.1",
+      "dependent": "@abcnews/aunty",
+      "repo": "abcnews/aunty",
+      "tag": "16.0.2",
+      "sha": "841faa55b3935f14e1e1d557111e966ff339ff81",
+      "range": "^5.0.2",
+      "scripts": {
+        "test": "jest test/test.js"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "basic-ftp",
+      "legacy": "5.3.1",
+      "dependent": "20i-mcp-server",
+      "repo": "Cbrown35/20i-MCP",
+      "tag": "v1.7.1",
+      "sha": "54a1ab9b23e118ca1fe3132841a2dc936a79ed3e",
+      "range": "^5.0.5",
+      "scripts": {
+        "test": "jest"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "cross-spawn",
+      "legacy": "5.1.0",
+      "dependent": "vuetable-2",
+      "repo": "ratiw/vuetable-2",
+      "tag": "v1.7.5",
+      "sha": "080623e3888014525bb44ade09b013e9eec02d08",
+      "range": "^5.0.1",
+      "scripts": {
+        "test": "npm run unit && npm run e2e"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "cross-spawn",
+      "legacy": "5.1.0",
+      "dependent": "elm-css",
+      "repo": "rtfeldman/elm-css",
+      "tag": "18.0.0",
+      "sha": "551376deabbfa50eec40a0a735941b4edf7ea592",
+      "range": "5.1.0",
+      "scripts": {
+        "test": "elm-test"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "cross-spawn",
+      "legacy": "5.1.0",
+      "dependent": "create-xp-app",
+      "repo": "react-native-training/create-xp-app",
+      "tag": "0.5.3",
+      "sha": "52f373c840420a54018a71f282684477fd3fd9ae",
+      "range": "^5.1.0",
+      "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "cross-spawn",
+      "legacy": "5.1.0",
+      "dependent": "reptar",
+      "repo": "reptar/reptar",
+      "tag": "v3.3.1",
+      "sha": "f091c35ec61ad6eefa00e88bfd5cea78b3f7e2c4",
+      "range": "^5.1.0",
+      "scripts": {
+        "test": "mocha --recursive --require ./test/setup.js --reporter spec"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "cross-spawn",
+      "legacy": "5.1.0",
+      "dependent": "projector",
+      "repo": "projectorjs/projector",
+      "tag": "v3.1.0",
+      "sha": "b4d0eb7b213e101a1ce2836884c2de7e3cbfe306",
+      "range": "^5.1.0",
+      "scripts": {
+        "test": "jest"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "cross-spawn",
+      "legacy": "5.1.0",
+      "dependent": "umi-plugin-proxy",
+      "repo": "umijs/umi-plugin-proxy",
+      "tag": "v1.0.1",
+      "sha": "909789db90a355df33daf9c3dc4755eb26c165ca",
+      "range": "^5.1.0",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "@graphql-tools/utils",
+      "legacy": "10.11.0",
+      "dependent": "@shopify/graphql-codegen",
+      "repo": "Shopify/graphql-codegen",
+      "tag": "v0.1.0",
+      "sha": "109495ea039085528152ced483d5b8ecf43cfbc2",
+      "range": "^10.0.13",
+      "scripts": {
+        "test": "vitest run --typecheck"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "@graphql-tools/utils",
+      "legacy": "10.11.0",
+      "dependent": "graphql-constraint-directive",
+      "repo": "confuser/graphql-constraint-directive",
+      "tag": "v6.0.0",
+      "sha": "7af71b128978e2ef2d1fed11450e6482f7e6844a",
+      "range": "^10.0.0",
+      "scripts": {
+        "test": "standard && nyc --reporter=html --reporter=text --reporter=lcov mocha test/**/testsuite-full.js"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "@graphql-tools/utils",
+      "legacy": "10.11.0",
+      "dependent": "apolloapi-v2",
+      "repo": "jstefanop/apolloapi-v2",
+      "tag": "v2.1.3",
+      "sha": "cc0f59217e08e9242e26c5f20365c3e6f1038774",
+      "range": "^10.8.6",
+      "scripts": {
+        "test": "jest"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "@graphql-tools/utils",
+      "legacy": "10.11.0",
+      "dependent": "graphql-component",
+      "repo": "ExpediaGroup/graphql-component",
+      "tag": "v6.0.3",
+      "sha": "7729ab38a6a2592981f64f5ce3e6f4008ab0bc6b",
+      "range": "^10.5.6",
+      "scripts": {
+        "test": "tape -r ts-node/register \"test/**/*.ts\""
+      },
+      "devOnly": false
+    },
+    {
+      "package": "@graphql-tools/utils",
+      "legacy": "9.2.1",
+      "dependent": "terminal-wallet-cli",
+      "repo": "Terminal-Wallet/terminal-wallet-cli",
+      "tag": "v2.1.0",
+      "sha": "503d322dda11da81b47178bbd514dc258825a2bc",
+      "range": "^9.2.1",
+      "scripts": {
+        "test": "node --import tsx --test --test-reporter=dot 'test/**/*.test.ts'"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "@graphql-tools/utils",
+      "legacy": "10.11.0",
+      "dependent": "@profusion/apollo-validation-directives",
+      "repo": "profusion/apollo-validation-directives",
+      "tag": "v5.0.1",
+      "sha": "68d091347f36db8b5193a690d9a05e02ba4589cb",
+      "range": "^10.10.3",
+      "scripts": {
+        "test": "jest"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "json5",
+      "legacy": "0.5.1",
+      "dependent": "yapi-vendor",
+      "repo": "YMFE/yapi",
+      "tag": "v1.12.0",
+      "sha": "f856193ded851326a9aea19ff28d1c20c653bbab",
+      "range": "0.5.1",
+      "scripts": {
+        "test": "ava"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "json5",
+      "legacy": "0.5.1",
+      "dependent": "yapi-x",
+      "repo": "fjc0k/YApi-X",
+      "tag": "v2.7.0",
+      "sha": "ea1addb078d83952d0efbe48f5f9bffc7286cdda",
+      "range": "0.5.1",
+      "scripts": {
+        "test": "ava"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "js-cookie",
+      "legacy": "2.2.1",
+      "dependent": "mcda-web",
+      "repo": "drugis/mcda-elicitation-web",
+      "tag": "1.1.1",
+      "sha": "9fdfe2627f5a4e17fba56f323302d5ab59958c2c",
+      "range": "^2.2.1",
+      "scripts": {
+        "test": "jest && yarn test-R"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "nodemailer",
+      "legacy": "9.1.1",
+      "dependent": "bonsai-backend",
+      "repo": "utter-one/bonsai",
+      "tag": "v0.8.0",
+      "sha": "1fd1999d72626ec8a7a51313eb78d9904be053b4",
+      "range": "^9.0.4",
+      "scripts": {
+        "test": "npm run test:unit"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "nodemailer",
+      "legacy": "7.0.13",
+      "dependent": "backend-express-template",
+      "repo": "kevinnail/fs-react-exp-gallery-backend",
+      "tag": "v1.0.0",
+      "sha": "37aaa457aca88b174ef04cf46efd7c1727ecb2a3",
+      "range": "^7.0.9",
+      "scripts": {
+        "test": "jest --verbose --runInBand --testLocationInResults --setupFiles dotenv/config --passWithNoTests"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "linkify-it",
+      "legacy": "4.0.1",
+      "dependent": "obsidian-telegram-sync",
+      "repo": "soberhacker/obsidian-telegram-sync",
+      "tag": "4.0.0",
+      "sha": "ea4992acfd25f957dcc58024e608c25825831109",
+      "range": "^4.0.1",
+      "scripts": {
+        "test": "node esbuild.config.mjs test && npm run post-build && node install-plugin.mjs"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "linkify-it",
+      "legacy": "2.2.0",
+      "dependent": "react-linkify",
+      "repo": "tasti/react-linkify",
+      "tag": "v0.2.2",
+      "sha": "e751f7377bc30cfa1515f6ccea37f9f6f7da3f6e",
+      "range": "^2.0.3",
+      "scripts": {
+        "test": "BABEL_JEST_STAGE=0 jest"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "linkify-it",
+      "legacy": "3.0.3",
+      "dependent": "ansi-to-react",
+      "repo": "nteract/ansi-to-react",
+      "tag": "v6.2.6",
+      "sha": "145140971e9d83ccac32265f24b1c55dea437896",
+      "range": "^3.0.3",
+      "scripts": {
+        "test": "jest"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "linkify-it",
+      "legacy": "3.0.3",
+      "dependent": "clever-components",
+      "repo": "Clever/components",
+      "tag": "v2.187.0",
+      "sha": "4b5203dae8c5352e7f6934059c3ef692c4a9c81f",
+      "range": "^3.0.2",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "linkify-it",
+      "legacy": "2.2.0",
+      "dependent": "redraft",
+      "repo": "lokiuz/redraft",
+      "tag": "0.10.0",
+      "sha": "8aaf0178291ec1814b00de05e9f609a7ee51ad79",
+      "range": "^2.0.3",
+      "scripts": {
+        "test": "npm run lint && npm run jest"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "linkify-it",
+      "legacy": "2.2.0",
+      "dependent": "buildo-react-components",
+      "repo": "buildo/react-components",
+      "tag": "v0.50.0",
+      "sha": "1d9dcd26457b5f7ad77d79d6cbd62a2ce62323b0",
+      "range": "^2.0.3",
+      "scripts": {
+        "test": "jest"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "flatted",
+      "legacy": "2.0.2",
+      "dependent": "redux-micro-frontend",
+      "repo": "microsoft/redux-micro-frontend",
+      "tag": "v1.2.0",
+      "sha": "de3f0f0e09c88ce0a033e97a3d98001e05c7f702",
+      "range": "^2.0.2",
+      "scripts": {
+        "test": "karma start karma.conf.headless.js"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "node-forge",
+      "legacy": "0.10.0",
+      "dependent": "node-kakao",
+      "repo": "storycraft/node-kakao",
+      "tag": "v4.5.0",
+      "sha": "e1a627ffc5031010c2d0224e28103ec85eb5595b",
+      "range": "^0.10.0",
+      "scripts": {
+        "test": "./node_modules/.bin/mocha -r ts-node/register ./tests/*.test.ts"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "node-forge",
+      "legacy": "0.10.0",
+      "dependent": "intervene",
+      "repo": "soundcloud/intervene",
+      "tag": "v5.0.5",
+      "sha": "a0221a7f460351e775f074fd16aea77e9f0d8d0d",
+      "range": "^0.10.0",
+      "scripts": {
+        "test": "npm run unit-test && npm run integration-test"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "node-forge",
+      "legacy": "0.10.0",
+      "dependent": "xud",
+      "repo": "ExchangeUnion/xud",
+      "tag": "v1.2.6",
+      "sha": "0e58b8013b15c50f35d57d41435c2abd0eb7f923",
+      "range": "^0.10.0",
+      "scripts": {
+        "test": "npm run test:unit && npm run test:crypto && npm run test:int && npm run test:p2p && npm run test:jest"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "node-forge",
+      "legacy": "0.10.0",
+      "dependent": "jsharmony-cms",
+      "repo": "apHarmony/jsharmony-cms",
+      "tag": "v1.8.2",
+      "sha": "1aeb0ffba0b844a60bb2d94f6f161d7773ba219c",
+      "range": "^0.10.0",
+      "scripts": {
+        "test": "mocha --reporter spec"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "loader-utils",
+      "legacy": "0.2.17",
+      "dependent": "rctui",
+      "repo": "Lobos/react-ui",
+      "tag": "0.6.8",
+      "sha": "d7522fc5a284916d44806a7289e2cdaf18710584",
+      "range": "~0.2.12",
+      "scripts": {
+        "test": "cross-env NODE_ENV=test ./node_modules/.bin/karma start"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "loader-utils",
+      "legacy": "0.2.17",
+      "dependent": "dora",
+      "repo": "dora-js/dora",
+      "tag": "0.6.1",
+      "sha": "bb9d91b88ea0f6fe4c1655bed24e5cbd128c300a",
+      "range": "^0.2.14",
+      "scripts": {
+        "test": "babel-node $(npm bin)/babel-istanbul cover $(npm bin)/_mocha -- --no-timeouts"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "loader-utils",
+      "legacy": "0.2.17",
+      "dependent": "react-router-proxy-loader",
+      "repo": "odysseyscience/react-router-proxy-loader",
+      "tag": "v0.5.1",
+      "sha": "13847d8f74255c2bed114003c8f36e3a82d51583",
+      "range": "~0.2.6",
+      "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "loader-utils",
+      "legacy": "0.2.17",
+      "dependent": "cssnext-loader",
+      "repo": "MoOx/cssnext-loader",
+      "tag": "1.0.1",
+      "sha": "477f12ead06f8fbc2d13b0504b4b415a953f6050",
+      "range": "^0.2.5",
+      "scripts": {
+        "test": "tape test/**.js"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "loader-utils",
+      "legacy": "0.2.17",
+      "dependent": "vue-styleguide-generator",
+      "repo": "shershen08/vue-styleguide-generator",
+      "tag": "v0.9.6",
+      "sha": "2b43a3318d2404f0ec42c90915a7df6caf1a1ea2",
+      "range": "^0.2.10",
+      "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "loader-utils",
+      "legacy": "0.2.17",
+      "dependent": "react-intl-loader",
+      "repo": "danilobuerger/react-intl-loader",
+      "tag": "1.0.2",
+      "sha": "8e23183a3da4f36672aa228e0aae42b13039990a",
+      "range": "^0.2.14",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "html-minifier",
+      "legacy": "3.5.21",
+      "dependent": "china-division",
+      "repo": "modood/Administrative-divisions-of-China",
+      "tag": "2.7.0",
+      "sha": "6fb5380de7e6c961869dcd1629df4adc088fa9bb",
+      "range": "^3.5.20",
+      "scripts": {
+        "test": "eslint . && mocha -t 5000"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "html-minifier",
+      "legacy": "3.5.21",
+      "dependent": "@compositor/x0",
+      "repo": "c8r/x0",
+      "tag": "v6.0.7",
+      "sha": "5d5956517b67dcc2ea66974ca629085c2d17f9c7",
+      "range": "^3.5.16",
+      "scripts": {
+        "test": "nyc ava --timeout=60s"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "html-minifier",
+      "legacy": "3.5.21",
+      "dependent": "wc-loader",
+      "repo": "aruntk/wc-loader",
+      "tag": "v1.1.12",
+      "sha": "e5b8cc862db98f8443a3e9aac2ce60a98e001399",
+      "range": "^3.5.3",
+      "scripts": {
+        "test": "echo \"Error: no test specified\""
+      },
+      "devOnly": false
+    },
+    {
+      "package": "html-minifier",
+      "legacy": "3.5.21",
+      "dependent": "angular-rollup",
+      "repo": "steveblue/angular2-rollup",
+      "tag": "2.0.5",
+      "sha": "6ec3290c2a6057af123e9e9e255b5b7315c34153",
+      "range": "^3.5.11",
+      "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "html-minifier",
+      "legacy": "4.0.0",
+      "dependent": "ghosler",
+      "repo": "ItzNotABug/ghosler",
+      "tag": "0.98.4",
+      "sha": "3d109fd5681b73c96d1ea01cb0ba62fe0f245157",
+      "range": "^4.0.0",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "html-minifier",
+      "legacy": "3.5.21",
+      "dependent": "rename-css-selectors",
+      "repo": "JPeer264/node-rename-css-selectors",
+      "tag": "v4.1.0",
+      "sha": "89f0c2a3aab597ff8174b49112c263f0d3d4a17a",
+      "range": "^3.5.20",
+      "scripts": {
+        "test": "jest --coverage"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "dependent": "taucharts",
+      "repo": "TargetProcess/tauCharts",
+      "tag": "2.8.0",
+      "sha": "6f5b2ff100846ad15cdc1117a5d4cfd983cb8b45",
+      "range": "^1.2.3",
+      "scripts": {
+        "test": "npm run build && karma start"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "dependent": "auspice",
+      "repo": "nextstrain/auspice",
+      "tag": "v3.2.0",
+      "sha": "db211cc6b44296d92529844502a95a3e68710449",
+      "range": "^1.0.3",
+      "scripts": {
+        "test": "jest test/*.js test/*.ts"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "dependent": "@clinic/bubbleprof",
+      "repo": "clinicjs/node-clinic-bubbleprof",
+      "tag": "v10.0.0",
+      "sha": "cf801d49299b8ecd25c5d9e88f662defc4bbad71",
+      "range": "^1.4.0",
+      "scripts": {
+        "test": "standard | snazzy && tap --no-cov test/*.test.js"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "dependent": "merge-duplicates",
+      "repo": "oodesign/merge-duplicate-symbols",
+      "tag": "v8.8.2",
+      "sha": "ac0c325c51d3aad3fb7f9f884d0bffdd6f18a447",
+      "range": "^1.4.0",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "dependent": "personality-sunburst-chart",
+      "repo": "personality-insights/sunburst-chart",
+      "tag": "v2.2.4",
+      "sha": "c056ffd2105bf8a1017fbf60ddca415eca5873f8",
+      "range": "^1.0.3",
+      "scripts": {
+        "test": "npm run lint && npm run codecov"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "dependent": "d3-hcg",
+      "repo": "d3/d3-hcg",
+      "tag": "v0.0.7",
+      "sha": "e302a7c3954797588d1ac7c9526f9a56c8c2fb06",
+      "range": "1",
+      "scripts": {
+        "test": "tape 'test/**/*-test.js' && eslint index.js src test"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "pacote",
+      "legacy": "19.0.3",
+      "dependent": "amplication",
+      "repo": "amplication/amplication",
+      "tag": "v3.15.0",
+      "sha": "7656495d27f0dceff89657590c3f14149e45c7a6",
+      "range": "^19.0.0",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "pacote",
+      "legacy": "11.3.5",
+      "dependent": "deepforge",
+      "repo": "deepforge-dev/deepforge",
+      "tag": "v2.5.0",
+      "sha": "6a6fe8c48a09091e39b21a05bf6bf5d8a8b6dcba",
+      "range": "^11.1.10",
+      "scripts": {
+        "test": "npm run test-unit && npm run test-int"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "pacote",
+      "legacy": "15.2.0",
+      "dependent": "grunt-contrib-jasmine",
+      "repo": "gruntjs/grunt-contrib-jasmine",
+      "tag": "v4.0.0",
+      "sha": "0b0a2a84fd90e82a80aa9b1beffd9375491b703a",
+      "range": "^15.0.8",
+      "scripts": {
+        "test": "grunt test"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "pacote",
+      "legacy": "13.6.2",
+      "dependent": "ember-cli-update",
+      "repo": "ember-cli/ember-cli-update",
+      "tag": "v2.0.1",
+      "sha": "3e221b860d632f6c4b2992254d91945e5e1a6a80",
+      "range": "^13.6.0",
+      "scripts": {
+        "test": "mocha"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "pacote",
+      "legacy": "13.6.2",
+      "dependent": "@netlify/plugins-list",
+      "repo": "netlify/plugins",
+      "tag": "v6.81.15",
+      "sha": "26118f636da34867c52b74ecf1cffa03b571414f",
+      "range": "^13.0.0",
+      "scripts": {
+        "test": "run-s format test:dev"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "pacote",
+      "legacy": "13.6.2",
+      "dependent": "webcm",
+      "repo": "cloudflare/webcm",
+      "tag": "v0.10.9",
+      "sha": "e7ac31f5d499737d69d42fa604cd898f9ae4c667",
+      "range": "^13.6.1",
+      "scripts": {
+        "test": "vitest run --globals"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "find-my-way",
+      "legacy": "4.5.1",
+      "dependent": "zents",
+      "repo": "sahachide/ZenTS",
+      "tag": "v0.5.0",
+      "sha": "0a921ef0122184830ea41dc39f27bf1e8fce2627",
+      "range": "^4.0.0",
+      "scripts": {
+        "test": "jest --config jest.config.json"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "find-my-way",
+      "legacy": "4.5.1",
+      "dependent": "boltzmann",
+      "repo": "entropic-dev/boltzmann",
+      "tag": "v0.6.0",
+      "sha": "27430da0f6fd3da2c2bc18ed1fa33024c66542a6",
+      "range": "^4.1.0",
+      "scripts": {
+        "test": "cross-env TS_NODE_FILES=true TS_NODE_PROJECT=./tsconfig.json c8 tap --ts --no-cov  templates/boltzmann/"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "find-my-way",
+      "legacy": "8.2.2",
+      "dependent": "@jsonjoy.com/jit-router",
+      "repo": "jsonjoy-com/jit-router",
+      "tag": "v1.0.1",
+      "sha": "b40069a77a3c8488272e29dde82ea46de7a9562e",
+      "range": "^8.1.0",
+      "scripts": {
+        "test": "jest --maxWorkers 7"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "find-my-way",
+      "legacy": "8.2.2",
+      "dependent": "@HanKienjd/loading-animated",
+      "repo": "HanKienjd/loading-animated",
+      "tag": "1.0.6",
+      "sha": "7eb2f6c4c40b3af7b14cda5153f754d500149027",
+      "range": "^8.1.0",
+      "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 0"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "dependent": "ts-interface-checker",
+      "repo": "gristlabs/ts-interface-checker",
+      "tag": "v1.0.2",
+      "sha": "2906c9540c8e63627e93cfa550ea59dfb4d0bf77",
+      "range": "^6.8.3",
+      "scripts": {
+        "test": "tsc && nyc mocha -R list test/"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "dependent": "@peerlinks/protocol",
+      "repo": "peerlinks/peerlinks",
+      "tag": "v7.4.8",
+      "sha": "a4e92c0f1b419f53e3b8c55ddafc0fbc8a608ceb",
+      "range": "^6.9.0",
+      "scripts": {
+        "test": "npm run mocha && npm run lint"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "dependent": "tezbox-desktop",
+      "repo": "tezbox/desktop-wallet",
+      "tag": "6.0.1",
+      "sha": "2a21d8698e408b5d9464681771662eeca7446b3c",
+      "range": "^6.8.8",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "dependent": "@keepkey/device-protocol",
+      "repo": "keepkey/device-protocol",
+      "tag": "v6.4.1",
+      "sha": "552a527cdb7b2ead07ba9d2024112a794ee55b32",
+      "range": "^6.8.8",
+      "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "dependent": "chain-in-law",
+      "repo": "SilentNotaryEcosystem/Cil-core",
+      "tag": "v0.1.0",
+      "sha": "fad1161a24ad0d5dd02c8d190792c95053b9bffa",
+      "range": "^6.8.8",
+      "scripts": {
+        "test": "mocha --exit ./tests/*.spec.js ./tests/**/*.spec.js"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "dependent": "coop-tracker",
+      "repo": "fanaticscripter/CoopTracker",
+      "tag": "v0.3.0",
+      "sha": "708842b1a68b525a26b8baef61094a7f3c8110d4",
+      "range": "^6.10.2",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": true
+    },
+    {
+      "package": "semver-regex",
+      "legacy": "1.0.0",
+      "dependent": "ykit",
+      "repo": "YMFE/ykit",
+      "tag": "2.3.2",
+      "sha": "afd95ef09b296b8da5821ecedeb9391630f53f25",
+      "range": "^1.0.0",
+      "scripts": {
+        "test": "mocha --recursive --timeout 0"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "semver-regex",
+      "legacy": "1.0.0",
+      "dependent": "sass-convert",
+      "repo": "SassDoc/sass-convert",
+      "tag": "0.5.0",
+      "sha": "2ea0b185a03bdc40d5c9ca8d4fd6891c32d40b8c",
+      "range": "^1.0.0",
+      "scripts": {
+        "test": "make dist test"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "semver-regex",
+      "legacy": "1.0.0",
+      "dependent": "itchy-electron",
+      "repo": "erbridge/itchy-electron",
+      "tag": "v0.2.1",
+      "sha": "4ee86d8d7252f4b03635a36ab6d741bc3b8fa1db",
+      "range": "^1.0.0",
+      "scripts": {
+        "test": "npm run lint"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "semver-regex",
+      "legacy": "1.0.0",
+      "dependent": "cdp-lib",
+      "repo": "sony/cdp-lib",
+      "tag": "0.1.7",
+      "sha": "b8614f9d20f083d6cd3168bb8e0304c70d6a89a0",
+      "range": "^1.0.0",
+      "scripts": {
+        "test": "run-s -l clean compile lint unit-test"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "semver-regex",
+      "legacy": "2.0.0",
+      "dependent": "apexjs-template-js-lib",
+      "repo": "dfrechdev/apexjs-template-js-lib",
+      "tag": "v0.2.0",
+      "sha": "178294ad86d08bb024bd727a46bae71059010605",
+      "range": "^2.0.0",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "semver-regex",
+      "legacy": "2.0.0",
+      "dependent": "bubanai-ng",
+      "repo": "wix-incubator/bubanai",
+      "tag": "v2.2.1",
+      "sha": "047ab903700ec98292ce4e5fd5ba040bd92f3b8c",
+      "range": "^2.0.0",
+      "scripts": {
+        "test": "jest -i --testTimeout=25000 --detectOpenHandles"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "path-to-regexp",
+      "legacy": "2.4.0",
+      "dependent": "uif",
+      "repo": "UIforFreedom/UIF",
+      "tag": "v26.03.11",
+      "sha": "d9d6457f1b7d0ecee19d56f6de171a3702cec4d2",
+      "range": "2.4.0",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "path-to-regexp",
+      "legacy": "2.4.0",
+      "dependent": "miox",
+      "repo": "51nb/miox",
+      "tag": "v5.1.18",
+      "sha": "b6d0f811be0ef8a19e8b90e7bce2595362904ccd",
+      "range": "^2.1.0",
+      "scripts": {
+        "test": "rm -rf coverage/ && node_modules/karma/bin/karma start && cat ./coverage/**/lcov.info | ./node_modules/coveralls/bin/coveralls.js"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "path-to-regexp",
+      "legacy": "2.4.0",
+      "dependent": "admin-manager",
+      "repo": "goflyfox/gmanager-web",
+      "tag": "v1.0.0",
+      "sha": "312e779f4cd117eb94705f4fa87876bce5b83473",
+      "range": "2.4.0",
+      "scripts": {
+        "test": null
+      },
+      "devOnly": false
+    },
+    {
+      "package": "path-to-regexp",
+      "legacy": "2.4.0",
+      "dependent": "okwolo",
+      "repo": "okwolo/okwolo",
+      "tag": "v3.4.5",
+      "sha": "9b3f724eddb73a4482b98d07185a7b1df9439a9a",
+      "range": "^2.2.1",
+      "scripts": {
+        "test": "run-s test:*"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "graphql-scalars",
+      "legacy": "1.26.0",
+      "dependent": "nexus",
+      "repo": "graphql-nexus/nexus",
+      "tag": "v1.3.0",
+      "sha": "6c1530a3d5cdda4cbedf82b070e7dfa163d0ab1b",
+      "range": "^1.14.1",
+      "scripts": {
+        "test": "yarn test:types && jest --testTimeout 10000"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "graphql-scalars",
+      "legacy": "1.26.0",
+      "dependent": "nexus-prisma",
+      "repo": "graphql-nexus/nexus-prisma",
+      "tag": "v2.0.8",
+      "sha": "fb88f52814741e9e6216b37aa19a181ce2c45dfe",
+      "range": "^1.23.0",
+      "scripts": {
+        "test": "cross-env NO_COLOR=true DEBUG='konn*,e2e' jest"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "graphql-scalars",
+      "legacy": "1.26.0",
+      "dependent": "spectaql",
+      "repo": "anvilco/spectaql",
+      "tag": "v1.1.0",
+      "sha": "b13556608ab56180948f833d67c31ef6d0a1e623",
+      "range": "^1.15.0",
+      "scripts": {
+        "test": "mocha --config ./test/mocha-config.js"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "graphql-scalars",
+      "legacy": "1.26.0",
+      "dependent": "prisma-nestjs-graphql",
+      "repo": "unlight/prisma-nestjs-graphql",
+      "tag": "v23.2.1",
+      "sha": "184057c5f21c4446348802cfd3ab383771781a14",
+      "range": "^1.25.0",
+      "scripts": {
+        "test": "npm run eslint && npm run tscheck && npm run test:r"
+      },
+      "devOnly": true
+    },
+    {
+      "package": "graphql-scalars",
+      "legacy": "1.26.0",
+      "dependent": "todolist-api",
+      "repo": "herbsjs/todolist-on-herbs",
+      "tag": "1.1.6",
+      "sha": "97c541a05c7530c769b772d650db6ff19ec2a94a",
+      "range": "^1.17.0",
+      "scripts": {
+        "test": "mocha --timeout 999999 --colors --recursive src/**/*.test.js"
+      },
+      "devOnly": false
+    },
+    {
+      "package": "graphql-scalars",
+      "legacy": "1.26.0",
+      "dependent": "matters-server",
+      "repo": "thematters/matters-server",
+      "tag": "v5.26.1",
+      "sha": "640bc7d1da8baf3106ed09fcb3cbe32c250fff99",
+      "range": "^1.22.0",
+      "scripts": {
+        "test": "run-s build test:* test:types:* && codecov"
+      },
+      "devOnly": false
+    }
+  ]
+}

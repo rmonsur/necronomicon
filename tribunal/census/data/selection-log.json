@@ -1,0 +1,212 @@
+{
+  "probingClosedAt": "2026-12-03T18:22:48.881Z",
+  "note": "Probing closed. Every dependent probed is listed; selected entries have reason null. The selected dependents plus the register rows M1 to M3 form preregister.json.",
+  "selected": [
+    "basic-ftp@5.3.1 SamKirkland/ftp-deploy@v1.2.5",
+    "d3-color@1.4.1 d3/d3-hcg@v0.0.7",
+    "html-minifier@3.5.21 JPeer264/node-rename-css-selectors@v4.1.0",
+    "linkify-it@3.0.3 nteract/ansi-to-react@v6.2.6",
+    "linkify-it@2.2.0 tasti/react-linkify@v0.2.2",
+    "loader-utils@0.2.17 MoOx/cssnext-loader@1.0.1",
+    "path-to-regexp@2.4.0 okwolo/okwolo@v3.4.5"
+  ],
+  "excludedByReason": {
+    "not-headless": 4,
+    "over-3-min": 2,
+    "baseline-red": 2,
+    "missing-build-tool": 2
+  },
+  "entries": [
+    {
+      "package": "basic-ftp",
+      "legacy": "5.3.1",
+      "repo": "SamKirkland/ftp-deploy",
+      "tag": "v1.2.5",
+      "sha": "7b6446d1e7d5f815973bca53814e4d4338018d5e",
+      "testScript": "jest",
+      "reason": null,
+      "tests": 31,
+      "parser": "jest",
+      "ms": 5760,
+      "testArgv": ["npm", "test", "--silent"]
+    },
+    {
+      "package": "cross-spawn",
+      "legacy": "5.1.0",
+      "repo": "reptar/reptar",
+      "tag": "v3.3.1",
+      "sha": "f091c35ec61ad6eefa00e88bfd5cea78b3f7e2c4",
+      "testScript": "mocha --recursive --require ./test/setup.js --reporter spec",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 1:  (node:internal/modules/cjs/loader:218:24) at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5) at node:internal/main/run_main_module:36:49 Node.js v22.11.0 "
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "repo": "clinicjs/node-clinic-bubbleprof",
+      "tag": "v10.0.0",
+      "sha": "cf801d49299b8ecd25c5d9e88f662defc4bbad71",
+      "testScript": "standard | snazzy && tap --no-cov test/*.test.js",
+      "reason": "over-3-min",
+      "detail": "180012 ms"
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "repo": "d3/d3-hcg",
+      "tag": "v0.0.7",
+      "sha": "e302a7c3954797588d1ac7c9526f9a56c8c2fb06",
+      "testScript": "tape 'test/**/*-test.js' && eslint index.js src test",
+      "reason": null,
+      "tests": 79,
+      "parser": "tap",
+      "ms": 2112,
+      "testArgv": ["npm", "test", "--silent"]
+    },
+    {
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "repo": "nextstrain/auspice",
+      "tag": "v3.2.0",
+      "sha": "db211cc6b44296d92529844502a95a3e68710449",
+      "testScript": "jest test/*.js test/*.ts",
+      "reason": "baseline-red",
+      "detail": "175 pass, 0 fail, exit 1"
+    },
+    {
+      "package": "graphql-scalars",
+      "legacy": "1.26.0",
+      "repo": "anvilco/spectaql",
+      "tag": "v1.1.0",
+      "sha": "b13556608ab56180948f833d67c31ef6d0a1e623",
+      "testScript": "mocha --config ./test/mocha-config.js",
+      "reason": "missing-build-tool",
+      "detail": "no parsable result, exit 1: at Object.exports.handler (/Users/reshadmonsur/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census-probe/anvilco__spectaql-v1.1.0/node_modules/mocha/lib/cli/run.js:374:5) "
+    },
+    {
+      "package": "html-minifier",
+      "legacy": "3.5.21",
+      "repo": "JPeer264/node-rename-css-selectors",
+      "tag": "v4.1.0",
+      "sha": "89f0c2a3aab597ff8174b49112c263f0d3d4a17a",
+      "testScript": "jest --coverage",
+      "reason": null,
+      "tests": 58,
+      "parser": "jest",
+      "ms": 7764,
+      "testArgv": ["npm", "test", "--silent"]
+    },
+    {
+      "package": "linkify-it",
+      "legacy": "3.0.3",
+      "repo": "nteract/ansi-to-react",
+      "tag": "v6.2.6",
+      "sha": "145140971e9d83ccac32265f24b1c55dea437896",
+      "testScript": "jest",
+      "reason": null,
+      "tests": 24,
+      "parser": "jest",
+      "ms": 2787,
+      "testArgv": ["npm", "test", "--silent"]
+    },
+    {
+      "package": "linkify-it",
+      "legacy": "2.2.0",
+      "repo": "tasti/react-linkify",
+      "tag": "v0.2.2",
+      "sha": "e751f7377bc30cfa1515f6ccea37f9f6f7da3f6e",
+      "testScript": "BABEL_JEST_STAGE=0 jest",
+      "reason": null,
+      "tests": 14,
+      "parser": "jest",
+      "ms": 1399,
+      "testArgv": ["npm", "test", "--silent"]
+    },
+    {
+      "package": "loader-utils",
+      "legacy": "0.2.17",
+      "repo": "MoOx/cssnext-loader",
+      "tag": "1.0.1",
+      "sha": "477f12ead06f8fbc2d13b0504b4b415a953f6050",
+      "testScript": "tape test/**.js",
+      "reason": null,
+      "tests": 5,
+      "parser": "tap",
+      "ms": 1967,
+      "testArgv": ["npm", "test", "--silent"]
+    },
+    {
+      "package": "node-forge",
+      "legacy": "0.10.0",
+      "repo": "apHarmony/jsharmony-cms",
+      "tag": "v1.8.2",
+      "sha": "1aeb0ffba0b844a60bb2d94f6f161d7773ba219c",
+      "testScript": "mocha --reporter spec",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 8: /Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census-probe/apHarmony__jsharmony-cms-v1.8.2/data/ not found. Please create this folder or change the config to use a different path. "
+    },
+    {
+      "package": "node-forge",
+      "legacy": "0.10.0",
+      "repo": "storycraft/node-kakao",
+      "tag": "v4.5.0",
+      "sha": "e1a627ffc5031010c2d0224e28103ec85eb5595b",
+      "testScript": "./node_modules/.bin/mocha -r ts-node/register ./tests/*.test.ts",
+      "reason": "baseline-red",
+      "detail": "1 pass, 1 fail, exit 1"
+    },
+    {
+      "package": "pacote",
+      "legacy": "13.6.2",
+      "repo": "ember-cli/ember-cli-update",
+      "tag": "v2.0.1",
+      "sha": "3e221b860d632f6c4b2992254d91945e5e1a6a80",
+      "testScript": "mocha",
+      "reason": "over-3-min",
+      "detail": "180028 ms"
+    },
+    {
+      "package": "path-to-regexp",
+      "legacy": "2.4.0",
+      "repo": "okwolo/okwolo",
+      "tag": "v3.4.5",
+      "sha": "9b3f724eddb73a4482b98d07185a7b1df9439a9a",
+      "testScript": "run-s test:*",
+      "reason": null,
+      "tests": 366,
+      "parser": "jest",
+      "ms": 2574,
+      "testArgv": ["npx", "--no-install", "jest"]
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "repo": "peerlinks/peerlinks",
+      "tag": "v7.4.8",
+      "sha": "a4e92c0f1b419f53e3b8c55ddafc0fbc8a608ceb",
+      "testScript": "npm run mocha && npm run lint",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 134: ts/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.work/census-probe/peerlinks__peerlinks-v7.4.8/node_modules/esm/esm.js:1:262740) sh: line 1: 25886 Abort trap: 6 npm run mocha "
+    },
+    {
+      "package": "protobufjs",
+      "legacy": "6.11.6",
+      "repo": "SilentNotaryEcosystem/Cil-core",
+      "tag": "v0.1.0",
+      "sha": "fad1161a24ad0d5dd02c8d190792c95053b9bffa",
+      "testScript": "mocha --exit ./tests/*.spec.js ./tests/**/*.spec.js",
+      "reason": "not-headless",
+      "detail": "no parsable result, exit 1: nsus-probe/SilentNotaryEcosystem__Cil-core-v0.1.0/node_modules/leveldown/build/default/leveldown.node', '/Users/reshadmonsur/Documents/Git/hackathon/necronomicon-swarm/t1-stuck-census/tribunal/.wo"
+    },
+    {
+      "package": "semver-regex",
+      "legacy": "1.0.0",
+      "repo": "YMFE/ykit",
+      "tag": "2.3.2",
+      "sha": "afd95ef09b296b8da5821ecedeb9391630f53f25",
+      "testScript": "mocha --recursive --timeout 0",
+      "reason": "missing-build-tool",
+      "detail": "install failed: "
+    }
+  ]
+}
