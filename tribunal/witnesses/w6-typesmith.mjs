@@ -25,7 +25,8 @@ function compile(cfg, testText, typesDir, label) {
     JSON.stringify({
       compilerOptions: {
         module: "commonjs",
-        lib: ["es6"],
+        // Since round 5 a target may set the lib list of its DefinitelyTyped tsconfig.json.
+        lib: cfg.lib ?? ["es6"],
         strict: true,
         noImplicitAny: true,
         noImplicitThis: true,

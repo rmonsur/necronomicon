@@ -41,7 +41,8 @@ const LOGS = join(ROOT, "docs/raise/logs");
 /** Every workspace lives here; nothing outside it is ever deleted by this script. */
 const WORKSPACES = join(homedir(), ".necronomicon-raise");
 
-/** Round 3 blind targets. Inputs only: nothing here describes a witness. */
+/** Blind targets (round 3: word-wrap, nth-check; round 5: d3-color). Inputs only: nothing here
+ * describes a witness. `isolatedImpurity` (default []) goes into the adversary's necro.config.json. */
 const TARGETS = {
   "word-wrap": {
     pkg: "word-wrap",
@@ -58,6 +59,26 @@ const TARGETS = {
     harness: "nth-check",
     name: "nth-check",
     advisory: "GHSA-rp65-9cf3-cjxr",
+  },
+  "d3-color": {
+    pkg: "d3-color",
+    version: "1.4.1",
+    cap: "d3-color-resurrected",
+    harness: "d3-color",
+    name: "d3-color",
+    advisory: "GHSA-36jr-mh4h-2g58",
+    // legacy/src/index.js is the published main, dist/d3-color.js (a rollup UMD bundle). Its
+    // wrapper writes global.d3 only when neither CommonJS nor AMD is present; under require()
+    // the CommonJS branch runs and nothing global is written. legacy/src/esm/ holds the
+    // published ES sources (the "module" field), for reading only.
+    isolatedImpurity: [
+      {
+        rule: "global-write",
+        detail: "global.d3",
+        reason:
+          "UMD wrapper only: global.d3 is assigned when neither exports nor define exists. Under CommonJS require() (the adapter and the drop-in) the exports branch runs and no global is written.",
+      },
+    ],
   },
 };
 
@@ -162,7 +183,7 @@ function adversaryTask(t) {
     `1. .kiro/necronomicon/conformance/${t.harness}.differential.ts: exports buildCapability({ legacy, modern }) and inputArbitrary, like the existing harnesses. Cover the public API documented by the legacy source, the advisory's attack input as a regression vector, and the advisory's superseded region (inputs where the fixed behaviour may differ from legacy) via supersededBy and safety. Keep each trial fast: the legacy code is exponential or quadratic on attack inputs, so random inputs must stay short and the attack vector must be the only long input.`,
     `2. examples/${t.cap}/legacy/adapter.cjs: CommonJS, exports run(input) calling the legacy package through require("./src/index.js").`,
     `3. examples/${t.cap}/legacy/package.json: {"name": "${t.pkg}-legacy-oracle", "private": true, "type": "commonjs", "description": "Unmodified ${t.pkg} ${t.version}, kept only as the differential oracle."}`,
-    `4. examples/${t.cap}/necro.config.json: id "${t.cap}", legacy source legacy/src/index.js with adapter legacy/adapter.cjs export run, modern source modern/src/${t.name}.ts export run, harness ../../.kiro/necronomicon/conformance/${t.harness}.differential.ts, trials 2000, seed 20261203, isolatedImpurity [].`,
+    `4. examples/${t.cap}/necro.config.json: id "${t.cap}", legacy source legacy/src/index.js with adapter legacy/adapter.cjs export run, modern source modern/src/${t.name}.ts export run, harness ../../.kiro/necronomicon/conformance/${t.harness}.differential.ts, trials 2000, seed 20261203, isolatedImpurity ${JSON.stringify(t.isolatedImpurity ?? [])}.`,
     "",
     `The rewrite does not exist yet. It will live at examples/${t.cap}/modern/src/${t.name}.ts and export run(input) with exactly your adapter's input shape. Never try to read any modern/ directory.`,
   ].join("\n");

@@ -214,6 +214,14 @@ function runDependent(target, dep, subject) {
       : target.legacy.version;
   pin(dir, target.legacy.name, spec);
   npmInstall(dir);
+  // Since round 5: a dependent whose main file is built, not committed (d3-hcg's build/), runs
+  // its own build step first. Each command is an argument array and must exit 0.
+  for (const cmd of dep.prepare ?? []) {
+    must(
+      sh(cmd[0] === "node" ? process.execPath : cmd[0], cmd.slice(1), { cwd: dir }),
+      cmd.join(" "),
+    );
+  }
   const version = installedVersion(dir, target.legacy.name);
   const copies = installedCopies(dir, target.legacy.name);
   // Location check: with a local subject, every installed copy must hold exactly the packed
