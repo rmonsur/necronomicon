@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "spec": "15-final-push R15.6",
+  "node": "v22.11.0",
+  "honesty": [
+    "Rows M1 to M3 are known outcomes from the evidence register (Dec 3) and a development run on 2026-12-03 at 23:18 UTC+6; they are flagged blind false and are not counted as blind predictions.",
+    "Rows N1 to N7 were predicted from registry metadata (npm view, the fix's package.json and type declarations) and the dependents' source only. For these rows only the legacy baseline had been run (probe.mjs) when this file was committed; no official fix had been installed under any N dependent.",
+    "officialFix is the highest first-patched version among the pair's advisories whose patched major is higher than legacy, from data/advisories.json. M2 and M3 keep the register's measured versions (same-major patches).",
+    "Hash refresh: the predictions (expected, rationale, pairs) are those committed in b4f5d8f64a2eb81ff76affc2ce83cb0c0ad0eba6 and are unchanged. A first local batch started after that commit was stopped when npm run lint failed on three census scripts; M1 to M3, N1 and N2 had finished, and their results were set aside unread. The scripts then got lint-only fixes, prettier formatting of the markdown output and path scrubbing of probe details, and this file got the new script hashes. All pairs were rerun on the new scripts. `git diff b4f5d8f -- tribunal/census/preregister.json` shows that only scripts, predictionsCommit and this note changed.",
+    "Second hash refresh, after the first full local run: all 10 pairs had run on the c4f421f scripts (every prediction held). The published first error was empty for N2, N3 and N6 because firstError() missed three output forms: Node's \"Error [ERR_CODE]:\" line, jest's \"Test suite failed to run\" reason and tape's \"not ok\" assertion. firstError() was extended for those forms and now runs only for a breaking official-fix run. Counting, parsing of pass and fail totals, verdicts and predictions are unchanged. All pairs were rerun on the new scripts; the c4f421f batch is not published."
+  ],
+  "scripts": {
+    "tribunal/census/lib.mjs": "bbb0e7c1edab688567dee5c121717e5ca21465a6ed3e9160734ee3879b5bf975",
+    "tribunal/census/fetch-advisories.mjs": "ec31e53ace10cf71dda2ebb3cf5f2df710ce79dc4411920217409cb63dbe9b05",
+    "tribunal/census/filter.mjs": "c54eaf65cabe81c8fc413bf92fb6ef3048c7d34fe2f264e7e2441f7d83d0a15b",
+    "tribunal/census/dependents.mjs": "42a859617c6795317fee4ae1f97296d459cbd14941f972427b58dddedd65aaee",
+    "tribunal/census/probe.mjs": "4949ff3bc8ae2a3abc6958620eac0b0c3badb40e00e968cf7beeabf105bf43dd",
+    "tribunal/census/run-pair.mjs": "51e183a634f0346176bf8de22185c0491111bee34cfca0790b2ab4422c5e31a1",
+    "tribunal/census/generate.mjs": "792e46c7985858d25cc8efe056bafe7b16be690a6e96fe64eb9bece398a1021d",
+    "tribunal/census/plan.mjs": "388769b1c1d4110aa1ea067682ef137d3f46e21ad260a10915e577e8494dcfa9",
+    "tribunal/census/data/advisories.json": "ec85581e02fab8574dc575046d82ed55448c4d52f9bab762696eb1d9e0e75774",
+    "tribunal/census/data/candidates.json": "a3fac4f206b9a13ee796c96df422535a5cefd708827191e2d993633fdf4f51d3",
+    "tribunal/census/data/dependents.json": "0e80ee1a8a8b696700f9f3f01f75844027da5ebf9ab2f8546a882e12bf144164",
+    "tribunal/census/data/selection-log.json": "496d8544f26e4c7e0bb03bd7298a717025ab19c69686dc9cb902357d76ae09b4"
+  },
+  "pairs": [
+    {
+      "id": "M1",
+      "package": "nth-check",
+      "legacy": "1.0.2",
+      "officialFix": "2.0.1",
+      "expected": "official-fix-breaks",
+      "known": true,
+      "blind": false,
+      "advisory": "CVE-2021-3803",
+      "weeklyDownloads": 5720000,
+      "dependent": {
+        "name": "css-select",
+        "repo": "fb55/css-select",
+        "tag": "v2.1.0",
+        "sha": "9c6c239bfd821556f85dba6cbb27c5cfd1b0a4c2"
+      },
+      "test": {
+        "argv": ["npx", "mocha", "--reporter", "dot"],
+        "parser": "mocha"
+      },
+      "register": {
+        "row": "M1",
+        "legacyPass": 155,
+        "officialPass": 135,
+        "officialFail": 20
+      },
+      "necronomicon": {
+        "pass": 155,
+        "round": 4
+      },
+      "rationale": "Known: register M1 (Dec 3) measured 135 pass, 20 fail (TypeError: getNCheck is not a function). css-select 2.1.0 calls nth-check's 1.x export shape, which 2.0 removed. Not blind."
+    },
+    {
+      "id": "M2",
+      "package": "path-to-regexp",
+      "legacy": "0.1.7",
+      "officialFix": "0.1.13",
+      "expected": "official-fix-passes",
+      "known": true,
+      "blind": false,
+      "advisory": "CVE-2024-45296, CVE-2024-52798",
+      "weeklyDownloads": 8520000,
+      "dependent": {
+        "name": "express",
+        "repo": "expressjs/express",
+        "tag": "4.19.2",
+        "sha": "04bc62787be974874bc1467b23606c36bc9779ba"
+      },
+      "test": {
+        "argv": [
+          "npx",
+          "mocha",
+          "--require",
+          "test/support/env",
+          "--reporter",
+          "dot",
+          "--check-leaks",
+          "test/",
+          "test/acceptance/"
+        ],
+        "parser": "mocha"
+      },
+      "register": {
+        "row": "M2",
+        "legacyPass": 1286,
+        "officialPass": 1286,
+        "officialFail": 0
+      },
+      "necronomicon": {
+        "pass": 1286,
+        "round": 4
+      },
+      "rationale": "Known: register M2 (Dec 3) measured 1,286 of 1,286 on 0.1.12 and 0.1.13. The 0.1.x line received in-line fixes, so this is a control, not a major bump. Not blind."
+    },
+    {
+      "id": "M3",
+      "package": "word-wrap",
+      "legacy": "1.2.3",
+      "officialFix": "1.2.5",
+      "expected": "official-fix-passes",
+      "known": true,
+      "blind": false,
+      "advisory": "CVE-2023-26115",
+      "weeklyDownloads": 5080000,
+      "dependent": {
+        "name": "optionator",
+        "repo": "gkz/optionator",
+        "tag": "0.8.3",
+        "sha": "80318611b86ad28a38671f811d6c80bf564cdbda"
+      },
+      "test": {
+        "argv": [
+          "./node_modules/.bin/mocha",
+          "--reporter",
+          "dot",
+          "--ui",
+          "tdd",
+          "--require",
+          "livescript",
+          "test/*.ls"
+        ],
+        "parser": "mocha"
+      },
+      "register": {
+        "row": "M3",
+        "legacyPass": 147,
+        "officialPass": 147,
+        "officialFail": 0
+      },
+      "necronomicon": {
+        "pass": 147,
+        "round": 4
+      },
+      "rationale": "Known: register M3 (Dec 3) measured 147 of 147 on 1.2.5. Patch release in the same major, a control. Not blind."
+    },
+    {
+      "id": "N1",
+      "package": "basic-ftp",
+      "legacy": "5.3.1",
+      "officialFix": "6.2.1",
+      "expected": "official-fix-passes",
+      "known": false,
+      "blind": true,
+      "advisory": "CVE-2026-102990",
+      "weeklyDownloads": 17554682,
+      "dependent": {
+        "name": "ftp-deploy",
+        "repo": "SamKirkland/ftp-deploy",
+        "tag": "v1.2.5",
+        "sha": "7b6446d1e7d5f815973bca53814e4d4338018d5e"
+      },
+      "test": {
+        "argv": ["npm", "test", "--silent"],
+        "parser": "jest"
+      },
+      "rationale": "Every Client method ftp-deploy 1.2.5 calls (access, clearWorkingDir, close, downloadTo, trackProgress, cdup, ensureDir, remove, removeDir, uploadFrom) and the FTPError class are still declared in basic-ftp 6.2.1's dist/*.d.ts, main stays CommonJS (dist/index), engines node >=10. Nothing the dependent uses was removed, so ts-jest compiles and the suite should stay green."
+    },
+    {
+      "id": "N2",
+      "package": "d3-color",
+      "legacy": "1.4.1",
+      "officialFix": "3.1.0",
+      "expected": "official-fix-breaks",
+      "known": false,
+      "blind": true,
+      "advisory": "GHSA-36jr-mh4h-2g58",
+      "weeklyDownloads": 1496470,
+      "dependent": {
+        "name": "d3-hcg",
+        "repo": "d3/d3-hcg",
+        "tag": "v0.0.7",
+        "sha": "e302a7c3954797588d1ac7c9526f9a56c8c2fb06"
+      },
+      "test": {
+        "argv": ["npm", "test", "--silent"],
+        "parser": "tap"
+      },
+      "rationale": "d3-color 3.x is ESM only (type: module, exports default ./src/index.js, no CommonJS build). d3-hcg 0.0.7's tape tests and its UMD build call require(\"d3-color\"). On the pinned Node 22.11.0, require() of an ES module is not enabled by default, so loading fails with ERR_REQUIRE_ESM. Note: on Node 22.12 or later require(esm) is on by default and this prediction could flip; the workflow pins 22.11.0."
+    },
+    {
+      "id": "N3",
+      "package": "html-minifier",
+      "legacy": "3.5.21",
+      "officialFix": "5.0.1",
+      "expected": "official-fix-breaks",
+      "known": false,
+      "blind": true,
+      "advisory": "CVE-2026-140010",
+      "weeklyDownloads": 1154186,
+      "dependent": {
+        "name": "node-rename-css-selectors",
+        "repo": "JPeer264/node-rename-css-selectors",
+        "tag": "v4.1.0",
+        "sha": "89f0c2a3aab597ff8174b49112c263f0d3d4a17a"
+      },
+      "test": {
+        "argv": ["npm", "test", "--silent"],
+        "parser": "jest"
+      },
+      "rationale": "html-minifier 5.0.1 is ESM only: type module, exports '.' has only an 'import' condition (no 'require' or 'default'), engines node >=22.13. The dependent's jest tests (ts-jest, CommonJS) import { minify } from 'html-minifier', which jest resolves with the require condition, so resolution fails for the test files that use it."
+    },
+    {
+      "id": "N4",
+      "package": "linkify-it",
+      "legacy": "3.0.3",
+      "officialFix": "5.0.1",
+      "expected": "official-fix-passes",
+      "known": false,
+      "blind": true,
+      "advisory": "CVE-2026-48801",
+      "weeklyDownloads": 2233071,
+      "dependent": {
+        "name": "ansi-to-react",
+        "repo": "nteract/ansi-to-react",
+        "tag": "v6.2.6",
+        "sha": "145140971e9d83ccac32265f24b1c55dea437896"
+      },
+      "test": {
+        "argv": ["npm", "test", "--silent"],
+        "parser": "jest"
+      },
+      "rationale": "linkify-it 5.0.1 ships a CommonJS build (main build/index.cjs.js, exports require condition) that ends with module.exports = LinkifyIt, so the default import in ansi-to-react's src/index.ts still yields the constructor. The match API the dependent uses (match, index, lastIndex, url) is unchanged as far as the README shows."
+    },
+    {
+      "id": "N5",
+      "package": "linkify-it",
+      "legacy": "2.2.0",
+      "officialFix": "5.0.1",
+      "expected": "official-fix-passes",
+      "known": false,
+      "blind": true,
+      "advisory": "CVE-2026-48801",
+      "weeklyDownloads": 2028270,
+      "dependent": {
+        "name": "react-linkify",
+        "repo": "tasti/react-linkify",
+        "tag": "v0.2.2",
+        "sha": "e751f7377bc30cfa1515f6ccea37f9f6f7da3f6e"
+      },
+      "test": {
+        "argv": ["npm", "test", "--silent"],
+        "parser": "jest"
+      },
+      "rationale": "Same CommonJS build and constructor export as N4. react-linkify 0.2.2's Linkify.jsx does new LinkifyIt() and calls match(). Risk: its 14 tests assert exact link boundaries (one Wayfair URL with ---), and linkify-it's detection rules changed between 2.x and 5.x; we predict they still hold."
+    },
+    {
+      "id": "N6",
+      "package": "loader-utils",
+      "legacy": "0.2.17",
+      "officialFix": "1.4.1",
+      "expected": "official-fix-breaks",
+      "known": false,
+      "blind": true,
+      "advisory": "CVE-2022-37601",
+      "weeklyDownloads": 1827639,
+      "dependent": {
+        "name": "cssnext-loader",
+        "repo": "MoOx/cssnext-loader",
+        "tag": "1.0.1",
+        "sha": "477f12ead06f8fbc2d13b0504b4b415a953f6050"
+      },
+      "test": {
+        "argv": ["npm", "test", "--silent"],
+        "parser": "tap"
+      },
+      "rationale": "The run pins every copy through overrides, so css-loader 0.9 and style-loader 0.8 (devDependencies of the test build) also get loader-utils 1.4.1. Both call loaderUtils.parseQuery(this.query) with an empty query, and parseQuery in 1.x throws \"A valid query string passed to parseQuery should begin with '?'\". The webpack build in test/index.js then errors and the 'css transformed' assertion fails."
+    },
+    {
+      "id": "N7",
+      "package": "path-to-regexp",
+      "legacy": "2.4.0",
+      "officialFix": "3.3.0",
+      "expected": "official-fix-passes",
+      "known": false,
+      "blind": true,
+      "advisory": "CVE-2024-45296",
+      "weeklyDownloads": 911671,
+      "dependent": {
+        "name": "okwolo",
+        "repo": "okwolo/okwolo",
+        "tag": "v3.4.5",
+        "sha": "9b3f724eddb73a4482b98d07185a7b1df9439a9a"
+      },
+      "test": {
+        "argv": ["npx", "--no-install", "jest"],
+        "parser": "jest"
+      },
+      "rationale": "okwolo calls pathToRegexp(path, keys, {strict: true}), and 3.3.0 still exports the function as module.exports. The 3.0 changes (prefix as delimiter token, removed partial and delimiters options) affect optional segments; okwolo's route tests use plain named params such as '/:test/:id-:0', which we expect to match the same way."
+    }
+  ],
+  "predictionsCommit": "b4f5d8f64a2eb81ff76affc2ce83cb0c0ad0eba6"
+}
