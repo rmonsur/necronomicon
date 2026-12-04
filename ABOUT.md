@@ -6,7 +6,9 @@ Necronomicon finds the npm security fixes that break the code depending on them,
 
 **The 29-second pitch**
 
-Millions of installs stay vulnerable because the security fix is a breaking major version. `css-select@2.1.0`'s own 155 tests pass on `nth-check@1.0.2` and 20 fail on the official fix, 2.0.1. That is measured locally; the rerun commands are in `docs/evidence-register.md` (M1).
+Millions of installs stay vulnerable because the security fix is a breaking major version. `css-select@2.1.0`'s own 155 tests pass on `nth-check@1.0.2` and 20 fail on the official fix, 2.0.1. CI run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051) reproduced it; the rerun commands are in `docs/evidence-register.md` (M1).
+
+The Stuck List ran 10 such pairs in public CI (run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051)), with its predictions sealed in Rekor ([4243605708](https://search.sigstore.dev/?logIndex=4243605708)) before any pair ran. The official fix broke the dependent's own tests in 4 pairs, one of them only on Node 22.11, and passed them in 6. All 7 blind predictions held.
 
 Necronomicon uses Kiro to rewrite the old package so the fix lands without that break. Every prediction is sealed in Sigstore Rekor before the rewrite is judged by the dependent's tests, the original author's tests and the attacker's own exploit. In round 3, css-select's suite caught our rewrite (153 of 155). Kiro CLI repaired it headless for 1.154 credits, and 155 of 155 now pass. That was a repair round.
 
@@ -59,17 +61,17 @@ I fetched each Rekor entry from `rekor.sigstore.dev` and checked that its hash m
 
 **Honest red cells after round 4:** `path-to-regexp` W2 (one healer test compares the whole regex string, and the rewrite keeps 0.1.7's equivalent layout), `ms` W6 (our types say `ms(string)` can return `undefined`, which matches runtime behaviour), `word-wrap` W2 (the fix's only test depends on 1.2.4's default indent, which upstream reverted in 1.2.5). All three were predicted RED. Round 3's `nth-check` W3 red cell was fixed in round 4.
 
-**Stuck, and not stuck.** Measured on Dec 3 with Node 22.11.0 on macOS, running each dependent's own tests against the official fix. These are local measurements, not CI runs; the rerun commands are in `docs/evidence-register.md`.
+**Stuck, and not stuck.** Measured on Dec 3 with Node 22.11.0 on macOS, running each dependent's own tests against the official fix. CI run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051) reproduced every number on Dec 4; the rerun commands are in `docs/evidence-register.md`.
 
 | Dependent's tests        | Legacy                             | Official fix                         | Necronomicon (round 4) | Verdict                              |
 | :----------------------- | :--------------------------------- | :----------------------------------- | :--------------------- | :----------------------------------- |
-| `css-select@2.1.0` (155) | `nth-check@1.0.2`: 155 pass        | `nth-check@2.0.1`: 135 pass, 20 fail | 155 pass               | stuck (M1, measured locally)         |
+| `css-select@2.1.0` (155) | `nth-check@1.0.2`: 155 pass        | `nth-check@2.0.1`: 135 pass, 20 fail | 155 pass               | stuck (M1)                           |
 | `express@4.19.2` (1,286) | `path-to-regexp@0.1.7`: 1,286 pass | `0.1.13`: 1,286 pass                 | 1,286 pass; W2 red     | not stuck, use the official fix (M2) |
 | `optionator@0.8.3` (147) | `word-wrap@1.2.3`: 147 pass        | `1.2.5`: 147 pass                    | 147 pass; W2 red       | not stuck, use the official fix (M3) |
 
 For `path-to-regexp` and `word-wrap`, Necronomicon's rewrites are not the recommended route. The official fix works for the dependent we tested.
 
-[The Stuck List](docs/stuck-list.md) runs the same check on seven more pairs, with predictions committed first (local run, not yet CI). Beyond M1, `html-minifier` 3.5.21 (N3) and `loader-utils` 0.2.17 (N6) are stuck on every Node version we know of. `d3-color` 1.4.1 (N2) is stuck only on Node 22.11, the version the census pins: on Node 24 its official fix passes all 79 of `d3-hcg`'s tests.
+[The Stuck List](docs/stuck-list.md) runs the same check on seven more pairs, with predictions committed first and signed in Rekor before the CI run. Beyond M1, `html-minifier` 3.5.21 (N3) and `loader-utils` 0.2.17 (N6) are stuck on every Node version we know of. `d3-color` 1.4.1 (N2) is stuck only on Node 22.11, the version the census pins: on Node 24 its official fix passes all 79 of `d3-hcg`'s tests.
 
 **Refused:** `node-uuid@1.4.7` is impure (`Math.random`, `crypto`, `new Date`) and gets no rewrite. `semver@5.7.1` was not raised (budget cut; SUMMON also flags `process.env` in its main file).
 

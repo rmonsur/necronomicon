@@ -46,7 +46,8 @@ describe("stuck-list.json parsing", () => {
         "N6",
         "N7",
       ]);
-      expect(parsed.rows.every((r) => r.source === "local")).toBe(true);
+      // The committed file is the CI run's output (source ci:<run-id>); a local regeneration says "local".
+      expect(parsed.rows.every((r) => /^(local|ci:\d+)$/.test(r.source))).toBe(true);
       expect(parsed.rows.filter((r) => r.necronomicon === null).map((r) => r.id)).toHaveLength(7);
     },
   );

@@ -37,11 +37,11 @@ Status: `[x]` done with proof named, `[ ]` open, `[user]` needs the account owne
 
 - [x] B1 Funnel counts printed and committed. `node tribunal/census/filter.mjs` (steps 0 to 3: 796 advisories / 599 packages, 415 / 328, 261 / 209 with 791 package@legacy, 92 package@legacy / 54 packages) and `dependents.mjs` (step 4: 30 package@legacy, 89 dependents); data in `tribunal/census/data/`, commits 245dca3 to 4535682.
 - [x] B2 Dependents chosen; exclusions logged with reasons. 17 dependents probed on legacy only: 7 selected, 10 excluded (not-headless 4, over-3-min 2, baseline-red 2, missing-build-tool 2) in `tribunal/census/data/selection-log.json`, commit 4535682.
-- [ ] B3 Pre-registration committed (predictions b4f5d8f, hashes refreshed c4f421f and 5e529be, predictions unchanged); Rekor `logIndex`: ______ time (UTC): ______
-- [ ] B4 Rows 1 to 3 reproduce M1, M2, M3 in CI. CI run: ______
-- [ ] B5 Full census run. **Local only, not CI:** pairs checked: 10 (7 blind). Broke their dependents: 4 (M1, N2, N3, N6). Blind predictions held: 7 of 7 (M1 to M3 known, 3 of 3 reproduce). Excluded at run time: 0 (10 dependents excluded at selection). Flake: M2 legacy baseline 1285/1 on attempt 1, 1286/0 on attempt 2 (also in the Dec 3 dev run), recorded in `tribunal/census/results/M2.json`. Commit 49d676f. CI numbers: ______
+- [x] B3 Pre-registration committed (predictions b4f5d8f, hashes refreshed c4f421f and 5e529be, predictions unchanged); Rekor `logIndex`: 4243605708 time (UTC): 2026-12-04 04:07:48
+- [x] B4 Rows 1 to 3 reproduce M1, M2, M3 in CI. CI run: 47264220051 (all 10 rows identical to the local run)
+- [x] B5 Full census run. **CI run 47264220051 reproduced the local run exactly:** pairs checked: 10 (7 blind). Broke their dependents: 4 (M1, N2, N3, N6). Blind predictions held: 7 of 7 (M1 to M3 known, 3 of 3 reproduce). Excluded at run time: 0 (10 dependents excluded at selection). Flake: M2 legacy baseline 1285/1 on attempt 1, 1286/0 on attempt 2 (also in the Dec 3 dev run), recorded in `tribunal/census/results/M2.json`. Commit 49d676f. CI numbers: ______
 - [x] B6 `docs/stuck-list.md` and `stuck-list.json` generated, not hand-edited (`node tribunal/census/generate.mjs`, commit 49d676f, source `local` until the CI run).
-- [ ] B7 Pitch addition (the "checked N, K broke" sentence) written only after B5 and with those numbers.
+- [x] B7 Pitch addition (the "checked N, K broke" sentence) written only after B5 and with those numbers.
 
 ## Lane C, viewer (R15.11)
 
@@ -53,7 +53,7 @@ Status: `[x]` done with proof named, `[ ]` open, `[user]` needs the account owne
 - [x] C6 Reduced motion respected; contrast AA on data text. Proof: `4474f86` (new `--accent-crimson-text` #ff5c7a, 6.3:1 on slate; token crimson is 3.99:1), `12ab198` (reduced-motion e2e).
 - [x] C7 Playwright: baseline 16 tests (13 `test(` blocks, 3 run twice), plus 8 new = 24, all green, also under `NEXT_PUBLIC_BASE_PATH=/necronomicon`. Proof: `12ab198`.
 - [x] C8 None adapted; stated in `apps/viewer/CREDITS.md` (`12ab198`).
-- [ ] C9 Fixture replaced by `stuck-list.json`.
+- [x] C9 Fixture replaced by `stuck-list.json` (now the CI run's file, source `ci:47264220051`).
 
 ## Lane D, haunt CLI (spec 14)
 
