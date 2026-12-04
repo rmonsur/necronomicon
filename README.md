@@ -1,11 +1,31 @@
 # Necronomicon: The Tribunal
 
 **Live viewer:** <https://rmonsur.github.io/necronomicon/> (static site, no login, no API keys)
-· Built with Kiro during Kiroween 2026 · Category: Resurrection · MIT
+· Category: Resurrection · MIT
+
+Built from an empty repository during Kiroween 2026. Every number below is backed by a public GitHub Actions log, a Sigstore Rekor timestamp, or a copy-paste rerun command.
+
+Necronomicon finds the npm security fixes that break the code depending on them, the reason millions of installs stay vulnerable, and uses Kiro to rebuild those packages so the fix lands without breaking anything, judged by the dependents' own tests.
+
+**The 29-second pitch**
+
+Millions of installs stay vulnerable because the security fix is a breaking major version. `css-select@2.1.0`'s own 155 tests pass on `nth-check@1.0.2` and 20 fail on the official fix, 2.0.1. That is measured locally; the rerun commands are in `docs/evidence-register.md` (M1).
+
+Necronomicon uses Kiro to rewrite the old package so the fix lands without that break. Every prediction is sealed in Sigstore Rekor before the rewrite is judged by the dependent's tests, the original author's tests and the attacker's own exploit. In round 3, css-select's suite caught our rewrite (153 of 155). Kiro CLI repaired it headless for 1.154 credits, and 155 of 155 now pass. That was a repair round.
+
+Not every vulnerable package is stuck. Express 4.19.2 passes 1,286 of 1,286 tests on `path-to-regexp@0.1.13`, and optionator 0.8.3 passes 147 of 147 on `word-wrap@1.2.5`. For those, use the official fix. Across the two blind rounds, 108 of 112 predictions held, and three cells stay red in public.
 
 Millions of projects still install npm packages that have a known CVE and no maintainer. Necronomicon rewrites such a package as clean-room TypeScript that fixes the CVE and keeps every other behaviour. It then asks seven witnesses it did not write whether the rewrite is safe to drop in: the original author's tests, the tests that came with the CVE fix, the test suite of a real project that depends on the package, real-world inputs, the attacker's published proof of concept, DefinitelyTyped's type tests, and a public Sigstore notary.
 
-It is for maintainers who are stuck on an old, vulnerable version because the fixed release breaks them, or because no fixed release exists.
+It is for maintainers who are stuck on an old, vulnerable version because the fixed release breaks them, or because no fixed release exists. Many are not stuck. Measured on Dec 3 on Node 22.11.0 (local runs; rerun commands in `docs/evidence-register.md`):
+
+| Dependent's tests        | Legacy                             | Official fix                         | Necronomicon (round 4) | Verdict                              |
+| :----------------------- | :--------------------------------- | :----------------------------------- | :--------------------- | :----------------------------------- |
+| `css-select@2.1.0` (155) | `nth-check@1.0.2`: 155 pass        | `nth-check@2.0.1`: 135 pass, 20 fail | 155 pass               | stuck (M1, measured locally)         |
+| `express@4.19.2` (1,286) | `path-to-regexp@0.1.7`: 1,286 pass | `0.1.13`: 1,286 pass                 | 1,286 pass; W2 red     | not stuck, use the official fix (M2) |
+| `optionator@0.8.3` (147) | `word-wrap@1.2.3`: 147 pass        | `1.2.5`: 147 pass                    | 147 pass; W2 red       | not stuck, use the official fix (M3) |
+
+[The Stuck List](docs/stuck-list.md) runs the same check on seven more pairs, with predictions committed first. It is a local run until CI reproduces it. Beyond M1, two rows are stuck on every Node version we know of: `html-minifier` 3.5.21 (N3) and `loader-utils` 0.2.17 (N6). A third, `d3-color` 1.4.1 (N2), is stuck only on Node 22.11: on Node 24 its official fix passes all 79 of the dependent's tests.
 
 One exception to "fixes the CVE": the `word-wrap@1.2.3` row is behavioural evidence only. Its W2 is red for an unrelated reason (the fix's only test depends on an indent default that upstream reverted in 1.2.5), its W5 is N/A because the published proof of concept exploits nothing, and Snyk's advisory page says the vulnerable regex is not reachable as shipped.
 
@@ -13,7 +33,7 @@ One exception to "fixes the CVE": the `word-wrap@1.2.3` row is behavioural evide
 
 Our own 2,000 fast-check trials said the nth-check rewrite was equivalent to the original. css-select's test suite disagreed: it checks the function `nthCheck()` returns by identity, a difference input/output fuzzing cannot see, and 2 of its 155 tests failed.
 
-Kiro CLI fixed it unattended, in a sandbox that could not read the judges, for 0.991 credits. The same 155-test suite now passes, and `nth-check@1.0.2` is VERIFIED ([round 3](docs/tribunal-round-3.md), [round 4](docs/tribunal-round-4.md)).
+Kiro CLI fixed it unattended, in a sandbox that could not read the judges, for 1.154 credits (harness 0.163, rewrite 0.991). That was a repair round, so the fix was written knowing the witness. The same 155-test suite now passes, and `nth-check@1.0.2` is VERIFIED ([round 3](docs/tribunal-round-3.md), [round 4](docs/tribunal-round-4.md)).
 
 ## Rounds
 
@@ -53,7 +73,7 @@ Round 3 adds `word-wrap@1.2.3` (CVE-2023-26115) and `nth-check@1.0.2` (CVE-2021-
 
 `tribunal/preregister.mjs --check` refuses to judge a blind rewrite unless its first commit comes after the commit that added the pre-registration. In round 3 it did: the rewrites landed in `a90fb17`, a descendant of `59af64a`.
 
-The four headless runs took 845 s of wall time and 9.335 credits as reported by Kiro CLI, about 4.7 credits per package for a harness plus a rewrite. The word-wrap raiser ran W0 itself inside its sandbox and got VERIFIED_EQUIVALENT on the first attempt; `scripts/raise.mjs` then ran W0 again outside the sandbox with the same verdict.
+The four headless runs took 845 s of wall time and 9.335 credits as reported by Kiro CLI. Across all six headless runs (rounds 3 and 4), each cost 0.163 to 3.372 credits, 10.49 in total. The word-wrap raiser ran W0 itself inside its sandbox and got VERIFIED_EQUIVALENT on the first attempt; `scripts/raise.mjs` then ran W0 again outside the sandbox with the same verdict.
 
 Round 3 held 61 of 63 predictions. Both misses were nth-check, and both are worth reading in [the round 3 write-up](docs/tribunal-round-3.md):
 
@@ -64,9 +84,9 @@ Round 3 also strengthens W3 for every package. A drop-in reports the legacy vers
 
 ### Round 4 closed the loop
 
-Round 3's css-select finding became a locked scar (`scripts/raise/scars/R3-W3-NTH-BOOLBASE-IDENTITY.md`). Kiro CLI fixed it headless in 55 s for 0.991 credits: `compile` now returns boolbase's own `falseFunc` and `trueFunc`. The adversary fixed its harness bug in a separate 15 s run. W3 changed too, in a judge-only commit validated on legacy and control. It now installs drop-ins from a packed tarball, as a publish would, because a symlinked `file:` package loads its own copy of boolbase and could never pass css-select's identity check.
+Round 3's css-select finding became a locked scar (`scripts/raise/scars/R3-W3-NTH-BOOLBASE-IDENTITY.md`). Kiro CLI fixed it headless in 55 s for 0.991 credits (1.154 with the adversary's 15 s, 0.163-credit harness repair): `compile` now returns boolbase's own `falseFunc` and `trueFunc`. The adversary fixed its harness bug in a separate 15 s run. W3 changed too, in a judge-only commit validated on legacy and control. It now installs drop-ins from a packed tarball, as a publish would, because a symlinked `file:` package loads its own copy of boolbase and could never pass css-select's identity check.
 
-Round 4 held 63 of 63 predictions, css-select passed 155 of 155, and `nth-check@1.0.2` is VERIFIED. It is a repair round: the fix was written knowing the witness. Details: [the round 4 write-up](docs/tribunal-round-4.md).
+Round 4 held 63 of 63 predictions, css-select passed 155 of 155, and `nth-check@1.0.2` is VERIFIED. It is a repair round: the fix was written knowing the witness. The blind totals are 47 of 49 (round 1) and 61 of 63 (round 3), 108 of 112. Details: [the round 4 write-up](docs/tribunal-round-4.md).
 
 ## Round 4 matrix
 
@@ -84,7 +104,7 @@ Round 4 held 63 of 63 predictions, css-select passed 155 of 155, and `nth-check@
 
 Matrix: `rounds/round-4/matrix.json` on `tribunal-log`. The round 3 matrix, with nth-check's two missed predictions, is in [the round 3 write-up](docs/tribunal-round-3.md).
 
-The four round 1 and 2 versions had 14,309,759 npm downloads in the week of Dec 1, and `word-wrap@1.2.3` and `nth-check@1.0.2` had 5,119,145 and 5,682,233 in the week of Dec 2 (`api.npmjs.org`). W3 runs one dependent project per package: Express 4.19.2 (1,286 tests), send 0.13.2 (126 tests), rc 1.2.8 (3 test scripts, used for both minimist and ini), optionator 0.8.3 (147 tests) and css-select 2.1.0 (155 tests).
+The six package versions judged had 25.0M weekly downloads between them in the week of Nov 26 to Dec 2, and the three VERIFIED ones (`minimist@1.2.5`, `ini@1.3.5`, `nth-check@1.0.2`) had 10.4M (`api.npmjs.org/versions/<pkg>/last-week`). W3 runs one dependent project per package: Express 4.19.2 (1,286 tests), send 0.13.2 (126 tests), rc 1.2.8 (3 test scripts, used for both minimist and ini), optionator 0.8.3 (147 tests) and css-select 2.1.0 (155 tests).
 
 ### The red cells we predicted
 
@@ -138,7 +158,7 @@ SUMMON's purity check is a coarse filter on a package's main file. It scores `in
 | Skills             | `.kiro/skills/`                                                     | Eleven vendored skills (`.kiro/skills/VENDORED.md`): `unslop`, `technical-writing`, `impeccable`, `hallmark`, Emil Kowalski's `find-animation-opportunities`, `review-animations`, `improve-animations` and `fix-layout-shift`, and Matt Pocock's `code-review`, `diagnosing-bugs` and `improve-codebase-architecture`. Applied: the writing skills to the docs, `impeccable` and two animation skills to the viewer, `code-review` to `docs/code-review-2026-12-03.md`. |
 | MCP                | `packages/mcp-server`                                               | Seven deterministic tools: `exhume_repo`, `mine_scars`, `check_drift`, `check_swarm`, `verify_transmutation`, `supersede_req`, `generate_receipt`.                                                                                                                                                                                                                                                                                                                       |
 | Powers             | `power/`                                                            | `/exhume`, `/haunt`, `/transmute`, `/tribunal`.                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Kiro Crew          | [`necronomicon-crew`](https://github.com/rmonsur/necronomicon-crew) | Separate repository, as the Best Kiro Crew App rules require. A referee app that flags two workers editing the same symbol.                                                                                                                                                                                                                                                                                                                                              |
+| Kiro Crew          | [`necronomicon-crew`](https://github.com/rmonsur/necronomicon-crew) | Separate repository, as the Best Kiro Crew App rules require. Tested against real git worktrees. Not yet run inside a live Kiro Crew.                                                                                                                                                                                                                                                                                                                                    |
 
 ## Try it
 
@@ -146,6 +166,14 @@ SUMMON's purity check is a coarse filter on a package's main file. It scores `in
 git clone https://github.com/rmonsur/necronomicon && cd necronomicon
 npm install && npm run demo          # 16 local checks, no network, about 30 s
 ```
+
+Check a real project. This clones it, runs its own tests, tries the official fix first, and swaps in a judged drop-in only if the official fix breaks those tests (spec 14). It asks before running the project's install and test scripts:
+
+```bash
+npm run build && npm run haunt -- https://github.com/fb55/css-select/tree/v2.1.0 --target nth-check
+```
+
+The recorded runs are in `docs/haunt-runs/`: css-select 2.1.0 fails 20 of 155 tests on `nth-check@2.0.1` and passes 155 of 155 on the drop-in. Express 4.19.2 passes 1,286 of 1,286 on `path-to-regexp@0.1.13`, so haunt recommends the official fix.
 
 Run one witness yourself. This needs network access to fetch the pinned upstream repositories:
 

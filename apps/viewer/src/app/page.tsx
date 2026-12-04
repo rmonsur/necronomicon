@@ -26,6 +26,8 @@ const ROUND_KIND: Record<number, { name: string; text: string }> = {
   },
 };
 
+const DEFAULT_ROUND = 3;
+
 function headline(round: TribunalRound): { label: string; value: string }[] {
   const rows = round.matrix?.rows ?? [];
   const external = ["W1", "W2", "W3", "W4", "W5", "W6"];
@@ -82,7 +84,12 @@ function Guide({ round, onOpen }: { round: TribunalRound; onOpen: (s: Selection)
 export default function TribunalPage() {
   const ran = TRIBUNAL_ROUNDS.filter((r) => r.matrix);
   const latest = ran[ran.length - 1] ?? TRIBUNAL_ROUNDS[TRIBUNAL_ROUNDS.length - 1];
-  const [roundNo, setRoundNo] = useState<number | undefined>(latest?.round);
+  // Round 3 is the default: the blind round where css-select caught the rewrite.
+  const [roundNo, setRoundNo] = useState<number | undefined>(
+    TRIBUNAL_ROUNDS.some((r) => r.round === DEFAULT_ROUND && r.matrix)
+      ? DEFAULT_ROUND
+      : latest?.round,
+  );
   const [selected, setSelected] = useState<Selection | undefined>();
   const round = TRIBUNAL_ROUNDS.find((r) => r.round === roundNo) ?? latest;
 
@@ -117,6 +124,9 @@ export default function TribunalPage() {
               Round {r.round}
               {ROUND_KIND[r.round] ? (
                 <span className="chip-badge">{ROUND_KIND[r.round]?.name}</span>
+              ) : null}
+              {r.round === DEFAULT_ROUND ? (
+                <span className="chip-badge">the css-select catch</span>
               ) : null}
               {r.matrix ? null : <span className="chip-badge">not yet run</span>}
             </button>

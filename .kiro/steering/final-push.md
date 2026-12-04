@@ -14,7 +14,7 @@ Plan: `.kiro/specs/15-final-push/`. Status: `docs/final-push-checklist.md`. Fact
 3. Rounds 2 and 4 are repair rounds. Never present "63 of 63" or "49 of 49" as blind. The blind totals are 47 of 49 and 61 of 63 (108 of 112).
 4. State the plain disclosures (register section 6) next to the rows they qualify.
 5. Say "an auditable evidence trail", never "CRA compliant". Say "advisory no longer applies: package replaced", never "npm audit cleared".
-6. Census numbers (`N checked, K broke`) appear only after the pre-registered CI run has produced them. Before that, the only stuck row is M1, labelled as measured locally.
+6. Census rows measured on a laptop are labelled `local` wherever they appear (`docs/stuck-list.md`, the viewer). Headline census totals (`N checked, K broke`, predictions held) go into README, ABOUT, Devpost, the pitch or the video only after the pre-registered CI run has produced them, with its run ID. Until then the pitch cites M1 only.
 
 ## Frozen
 
