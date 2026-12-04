@@ -91,11 +91,21 @@ function* strings(value, key = "") {
   }
 }
 
+// Kiro's file-write tool also has a string `command` (the edit mode: create, str_replace,
+// insert, append), so a string `command` alone does not make a call a shell call.
+const WRITE_MODES = new Set(["create", "str_replace", "strreplace", "insert", "append"]);
+
+function isShellCommand(toolName, command) {
+  if (typeof command !== "string") return false;
+  if (typeof toolName === "string" && /write|edit|replace/i.test(toolName)) return false;
+  return !WRITE_MODES.has(command.trim().toLowerCase());
+}
+
 /** Returns a reason string when the tool call must be blocked, otherwise null. */
 export function check(payload, root = ROOT) {
   const cwd = typeof payload.cwd === "string" ? payload.cwd : root;
   const input = payload.tool_input;
-  if (input && typeof input === "object" && typeof input.command === "string") {
+  if (input && typeof input === "object" && isShellCommand(payload.tool_name, input.command)) {
     const dir = ["cwd", "working_dir", "workingDirectory", "directory"]
       .map((k) => input[k])
       .find((v) => typeof v === "string" && v !== "");
