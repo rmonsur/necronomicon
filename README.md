@@ -25,6 +25,8 @@ It is for maintainers who are stuck on an old, vulnerable version because the fi
 | `express@4.19.2` (1,286) | `path-to-regexp@0.1.7`: 1,286 pass | `0.1.13`: 1,286 pass                 | 1,286 pass; W2 red     | not stuck, use the official fix (M2) |
 | `optionator@0.8.3` (147) | `word-wrap@1.2.3`: 147 pass        | `1.2.5`: 147 pass                    | 147 pass; W2 red       | not stuck, use the official fix (M3) |
 
+[The Stuck List](docs/stuck-list.md) runs the same check on seven more pairs, with predictions committed first. It is a local run until CI reproduces it. Beyond M1, two rows are stuck on every Node version we know of: `html-minifier` 3.5.21 (N3) and `loader-utils` 0.2.17 (N6). A third, `d3-color` 1.4.1 (N2), is stuck only on Node 22.11: on Node 24 its official fix passes all 79 of the dependent's tests.
+
 One exception to "fixes the CVE": the `word-wrap@1.2.3` row is behavioural evidence only. Its W2 is red for an unrelated reason (the fix's only test depends on an indent default that upstream reverted in 1.2.5), its W5 is N/A because the published proof of concept exploits nothing, and Snyk's advisory page says the vulnerable regex is not reachable as shipped.
 
 **The One Rule:** Necronomicon writes the rewrite. It may not write, choose or tune anything that decides whether the rewrite passes.

@@ -34,6 +34,8 @@ Millions of projects still install npm packages that have a known CVE and no mai
 
 Not every vulnerable package is stuck. Express 4.19.2 passes all 1,286 of its tests on `path-to-regexp@0.1.13`, and optionator 0.8.3 passes all 147 on `word-wrap@1.2.5`. For those two, the answer is to use the official fix (M2, M3).
 
+The Stuck List runs the same check on seven more pairs, with predictions committed first (local run, not yet CI). Beyond `nth-check`, `html-minifier` 3.5.21 and `loader-utils` 0.2.17 are stuck on every Node version we know of. `d3-color` 1.4.1 is stuck only on Node 22.11: on Node 24 its official fix passes all 79 of the dependent's tests.
+
 Necronomicon rewrites such a package as clean-room TypeScript that closes the CVE and keeps every other behaviour. Then it asks whether the rewrite is safe to drop in. The answer doesn't come from tests we wrote. It comes from seven witnesses:
 
 | Witness          | Who wrote it                                                                                                                                    |

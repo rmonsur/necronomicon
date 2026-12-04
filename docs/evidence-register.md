@@ -57,6 +57,19 @@ npm install --no-save word-wrap@1.2.5
 ./node_modules/.bin/mocha --reporter dot --ui tdd --require livescript test/*.ls   # 147 passing
 ```
 
+## 2b. The Stuck List census, local run (Dec 3 and 4)
+
+Predictions in `tribunal/census/preregister.json` (predictions commit `b4f5d8f`). Ten pairs, run on one laptop on Node 22.11.0. **local** until the pre-registered CI run (`.github/workflows/stuck-list.yml`) reproduces them. Generated output: `docs/stuck-list.md`, `apps/viewer/public/stuck-list.json`. M1 to M3 are the rows above and are not blind. N1 to N7 are blind.
+
+| #   | Pair (legacy to official fix, dependent)                                      | Result on Node 22.11.0                                                                                  | Verdict                      |
+| :-- | :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ | :--------------------------- |
+| C1  | `d3-color` 1.4.1 to 3.1.0 under `d3-hcg` v0.0.7 (N2)                          | 79 pass on legacy; suite fails to load on the fix (`ERR_REQUIRE_ESM`)                                   | STUCK **only on Node 22.11** |
+| C2  | `html-minifier` 3.5.21 to 5.0.1 under `node-rename-css-selectors` v4.1.0 (N3) | 58 pass on legacy; 37 pass on the fix, 4 test files fail to load (`Cannot find module 'html-minifier'`) | STUCK                        |
+| C3  | `loader-utils` 0.2.17 to 1.4.1 under `cssnext-loader` 1.0.1 (N6)              | 5 pass on legacy; 3 pass and 2 fail on the fix (`parseQuery` requires a leading `?`)                    | STUCK                        |
+| C4  | N1 `basic-ftp`, N4 and N5 `linkify-it`, N7 `path-to-regexp` 2.4.0             | every dependent test passes on the fix                                                                  | use the official fix         |
+
+**C1 caveat (measured by the owner on Dec 4):** on Node 24.23 the official fix passes all 79 of `d3-hcg`'s tests, because newer Node can `require()` ES modules. N2 counts as stuck only with "on Node 22.11" attached. The rows that are stuck on every Node version we know of are M1, N3 and N6. Rerun: `node tribunal/census/run-pair.mjs --pair N2` under each Node version. The census scripts are hashed in the pre-registration, so this caveat lives here, in the copy and in the viewer, not in the generated `docs/stuck-list.md`.
+
 ## 3. Ecosystem facts (npm API, week 2026-11-26 to 2026-12-02) (all external)
 
 | #   | Claim                                                                                                                                                                                                                                                                                                                         | Recheck                                                            |
