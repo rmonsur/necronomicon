@@ -9,6 +9,8 @@ export class FetchStepError extends Error {
   constructor(
     readonly step: Step,
     message: string,
+    /** HTTP status when the endpoint answered with an error, so callers can tell 404 from an outage. */
+    readonly status?: number,
   ) {
     super(message);
   }
@@ -60,7 +62,11 @@ async function getJson<T>(step: Step, url: string, init?: RequestInit): Promise<
     throw new FetchStepError(step, error instanceof Error ? error.message : "network error");
   }
   if (!response.ok)
-    throw new FetchStepError(step, `HTTP ${response.status} from ${new URL(url).hostname}`);
+    throw new FetchStepError(
+      step,
+      `HTTP ${response.status} from ${new URL(url).hostname}`,
+      response.status,
+    );
   return (await response.json()) as T;
 }
 
@@ -76,7 +82,13 @@ export async function exhumePackage(spec: string): Promise<ExhumedPackage> {
   const pack = await getJson<Packument>(
     "registry",
     `https://registry.npmjs.org/${encodeName(parsed.name)}`,
-  );
+  ).catch((error: unknown) => {
+    // A 404 is a name npm does not know, not an outage: say so instead of "try again".
+    if (error instanceof FetchStepError && error.status === 404) {
+      throw new FetchStepError("registry", `npm has no package named ${parsed.name}`, 404);
+    }
+    throw error;
+  });
   const version = parsed.version ?? pack["dist-tags"]?.["latest"];
   if (!version || !pack.versions?.[version]) {
     throw new FetchStepError("registry", `${parsed.name} has no version ${version ?? "(latest)"}`);
@@ -114,7 +126,12 @@ export async function exhumePackage(spec: string): Promise<ExhumedPackage> {
     mainFile = file;
     break;
   }
-  if (source === undefined) throw new FetchStepError("source", "main file not found on jsDelivr");
+  if (source === undefined) {
+    throw new FetchStepError(
+      "source",
+      `no JavaScript main file found on jsDelivr (tried ${mainCandidates(pack.versions[version]?.main).join(", ")}); types-only packages such as @types/* have none`,
+    );
+  }
 
   return {
     name: parsed.name,
