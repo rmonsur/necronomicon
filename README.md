@@ -7,11 +7,11 @@ Built from an empty repository during Kiroween 2026. Every number below is backe
 
 **The Elevator Pitch**
 
-Necronomicon finds the npm security fixes that break the code depending on them, the reason millions of installs stay vulnerable, and uses Kiro to rebuild those packages so the fix lands without breaking anything, judged by the dependents' OWN TESTS so AI doesn't judge AI code. 
+Necronomicon finds the npm security fixes that break the code depending on them, the reason millions of installs stay vulnerable, and uses Kiro to rebuild those packages so the fix lands without breaking anything, judged by the dependents' OWN TESTS so AI doesn't judge AI code.
 
 **The Longer Version**
 
-Millions of installs stay vulnerable because the security fix is a breaking major version. 
+Millions of installs stay vulnerable because the security fix is a breaking major version.
 
 Necronomicon uses Kiro to rewrite the old package so the fix lands without that break. Every prediction is sealed in Sigstore Rekor before the rewrite is judged by the dependent's tests, the original author's tests and the attacker's own exploit across five rounds. In round 3, css-select's suite caught our rewrite (153 of 155). Kiro CLI repaired it headless for 1.154 credits only, and 155 of 155 now pass. That was a repair round.
 
