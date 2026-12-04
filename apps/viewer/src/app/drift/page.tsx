@@ -127,7 +127,10 @@ export default function DriftPage() {
         <GrimoirePanel title="Hook execution trace" testId="trace-panel">
           <div className="trace mono" data-testid="trace-record">
             PostFileSave necro record {data.modernPath}
-            {"\n"} elapsed {evaluation.elapsedMs.toFixed(1)}ms exit 0 quarantine.md updated
+            {"\n"} elapsed{" "}
+            {/* Measured at build time on the server and again in the browser, so it differs. */}
+            <span suppressHydrationWarning>{evaluation.elapsedMs.toFixed(1)}</span>ms exit 0
+            quarantine.md updated
           </div>
           {gate.exitCode === 2 ? (
             <div className="hard-gate" data-testid="hard-gate" role="alert">
