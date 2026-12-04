@@ -184,6 +184,10 @@
   text-wrap: pretty;
 }
 
+.tab-intro-body:last-child {
+  margin-bottom: 0;
+}
+
 /* ---- Decorative heading icons (withicons, halloween style) ---- */
 
 .heading-icon {
