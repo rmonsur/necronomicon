@@ -22,7 +22,7 @@ export const JUDGED_OVERLAY: Readonly<Record<string, JudgedOverlay>> = {
     pass: 24,
     of: 24,
     round: 5,
-    note: "The Tribunal counts d3-hcg's 24 tests; the census counts their 79 assertions. The rewrite's round 5 verdict is RED: it fails 1 of d3-color's own 166 tests (hex and formatHex are two functions, not one) and 6 DefinitelyTyped type checks.",
+    note: "The rewrite passes every one of d3-hcg's 24 tests (the census counts their 79 assertions). It is not VERIFIED yet: in round 5 it failed 1 of d3-color's own 166 tests (hex and formatHex should be one function) and 6 DefinitelyTyped type checks, so its overall verdict is RED.",
   },
 };
 
