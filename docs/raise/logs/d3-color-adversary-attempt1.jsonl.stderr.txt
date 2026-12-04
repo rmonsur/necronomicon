@@ -1,0 +1,9 @@
+[agent] Upgraded /Users/reshadmonsur/.kiro/agents/kirocrew-conductor.json to the V3 format; the original is saved as /Users/reshadmonsur/.kiro/agents/kirocrew-conductor.json.bak
+[agent] Upgraded /Users/reshadmonsur/.kiro/agents/kirocrew-dashboard-author.json to the V3 format; the original is saved as /Users/reshadmonsur/.kiro/agents/kirocrew-dashboard-author.json.bak
+[agent] Upgraded /Users/reshadmonsur/.kiro/agents/kirocrew-dashboard-manager.json to the V3 format; the original is saved as /Users/reshadmonsur/.kiro/agents/kirocrew-dashboard-manager.json.bak
+[agent] Upgraded /Users/reshadmonsur/.kiro/agents/kirocrew-ledger-conductor.json to the V3 format; the original is saved as /Users/reshadmonsur/.kiro/agents/kirocrew-ledger-conductor.json.bak
+[agent] Upgraded /Users/reshadmonsur/.kiro/agents/kirocrew-pipeline-conductor.json to the V3 format; the original is saved as /Users/reshadmonsur/.kiro/agents/kirocrew-pipeline-conductor.json.bak
+[agent] Upgraded /Users/reshadmonsur/.kiro/agents/kirocrew-research.json to the V3 format; the original is saved as /Users/reshadmonsur/.kiro/agents/kirocrew-research.json.bak
+[agent] Upgraded /Users/reshadmonsur/.kiro/agents/kirocrew-security-conductor.json to the V3 format; the original is saved as /Users/reshadmonsur/.kiro/agents/kirocrew-security-conductor.json.bak
+[agent] Upgraded /Users/reshadmonsur/.kiro/agents/kirocrew-team-lead.json to the V3 format; the original is saved as /Users/reshadmonsur/.kiro/agents/kirocrew-team-lead.json.bak
+[agent] Upgraded /Users/reshadmonsur/.kiro/agents/kirocrew-worker.json to the V3 format; the original is saved as /Users/reshadmonsur/.kiro/agents/kirocrew-worker.json.bak
