@@ -1,0 +1,13 @@
+{
+  "round": 5,
+  "requestedAt": "2026-12-04T11:46:00.000Z",
+  "reason": "the blind rewrite is committed; judge round 5 under the pre-registration already notarized in Rekor (logIndex 4251676236)",
+  "rewrites": {
+    "d3-color": {
+      "preregisteredIn": "bc0fd06a1f3bbb14cf64970080c89b1ca8e7a9a9",
+      "firstRewriteCommit": "2071a3e9650d0458155927eb46f32a87ea9a064e",
+      "firstRewriteCommittedAt": "2026-12-04T17:38:37+06:00",
+      "lastRewriteCommit": "2071a3e9650d0458155927eb46f32a87ea9a064e"
+    }
+  }
+}
