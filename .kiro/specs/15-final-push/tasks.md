@@ -45,12 +45,12 @@ Each task names its lane and the evidence that closes it. Statuses live in `docs
 
 ## Lane F (Round 5)
 
-- [ ] F1 Wait for B6. Pick stuck, pure packages with an external witness (R15.9). IF none, THEN go to F6.
-- [ ] F2 Judge-only commit for the new targets; validate on legacy and control only.
-- [ ] F3 Pre-register round 5, confirm the Rekor entry exists, and confirm no `modern/` exists for the targets.
-- [ ] F4 `node scripts/raise.mjs adversary <target>`, then `raiser <target>`, under the credit caps. Commit the outputs unchanged.
-- [ ] F5 Judge request commit. Read results from `tribunal-log`.
-- [ ] F6 `docs/tribunal-round-5.md`, whatever happened (R15.10).
+- [x] F1 Wait for B6. Pick stuck, pure packages with an external witness (R15.9). IF none, THEN go to F6.
+- [x] F2 Judge-only commit for the new targets; validate on legacy and control only.
+- [x] F3 Pre-register round 5, confirm the Rekor entry exists, and confirm no `modern/` exists for the targets.
+- [x] F4 `node scripts/raise.mjs adversary <target>`, then `raiser <target>`, under the credit caps. Commit the outputs unchanged.
+- [x] F5 Judge request commit. Read results from `tribunal-log`.
+- [x] F6 `docs/tribunal-round-5.md`, whatever happened (R15.10).
 
 ## Close
 
