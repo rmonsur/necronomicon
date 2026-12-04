@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T18:48:43.529Z",
+  "generatedAt": "2026-12-04T04:09:28.887Z",
   "preregisteredAt": "5e529be14dd86339ca02ea66f20ac537415ff547",
   "predictions": {
     "total": 7,
@@ -66,7 +66,7 @@
       "verdict": "STUCK",
       "predictionHeld": true,
       "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair M1 --out /tmp/M1.json\n# same pair without preregister.json (dependent fb55/css-select at v2.1.0 = 9c6c239bfd821556f85dba6cbb27c5cfd1b0a4c2):\nnode tribunal/census/run-pair.mjs --package nth-check --legacy 1.0.2 --fix 2.0.1 --dependent fb55/css-select@v2.1.0 --sha 9c6c239bfd821556f85dba6cbb27c5cfd1b0a4c2 --test \"npx mocha --reporter dot\" --json",
-      "source": "local"
+      "source": "ci:47264220051"
     },
     {
       "id": "M2",
@@ -93,7 +93,7 @@
       "verdict": "USE OFFICIAL FIX",
       "predictionHeld": true,
       "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair M2 --out /tmp/M2.json\n# same pair without preregister.json (dependent expressjs/express at 4.19.2 = 04bc62787be974874bc1467b23606c36bc9779ba):\nnode tribunal/census/run-pair.mjs --package path-to-regexp --legacy 0.1.7 --fix 0.1.13 --dependent expressjs/express@4.19.2 --sha 04bc62787be974874bc1467b23606c36bc9779ba --test \"npx mocha --require test/support/env --reporter dot --check-leaks test/ test/acceptance/\" --json",
-      "source": "local"
+      "source": "ci:47264220051"
     },
     {
       "id": "M3",
@@ -120,7 +120,7 @@
       "verdict": "USE OFFICIAL FIX",
       "predictionHeld": true,
       "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair M3 --out /tmp/M3.json\n# same pair without preregister.json (dependent gkz/optionator at 0.8.3 = 80318611b86ad28a38671f811d6c80bf564cdbda):\nnode tribunal/census/run-pair.mjs --package word-wrap --legacy 1.2.3 --fix 1.2.5 --dependent gkz/optionator@0.8.3 --sha 80318611b86ad28a38671f811d6c80bf564cdbda --test \"./node_modules/.bin/mocha --reporter dot --ui tdd --require livescript test/*.ls\" --json",
-      "source": "local"
+      "source": "ci:47264220051"
     },
     {
       "id": "N1",
@@ -144,7 +144,7 @@
       "verdict": "USE OFFICIAL FIX",
       "predictionHeld": true,
       "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N1 --out /tmp/N1.json\n# same pair without preregister.json (dependent SamKirkland/ftp-deploy at v1.2.5 = 7b6446d1e7d5f815973bca53814e4d4338018d5e):\nnode tribunal/census/run-pair.mjs --package basic-ftp --legacy 5.3.1 --fix 6.2.1 --dependent SamKirkland/ftp-deploy@v1.2.5 --sha 7b6446d1e7d5f815973bca53814e4d4338018d5e --test \"npm test --silent\" --json",
-      "source": "local"
+      "source": "ci:47264220051"
     },
     {
       "id": "N2",
@@ -168,7 +168,7 @@
       "verdict": "STUCK",
       "predictionHeld": true,
       "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N2 --out /tmp/N2.json\n# same pair without preregister.json (dependent d3/d3-hcg at v0.0.7 = e302a7c3954797588d1ac7c9526f9a56c8c2fb06):\nnode tribunal/census/run-pair.mjs --package d3-color --legacy 1.4.1 --fix 3.1.0 --dependent d3/d3-hcg@v0.0.7 --sha e302a7c3954797588d1ac7c9526f9a56c8c2fb06 --test \"npm test --silent\" --json",
-      "source": "local"
+      "source": "ci:47264220051"
     },
     {
       "id": "N3",
@@ -188,11 +188,11 @@
       "legacyPass": 58,
       "officialPass": 37,
       "officialFail": 0,
-      "firstError": "Cannot find module 'html-minifier' from 'processAutoSync.ts'",
+      "firstError": "Cannot find module 'html-minifier' from 'integration.ts'",
       "verdict": "STUCK",
       "predictionHeld": true,
       "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N3 --out /tmp/N3.json\n# same pair without preregister.json (dependent JPeer264/node-rename-css-selectors at v4.1.0 = 89f0c2a3aab597ff8174b49112c263f0d3d4a17a):\nnode tribunal/census/run-pair.mjs --package html-minifier --legacy 3.5.21 --fix 5.0.1 --dependent JPeer264/node-rename-css-selectors@v4.1.0 --sha 89f0c2a3aab597ff8174b49112c263f0d3d4a17a --test \"npm test --silent\" --json",
-      "source": "local"
+      "source": "ci:47264220051"
     },
     {
       "id": "N4",
@@ -216,7 +216,7 @@
       "verdict": "USE OFFICIAL FIX",
       "predictionHeld": true,
       "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N4 --out /tmp/N4.json\n# same pair without preregister.json (dependent nteract/ansi-to-react at v6.2.6 = 145140971e9d83ccac32265f24b1c55dea437896):\nnode tribunal/census/run-pair.mjs --package linkify-it --legacy 3.0.3 --fix 5.0.1 --dependent nteract/ansi-to-react@v6.2.6 --sha 145140971e9d83ccac32265f24b1c55dea437896 --test \"npm test --silent\" --json",
-      "source": "local"
+      "source": "ci:47264220051"
     },
     {
       "id": "N5",
@@ -240,7 +240,7 @@
       "verdict": "USE OFFICIAL FIX",
       "predictionHeld": true,
       "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N5 --out /tmp/N5.json\n# same pair without preregister.json (dependent tasti/react-linkify at v0.2.2 = e751f7377bc30cfa1515f6ccea37f9f6f7da3f6e):\nnode tribunal/census/run-pair.mjs --package linkify-it --legacy 2.2.0 --fix 5.0.1 --dependent tasti/react-linkify@v0.2.2 --sha e751f7377bc30cfa1515f6ccea37f9f6f7da3f6e --test \"npm test --silent\" --json",
-      "source": "local"
+      "source": "ci:47264220051"
     },
     {
       "id": "N6",
@@ -264,7 +264,7 @@
       "verdict": "STUCK",
       "predictionHeld": true,
       "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N6 --out /tmp/N6.json\n# same pair without preregister.json (dependent MoOx/cssnext-loader at 1.0.1 = 477f12ead06f8fbc2d13b0504b4b415a953f6050):\nnode tribunal/census/run-pair.mjs --package loader-utils --legacy 0.2.17 --fix 1.4.1 --dependent MoOx/cssnext-loader@1.0.1 --sha 477f12ead06f8fbc2d13b0504b4b415a953f6050 --test \"npm test --silent\" --json",
-      "source": "local"
+      "source": "ci:47264220051"
     },
     {
       "id": "N7",
@@ -288,7 +288,7 @@
       "verdict": "USE OFFICIAL FIX",
       "predictionHeld": true,
       "rerun": "git clone https://github.com/rmonsur/necronomicon.git && cd necronomicon\nnode tribunal/census/run-pair.mjs --pair N7 --out /tmp/N7.json\n# same pair without preregister.json (dependent okwolo/okwolo at v3.4.5 = 9b3f724eddb73a4482b98d07185a7b1df9439a9a):\nnode tribunal/census/run-pair.mjs --package path-to-regexp --legacy 2.4.0 --fix 3.3.0 --dependent okwolo/okwolo@v3.4.5 --sha 9b3f724eddb73a4482b98d07185a7b1df9439a9a --test \"npx --no-install jest\" --json",
-      "source": "local"
+      "source": "ci:47264220051"
     }
   ],
   "excluded": [

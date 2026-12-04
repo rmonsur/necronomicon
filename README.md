@@ -9,7 +9,9 @@ Necronomicon finds the npm security fixes that break the code depending on them,
 
 **The 29-second pitch**
 
-Millions of installs stay vulnerable because the security fix is a breaking major version. `css-select@2.1.0`'s own 155 tests pass on `nth-check@1.0.2` and 20 fail on the official fix, 2.0.1. That is measured locally; the rerun commands are in `docs/evidence-register.md` (M1).
+Millions of installs stay vulnerable because the security fix is a breaking major version. `css-select@2.1.0`'s own 155 tests pass on `nth-check@1.0.2` and 20 fail on the official fix, 2.0.1. CI run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051) reproduced it; the rerun commands are in `docs/evidence-register.md` (M1).
+
+The Stuck List ran 10 such pairs in public CI (run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051)), with its predictions sealed in Rekor ([4243605708](https://search.sigstore.dev/?logIndex=4243605708)) before any pair ran. The official fix broke the dependent's own tests in 4 pairs, one of them only on Node 22.11, and passed them in 6. All 7 blind predictions held.
 
 Necronomicon uses Kiro to rewrite the old package so the fix lands without that break. Every prediction is sealed in Sigstore Rekor before the rewrite is judged by the dependent's tests, the original author's tests and the attacker's own exploit. In round 3, css-select's suite caught our rewrite (153 of 155). Kiro CLI repaired it headless for 1.154 credits, and 155 of 155 now pass. That was a repair round.
 
@@ -17,15 +19,15 @@ Not every vulnerable package is stuck. Express 4.19.2 passes 1,286 of 1,286 test
 
 Millions of projects still install npm packages that have a known CVE and no maintainer. Necronomicon rewrites such a package as clean-room TypeScript that fixes the CVE and keeps every other behaviour. It then asks seven witnesses it did not write whether the rewrite is safe to drop in: the original author's tests, the tests that came with the CVE fix, the test suite of a real project that depends on the package, real-world inputs, the attacker's published proof of concept, DefinitelyTyped's type tests, and a public Sigstore notary.
 
-It is for maintainers who are stuck on an old, vulnerable version because the fixed release breaks them, or because no fixed release exists. Many are not stuck. Measured on Dec 3 on Node 22.11.0 (local runs; rerun commands in `docs/evidence-register.md`):
+It is for maintainers who are stuck on an old, vulnerable version because the fixed release breaks them, or because no fixed release exists. Many are not stuck. Measured on Node 22.11.0 locally on Dec 3 and reproduced in CI run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051) on Dec 4 (rerun commands in `docs/evidence-register.md`):
 
 | Dependent's tests        | Legacy                             | Official fix                         | Necronomicon (round 4) | Verdict                              |
 | :----------------------- | :--------------------------------- | :----------------------------------- | :--------------------- | :----------------------------------- |
-| `css-select@2.1.0` (155) | `nth-check@1.0.2`: 155 pass        | `nth-check@2.0.1`: 135 pass, 20 fail | 155 pass               | stuck (M1, measured locally)         |
+| `css-select@2.1.0` (155) | `nth-check@1.0.2`: 155 pass        | `nth-check@2.0.1`: 135 pass, 20 fail | 155 pass               | stuck (M1)                           |
 | `express@4.19.2` (1,286) | `path-to-regexp@0.1.7`: 1,286 pass | `0.1.13`: 1,286 pass                 | 1,286 pass; W2 red     | not stuck, use the official fix (M2) |
 | `optionator@0.8.3` (147) | `word-wrap@1.2.3`: 147 pass        | `1.2.5`: 147 pass                    | 147 pass; W2 red       | not stuck, use the official fix (M3) |
 
-[The Stuck List](docs/stuck-list.md) runs the same check on seven more pairs, with predictions committed first. It is a local run until CI reproduces it. Beyond M1, two rows are stuck on every Node version we know of: `html-minifier` 3.5.21 (N3) and `loader-utils` 0.2.17 (N6). A third, `d3-color` 1.4.1 (N2), is stuck only on Node 22.11: on Node 24 its official fix passes all 79 of the dependent's tests.
+[The Stuck List](docs/stuck-list.md) runs the same check on seven more pairs, with predictions committed first and signed in Rekor before the CI run. Beyond M1, two rows are stuck on every Node version we know of: `html-minifier` 3.5.21 (N3) and `loader-utils` 0.2.17 (N6). A third, `d3-color` 1.4.1 (N2), is stuck only on Node 22.11: on Node 24 its official fix passes all 79 of the dependent's tests.
 
 One exception to "fixes the CVE": the `word-wrap@1.2.3` row is behavioural evidence only. Its W2 is red for an unrelated reason (the fix's only test depends on an indent default that upstream reverted in 1.2.5), its W5 is N/A because the published proof of concept exploits nothing, and Snyk's advisory page says the vulnerable regex is not reachable as shipped.
 

@@ -30,11 +30,11 @@ Kiro rewrites abandoned npm packages that have a known CVE. Seven witnesses it d
 
 Our own 2,000 fast-check trials said the nth-check rewrite was equivalent to the original. css-select's test suite disagreed: it checks the function `nthCheck()` returns by identity, which input/output fuzzing cannot see, and 2 of its 155 tests failed. Kiro CLI fixed it unattended in a sandbox that could not read the judges, for 1.154 credits (harness 0.163, rewrite 0.991), and the same 155-test suite now passes. That was a repair round, so the fix was written knowing the witness.
 
-Millions of projects still install npm packages that have a known CVE and no maintainer. Some owners are stuck: the fixed release is a breaking major version, or it doesn't exist. `nth-check@1.0.2` is a real example. It has a ReDoS advisory and 5.7 million downloads a week. The fix is 2.0.1, which `^1.0.2` cannot reach, and forcing it breaks css-select: its own 155 tests give 135 passes and 20 failures (`TypeError: getNCheck is not a function`). We measured that locally; the rerun commands are in `docs/evidence-register.md` (M1).
+Millions of projects still install npm packages that have a known CVE and no maintainer. Some owners are stuck: the fixed release is a breaking major version, or it doesn't exist. `nth-check@1.0.2` is a real example. It has a ReDoS advisory and 5.7 million downloads a week. The fix is 2.0.1, which `^1.0.2` cannot reach, and forcing it breaks css-select: its own 155 tests give 135 passes and 20 failures (`TypeError: getNCheck is not a function`). We measured that locally and CI run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051) reproduced it; the rerun commands are in `docs/evidence-register.md` (M1).
 
 Not every vulnerable package is stuck. Express 4.19.2 passes all 1,286 of its tests on `path-to-regexp@0.1.13`, and optionator 0.8.3 passes all 147 on `word-wrap@1.2.5`. For those two, the answer is to use the official fix (M2, M3).
 
-The Stuck List runs the same check on seven more pairs, with predictions committed first (local run, not yet CI). Beyond `nth-check`, `html-minifier` 3.5.21 and `loader-utils` 0.2.17 are stuck on every Node version we know of. `d3-color` 1.4.1 is stuck only on Node 22.11: on Node 24 its official fix passes all 79 of the dependent's tests.
+The Stuck List ran 10 such pairs in public CI (run [47264220051](https://github.com/rmonsur/necronomicon/actions/runs/47264220051)), with its predictions sealed in Rekor ([4243605708](https://search.sigstore.dev/?logIndex=4243605708)) before any pair ran. The official fix broke the dependent's own tests in 4 pairs, one of them only on Node 22.11, and passed them in 6. All 7 blind predictions held. Beyond the three pairs above, it checked seven more. Beyond `nth-check`, `html-minifier` 3.5.21 and `loader-utils` 0.2.17 are stuck on every Node version we know of. `d3-color` 1.4.1 is stuck only on Node 22.11: on Node 24 its official fix passes all 79 of the dependent's tests.
 
 Necronomicon rewrites such a package as clean-room TypeScript that closes the CVE and keeps every other behaviour. Then it asks whether the rewrite is safe to drop in. The answer doesn't come from tests we wrote. It comes from seven witnesses:
 
@@ -104,7 +104,7 @@ Kiro, Kiro CLI, TypeScript, Node.js, Next.js, React, fast-check, Sigstore cosign
 
 The live app needs no login and no API key: <https://rmonsur.github.io/necronomicon/>
 
-1. The site opens on **The Stuck List**: each row runs a dependent's own tests on the legacy version and on the official fix. Rows marked `local` were measured on one laptop and are not yet reproduced in CI.
+1. The site opens on **The Stuck List**: each row runs a dependent's own tests on the legacy version and on the official fix. Every row comes from the public CI run and has a rerun command.
 2. Open **The Tribunal**. It opens on **Round 3**, badged "the css-select catch". Press **Open nth-check · W3 The Strangers** to see the css-select finding, its pre-registered expectation and the public Actions log.
 3. Open **Exploit Replay**, choose `nth-check@1.0.2` and press **Fire the PoC**. The legacy parser stalls on the advisory's input. In the Tribunal's run, the same PoC took 2,172 ms on legacy and 2.2 ms on the rewrite. Browser timings will differ.
 4. Open **Try Any npm Package** and enter `minimist@1.2.5`. The page fetches the package, its advisories and its main file, then runs the AST hasher and purity check in your browser.

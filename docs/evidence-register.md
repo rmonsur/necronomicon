@@ -23,6 +23,7 @@ Source: `necronomicon-final-tasks.md` section 1 (Dec 3 2026), copied into the re
 | R13 | Round 2 pre-registration: Rekor 4203945940, SHA-256 `80d4dc1f...160e`, 19:31:32 UTC                                                                                                                                                    | Rekor search                                                       | external                 |
 | R14 | Kiro's autonomous agent works from a GitHub issue. Issue #1: `kiro-agent` replied in 13 s and pushed `a989bab`, no PR (an app permission change mid-run). Issue #3: `kiro-agent[bot]` opened PR #4 36 s after `/kiro`, closed unmerged | `docs/kiro-github-integration.md`; issues #1 and #3; PRs #2 and #4 | repo                     |
 | R15 | Kiro CLI 3.8.1 isolation probe: agent-profile `deny` rules and `--trust-tools` did not isolate reads. Only `allow` with `exclude`, plus the sandbox, held                                                                              | `.kiro/specs/13-blind-round-3/requirements.md` probes 1 to 6       | repo                     |
+| R17 | Stuck List census: pre-registration signed in Rekor 4243605708 (2026-12-04 04:07:48 UTC); CI run 47264220051 reproduced all 10 local rows                                                                                              | `.github/workflows/stuck-list.yml` run log; `tribunal-log:census/` | external                 |
 | R16 | `.kiroignore` is committed at the repo root                                                                                                                                                                                            | commit `32095d0`                                                   | repo                     |
 
 ## 2. Measured Dec 3: dependents' own tests against the official fix
@@ -57,9 +58,9 @@ npm install --no-save word-wrap@1.2.5
 ./node_modules/.bin/mocha --reporter dot --ui tdd --require livescript test/*.ls   # 147 passing
 ```
 
-## 2b. The Stuck List census, local run (Dec 3 and 4)
+## 2b. The Stuck List census (local Dec 3, CI Dec 4)
 
-Predictions in `tribunal/census/preregister.json` (predictions commit `b4f5d8f`). Ten pairs, run on one laptop on Node 22.11.0. **local** until the pre-registered CI run (`.github/workflows/stuck-list.yml`) reproduces them. Generated output: `docs/stuck-list.md`, `apps/viewer/public/stuck-list.json`. M1 to M3 are the rows above and are not blind. N1 to N7 are blind.
+Predictions in `tribunal/census/preregister.json` (predictions commit `b4f5d8f`). Ten pairs on Node 22.11.0. Signed in Rekor 4243605708 at 2026-12-04 04:07:48 UTC, before any pair job ran. CI run 47264220051 reproduced every local number (pass and fail counts, verdicts, predictions held); results on `tribunal-log` under `census/runs/47264220051/`. Totals: 4 STUCK (one only on Node 22.11), 6 use the official fix, 7 of 7 blind predictions held, 3 of 3 known rows reproduced. Generated output: `docs/stuck-list.md`, `apps/viewer/public/stuck-list.json`. M1 to M3 are the rows above and are not blind. N1 to N7 are blind.
 
 | #   | Pair (legacy to official fix, dependent)                                      | Result on Node 22.11.0                                                                                  | Verdict                      |
 | :-- | :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ | :--------------------------- |
