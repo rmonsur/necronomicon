@@ -1,6 +1,6 @@
 // Run an upstream test suite at a pinned commit against a chosen subject package.
-import { existsSync, readdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { WORK, checkout, freshDir, must, parseMochaJson, parseTap, sh } from "./common.mjs";
 
 /** Install pinned test tooling once into an isolated tools dir and return its node_modules/.bin. */
@@ -34,6 +34,8 @@ export function runSuite(suite, subjectDir, label, { only, perTestTimeoutMs = 60
   checkout(suite.repo, suite.sha, dir);
   // Point every entry file at the subject package. The tests keep requiring "./" or "../".
   for (const entry of suite.entry) {
+    // An entry under a build directory the checkout does not commit (d3-color's dist/).
+    mkdirSync(dirname(join(dir, entry)), { recursive: true });
     writeFileSync(join(dir, entry), `module.exports = require(${JSON.stringify(subjectDir)});\n`);
   }
   if (suite.deps?.length) {
