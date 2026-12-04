@@ -91,6 +91,27 @@ function git(args) {
   return r.stdout;
 }
 
+/**
+ * `git diff-tree -z --name-status` output: NUL-separated "status, path" or, for renames and
+ * copies, "status, from, to". Without -z git quotes unusual names ("\303\251.yml" for é.yml),
+ * and a quoted path no longer starts with ".github/" or "tribunal/", so no rule matched it.
+ */
+export function parseNameStatusZ(out) {
+  const t = out.split("\0");
+  const files = [];
+  for (let i = 0; i < t.length && t[i] !== "";) {
+    const status = t[i];
+    if (/^[RC]/.test(status)) {
+      files.push({ status, from: t[i + 1], path: t[i + 2] });
+      i += 3;
+    } else {
+      files.push({ status, path: t[i + 1] });
+      i += 2;
+    }
+  }
+  return files;
+}
+
 /** Commits in base..head with their identities and changed files, read from git. */
 export function commitsBetween(base, head, run = git) {
   const SEP = "\x1f";
@@ -105,13 +126,9 @@ export function commitsBetween(base, head, run = git) {
         sha,
         author: { name: an, email: ae },
         committer: { name: cn, email: ce },
-        files: run(["diff-tree", "--no-commit-id", "-r", "-M", "--name-status", sha])
-          .split("\n")
-          .filter(Boolean)
-          .map((line) => {
-            const [status, a, b] = line.split("\t");
-            return b ? { status, from: a, path: b } : { status, path: a };
-          }),
+        files: parseNameStatusZ(
+          run(["diff-tree", "--no-commit-id", "-r", "-M", "-z", "--name-status", sha]),
+        ),
       };
     });
 }

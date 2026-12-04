@@ -6,7 +6,12 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { isBotIdentity, violations } from "../../.github/scripts/protected-paths.mjs";
+import {
+  commitsBetween,
+  isBotIdentity,
+  parseNameStatusZ,
+  violations,
+} from "../../.github/scripts/protected-paths.mjs";
 
 const CHECKER = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -202,4 +207,40 @@ test("a pull request that edits the checker itself still fails: the base checker
   assert.match(r.stderr, /may only be changed in a pull request opened by rmonsur/);
   assert.match(r.stderr, /bot commit .* changed tribunal\/targets\.json/);
   rmSync(repo, { recursive: true, force: true });
+});
+
+test("a non-ASCII file name under .github/ or tribunal/ is still read as that path (diff-tree -z)", () => {
+  const repo = mkdtempSync(join(tmpdir(), "protected-paths-z-"));
+  const g = (...a) => spawnSync("git", ["-C", repo, ...a], { encoding: "utf8" }).stdout;
+  g("init", "-q");
+  writeFileSync(join(repo, "README.md"), "x\n");
+  const id = ["-c", "user.name=Mallory", "-c", "user.email=m@example.com"];
+  g("add", "-A");
+  g(...id, "commit", "-q", "-m", "base");
+  const base = g("rev-parse", "HEAD").trim();
+  mkdirSync(join(repo, ".github/workflows"), { recursive: true });
+  mkdirSync(join(repo, "tribunal/rounds/round-1"), { recursive: true });
+  writeFileSync(join(repo, ".github/workflows/é.yml"), "on: push\n");
+  writeFileSync(join(repo, "tribunal/rounds/round-1/é\tx.json"), "{}\n");
+  g("add", "-A");
+  g(...id, "commit", "-q", "-m", "head");
+  const head = g("rev-parse", "HEAD").trim();
+  const [c] = commitsBetween(base, head, (args) => g(...args));
+  assert.deepEqual(c.files.map((f) => f.path).sort(), [
+    ".github/workflows/é.yml",
+    "tribunal/rounds/round-1/é\tx.json",
+  ]);
+  const v = violations([c], { pr: { author: "mallory", authorIsBot: false } });
+  assert.ok(
+    v.some((m) => m.includes(".github/workflows/é.yml")),
+    v.join("\n"),
+  );
+  rmSync(repo, { recursive: true, force: true });
+});
+
+test("parseNameStatusZ reads renames as from and to", () => {
+  assert.deepEqual(parseNameStatusZ("R100\0a.txt\0tribunal/b.txt\0M\0c.txt\0"), [
+    { status: "R100", from: "a.txt", path: "tribunal/b.txt" },
+    { status: "M", path: "c.txt" },
+  ]);
 });
