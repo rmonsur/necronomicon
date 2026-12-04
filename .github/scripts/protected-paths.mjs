@@ -1,51 +1,83 @@
 #!/usr/bin/env node
-// Protected-paths check (tribunal firewall, enforced on GitHub). Fails when a change breaks
-// one of three rules:
-//   1. A single commit touches both a rewrite (examples/*/modern/**) and a judge
-//      (tribunal/**, .github/**, scripts/build-dropins.mjs). Firewall rule 1.
+// Protected-paths check (tribunal firewall, enforced on GitHub). The workflow runs this file
+// from the base branch (pull_request_target) and passes the pull request's head only as a
+// commit SHA, so a pull request cannot change the rules it is judged by.
+//
+// A change fails when:
+//   1. One commit touches both a rewrite (examples/*/modern/**) and a judge (tribunal/**,
+//      .github/**, scripts/build-dropins.mjs). Firewall rule 1.
 //   2. A file that already exists under tribunal/rounds/round-N/ is modified, renamed or
 //      deleted. Past rounds are immutable (firewall rule 3); adding files is allowed.
-//   3. A bot author (for example kiro-agent[bot]) touches a judge or a W0 harness.
+//   3. A bot change touches a judge, CI or a W0 harness. A commit is a bot commit when its
+//      author or committer is a "[bot]" account or the Kiro Agent noreply address, whoever
+//      opened the pull request; every commit counts as a bot commit when a bot opened it.
+//   4. A pull request not opened by the repository owner adds, changes or deletes anything
+//      under .github/workflows/ or .github/scripts/ (no lookalike check, no edited checker).
 //
-//   node .github/scripts/protected-paths.mjs <base-sha> <head-sha> [--bot]
+//   node .github/scripts/protected-paths.mjs <base-sha> <head-sha> [--pr-author <login>]
+//        [--pr-author-type Bot|User] [--bot]
 import { spawnSync } from "node:child_process";
-import { pathToFileURL } from "node:url";
-import { resolve } from "node:path";
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
+export const OWNER = "rmonsur";
 const REWRITE = /^examples\/[^/]+\/modern\//;
 const JUDGE = /^(tribunal\/|\.github\/|scripts\/build-dropins\.mjs$)/;
 const ROUND_FILE = /^tribunal\/rounds\/round-\d+\//;
 const BOT_FORBIDDEN =
   /^(tribunal\/|\.github\/|scripts\/build-dropins\.mjs$|\.kiro\/necronomicon\/conformance\/)/;
+const OWNER_ONLY = /^\.github\/(workflows|scripts)\//;
+const KIRO_AGENT_EMAIL = /^(\d+\+)?kiro-agent@users\.noreply\.github\.com$/i;
+
+/** True when a person (name, email) is a bot account or the Kiro Agent. */
+export function isBotIdentity({ name = "", email = "" } = {}) {
+  return /\[bot\]/i.test(name) || /\[bot\]/i.test(email) || KIRO_AGENT_EMAIL.test(email);
+}
+
+export function isBotCommit(c) {
+  return isBotIdentity(c.author) || isBotIdentity(c.committer);
+}
 
 /**
  * Pure rule check.
- * commits: [{ sha, files: [{ status: "A"|"M"|"D"|"R..."|..., path, from? }] }]
- * Returns a list of human-readable violations (empty when the change is allowed).
+ * commits: [{ sha, author: {name, email}, committer: {name, email},
+ *             files: [{ status: "A"|"M"|"D"|"R..."|..., path, from? }] }]
+ * pr: { author: login, authorIsBot } for a pull request, or undefined for a push to main.
+ * Returns a list of violations (empty when the change is allowed).
  */
-export function violations(commits, { bot = false } = {}) {
+export function violations(commits, { bot = false, pr } = {}) {
   const out = [];
+  const prBot = bot || pr?.authorIsBot === true;
   for (const c of commits) {
+    const id = c.sha.slice(0, 7);
     const paths = c.files.flatMap((f) => (f.from ? [f.from, f.path] : [f.path]));
     const rewrite = paths.filter((p) => REWRITE.test(p));
     const judge = paths.filter((p) => JUDGE.test(p));
     if (rewrite.length > 0 && judge.length > 0) {
       out.push(
-        `${c.sha.slice(0, 7)}: touches a rewrite (${rewrite[0]}) and a judge (${judge[0]}) in one commit (firewall rule 1)`,
+        `${id}: touches a rewrite (${rewrite[0]}) and a judge (${judge[0]}) in one commit (firewall rule 1)`,
       );
     }
     for (const f of c.files) {
       const target = f.from ?? f.path;
       if (ROUND_FILE.test(target) && !f.status.startsWith("A")) {
         out.push(
-          `${c.sha.slice(0, 7)}: ${f.status} ${target}: files of a past round are never edited (firewall rule 3)`,
+          `${id}: ${f.status} ${target}: files of a past round are never edited (firewall rule 3)`,
         );
       }
     }
-    if (bot) {
+    if (prBot || isBotCommit(c)) {
+      const who = isBotCommit(c)
+        ? `bot commit (${c.author?.email ?? c.committer?.email})`
+        : "pull request opened by a bot";
       for (const p of paths.filter((x) => BOT_FORBIDDEN.test(x))) {
+        out.push(`${id}: ${who} changed ${p}; agents never touch judges, CI or W0 harnesses`);
+      }
+    }
+    if (pr && pr.author !== OWNER) {
+      for (const p of paths.filter((x) => OWNER_ONLY.test(x))) {
         out.push(
-          `${c.sha.slice(0, 7)}: bot author changed ${p}; agents never touch judges or W0 harnesses`,
+          `${id}: ${p} may only be changed in a pull request opened by ${OWNER} (opened by ${pr.author})`,
         );
       }
     }
@@ -59,32 +91,54 @@ function git(args) {
   return r.stdout;
 }
 
-/** Commits in base..head with their changed files, read from git. */
-export function commitsBetween(base, head) {
-  return git(["rev-list", "--reverse", "--no-merges", `${base}..${head}`])
+/** Commits in base..head with their identities and changed files, read from git. */
+export function commitsBetween(base, head, run = git) {
+  const SEP = "\x1f";
+  return run(["rev-list", "--reverse", "--no-merges", `${base}..${head}`])
     .split("\n")
     .filter(Boolean)
-    .map((sha) => ({
-      sha,
-      files: git(["diff-tree", "--no-commit-id", "-r", "-M", "--name-status", sha])
-        .split("\n")
-        .filter(Boolean)
-        .map((line) => {
-          const [status, a, b] = line.split("\t");
-          return b ? { status, from: a, path: b } : { status, path: a };
-        }),
-    }));
+    .map((sha) => {
+      const [an, ae, cn, ce] = run(["show", "-s", `--format=%an${SEP}%ae${SEP}%cn${SEP}%ce`, sha])
+        .trim()
+        .split(SEP);
+      return {
+        sha,
+        author: { name: an, email: ae },
+        committer: { name: cn, email: ce },
+        files: run(["diff-tree", "--no-commit-id", "-r", "-M", "--name-status", sha])
+          .split("\n")
+          .filter(Boolean)
+          .map((line) => {
+            const [status, a, b] = line.split("\t");
+            return b ? { status, from: a, path: b } : { status, path: a };
+          }),
+      };
+    });
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+function arg(name) {
+  const i = process.argv.indexOf(`--${name}`);
+  return i >= 0 ? process.argv[i + 1] : undefined;
+}
+
+if (
+  process.argv[1] &&
+  realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
+) {
   const [base, head] = process.argv.slice(2);
-  if (!base || !head) {
-    console.error("usage: protected-paths.mjs <base-sha> <head-sha> [--bot]");
+  if (!/^[0-9a-f]{40}$/.test(base ?? "") || !/^[0-9a-f]{40}$/.test(head ?? "")) {
+    console.error(
+      "usage: protected-paths.mjs <base-sha> <head-sha> [--pr-author <login>] [--pr-author-type Bot|User]",
+    );
     process.exit(1);
   }
+  const author = arg("pr-author");
+  const pr = author ? { author, authorIsBot: arg("pr-author-type") === "Bot" } : undefined;
   const commits = commitsBetween(base, head);
-  const found = violations(commits, { bot: process.argv.includes("--bot") });
-  console.log(`checked ${commits.length} commit(s) in ${base.slice(0, 7)}..${head.slice(0, 7)}`);
+  const found = violations(commits, { bot: process.argv.includes("--bot"), pr });
+  console.log(
+    `checked ${commits.length} commit(s) in ${base.slice(0, 7)}..${head.slice(0, 7)}${pr ? ` (pull request by ${pr.author})` : ""}`,
+  );
   if (found.length > 0) {
     console.error(found.map((v) => `::error::${v}`).join("\n"));
     process.exit(1);
