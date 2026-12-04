@@ -21,9 +21,9 @@ export const TAB_INTROS: Readonly<Record<TabKey, TabIntro>> = {
     headline: "When the security fix breaks your code",
     body:
       "Sometimes the official security fix for a package breaks the projects that depend on it, so those projects stay on the old, vulnerable version. " +
-      "The Stuck List checks this in public for 10 package pairs by running a real dependent project's own tests, the checks its authors wrote, against the old version and then against the fix. " +
-      "The fix passed in 6 pairs, so those rows tell maintainers to upgrade, and it broke the tests in 4, one of them only on Node 22.11. " +
-      "The worst case is nth-check, whose fix breaks 20 of css-select's 155 tests while Necronomicon's rewrite passes all 155. " +
+      "Our census checked this in public for 10 package pairs by running a real dependent project's own tests, the checks its authors wrote, against the old version and then against the fix. " +
+      "The fix passed in 6 pairs, so those maintainers can upgrade, and it broke the tests in 4, one of them only on Node 22.11. " +
+      "The rows below are the pairs where Necronomicon's rewrite also faced the same tests, and the worst case is nth-check, whose fix breaks 20 of css-select's 155 tests while the rewrite passes all 155. " +
       "Every guess for the 7 new pairs was sealed in a public log before CI run 47264220051 started, and all 7 held.",
   },
   tribunal: {
@@ -32,7 +32,7 @@ export const TAB_INTROS: Readonly<Record<TabKey, TabIntro>> = {
       "The Tribunal is the trial each Necronomicon rewrite must pass, so you can check the evidence instead of taking our word for it. " +
       "Outside judges grade every rewrite, among them the original author's tests, a real project that uses the package, and the attacker's own exploit code. " +
       "Before each round, the team writes down which checks will pass and which will fail, then stamps that list in a public log so nobody can change it after the results come in. " +
-      "In the two blind rounds, 1 and 3, the predictions were locked before the judges saw the rewrites, and 108 of 112 held (47 of 49, then 61 of 63). " +
+      "In the three blind rounds, 1, 3 and 5, the predictions were locked before the judges saw the rewrites, and 177 of 182 held (47 of 49, 61 of 63, then 69 of 70). " +
       "Rounds 2 and 4 were repair rounds, run after fixing what the blind rounds caught, and the misses stay on the board next to them.",
   },
   replay: {
