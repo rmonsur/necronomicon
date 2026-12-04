@@ -1,0 +1,15 @@
+{
+  "id": "d3-color-resurrected",
+  "legacy": { "source": "legacy/src/index.js", "adapter": "legacy/adapter.cjs", "export": "run" },
+  "modern": { "source": "modern/src/d3-color.ts", "export": "run" },
+  "harness": "../../.kiro/necronomicon/conformance/d3-color.differential.ts",
+  "trials": 2000,
+  "seed": 20261203,
+  "isolatedImpurity": [
+    {
+      "rule": "global-write",
+      "detail": "global.d3",
+      "reason": "UMD wrapper only: global.d3 is assigned when neither exports nor define exists. Under CommonJS require() (the adapter and the drop-in) the exports branch runs and no global is written."
+    }
+  ]
+}

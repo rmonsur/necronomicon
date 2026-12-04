@@ -94,6 +94,12 @@ export default tseslint.config(
     },
   },
   {
+    // Rewrites are judged as committed. Their drop-in declarations may mirror DefinitelyTyped's
+    // overload style (W6), so this style-only rule is off for them.
+    files: ["examples/**/modern/**/*.d.ts"],
+    rules: { "@typescript-eslint/unified-signatures": "off" },
+  },
+  {
     // Page components in the viewer are single-screen compositions.
     files: ["apps/viewer/src/app/**/*.tsx"],
     rules: { "max-lines-per-function": "off" },
