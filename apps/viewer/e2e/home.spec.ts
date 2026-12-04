@@ -49,7 +49,9 @@ async function loadedFace(page: Page, family: string): Promise<boolean> {
   }, family);
 }
 
-test("the logo and Exhume heading use Butcherman; Stuck List counts use Doto", async ({ page }) => {
+test("the logo and Exhume heading use Butcherman; Stuck List counts use Creepster", async ({
+  page,
+}) => {
   await page.goto(`${BASE}/`);
   const family = (selector: string) =>
     page
@@ -62,8 +64,8 @@ test("the logo and Exhume heading use Butcherman; Stuck List counts use Doto", a
   expect(await loadedFace(page, "Butcherman")).toBe(true);
   await page.goto(`${BASE}/stuck/`);
   await expect(page.locator(".stuck-number").first()).toBeVisible();
-  expect(await family(".stuck-number")).toMatch(/^"?Doto"?/);
-  expect(await loadedFace(page, "Doto")).toBe(true);
+  expect(await family(".stuck-number")).toMatch(/^"?Creepster"?/);
+  expect(await loadedFace(page, "Creepster")).toBe(true);
 });
 
 for (const width of [390, 1440]) {

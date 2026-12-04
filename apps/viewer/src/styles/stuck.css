@@ -57,11 +57,11 @@
   background: var(--bg-obsidian);
 }
 
-/* Doto, a dot-matrix face with fixed-width figures, for the red and green counts. */
+/* Creepster (the owner's pick, from codepen.io/creativeocean/pen/RNrpQxB) for the red and green counts. */
 .stuck-number {
   font-family: var(--font-dots);
   font-size: 28px;
-  font-weight: 900;
+  font-weight: 400;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }

@@ -6,7 +6,7 @@ Fonts come from npm through `@fontsource` and are served from this site:
 
 - Cinzel, Inter and JetBrains Mono (SIL Open Font License 1.1).
 - Butcherman by Typomondo (SIL Open Font License 1.1), for the NECRONOMICON wordmark and the Exhume heading and button. The owner found it via 1001fonts.com.
-- Doto by the Doto Project Authors (SIL Open Font License 1.1), for the Stuck List counts. The owner picked it from freefrontend.com/css-halloween, which loads it; no code from that page was copied.
+- Creepster by Font Diner (SIL Open Font License 1.1), for the Stuck List counts. The owner picked it from codepen.io/creativeocean/pen/RNrpQxB (listed on freefrontend.com/css-halloween), which loads it from Google Fonts; no code from that pen was copied.
 
 Icons: the coffin, gavel, skull, tombstone and shovel are the Halloween style of `@withicons/react` by Evergrow (MIT, https://withicons.com), imported one by one in `src/components/icons.tsx`.
 

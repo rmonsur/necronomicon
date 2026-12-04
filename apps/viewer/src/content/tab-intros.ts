@@ -14,7 +14,7 @@ export const TAB_INTROS: Readonly<Record<TabKey, TabIntro>> = {
       "An npm package is a bundle of JavaScript that other projects download and build on, and some old ones still carry known security holes. " +
       "Type the name and version of a package you use, and this page fetches its main file and its published security advisories from public sites, then studies the code inside your browser. " +
       "It gives every function a fingerprint, a SHA-256 hash of the code's structure that ignores spacing, and checks whether the code touches randomness, the clock, or its environment. " +
-      "That is the same first look Necronomicon takes before it raises a package from the dead, and it is how node-uuid was turned away for using randomness and semver for reading the environment. " +
+      "That is the same first look Necronomicon takes before it raises a package from the dead, and it is how node-uuid was turned away for using randomness. " +
       "Nothing needs a login and no server of ours sits in between, so try minimist@1.2.5 and watch its known hole, CVE-2021-44906, appear on your own screen.",
   },
   stuck: {

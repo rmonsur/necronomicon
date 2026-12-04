@@ -10,6 +10,6 @@ export const GHOST_LINES = {
   missed: "Our 2,000 trials missed this. A stranger's tests didn't.",
   replay: "Press Fire the PoC. The old code will freeze. That freeze is the vulnerability.",
   nodeUuid: "This one has a pulse: randomness. We only raise the dead.",
-  semver: "Reads process.env. Impure. Left in the ground.",
+  semver: "Not raised: the budget ran out. Left in the ground, for now.",
   registryError: "The spirits of registry.npmjs.org are not answering. Try again.",
 } as const;
