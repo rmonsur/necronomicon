@@ -131,3 +131,20 @@ test("dependent keeps its case; the runner's verdict decides the comment", () =>
     /Official fix works, use overrides \(14 of 14 tests pass\)/,
   );
 });
+
+test("an EXCLUDED runner verdict is reported as no verdict, never as STUCK", () => {
+  const { pair } = validate(parseForm(form()));
+  for (const r of [
+    { total: 10, passed: 0, failed: 10, verdict: "EXCLUDED", legacyPass: 10 },
+    { total: 58, passed: 58, failed: 0, verdict: "EXCLUDED", legacyPass: 58 },
+  ]) {
+    const s = comment(pair, r);
+    assert.match(s, /No verdict: the census excluded this pair/);
+    assert.doesNotMatch(s, /STUCK|Official fix works/);
+  }
+});
+
+test("a heading typed inside a later answer does not replace an earlier field", () => {
+  const body = `${form()}\n\n### Notes\n\nsee below\n### Package\n\nevil`;
+  assert.equal(parseForm(body).package, validate(parseForm(form())).pair.package);
+});
